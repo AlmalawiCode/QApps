@@ -1,0 +1,40 @@
+# workers/quran-api — the apps' go-between for the Quran Foundation Content API.
+# Plan: masbahati repo, proposal/2026-12-02_Reciters_Implementation_Plan_AR.html
+#
+# The client secret is NOT here. The owner uploads it once, from a normal terminal:
+#   cd ~/MobileApps/QApps-site/workers/quran-api
+#   tr -d "\n\r " < "$HOME/MobileApps/masbahati/keys/QF Production secret.txt" | npx wrangler secret put QF_CLIENT_SECRET
+
+name = "qapps-quran-api"
+main = "src/index.js"
+compatibility_date = "2026-11-25"
+workers_dev = false
+preview_urls = false
+
+# api.qeuapps.com is created with the Worker (Workers Custom Domain).
+routes = [
+  { pattern = "api.qeuapps.com", custom_domain = true },
+]
+
+[vars]
+# Production client id of the Developer Console app «QeuApps» (not a secret).
+QF_CLIENT_ID = "dc5b3c71-8baa-41d0-b498-afd02d1f2ef8"
+QF_AUTH_BASE = "https://oauth2.quran.foundation"
+QF_API_BASE = "https://apis.quran.foundation/content/api/v4"
+
+# Protection (owner decision 5-أ, 2026-12-02). Counts are per Cloudflare location
+# and approximate (Workers Rate Limiting API). One phone: 30 requests a minute.
+# One IP address: 300 a minute (many phones can share one IP, e.g. a mobile network).
+[[ratelimits]]
+name = "PER_DEVICE"
+namespace_id = "7301"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+[[ratelimits]]
+name = "PER_IP"
+namespace_id = "7302"
+  [ratelimits.simple]
+  limit = 300
+  period = 60
