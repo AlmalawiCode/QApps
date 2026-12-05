@@ -3,7 +3,7 @@
   "lang_name": "Deutsch",
   "dir": "ltr",
   "title": "Datenschutzerklärung für Countdown Keeper",
-  "effective": "Zuletzt aktualisiert: 27. November 2026",
+  "effective": "Zuletzt aktualisiert: 6. Dezember 2026",
   "blocks": [
     {
       "t": "p",
@@ -42,6 +42,10 @@
       "html": "Der Organisator sieht, wer geantwortet hat und welche Auswahl getroffen wurde; andere Teilnehmende sehen dies ebenfalls, sofern der Organisator die Namen nicht ausblendet. Wir fragen niemals nach Ihrer Telefonnummer oder Ihren Kontakten. <strong>Speicherdauer:</strong> Ein Meeting und alle zugehörigen Daten werden 30 Tage nach seinem letzten Termin automatisch gelöscht oder sofort, wenn der Organisator es löscht. Sie können Ihre Antwort jederzeit zurückziehen."
     },
     {
+      "t": "p",
+      "html": "<strong>Antworten im Browser:</strong> Wer die App nicht hat, kann einen Besprechungslink (meet.qeuapps.com) öffnen und im Browser antworten. Gespeichert wird dasselbe wie oben: eine anonyme Kennung, der eingegebene Name und die Auswahl. Der Browser behält die Kennung und die Besprechung auf dem Gerät, damit die Antwort später geändert werden kann. Die Seite zeigt keine Werbung und nutzt keine Analysedienste."
+    },
+    {
       "t": "h2",
       "html": "Organisatorkonto und Punkte"
     },
@@ -67,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: der Server des Meeting-Planers, die Anmeldung, Benachrichtigungen und die Prüfung, dass Anfragen von der echten App stammen (App Check mit Play Integrity / DeviceCheck).</li><li><strong>Apple und Google</strong>: Anmeldung und In-App-Käufe.</li><li><strong>Google Fonts</strong>: einmaliges Herunterladen der Anzeigeschrift beim ersten Start.</li></ul><p>Der Server protokolliert, wie viele Operationen jede Anfrage verbraucht hat, zusammen mit den Kennungen von Konto und Meeting, um Kosten zu berechnen und Missbrauch zu verhindern. Diese Protokolle werden innerhalb von 30 Tagen automatisch gelöscht. Wir verwenden keine Werbe- oder Tracking-Analysedienste.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: der Server des Meeting-Planers, die Anmeldung, Benachrichtigungen und die Prüfung, dass Anfragen von der echten App stammen (App Check mit Play Integrity / DeviceCheck).</li><li><strong>Apple und Google</strong>: Anmeldung und In-App-Käufe.</li><li><strong>Google Fonts</strong>: einmaliges Herunterladen der Anzeigeschrift beim ersten Start.</li><li><strong>Google reCAPTCHA</strong> (nur auf der Antwortseite im Browser): prüft anhand technischer Signale des Browsers, dass Antworten von unserer echten Seite und nicht von automatisierten Programmen kommen.</li></ul><p>Der Server protokolliert, wie viele Operationen jede Anfrage verbraucht hat, zusammen mit den Kennungen von Konto und Meeting, um Kosten zu berechnen und Missbrauch zu verhindern. Diese Protokolle werden innerhalb von 30 Tagen automatisch gelöscht. Wir verwenden keine Werbe- oder Tracking-Analysedienste.</p>"
     },
     {
       "t": "h2",

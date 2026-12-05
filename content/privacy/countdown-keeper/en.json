@@ -3,7 +3,7 @@
   "lang_name": "English",
   "dir": "ltr",
   "title": "Privacy Policy for Countdown Keeper",
-  "effective": "Last updated: 27 November 2026",
+  "effective": "Last updated: 6 December 2026",
   "blocks": [
     {
       "t": "p",
@@ -42,6 +42,10 @@
       "html": "The organizer sees who replied and their choices; other participants see them too unless the organizer hides names. We never ask for your phone number or contacts. <strong>Retention:</strong> a meeting and everything about it is deleted automatically 30 days after its last time, or immediately when the organizer deletes it. You can withdraw your reply at any time."
     },
     {
+      "t": "p",
+      "html": "<strong>Replying from a browser:</strong> someone without the app can open a meeting link (meet.qeuapps.com) and reply in the browser. The same items are stored as above: an anonymous identifier, the name they type and their choice. The browser keeps the identifier and the meeting on the device, so the reply can be changed later. The page shows no ads and uses no analytics."
+    },
+    {
       "t": "h2",
       "html": "Organizer account and points"
     },
@@ -67,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: the Meeting Planner server, sign-in, notifications, and checking that requests come from the genuine app (App Check with Play Integrity / DeviceCheck).</li><li><strong>Apple and Google</strong>: sign-in and in-app purchases.</li><li><strong>Google Fonts</strong>: downloading the display font the first time.</li></ul><p>The server logs how many operations each request used, with the account and meeting identifiers, to calculate cost and prevent abuse. These logs are deleted automatically within 30 days. We use no advertising or tracking analytics.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: the Meeting Planner server, sign-in, notifications, and checking that requests come from the genuine app (App Check with Play Integrity / DeviceCheck).</li><li><strong>Apple and Google</strong>: sign-in and in-app purchases.</li><li><strong>Google Fonts</strong>: downloading the display font the first time.</li><li><strong>Google reCAPTCHA</strong> (on the browser reply page only): checks that replies come from our genuine page and not from automated programs, by reading technical signals from the browser.</li></ul><p>The server logs how many operations each request used, with the account and meeting identifiers, to calculate cost and prevent abuse. These logs are deleted automatically within 30 days. We use no advertising or tracking analytics.</p>"
     },
     {
       "t": "h2",

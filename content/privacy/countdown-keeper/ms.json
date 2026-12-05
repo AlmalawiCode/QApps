@@ -3,7 +3,7 @@
   "lang_name": "Bahasa Melayu",
   "dir": "ltr",
   "title": "Dasar Privasi Countdown Keeper",
-  "effective": "Kemas kini terakhir: 27 November 2026",
+  "effective": "Kemas kini terakhir: 6 Disember 2026",
   "blocks": [
     {
       "t": "p",
@@ -42,6 +42,10 @@
       "html": "Penganjur dapat melihat siapa yang menjawab dan pilihan mereka; peserta lain juga dapat melihatnya melainkan penganjur menyembunyikan nama. Kami tidak pernah meminta nombor telefon atau kenalan anda. <strong>Tempoh penyimpanan:</strong> mesyuarat dan semua perkara berkaitan dengannya dipadam secara automatik 30 hari selepas masa terakhirnya, atau serta-merta apabila penganjur memadamkannya. Anda boleh menarik balik jawapan anda pada bila-bila masa."
     },
     {
+      "t": "p",
+      "html": "<strong>Membalas dari pelayar:</strong> sesiapa yang tiada aplikasi boleh membuka pautan mesyuarat (meet.qeuapps.com) dan membalas dalam pelayar. Perkara yang sama seperti di atas disimpan: pengecam tanpa nama, nama yang ditaip dan pilihannya. Pelayar menyimpan pengecam dan mesyuarat pada peranti supaya balasan boleh diubah kemudian. Halaman ini tiada iklan dan tiada analitik."
+    },
+    {
       "t": "h2",
       "html": "Akaun penganjur dan mata"
     },
@@ -67,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: pelayan Perancang Mesyuarat, log masuk, pemberitahuan, dan semakan bahawa permintaan datang daripada aplikasi tulen (App Check dengan Play Integrity / DeviceCheck).</li><li><strong>Apple dan Google</strong>: log masuk dan pembelian dalam aplikasi.</li><li><strong>Google Fonts</strong>: memuat turun fon paparan pada kali pertama.</li></ul><p>Pelayan merekodkan bilangan operasi yang digunakan oleh setiap permintaan, bersama pengecam akaun dan mesyuarat, untuk mengira kos dan mencegah penyalahgunaan. Log ini dipadam secara automatik dalam tempoh 30 hari. Kami tidak menggunakan analitik pengiklanan atau penjejakan.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: pelayan Perancang Mesyuarat, log masuk, pemberitahuan, dan semakan bahawa permintaan datang daripada aplikasi tulen (App Check dengan Play Integrity / DeviceCheck).</li><li><strong>Apple dan Google</strong>: log masuk dan pembelian dalam aplikasi.</li><li><strong>Google Fonts</strong>: memuat turun fon paparan pada kali pertama.</li><li><strong>Google reCAPTCHA</strong> (hanya pada halaman balasan pelayar): menyemak, melalui isyarat teknikal pelayar, bahawa balasan datang daripada halaman tulen kami dan bukan daripada program automatik.</li></ul><p>Pelayan merekodkan bilangan operasi yang digunakan oleh setiap permintaan, bersama pengecam akaun dan mesyuarat, untuk mengira kos dan mencegah penyalahgunaan. Log ini dipadam secara automatik dalam tempoh 30 hari. Kami tidak menggunakan analitik pengiklanan atau penjejakan.</p>"
     },
     {
       "t": "h2",

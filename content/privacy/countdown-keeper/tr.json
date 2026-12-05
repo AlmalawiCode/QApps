@@ -3,7 +3,7 @@
   "lang_name": "Türkçe",
   "dir": "ltr",
   "title": "Countdown Keeper Gizlilik Politikası",
-  "effective": "Son güncelleme: 27 Kasım 2026",
+  "effective": "Son güncelleme: 6 Aralık 2026",
   "blocks": [
     {
       "t": "p",
@@ -42,6 +42,10 @@
       "html": "Düzenleyici, kimin yanıt verdiğini ve seçimlerini görür; düzenleyici adları gizlemedikçe diğer katılımcılar da bunları görür. Telefon numaranızı veya kişilerinizi asla istemeyiz. <strong>Saklama süresi:</strong> bir toplantı ve onunla ilgili her şey, son zamanından 30 gün sonra veya düzenleyici sildiğinde hemen otomatik olarak silinir. Yanıtınızı istediğiniz zaman geri çekebilirsiniz."
     },
     {
+      "t": "p",
+      "html": "<strong>Tarayıcıdan yanıt:</strong> Uygulaması olmayan biri toplantı bağlantısını (meet.qeuapps.com) açıp tarayıcıdan yanıt verebilir. Yukarıdakilerin aynısı saklanır: anonim bir tanımlayıcı, yazdığı ad ve seçimi. Tarayıcı, yanıtın daha sonra değiştirilebilmesi için tanımlayıcıyı ve toplantıyı cihazda tutar. Sayfada reklam ve analiz aracı yoktur."
+    },
+    {
       "t": "h2",
       "html": "Düzenleyici hesabı ve puanlar"
     },
@@ -67,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: Toplantı Planlayıcı sunucusu, oturum açma, bildirimler ve isteklerin gerçek uygulamadan geldiğinin doğrulanması (Play Integrity / DeviceCheck ile App Check).</li><li><strong>Apple ve Google</strong>: oturum açma ve uygulama içi satın almalar.</li><li><strong>Google Fonts</strong>: görüntüleme yazı tipinin ilk seferde indirilmesi.</li></ul><p>Sunucu, maliyeti hesaplamak ve kötüye kullanımı önlemek için her isteğin kaç işlem kullandığını hesap ve toplantı tanımlayıcılarıyla birlikte kaydeder. Bu kayıtlar 30 gün içinde otomatik olarak silinir. Reklam veya izleme amaçlı analiz kullanmıyoruz.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: Toplantı Planlayıcı sunucusu, oturum açma, bildirimler ve isteklerin gerçek uygulamadan geldiğinin doğrulanması (Play Integrity / DeviceCheck ile App Check).</li><li><strong>Apple ve Google</strong>: oturum açma ve uygulama içi satın almalar.</li><li><strong>Google Fonts</strong>: görüntüleme yazı tipinin ilk seferde indirilmesi.</li><li><strong>Google reCAPTCHA</strong> (yalnızca tarayıcıdaki yanıt sayfasında): tarayıcının teknik sinyallerine bakarak yanıtların otomatik programlardan değil, gerçek sayfamızdan geldiğini doğrular.</li></ul><p>Sunucu, maliyeti hesaplamak ve kötüye kullanımı önlemek için her isteğin kaç işlem kullandığını hesap ve toplantı tanımlayıcılarıyla birlikte kaydeder. Bu kayıtlar 30 gün içinde otomatik olarak silinir. Reklam veya izleme amaçlı analiz kullanmıyoruz.</p>"
     },
     {
       "t": "h2",

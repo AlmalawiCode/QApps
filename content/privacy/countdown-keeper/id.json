@@ -3,7 +3,7 @@
   "lang_name": "Bahasa Indonesia",
   "dir": "ltr",
   "title": "Kebijakan Privasi Countdown Keeper",
-  "effective": "Terakhir diperbarui: 27 November 2026",
+  "effective": "Terakhir diperbarui: 6 Desember 2026",
   "blocks": [
     {
       "t": "p",
@@ -42,6 +42,10 @@
       "html": "Penyelenggara dapat melihat siapa yang menjawab beserta pilihan mereka; peserta lain juga dapat melihatnya kecuali penyelenggara menyembunyikan nama. Kami tidak pernah meminta nomor telepon atau kontak Anda. <strong>Masa penyimpanan:</strong> rapat dan semua data yang terkait dengannya dihapus secara otomatis 30 hari setelah waktu terakhirnya, atau segera saat penyelenggara menghapusnya. Anda dapat menarik jawaban Anda kapan saja."
     },
     {
+      "t": "p",
+      "html": "<strong>Membalas dari browser:</strong> orang yang tidak memiliki aplikasi dapat membuka tautan rapat (meet.qeuapps.com) dan membalas di browser. Data yang disimpan sama seperti di atas: pengenal anonim, nama yang diketik, dan pilihannya. Browser menyimpan pengenal dan rapat di perangkat agar balasan bisa diubah nanti. Halaman ini tidak menampilkan iklan dan tidak memakai analitik."
+    },
+    {
       "t": "h2",
       "html": "Akun penyelenggara dan poin"
     },
@@ -67,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: server Perencana Rapat, proses masuk, notifikasi, dan pemeriksaan bahwa permintaan berasal dari aplikasi asli (App Check dengan Play Integrity / DeviceCheck).</li><li><strong>Apple dan Google</strong>: proses masuk dan pembelian dalam aplikasi.</li><li><strong>Google Fonts</strong>: mengunduh fon tampilan pada penggunaan pertama.</li></ul><p>Server mencatat berapa banyak operasi yang digunakan setiap permintaan, beserta pengenal akun dan rapat, untuk menghitung biaya dan mencegah penyalahgunaan. Log ini dihapus secara otomatis dalam 30 hari. Kami tidak menggunakan analitik iklan atau pelacakan.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: server Perencana Rapat, proses masuk, notifikasi, dan pemeriksaan bahwa permintaan berasal dari aplikasi asli (App Check dengan Play Integrity / DeviceCheck).</li><li><strong>Apple dan Google</strong>: proses masuk dan pembelian dalam aplikasi.</li><li><strong>Google Fonts</strong>: mengunduh fon tampilan pada penggunaan pertama.</li><li><strong>Google reCAPTCHA</strong> (hanya di halaman balasan browser): memeriksa, dari sinyal teknis browser, bahwa balasan berasal dari halaman asli kami, bukan dari program otomatis.</li></ul><p>Server mencatat berapa banyak operasi yang digunakan setiap permintaan, beserta pengenal akun dan rapat, untuk menghitung biaya dan mencegah penyalahgunaan. Log ini dihapus secara otomatis dalam 30 hari. Kami tidak menggunakan analitik iklan atau pelacakan.</p>"
     },
     {
       "t": "h2",

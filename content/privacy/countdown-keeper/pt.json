@@ -3,7 +3,7 @@
   "lang_name": "Português (Brasil)",
   "dir": "ltr",
   "title": "Política de Privacidade do Countdown Keeper",
-  "effective": "Última atualização: 27 de novembro de 2026",
+  "effective": "Última atualização: 6 de dezembro de 2026",
   "blocks": [
     {
       "t": "p",
@@ -42,6 +42,10 @@
       "html": "O organizador vê quem respondeu e as escolhas de cada um; os outros participantes também as veem, a menos que o organizador oculte os nomes. Nunca pedimos o seu número de telefone nem os seus contatos. <strong>Retenção:</strong> uma reunião e tudo o que se refere a ela são excluídos automaticamente 30 dias após o seu último horário, ou imediatamente quando o organizador a exclui. Você pode retirar a sua resposta a qualquer momento."
     },
     {
+      "t": "p",
+      "html": "<strong>Responder pelo navegador:</strong> quem não tem o app pode abrir o link de uma reunião (meet.qeuapps.com) e responder no navegador. São guardados os mesmos itens acima: um identificador anônimo, o nome digitado e a escolha. O navegador mantém o identificador e a reunião no dispositivo para que a resposta possa ser alterada depois. A página não mostra anúncios nem usa análises."
+    },
+    {
       "t": "h2",
       "html": "Conta de organizador e pontos"
     },
@@ -67,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: o servidor do Planejador de reuniões, o login, as notificações e a verificação de que as solicitações vêm do aplicativo autêntico (App Check com Play Integrity / DeviceCheck).</li><li><strong>Apple e Google</strong>: login e compras no aplicativo.</li><li><strong>Google Fonts</strong>: download da fonte de exibição na primeira vez.</li></ul><p>O servidor registra quantas operações cada solicitação usou, com os identificadores da conta e da reunião, para calcular custos e evitar abusos. Esses registros são excluídos automaticamente em até 30 dias. Não usamos análises de publicidade ou de rastreamento.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: o servidor do Planejador de reuniões, o login, as notificações e a verificação de que as solicitações vêm do aplicativo autêntico (App Check com Play Integrity / DeviceCheck).</li><li><strong>Apple e Google</strong>: login e compras no aplicativo.</li><li><strong>Google Fonts</strong>: download da fonte de exibição na primeira vez.</li><li><strong>Google reCAPTCHA</strong> (apenas na página de resposta do navegador): verifica, por sinais técnicos do navegador, que as respostas vêm da nossa página verdadeira e não de programas automáticos.</li></ul><p>O servidor registra quantas operações cada solicitação usou, com os identificadores da conta e da reunião, para calcular custos e evitar abusos. Esses registros são excluídos automaticamente em até 30 dias. Não usamos análises de publicidade ou de rastreamento.</p>"
     },
     {
       "t": "h2",

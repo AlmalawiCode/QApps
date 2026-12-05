@@ -3,7 +3,7 @@
   "lang_name": "Nederlands",
   "dir": "ltr",
   "title": "Privacybeleid van Countdown Keeper",
-  "effective": "Laatst bijgewerkt: 27 november 2026",
+  "effective": "Laatst bijgewerkt: 6 december 2026",
   "blocks": [
     {
       "t": "p",
@@ -42,6 +42,10 @@
       "html": "De organisator ziet wie heeft geantwoord en wat ieder heeft gekozen; andere deelnemers zien dat ook, tenzij de organisator de namen verbergt. We vragen nooit om je telefoonnummer of contacten. <strong>Bewaartermijn:</strong> een vergadering en alles wat erbij hoort, wordt automatisch verwijderd 30 dagen na het laatste tijdstip ervan, of direct wanneer de organisator haar verwijdert. Je kunt je antwoord op elk moment intrekken."
     },
     {
+      "t": "p",
+      "html": "<strong>Antwoorden in een browser:</strong> wie de app niet heeft, kan een vergaderlink (meet.qeuapps.com) openen en in de browser antwoorden. Hetzelfde als hierboven wordt opgeslagen: een anonieme ID, de ingevulde naam en de keuze. De browser bewaart de ID en de vergadering op het apparaat, zodat het antwoord later kan worden gewijzigd. De pagina toont geen advertenties en gebruikt geen analysediensten."
+    },
+    {
       "t": "h2",
       "html": "Organisatoraccount en punten"
     },
@@ -67,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: de server van de Vergaderplanner, aanmelden, meldingen en controleren dat verzoeken van de echte app komen (App Check met Play Integrity / DeviceCheck).</li><li><strong>Apple en Google</strong>: aanmelden en in-app-aankopen.</li><li><strong>Google Fonts</strong>: het downloaden van het weergavelettertype bij het eerste gebruik.</li></ul><p>De server legt vast hoeveel bewerkingen elk verzoek gebruikte, met de account- en vergader-ID’s, om kosten te berekenen en misbruik te voorkomen. Deze logboeken worden binnen 30 dagen automatisch verwijderd. We gebruiken geen advertentie- of trackinganalyse.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: de server van de Vergaderplanner, aanmelden, meldingen en controleren dat verzoeken van de echte app komen (App Check met Play Integrity / DeviceCheck).</li><li><strong>Apple en Google</strong>: aanmelden en in-app-aankopen.</li><li><strong>Google Fonts</strong>: het downloaden van het weergavelettertype bij het eerste gebruik.</li><li><strong>Google reCAPTCHA</strong> (alleen op de antwoordpagina in de browser): controleert aan de hand van technische signalen van de browser dat antwoorden van onze echte pagina komen en niet van geautomatiseerde programma’s.</li></ul><p>De server legt vast hoeveel bewerkingen elk verzoek gebruikte, met de account- en vergader-ID’s, om kosten te berekenen en misbruik te voorkomen. Deze logboeken worden binnen 30 dagen automatisch verwijderd. We gebruiken geen advertentie- of trackinganalyse.</p>"
     },
     {
       "t": "h2",

@@ -3,7 +3,7 @@
   "lang_name": "简体中文",
   "dir": "ltr",
   "title": "Countdown Keeper 隐私政策",
-  "effective": "最后更新：2026年11月27日",
+  "effective": "最后更新：2026年12月6日",
   "blocks": [
     {
       "t": "p",
@@ -42,6 +42,10 @@
       "html": "组织者可以看到谁已回复及其选择；除非组织者隐藏姓名，其他参与者也能看到。我们绝不会索要您的电话号码或通讯录。<strong>保留期限：</strong>会议及其所有相关数据会在会议最后一个时间点的 30 天后自动删除，或在组织者删除会议时立即删除。您可以随时撤回您的回复。"
     },
     {
+      "t": "p",
+      "html": "<strong>通过浏览器回复：</strong>没有安装应用的人也可以打开会议链接（meet.qeuapps.com），在浏览器中回复。保存的内容与上文相同：一个匿名标识符、填写的名字和所选内容。浏览器会在设备上保留该标识符和会议，以便之后修改回复。该页面没有广告，也不使用分析工具。"
+    },
+    {
       "t": "h2",
       "html": "组织者账户和点数"
     },
@@ -67,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>：会议安排服务器、登录、通知，以及验证请求是否来自正版应用（App Check 配合 Play Integrity / DeviceCheck）。</li><li><strong>Apple 和 Google</strong>：登录和应用内购买。</li><li><strong>Google Fonts</strong>：首次使用时下载显示字体。</li></ul><p>服务器会记录每个请求使用的操作次数以及账户和会议标识符，用于计算成本和防止滥用。这些日志会在 30 天内自动删除。我们不使用任何广告或跟踪分析。</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>：会议安排服务器、登录、通知，以及验证请求是否来自正版应用（App Check 配合 Play Integrity / DeviceCheck）。</li><li><strong>Apple 和 Google</strong>：登录和应用内购买。</li><li><strong>Google Fonts</strong>：首次使用时下载显示字体。</li><li><strong>Google reCAPTCHA</strong>（仅用于浏览器回复页面）：根据浏览器的技术信号，确认回复来自我们的正版页面，而不是自动程序。</li></ul><p>服务器会记录每个请求使用的操作次数以及账户和会议标识符，用于计算成本和防止滥用。这些日志会在 30 天内自动删除。我们不使用任何广告或跟踪分析。</p>"
     },
     {
       "t": "h2",

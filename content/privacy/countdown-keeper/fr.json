@@ -3,7 +3,7 @@
   "lang_name": "Français",
   "dir": "ltr",
   "title": "Politique de confidentialité de Countdown Keeper",
-  "effective": "Dernière mise à jour : 27 novembre 2026",
+  "effective": "Dernière mise à jour : 6 décembre 2026",
   "blocks": [
     {
       "t": "p",
@@ -42,6 +42,10 @@
       "html": "L’organisateur voit qui a répondu et quels choix ont été faits ; les autres participants les voient également, sauf si l’organisateur masque les noms. Nous ne vous demandons jamais votre numéro de téléphone ni vos contacts. <strong>Conservation :</strong> une réunion et toutes les données qui s’y rapportent sont supprimées automatiquement 30 jours après son dernier horaire, ou immédiatement lorsque l’organisateur la supprime. Vous pouvez retirer votre réponse à tout moment."
     },
     {
+      "t": "p",
+      "html": "<strong>Répondre depuis un navigateur :</strong> une personne sans l’application peut ouvrir le lien d’une réunion (meet.qeuapps.com) et répondre dans le navigateur. Les mêmes éléments que ci-dessus sont enregistrés : un identifiant anonyme, le nom saisi et le choix. Le navigateur conserve l’identifiant et la réunion sur l’appareil afin que la réponse puisse être modifiée plus tard. La page n’affiche aucune publicité et n’utilise aucun outil d’analyse."
+    },
+    {
       "t": "h2",
       "html": "Compte organisateur et points"
     },
@@ -67,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong> : le serveur du Planificateur de réunions, la connexion, les notifications et la vérification que les requêtes proviennent de l’application authentique (App Check avec Play Integrity / DeviceCheck).</li><li><strong>Apple et Google</strong> : connexion et achats intégrés.</li><li><strong>Google Fonts</strong> : téléchargement de la police d’affichage lors de la première utilisation.</li></ul><p>Le serveur enregistre le nombre d’opérations utilisées par chaque requête, avec les identifiants du compte et de la réunion, afin de calculer les coûts et de prévenir les abus. Ces journaux sont supprimés automatiquement dans un délai de 30 jours. Nous n’utilisons aucun outil d’analyse publicitaire ou de suivi.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong> : le serveur du Planificateur de réunions, la connexion, les notifications et la vérification que les requêtes proviennent de l’application authentique (App Check avec Play Integrity / DeviceCheck).</li><li><strong>Apple et Google</strong> : connexion et achats intégrés.</li><li><strong>Google Fonts</strong> : téléchargement de la police d’affichage lors de la première utilisation.</li><li><strong>Google reCAPTCHA</strong> (uniquement sur la page de réponse dans le navigateur) : vérifie, à partir de signaux techniques du navigateur, que les réponses viennent de notre vraie page et non de programmes automatisés.</li></ul><p>Le serveur enregistre le nombre d’opérations utilisées par chaque requête, avec les identifiants du compte et de la réunion, afin de calculer les coûts et de prévenir les abus. Ces journaux sont supprimés automatiquement dans un délai de 30 jours. Nous n’utilisons aucun outil d’analyse publicitaire ou de suivi.</p>"
     },
     {
       "t": "h2",
