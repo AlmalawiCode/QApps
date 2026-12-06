@@ -305,5 +305,5 @@ A tap is not an install: installs are in Play Console / App Store Connect.
 ## License / assets
 
 App icons and screenshots belong to the respective apps. Site code © Q Apps.
-The apps' privacy policies name their publisher (Thiban Tech Solutions) and
-support contact; that legal text is kept as-is.
+The apps' privacy policies name their publisher as Q Apps (owner, 6 Dec 2026:
+the former name Thiban Tech Solutions is no longer used) and the support contact.
