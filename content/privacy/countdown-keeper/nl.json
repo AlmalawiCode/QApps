@@ -7,7 +7,7 @@
   "blocks": [
     {
       "t": "p",
-      "html": "Countdown Keeper (‘de app’) is een mobiele app die wordt uitgegeven door Thiban Tech Solutions. Dit beleid legt uit hoe de app met je gegevens omgaat. Het grootste deel van de app werkt alleen op je apparaat, zonder account. De enige uitzondering is de optionele tool <strong>Vergaderplanner</strong>: die heeft een server nodig om de antwoorden van deelnemers te verzamelen en wordt hieronder in een eigen sectie beschreven. Wij verkopen je gegevens niet, tonen geen advertenties en volgen je niet."
+      "html": "Countdown Keeper (‘de app’) is een mobiele app die wordt uitgegeven door Q Apps. Dit beleid legt uit hoe de app met je gegevens omgaat. Het grootste deel van de app werkt alleen op je apparaat, zonder account. De enige uitzondering is de optionele tool <strong>Vergaderplanner</strong>: die heeft een server nodig om de antwoorden van deelnemers te verzamelen en wordt hieronder in een eigen sectie beschreven. Wij verkopen je gegevens niet, tonen geen advertenties en volgen je niet."
     },
     {
       "t": "h2",
@@ -71,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: de server van de Vergaderplanner, aanmelden, meldingen en controleren dat verzoeken van de echte app komen (App Check met Play Integrity / DeviceCheck).</li><li><strong>Apple en Google</strong>: aanmelden en in-app-aankopen.</li><li><strong>Google Fonts</strong>: het downloaden van het weergavelettertype bij het eerste gebruik.</li><li><strong>Google reCAPTCHA</strong> (alleen op de antwoordpagina in de browser): controleert aan de hand van technische signalen van de browser dat antwoorden van onze echte pagina komen en niet van geautomatiseerde programma’s.</li></ul><p>De server legt vast hoeveel bewerkingen elk verzoek gebruikte, met de account- en vergader-ID’s, om kosten te berekenen en misbruik te voorkomen. Deze logboeken worden binnen 30 dagen automatisch verwijderd. We gebruiken geen advertentie- of trackinganalyse.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: de server van de Vergaderplanner, aanmelden, meldingen en controleren dat verzoeken van de echte app komen (App Check met Play Integrity / DeviceCheck).</li><li><strong>Apple en Google</strong>: aanmelden en in-app-aankopen.</li><li><strong>Google Fonts</strong>: het downloaden van het weergavelettertype bij het eerste gebruik.</li><li><strong>Cloudflare Turnstile</strong> (alleen op de antwoordpagina in de browser): controleert aan de hand van technische signalen van de browser dat antwoorden van onze echte pagina komen en niet van geautomatiseerde programma’s.</li></ul><p>De server legt vast hoeveel bewerkingen elk verzoek gebruikte, met de account- en vergader-ID’s, om kosten te berekenen en misbruik te voorkomen. Deze logboeken worden binnen 30 dagen automatisch verwijderd. We gebruiken geen advertentie- of trackinganalyse.</p>"
     },
     {
       "t": "h2",

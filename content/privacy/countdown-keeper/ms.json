@@ -7,7 +7,7 @@
   "blocks": [
     {
       "t": "p",
-      "html": "Countdown Keeper (“aplikasi”) ialah aplikasi mudah alih yang diterbitkan oleh Thiban Tech Solutions. Dasar ini menerangkan cara aplikasi mengendalikan maklumat anda. Kebanyakan bahagian aplikasi berfungsi hanya pada peranti anda, tanpa akaun. Satu-satunya pengecualian ialah alat pilihan <strong>Perancang Mesyuarat</strong>: alat ini memerlukan pelayan untuk mengumpul jawapan peserta dan diterangkan dalam bahagiannya sendiri di bawah. Kami tidak menjual maklumat anda, tidak memaparkan iklan dan tidak menjejak anda."
+      "html": "Countdown Keeper (“aplikasi”) ialah aplikasi mudah alih yang diterbitkan oleh Q Apps. Dasar ini menerangkan cara aplikasi mengendalikan maklumat anda. Kebanyakan bahagian aplikasi berfungsi hanya pada peranti anda, tanpa akaun. Satu-satunya pengecualian ialah alat pilihan <strong>Perancang Mesyuarat</strong>: alat ini memerlukan pelayan untuk mengumpul jawapan peserta dan diterangkan dalam bahagiannya sendiri di bawah. Kami tidak menjual maklumat anda, tidak memaparkan iklan dan tidak menjejak anda."
     },
     {
       "t": "h2",
@@ -71,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: pelayan Perancang Mesyuarat, log masuk, pemberitahuan, dan semakan bahawa permintaan datang daripada aplikasi tulen (App Check dengan Play Integrity / DeviceCheck).</li><li><strong>Apple dan Google</strong>: log masuk dan pembelian dalam aplikasi.</li><li><strong>Google Fonts</strong>: memuat turun fon paparan pada kali pertama.</li><li><strong>Google reCAPTCHA</strong> (hanya pada halaman balasan pelayar): menyemak, melalui isyarat teknikal pelayar, bahawa balasan datang daripada halaman tulen kami dan bukan daripada program automatik.</li></ul><p>Pelayan merekodkan bilangan operasi yang digunakan oleh setiap permintaan, bersama pengecam akaun dan mesyuarat, untuk mengira kos dan mencegah penyalahgunaan. Log ini dipadam secara automatik dalam tempoh 30 hari. Kami tidak menggunakan analitik pengiklanan atau penjejakan.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: pelayan Perancang Mesyuarat, log masuk, pemberitahuan, dan semakan bahawa permintaan datang daripada aplikasi tulen (App Check dengan Play Integrity / DeviceCheck).</li><li><strong>Apple dan Google</strong>: log masuk dan pembelian dalam aplikasi.</li><li><strong>Google Fonts</strong>: memuat turun fon paparan pada kali pertama.</li><li><strong>Cloudflare Turnstile</strong> (hanya pada halaman balasan pelayar): menyemak, melalui isyarat teknikal pelayar, bahawa balasan datang daripada halaman tulen kami dan bukan daripada program automatik.</li></ul><p>Pelayan merekodkan bilangan operasi yang digunakan oleh setiap permintaan, bersama pengecam akaun dan mesyuarat, untuk mengira kos dan mencegah penyalahgunaan. Log ini dipadam secara automatik dalam tempoh 30 hari. Kami tidak menggunakan analitik pengiklanan atau penjejakan.</p>"
     },
     {
       "t": "h2",

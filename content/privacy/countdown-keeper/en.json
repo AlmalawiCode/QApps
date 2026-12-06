@@ -7,7 +7,7 @@
   "blocks": [
     {
       "t": "p",
-      "html": "Countdown Keeper (“the app”) is a mobile app published by Thiban Tech Solutions. This policy explains how the app handles your information. Most of the app works only on your device, with no account. The one exception is the optional <strong>Meeting Planner</strong> tool: it needs a server to collect people's replies, and it is described in its own section below. We do not sell your information, show ads, or track you."
+      "html": "Countdown Keeper (“the app”) is a mobile app published by Q Apps. This policy explains how the app handles your information. Most of the app works only on your device, with no account. The one exception is the optional <strong>Meeting Planner</strong> tool: it needs a server to collect people's replies, and it is described in its own section below. We do not sell your information, show ads, or track you."
     },
     {
       "t": "h2",
@@ -71,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: the Meeting Planner server, sign-in, notifications, and checking that requests come from the genuine app (App Check with Play Integrity / DeviceCheck).</li><li><strong>Apple and Google</strong>: sign-in and in-app purchases.</li><li><strong>Google Fonts</strong>: downloading the display font the first time.</li><li><strong>Google reCAPTCHA</strong> (on the browser reply page only): checks that replies come from our genuine page and not from automated programs, by reading technical signals from the browser.</li></ul><p>The server logs how many operations each request used, with the account and meeting identifiers, to calculate cost and prevent abuse. These logs are deleted automatically within 30 days. We use no advertising or tracking analytics.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: the Meeting Planner server, sign-in, notifications, and checking that requests come from the genuine app (App Check with Play Integrity / DeviceCheck).</li><li><strong>Apple and Google</strong>: sign-in and in-app purchases.</li><li><strong>Google Fonts</strong>: downloading the display font the first time.</li><li><strong>Cloudflare Turnstile</strong> (on the browser reply page only): checks that replies come from our genuine page and not from automated programs, by reading technical signals from the browser.</li></ul><p>The server logs how many operations each request used, with the account and meeting identifiers, to calculate cost and prevent abuse. These logs are deleted automatically within 30 days. We use no advertising or tracking analytics.</p>"
     },
     {
       "t": "h2",

@@ -7,7 +7,7 @@
   "blocks": [
     {
       "t": "p",
-      "html": "Countdown Keeper (« l’application ») est une application mobile publiée par Thiban Tech Solutions. La présente politique explique comment l’application traite vos informations. L’essentiel de l’application fonctionne uniquement sur votre appareil, sans compte. La seule exception est l’outil facultatif <strong>Planificateur de réunions</strong> : il a besoin d’un serveur pour recueillir les réponses des participants et il est décrit dans sa propre section ci-dessous. Nous ne vendons pas vos informations, n’affichons pas de publicité et ne vous pistons pas."
+      "html": "Countdown Keeper (« l’application ») est une application mobile publiée par Q Apps. La présente politique explique comment l’application traite vos informations. L’essentiel de l’application fonctionne uniquement sur votre appareil, sans compte. La seule exception est l’outil facultatif <strong>Planificateur de réunions</strong> : il a besoin d’un serveur pour recueillir les réponses des participants et il est décrit dans sa propre section ci-dessous. Nous ne vendons pas vos informations, n’affichons pas de publicité et ne vous pistons pas."
     },
     {
       "t": "h2",
@@ -71,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong> : le serveur du Planificateur de réunions, la connexion, les notifications et la vérification que les requêtes proviennent de l’application authentique (App Check avec Play Integrity / DeviceCheck).</li><li><strong>Apple et Google</strong> : connexion et achats intégrés.</li><li><strong>Google Fonts</strong> : téléchargement de la police d’affichage lors de la première utilisation.</li><li><strong>Google reCAPTCHA</strong> (uniquement sur la page de réponse dans le navigateur) : vérifie, à partir de signaux techniques du navigateur, que les réponses viennent de notre vraie page et non de programmes automatisés.</li></ul><p>Le serveur enregistre le nombre d’opérations utilisées par chaque requête, avec les identifiants du compte et de la réunion, afin de calculer les coûts et de prévenir les abus. Ces journaux sont supprimés automatiquement dans un délai de 30 jours. Nous n’utilisons aucun outil d’analyse publicitaire ou de suivi.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong> : le serveur du Planificateur de réunions, la connexion, les notifications et la vérification que les requêtes proviennent de l’application authentique (App Check avec Play Integrity / DeviceCheck).</li><li><strong>Apple et Google</strong> : connexion et achats intégrés.</li><li><strong>Google Fonts</strong> : téléchargement de la police d’affichage lors de la première utilisation.</li><li><strong>Cloudflare Turnstile</strong> (uniquement sur la page de réponse dans le navigateur) : vérifie, à partir de signaux techniques du navigateur, que les réponses viennent de notre vraie page et non de programmes automatisés.</li></ul><p>Le serveur enregistre le nombre d’opérations utilisées par chaque requête, avec les identifiants du compte et de la réunion, afin de calculer les coûts et de prévenir les abus. Ces journaux sont supprimés automatiquement dans un délai de 30 jours. Nous n’utilisons aucun outil d’analyse publicitaire ou de suivi.</p>"
     },
     {
       "t": "h2",

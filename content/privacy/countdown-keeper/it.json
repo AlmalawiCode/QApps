@@ -7,7 +7,7 @@
   "blocks": [
     {
       "t": "p",
-      "html": "Countdown Keeper («l'app») è un'app per dispositivi mobili pubblicata da Thiban Tech Solutions. La presente informativa spiega come l'app tratta le tue informazioni. La maggior parte dell'app funziona solo sul tuo dispositivo, senza account. L'unica eccezione è lo strumento facoltativo <strong>Pianificatore di riunioni</strong>: ha bisogno di un server per raccogliere le risposte dei partecipanti ed è descritto nella sua sezione qui sotto. Non vendiamo le tue informazioni, non mostriamo pubblicità e non ti tracciamo."
+      "html": "Countdown Keeper («l'app») è un'app per dispositivi mobili pubblicata da Q Apps. La presente informativa spiega come l'app tratta le tue informazioni. La maggior parte dell'app funziona solo sul tuo dispositivo, senza account. L'unica eccezione è lo strumento facoltativo <strong>Pianificatore di riunioni</strong>: ha bisogno di un server per raccogliere le risposte dei partecipanti ed è descritto nella sua sezione qui sotto. Non vendiamo le tue informazioni, non mostriamo pubblicità e non ti tracciamo."
     },
     {
       "t": "h2",
@@ -71,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: il server del Pianificatore di riunioni, l'accesso, le notifiche e la verifica che le richieste provengano dall'app autentica (App Check con Play Integrity / DeviceCheck).</li><li><strong>Apple e Google</strong>: accesso e acquisti in-app.</li><li><strong>Google Fonts</strong>: download del carattere di visualizzazione al primo utilizzo.</li><li><strong>Google reCAPTCHA</strong> (solo nella pagina di risposta del browser): verifica, tramite segnali tecnici del browser, che le risposte arrivino dalla nostra pagina autentica e non da programmi automatici.</li></ul><p>Il server registra quante operazioni ha usato ogni richiesta, con gli identificatori dell'account e della riunione, per calcolare i costi e prevenire gli abusi. Questi registri vengono eliminati automaticamente entro 30 giorni. Non usiamo strumenti di analisi pubblicitaria o di tracciamento.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: il server del Pianificatore di riunioni, l'accesso, le notifiche e la verifica che le richieste provengano dall'app autentica (App Check con Play Integrity / DeviceCheck).</li><li><strong>Apple e Google</strong>: accesso e acquisti in-app.</li><li><strong>Google Fonts</strong>: download del carattere di visualizzazione al primo utilizzo.</li><li><strong>Cloudflare Turnstile</strong> (solo nella pagina di risposta del browser): verifica, tramite segnali tecnici del browser, che le risposte arrivino dalla nostra pagina autentica e non da programmi automatici.</li></ul><p>Il server registra quante operazioni ha usato ogni richiesta, con gli identificatori dell'account e della riunione, per calcolare i costi e prevenire gli abusi. Questi registri vengono eliminati automaticamente entro 30 giorni. Non usiamo strumenti di analisi pubblicitaria o di tracciamento.</p>"
     },
     {
       "t": "h2",

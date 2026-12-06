@@ -7,7 +7,7 @@
   "blocks": [
     {
       "t": "p",
-      "html": "Countdown Keeper (“aplikasi”) adalah aplikasi seluler yang diterbitkan oleh Thiban Tech Solutions. Kebijakan ini menjelaskan cara aplikasi menangani informasi Anda. Sebagian besar aplikasi hanya berjalan di perangkat Anda, tanpa akun. Satu-satunya pengecualian adalah alat opsional <strong>Perencana Rapat</strong>: alat ini memerlukan server untuk mengumpulkan jawaban para peserta dan dijelaskan dalam bagiannya sendiri di bawah. Kami tidak menjual informasi Anda, tidak menampilkan iklan, dan tidak melacak Anda."
+      "html": "Countdown Keeper (“aplikasi”) adalah aplikasi seluler yang diterbitkan oleh Q Apps. Kebijakan ini menjelaskan cara aplikasi menangani informasi Anda. Sebagian besar aplikasi hanya berjalan di perangkat Anda, tanpa akun. Satu-satunya pengecualian adalah alat opsional <strong>Perencana Rapat</strong>: alat ini memerlukan server untuk mengumpulkan jawaban para peserta dan dijelaskan dalam bagiannya sendiri di bawah. Kami tidak menjual informasi Anda, tidak menampilkan iklan, dan tidak melacak Anda."
     },
     {
       "t": "h2",
@@ -71,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: server Perencana Rapat, proses masuk, notifikasi, dan pemeriksaan bahwa permintaan berasal dari aplikasi asli (App Check dengan Play Integrity / DeviceCheck).</li><li><strong>Apple dan Google</strong>: proses masuk dan pembelian dalam aplikasi.</li><li><strong>Google Fonts</strong>: mengunduh fon tampilan pada penggunaan pertama.</li><li><strong>Google reCAPTCHA</strong> (hanya di halaman balasan browser): memeriksa, dari sinyal teknis browser, bahwa balasan berasal dari halaman asli kami, bukan dari program otomatis.</li></ul><p>Server mencatat berapa banyak operasi yang digunakan setiap permintaan, beserta pengenal akun dan rapat, untuk menghitung biaya dan mencegah penyalahgunaan. Log ini dihapus secara otomatis dalam 30 hari. Kami tidak menggunakan analitik iklan atau pelacakan.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: server Perencana Rapat, proses masuk, notifikasi, dan pemeriksaan bahwa permintaan berasal dari aplikasi asli (App Check dengan Play Integrity / DeviceCheck).</li><li><strong>Apple dan Google</strong>: proses masuk dan pembelian dalam aplikasi.</li><li><strong>Google Fonts</strong>: mengunduh fon tampilan pada penggunaan pertama.</li><li><strong>Cloudflare Turnstile</strong> (hanya di halaman balasan browser): memeriksa, dari sinyal teknis browser, bahwa balasan berasal dari halaman asli kami, bukan dari program otomatis.</li></ul><p>Server mencatat berapa banyak operasi yang digunakan setiap permintaan, beserta pengenal akun dan rapat, untuk menghitung biaya dan mencegah penyalahgunaan. Log ini dihapus secara otomatis dalam 30 hari. Kami tidak menggunakan analitik iklan atau pelacakan.</p>"
     },
     {
       "t": "h2",

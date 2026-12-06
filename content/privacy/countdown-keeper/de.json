@@ -7,7 +7,7 @@
   "blocks": [
     {
       "t": "p",
-      "html": "Countdown Keeper („die App“) ist eine mobile App, die von Thiban Tech Solutions veröffentlicht wird. Diese Erklärung beschreibt, wie die App mit Ihren Informationen umgeht. Der größte Teil der App funktioniert ausschließlich auf Ihrem Gerät und ohne Konto. Die einzige Ausnahme ist das optionale Werkzeug <strong>Meeting-Planer</strong>: Es benötigt einen Server, um die Antworten der Teilnehmenden zu sammeln, und wird unten in einem eigenen Abschnitt beschrieben. Wir verkaufen Ihre Informationen nicht, zeigen keine Werbung und verfolgen Sie nicht."
+      "html": "Countdown Keeper („die App“) ist eine mobile App, die von Q Apps veröffentlicht wird. Diese Erklärung beschreibt, wie die App mit Ihren Informationen umgeht. Der größte Teil der App funktioniert ausschließlich auf Ihrem Gerät und ohne Konto. Die einzige Ausnahme ist das optionale Werkzeug <strong>Meeting-Planer</strong>: Es benötigt einen Server, um die Antworten der Teilnehmenden zu sammeln, und wird unten in einem eigenen Abschnitt beschrieben. Wir verkaufen Ihre Informationen nicht, zeigen keine Werbung und verfolgen Sie nicht."
     },
     {
       "t": "h2",
@@ -71,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: der Server des Meeting-Planers, die Anmeldung, Benachrichtigungen und die Prüfung, dass Anfragen von der echten App stammen (App Check mit Play Integrity / DeviceCheck).</li><li><strong>Apple und Google</strong>: Anmeldung und In-App-Käufe.</li><li><strong>Google Fonts</strong>: einmaliges Herunterladen der Anzeigeschrift beim ersten Start.</li><li><strong>Google reCAPTCHA</strong> (nur auf der Antwortseite im Browser): prüft anhand technischer Signale des Browsers, dass Antworten von unserer echten Seite und nicht von automatisierten Programmen kommen.</li></ul><p>Der Server protokolliert, wie viele Operationen jede Anfrage verbraucht hat, zusammen mit den Kennungen von Konto und Meeting, um Kosten zu berechnen und Missbrauch zu verhindern. Diese Protokolle werden innerhalb von 30 Tagen automatisch gelöscht. Wir verwenden keine Werbe- oder Tracking-Analysedienste.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: der Server des Meeting-Planers, die Anmeldung, Benachrichtigungen und die Prüfung, dass Anfragen von der echten App stammen (App Check mit Play Integrity / DeviceCheck).</li><li><strong>Apple und Google</strong>: Anmeldung und In-App-Käufe.</li><li><strong>Google Fonts</strong>: einmaliges Herunterladen der Anzeigeschrift beim ersten Start.</li><li><strong>Cloudflare Turnstile</strong> (nur auf der Antwortseite im Browser): prüft anhand technischer Signale des Browsers, dass Antworten von unserer echten Seite und nicht von automatisierten Programmen kommen.</li></ul><p>Der Server protokolliert, wie viele Operationen jede Anfrage verbraucht hat, zusammen mit den Kennungen von Konto und Meeting, um Kosten zu berechnen und Missbrauch zu verhindern. Diese Protokolle werden innerhalb von 30 Tagen automatisch gelöscht. Wir verwenden keine Werbe- oder Tracking-Analysedienste.</p>"
     },
     {
       "t": "h2",

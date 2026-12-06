@@ -7,7 +7,7 @@
   "blocks": [
     {
       "t": "p",
-      "html": "Countdown Keeper（“本应用”）是由 Thiban Tech Solutions 发布的移动应用。本政策说明本应用如何处理您的信息。本应用的大部分功能仅在您的设备上运行，无需账户。唯一的例外是可选的<strong>会议安排</strong>工具：它需要服务器来收集参与者的回复，下文有单独章节加以说明。我们不会出售您的信息、不展示广告，也不会跟踪您。"
+      "html": "Countdown Keeper（“本应用”）是由 Q Apps 发布的移动应用。本政策说明本应用如何处理您的信息。本应用的大部分功能仅在您的设备上运行，无需账户。唯一的例外是可选的<strong>会议安排</strong>工具：它需要服务器来收集参与者的回复，下文有单独章节加以说明。我们不会出售您的信息、不展示广告，也不会跟踪您。"
     },
     {
       "t": "h2",
@@ -71,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>：会议安排服务器、登录、通知，以及验证请求是否来自正版应用（App Check 配合 Play Integrity / DeviceCheck）。</li><li><strong>Apple 和 Google</strong>：登录和应用内购买。</li><li><strong>Google Fonts</strong>：首次使用时下载显示字体。</li><li><strong>Google reCAPTCHA</strong>（仅用于浏览器回复页面）：根据浏览器的技术信号，确认回复来自我们的正版页面，而不是自动程序。</li></ul><p>服务器会记录每个请求使用的操作次数以及账户和会议标识符，用于计算成本和防止滥用。这些日志会在 30 天内自动删除。我们不使用任何广告或跟踪分析。</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>：会议安排服务器、登录、通知，以及验证请求是否来自正版应用（App Check 配合 Play Integrity / DeviceCheck）。</li><li><strong>Apple 和 Google</strong>：登录和应用内购买。</li><li><strong>Google Fonts</strong>：首次使用时下载显示字体。</li><li><strong>Cloudflare Turnstile</strong>（仅用于浏览器回复页面）：根据浏览器的技术信号，确认回复来自我们的正版页面，而不是自动程序。</li></ul><p>服务器会记录每个请求使用的操作次数以及账户和会议标识符，用于计算成本和防止滥用。这些日志会在 30 天内自动删除。我们不使用任何广告或跟踪分析。</p>"
     },
     {
       "t": "h2",

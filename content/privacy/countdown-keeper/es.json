@@ -7,7 +7,7 @@
   "blocks": [
     {
       "t": "p",
-      "html": "Countdown Keeper (“la aplicación”) es una aplicación móvil publicada por Thiban Tech Solutions. Esta política explica cómo la aplicación trata tu información. La mayor parte de la aplicación funciona solo en tu dispositivo, sin cuenta. La única excepción es la herramienta opcional <strong>Planificador de reuniones</strong>: necesita un servidor para recoger las respuestas de los participantes y se describe en su propia sección más abajo. No vendemos tu información, no mostramos anuncios ni te rastreamos."
+      "html": "Countdown Keeper (“la aplicación”) es una aplicación móvil publicada por Q Apps. Esta política explica cómo la aplicación trata tu información. La mayor parte de la aplicación funciona solo en tu dispositivo, sin cuenta. La única excepción es la herramienta opcional <strong>Planificador de reuniones</strong>: necesita un servidor para recoger las respuestas de los participantes y se describe en su propia sección más abajo. No vendemos tu información, no mostramos anuncios ni te rastreamos."
     },
     {
       "t": "h2",
@@ -71,7 +71,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li><strong>Google Firebase</strong>: el servidor del Planificador de reuniones, el inicio de sesión, las notificaciones y la comprobación de que las solicitudes proceden de la aplicación auténtica (App Check con Play Integrity / DeviceCheck).</li><li><strong>Apple y Google</strong>: inicio de sesión y compras dentro de la aplicación.</li><li><strong>Google Fonts</strong>: descarga de la fuente de visualización la primera vez.</li><li><strong>Google reCAPTCHA</strong> (solo en la página de respuesta del navegador): comprueba, con señales técnicas del navegador, que las respuestas vienen de nuestra página auténtica y no de programas automáticos.</li></ul><p>El servidor registra cuántas operaciones usó cada solicitud, con los identificadores de la cuenta y de la reunión, para calcular costes y prevenir abusos. Estos registros se eliminan automáticamente en un plazo de 30 días. No usamos analítica publicitaria ni de seguimiento.</p>"
+      "html": "<ul><li><strong>Google Firebase</strong>: el servidor del Planificador de reuniones, el inicio de sesión, las notificaciones y la comprobación de que las solicitudes proceden de la aplicación auténtica (App Check con Play Integrity / DeviceCheck).</li><li><strong>Apple y Google</strong>: inicio de sesión y compras dentro de la aplicación.</li><li><strong>Google Fonts</strong>: descarga de la fuente de visualización la primera vez.</li><li><strong>Cloudflare Turnstile</strong> (solo en la página de respuesta del navegador): comprueba, con señales técnicas del navegador, que las respuestas vienen de nuestra página auténtica y no de programas automáticos.</li></ul><p>El servidor registra cuántas operaciones usó cada solicitud, con los identificadores de la cuenta y de la reunión, para calcular costes y prevenir abusos. Estos registros se eliminan automáticamente en un plazo de 30 días. No usamos analítica publicitaria ni de seguimiento.</p>"
     },
     {
       "t": "h2",
