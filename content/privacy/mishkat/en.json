@@ -1,0 +1,93 @@
+{
+ "lang": "en",
+ "lang_name": "English",
+ "dir": "ltr",
+ "title": "Privacy Policy for Mishkat Al-Muslim",
+ "effective": "Last updated: 8 December 2026",
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Mishkat Al-Muslim (“the app”) is a mobile app published by Q Apps. It brings together the Qur'an with recitations and tafsir, adhkar and a misbaha, prayer times and the qibla, and small daily tools. This policy explains how the app handles your information. In short: the app needs no account, shows no ads, and we do not collect, sell or share your personal information."
+  },
+  {
+   "t": "h2",
+   "html": "Information the app handles"
+  },
+  {
+   "t": "p",
+   "html": "Your tasbeeh counts, daily wird and its statistics, khatma plans, reading positions, bookmarks, chosen reciter and settings are kept only on your device. Recitations, tafsir and books you download are stored in the app's storage on your device. None of this is sent to us."
+  },
+  {
+   "t": "h2",
+   "html": "Device permissions"
+  },
+  {
+   "t": "html",
+   "html": "<ul><li><strong>Location</strong> — optional, to calculate prayer times and the qibla direction on your phone. You can instead pick a city from a list.</li><li><strong>Microphone</strong> — optional: to count dhikr by voice in the misbaha, to check your recitation in Tasmee, and to record a spoken alert in the Speedometer tool. A recorded alert is saved on your phone only.</li><li><strong>Notifications and exact alarms</strong> — for the adhan and the reminders you turn on, so they come on time.</li><li><strong>Play in the background</strong> — so the full adhan and recitations keep playing when the phone is locked.</li><li><strong>Run after restart (Android)</strong> — to keep the adhan and reminders you scheduled.</li></ul><p>Each permission is requested only when you use the related feature, and the app works without the optional ones.</p>"
+  },
+  {
+   "t": "h2",
+   "html": "Data storage"
+  },
+  {
+   "t": "p",
+   "html": "Everything you keep in the app is stored inside the app on your device. Prayer times, the qibla, the adhan and reminders are calculated and scheduled on your phone itself; we send no notifications from a server."
+  },
+  {
+   "t": "h2",
+   "html": "Data sharing"
+  },
+  {
+   "t": "p",
+   "html": "We do not sell or share your data. The app has no user accounts, and we receive no information about you. To show content, the app downloads files from these sources, without sending any identifier of you: Qur'an pages, tafsir, word meanings, reciter and muezzin lists, the library and tool voices from our server (sohbatmuslim.com, through Cloudflare); ayah recitations from everyayah.com; and fatwa audio from the scholars' official websites. As with any download, the server that sends a file sees your device's IP address in order to deliver it."
+  },
+  {
+   "t": "h2",
+   "html": "Third-party services"
+  },
+  {
+   "t": "p",
+   "html": "The app does not use analytics, advertising, or crash-reporting services. Two features use services of your phone's system: voice counting in the misbaha and the “built-in” option in Tasmee use your phone's speech recognition (Google on Android, Apple on iPhone), which may process the audio on its servers under its own privacy policy — Tasmee also offers an option where the audio never leaves the phone; and the name of your city under prayer times comes from your phone's map service (Google or Apple), which receives the coordinates only to return the place name. Opening a link from the app hands it to that website, whose own privacy policy applies."
+  },
+  {
+   "t": "h2",
+   "html": "Data retention"
+  },
+  {
+   "t": "p",
+   "html": "Your data stays on your device until you delete it. Saved recitations are removed automatically when their space is needed, oldest first. Uninstalling the app removes all of its data."
+  },
+  {
+   "t": "h2",
+   "html": "Children's privacy"
+  },
+  {
+   "t": "p",
+   "html": "The app is not directed to children and does not knowingly collect information from children."
+  },
+  {
+   "t": "h2",
+   "html": "Security"
+  },
+  {
+   "t": "p",
+   "html": "Your data is protected by your device's security and the app's sandbox. All downloads use encrypted connections (https)."
+  },
+  {
+   "t": "h2",
+   "html": "Changes to this policy"
+  },
+  {
+   "t": "p",
+   "html": "We may update this policy from time to time. If a future feature needs to handle your data differently, we will update this page before releasing it and change the date above."
+  },
+  {
+   "t": "h2",
+   "html": "Contact"
+  },
+  {
+   "t": "p",
+   "html": "If you have any questions about this policy, contact us at <a href=\"mailto:qeuapps@gmail.com\">qeuapps@gmail.com</a>."
+  }
+ ]
+}

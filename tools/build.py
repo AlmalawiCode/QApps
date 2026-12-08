@@ -272,6 +272,25 @@ APPS = {
         "support_langs": ["en", "ar"],
         "screens": [],
     },
+    "mishkat": {
+        "slug": "mishkat",
+        "name_en": "Mishkat Al-Muslim",
+        "name_ar": "مشكاة المسلم",
+        "icon": "/assets/img/apps/mishkat/icon.png",
+        "tagline_en": "Qur'an and recitations, adhkar and misbaha, prayer times and qibla.",
+        "tagline_ar": "المصحف وتلاواته، والأذكار والمسبحة، ومواقيت الصلاة والقبلة.",
+        "status": "soon",   # Google Play internal testing (8 Dec 2026)
+        # HIDDEN like DocMatic: not released yet, so no tile or app page.
+        # Only the privacy-policy URLs (/privacy/mishkat/<lang>/) are
+        # generated, because the store listings point at them.
+        "hidden": True,
+        "pages": ["privacy"],
+        "overview_langs": ["en", "ar"],
+        "privacy_langs": ["en", "ar"],
+        "tutorial_langs": ["en", "ar"],
+        "support_langs": ["en", "ar"],
+        "screens": [],
+    },
     "vault": {
         "slug": "vault",
         "name_en": "Vault — Warranty Manager",
