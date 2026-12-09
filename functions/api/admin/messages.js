@@ -58,6 +58,17 @@ export async function onRequestGet({ request, env }) {
     db.prepare("SELECT type, COUNT(*) AS n FROM messages WHERE created_at >= ? GROUP BY type").bind(weekAgo),
     db.prepare("SELECT CASE WHEN source = 'app' THEN 'app' ELSE 'web' END AS s, COUNT(*) AS n FROM messages WHERE status != 'archived' GROUP BY s"),
   ]);
+  // Pictures and voice notes of the messages on this page (2026-12-09).
+  const ids = rows.results.map((m) => m.id);
+  if (ids.length) {
+    const att = await db
+      .prepare(`SELECT id, message_id, kind, mime, bytes, seconds FROM attachments WHERE message_id IN (${ids.map(() => "?").join(",")}) ORDER BY id`)
+      .bind(...ids)
+      .all();
+    const by = {};
+    for (const a of att.results || []) (by[a.message_id] ||= []).push(a);
+    for (const m of rows.results) m.attachments = by[m.id] || [];
+  }
   return json({
     ok: true,
     messages: rows.results,

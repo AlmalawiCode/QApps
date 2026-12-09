@@ -34,7 +34,145 @@
   var appVersion = (P.get("v") || "").replace(/[^0-9A-Za-z.+-]/g, "").slice(0, 20);
   var userLang = /^[a-z]{2}$/.test(P.get("lang") || "") ? P.get("lang") : "";
   var want = P.get("app");
-  if (want && form.elements.app.querySelector('option[value="' + want + '"]')) form.elements.app.value = want;
+  var wantOpt = want && form.elements.app.querySelector('option[value="' + want + '"]');
+  if (wantOpt) {
+    // A hidden app (e.g. Mishkat while in testing) is offered only to its link.
+    if (wantOpt.hasAttribute("data-hidden-app")) { wantOpt.hidden = false; wantOpt.disabled = false; }
+    form.elements.app.value = want;
+  }
+
+  // ---- Pictures and a voice note (owner, 2026-12-09) -------------------
+  // Up to 3 pictures, shrunk here to 1600 px JPEG before sending; one voice
+  // note of up to 10 minutes, speech quality. The server checks again.
+  var MAX_IMAGES = 3, MAX_SIDE = 1600, MAX_IMAGE_BYTES = 2 * 1024 * 1024, MAX_SECONDS = 600;
+  var images = [];          // {blob, url}
+  var voice = null;         // {blob, seconds, ext}
+  var thumbs = form.querySelector("[data-fb-thumbs]");
+  var picker = form.querySelector("[data-fb-images]");
+  var recBtn = form.querySelector("[data-fb-rec]");
+  var recLabel = form.querySelector("[data-fb-rec-label]");
+  var voiceBox = form.querySelector("[data-fb-voice]");
+  var voiceTime = form.querySelector("[data-fb-time]");
+  var voiceDot = form.querySelector("[data-fb-dot]");
+  var voiceAudio = form.querySelector("[data-fb-audio]");
+
+  function shrink(file) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        var k = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * k);
+        c.height = Math.round(img.naturalHeight * k);
+        var g = c.getContext("2d");
+        g.fillStyle = "#fff";
+        g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        (function tryQ(q) {
+          c.toBlob(function (b) {
+            if (b && b.size > MAX_IMAGE_BYTES && q > 0.4) return tryQ(q - 0.2);
+            resolve(b && b.size <= MAX_IMAGE_BYTES ? b : null);
+          }, "image/jpeg", q);
+        })(0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+  function drawThumbs() {
+    thumbs.innerHTML = "";
+    images.forEach(function (im, i) {
+      var d = document.createElement("div");
+      d.className = "fb-thumb";
+      d.innerHTML = '<img alt=""><button class="fb-x" type="button" aria-label="Delete">✕</button>';
+      d.querySelector("img").src = im.url;
+      d.querySelector("button").addEventListener("click", function () {
+        URL.revokeObjectURL(im.url);
+        images.splice(i, 1);
+        drawThumbs();
+      });
+      thumbs.appendChild(d);
+    });
+  }
+  picker.addEventListener("change", function () {
+    var list = Array.prototype.slice.call(picker.files || []);
+    picker.value = "";
+    if (images.length + list.length > MAX_IMAGES) {
+      show(T("Up to 3 pictures.", "حتى ٣ صور فقط."), "warn");
+    }
+    list = list.slice(0, MAX_IMAGES - images.length);
+    Promise.all(list.map(shrink)).then(function (blobs) {
+      blobs.forEach(function (b) { if (b) images.push({ blob: b, url: URL.createObjectURL(b) }); });
+      if (blobs.some(function (b) { return !b; })) show(T("One picture could not be read.", "تعذّرت قراءة إحدى الصور."), "warn");
+      drawThumbs();
+    });
+  });
+
+  var rec = null, recTimer = null, recStart = 0;
+  function fmt(sec) { return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+  function setRecLabel(on) {
+    recLabel.innerHTML = on
+      ? '<span data-en>Stop recording</span><span data-ar>أوقف التسجيل</span>'
+      : '<span data-en>Record your voice</span><span data-ar>سجّل بصوتك</span>';
+    recBtn.firstChild.nodeValue = on ? "⏹ " : "🎙️ ";
+  }
+  function stopRec() { if (rec && rec.state !== "inactive") rec.stop(); }
+  function clearVoice() {
+    if (voice && voiceAudio.src) URL.revokeObjectURL(voiceAudio.src);
+    voice = null;
+    voiceAudio.removeAttribute("src");
+    voiceAudio.hidden = true;
+    voiceBox.hidden = true;
+  }
+  if (!window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    recBtn.hidden = true; // an old browser: pictures and text still work
+  }
+  recBtn.addEventListener("click", function () {
+    if (rec && rec.state === "recording") return stopRec();
+    clearVoice();
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var types = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"];
+      var type = types.filter(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); })[0];
+      var opts = { audioBitsPerSecond: 32000 };
+      if (type) opts.mimeType = type;
+      var chunks = [];
+      rec = new MediaRecorder(stream, opts);
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        clearInterval(recTimer);
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        var seconds = Math.min(MAX_SECONDS, Math.round((Date.now() - recStart) / 1000));
+        var mime = rec.mimeType || type || "audio/webm";
+        var blob = new Blob(chunks, { type: mime });
+        rec = null;
+        setRecLabel(false);
+        voiceDot.classList.add("off");
+        if (!blob.size || seconds < 1) { voiceBox.hidden = true; return; }
+        voice = { blob: blob, seconds: seconds, ext: /mp4/.test(mime) ? "m4a" : (/ogg/.test(mime) ? "ogg" : "webm") };
+        voiceTime.textContent = fmt(seconds);
+        voiceAudio.src = URL.createObjectURL(blob);
+        voiceAudio.hidden = false;
+      };
+      recStart = Date.now();
+      rec.start(1000);
+      setRecLabel(true);
+      voiceBox.hidden = false;
+      voiceDot.classList.remove("off");
+      voiceAudio.hidden = true;
+      voiceTime.textContent = "0:00";
+      recTimer = setInterval(function () {
+        var sec = Math.round((Date.now() - recStart) / 1000);
+        voiceTime.textContent = fmt(Math.min(sec, MAX_SECONDS));
+        if (sec >= MAX_SECONDS) stopRec(); // 10 minutes: it stops by itself
+      }, 500);
+    }).catch(function () {
+      show(T("The microphone is not allowed — allow it in the browser, or write instead.",
+             "لم يُسمح بالميكروفون — اسمح به في المتصفح، أو اكتب بدلًا من ذلك."), "warn");
+    });
+  });
+  form.querySelector("[data-fb-voice-del]").addEventListener("click", function () { stopRec(); clearVoice(); });
 
   // The question and hint change with the type.
   var types = form.querySelectorAll('input[name="type"]');
@@ -111,7 +249,11 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var text = form.elements.message.value.trim();
-    if (text.length < 10) {
+    if (rec && rec.state === "recording") {
+      show(T("Stop the recording first.", "أوقف التسجيل أولًا."), "warn");
+      return;
+    }
+    if (text.length < 10 && !voice) {
       show(T("Please write a little more (at least 10 letters).", "فضلًا اكتب أكثر قليلًا (10 أحرف على الأقل)."), "err");
       form.elements.message.focus();
       return;
@@ -130,10 +272,7 @@
     var sel = form.querySelector('input[name="type"]:checked');
     submit.disabled = true;
     show(T("Sending…", "جارٍ الإرسال…"), "");
-    fetch("/api/feedback", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
+    var data = {
         app: form.elements.app.value,
         type: sel ? sel.value : "message",
         message: text,
@@ -147,8 +286,21 @@
         website: form.elements.website.value,
         t: Date.now() - t0,
         token: token
-      })
-    }).then(function (r) {
+    };
+    var req;
+    if (images.length || voice) {
+      var fd = new FormData();
+      fd.append("data", JSON.stringify(data));
+      images.forEach(function (im, i) { fd.append("image" + i, im.blob, "picture" + (i + 1) + ".jpg"); });
+      if (voice) {
+        fd.append("audio", voice.blob, "voice." + voice.ext);
+        fd.append("seconds", String(voice.seconds));
+      }
+      req = { method: "POST", body: fd };
+    } else {
+      req = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) };
+    }
+    fetch("/api/feedback", req).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { return { code: r.status, d: d }; });
     }).then(function (res) {
       submit.disabled = false;
@@ -157,6 +309,8 @@
       var err = res.d.error;
       if (err === "rate_limited") return show(T("You have sent several messages already — please try again later.", "أرسلت عدة رسائل بالفعل — حاول مرة أخرى لاحقًا."), "err");
       if (err === "bot_check") return show(T("We could not confirm you are not a robot. Please try again.", "تعذّر التأكد أنك لست روبوتًا. حاول مرة أخرى."), "err");
+      if (err === "file_too_large" || err === "too_large" || err === "audio_too_long") return show(T("A picture or the recording is too large.", "إحدى الصور أو التسجيل أكبر من المسموح."), "err");
+      if (err === "file_type") return show(T("Only pictures and voice recordings can be sent.", "تُرسل الصور والتسجيلات الصوتية فقط."), "err");
       if (err === "length") return show(T("Your message is too short or too long.", "رسالتك قصيرة جدًا أو طويلة جدًا."), "err");
       openFallback(T("We could not send it from the website right now — send it by email below.",
                      "تعذّر الإرسال من الموقع الآن — أرسلها بالبريد بالأسفل."));

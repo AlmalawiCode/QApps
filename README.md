@@ -173,6 +173,16 @@ by the owner on **`/admin/`**.
 |---|---|
 | `functions/api/feedback.js` | `POST /api/feedback` — checks, Turnstile, rate limits, saves |
 | `functions/api/admin/messages.js` | `GET`/`POST /api/admin/messages` — the dashboard's data (Access only) |
+| `functions/api/admin/file.js` | `GET /api/admin/file?id=` — one picture / voice note of a message (Access only) |
+
+**Pictures and voice notes (2026-12-09).** A message may carry up to 3 pictures
+(shrunk in the browser to 1600 px JPEG, ≤ 2 MB each) and one voice note
+(≤ 10 min, ≤ 5 MB); a voice note may stand without text. Files go to the
+**private** R2 bucket `qapps-feedback-files`, bound to the Pages project as
+`FILES` (production + preview), described in the D1 table `attachments`
+(`migrations/0005_attachments.sql`). The server checks each file by its first
+bytes; the whole site takes at most 500 MB of files a day (limits:
+`FILE_LIMITS` in `lib/feedback/common.js`). Local test: add `--r2 FILES=local`.
 | `lib/feedback/` | shared rules + the Cloudflare Access token check |
 | `migrations/0001_feedback.sql` | the tables (the API also creates them on first use) |
 | `assets/js/suggest.js` | the form; falls back to email if the system is not ready (WhatsApp hidden since 9 Nov 2026: `SHOW_WHATSAPP = False` in tools/build.py) |

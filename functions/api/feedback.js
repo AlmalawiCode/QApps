@@ -8,9 +8,16 @@
 // and the page falls back to WhatsApp / email, so nothing is lost.
 //
 // Env (Pages → Settings): DB (D1 binding), TURNSTILE_SECRET, IP_SALT,
-// optional ALLOWED_ORIGINS (comma list), DAILY_CAP.
+// optional ALLOWED_ORIGINS (comma list), DAILY_CAP, FILES (R2 binding).
+//
+// Pictures and a voice note (owner, 2026-12-09): the page then sends
+// multipart/form-data — the same fields as JSON in a part named "data",
+// up to 3 pictures "image0..2" and one "audio" with "seconds". Each file
+// is checked by its own first bytes and size, kept in the private bucket
+// FILES and described in `attachments`. A voice note may stand without
+// text. Past the site's daily file budget the text is still saved.
 
-import { APPS, TYPES, LANGS, SOURCES, PLATFORMS, LIMITS, json, sha256hex, ensureSchema, nowIso } from "../../lib/feedback/common.js";
+import { APPS, TYPES, LANGS, SOURCES, PLATFORMS, LIMITS, FILE_LIMITS, sniff, json, sha256hex, ensureSchema, nowIso } from "../../lib/feedback/common.js";
 
 const DEFAULT_ORIGINS = ["https://qeuapps.com", "https://www.qeuapps.com"];
 
@@ -29,15 +36,43 @@ export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin") || "";
   if (!allowed.includes(origin)) return json({ ok: false, error: "origin" }, 403);
 
-  if (Number(request.headers.get("content-length") || 0) > 16_000) {
+  const multipart = (request.headers.get("content-type") || "").startsWith("multipart/form-data");
+  const size = Number(request.headers.get("content-length") || 0);
+  if (size > (multipart ? FILE_LIMITS.maxRequestBytes : 16_000)) {
     return json({ ok: false, error: "too_large" }, 413);
   }
   let data;
+  const files = []; // {kind, mime, ext, bytes: Uint8Array, seconds}
   try {
-    data = await request.json();
+    if (multipart) {
+      const form = await request.formData();
+      data = JSON.parse(String(form.get("data") || "{}"));
+      for (let i = 0; i < FILE_LIMITS.maxImages; i++) {
+        const f = form.get("image" + i);
+        if (f && typeof f !== "string") files.push({ part: "image", f });
+      }
+      const a = form.get("audio");
+      if (a && typeof a !== "string") {
+        files.push({ part: "audio", f: a, seconds: Math.round(Number(form.get("seconds")) || 0) });
+      }
+    } else {
+      data = await request.json();
+    }
   } catch {
     return json({ ok: false, error: "bad_request" }, 400);
   }
+  for (const x of files) {
+    const max = x.part === "image" ? FILE_LIMITS.maxImageBytes : FILE_LIMITS.maxAudioBytes;
+    if (x.f.size > max) return json({ ok: false, error: "file_too_large" }, 413);
+    x.bytes = new Uint8Array(await x.f.arrayBuffer());
+    const t = sniff(x.bytes);
+    if (!t || t.kind !== x.part) return json({ ok: false, error: "file_type" }, 415);
+    Object.assign(x, t);
+    if (x.kind === "audio" && x.seconds > FILE_LIMITS.maxAudioSeconds + 5) {
+      return json({ ok: false, error: "audio_too_long" }, 413);
+    }
+  }
+  const hasAudio = files.some((x) => x.kind === "audio");
 
   // Robots: the hidden field is filled, or the form was sent too fast.
   // Answer "ok" so a robot learns nothing, and save nothing.
@@ -56,7 +91,8 @@ export async function onRequestPost({ request, env }) {
   const appVersion = source === "app" ? clean(data.appVersion, 20).replace(/[^0-9A-Za-z.+-]/g, "") || null : null;
   const userLang = /^[a-z]{2}$/.test(data.userLang || "") ? data.userLang : lang;
   if (!APPS.includes(app) || !TYPES.includes(type)) return json({ ok: false, error: "bad_request" }, 400);
-  if (body.length < LIMITS.minText || body.length > LIMITS.maxText) {
+  // A voice note may stand alone (owner: some would rather speak than write).
+  if (body.length > LIMITS.maxText || (body.length < LIMITS.minText && !hasAudio)) {
     return json({ ok: false, error: "length" }, 400);
   }
 
@@ -103,14 +139,38 @@ export async function onRequestPost({ request, env }) {
   const links = (body.match(/https?:\/\/|www\./gi) || []).length;
   const flagged = links > LIMITS.maxLinks ? 1 : 0;
 
-  await db.batch([
-    db.prepare(
-      "INSERT INTO messages (created_at, app, type, body, name, contact, lang, status, flagged, source, platform, app_version, user_lang) " +
-      "VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, ?, ?, ?)"
-    ).bind(nowIso(), app, type, body, name || null, contact || null, lang, flagged, source, platform, appVersion, userLang),
-    db.prepare("INSERT INTO rate_hits (ip_hash, ts) VALUES (?, ?)").bind(ipHash, now),
-  ]);
-  return json({ ok: true });
+  const created = nowIso();
+  const row = await db.prepare(
+    "INSERT INTO messages (created_at, app, type, body, name, contact, lang, status, flagged, source, platform, app_version, user_lang) " +
+    "VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, ?, ?, ?) RETURNING id"
+  ).bind(created, app, type, body || "🎙️", name || null, contact || null, lang, flagged, source, platform, appVersion, userLang).first();
+  await db.prepare("INSERT INTO rate_hits (ip_hash, ts) VALUES (?, ?)").bind(ipHash, now).run();
+
+  // The files: within the site's budget for the day, else the text alone.
+  let filesKept = 0;
+  if (files.length && env.FILES && row) {
+    const used = await db
+      .prepare("SELECT COALESCE(SUM(bytes), 0) AS b FROM attachments WHERE created_at >= ?")
+      .bind(day + "T00:00:00.000Z")
+      .first();
+    const total = files.reduce((n, x) => n + x.bytes.length, 0);
+    if ((used?.b || 0) + total <= FILE_LIMITS.dailyBytes) {
+      let n = 0;
+      for (const x of files) {
+        const key = `msg/${row.id}/${++n}.${x.ext}`;
+        try {
+          await env.FILES.put(key, x.bytes, { httpMetadata: { contentType: x.mime } });
+          await db.prepare(
+            "INSERT INTO attachments (message_id, created_at, kind, mime, r2_key, bytes, seconds) VALUES (?, ?, ?, ?, ?, ?, ?)"
+          ).bind(row.id, created, x.kind, x.mime, key, x.bytes.length, x.kind === "audio" ? x.seconds || null : null).run();
+          filesKept++;
+        } catch {
+          // The text is saved; a lost file must not lose the message.
+        }
+      }
+    }
+  }
+  return json({ ok: true, files: filesKept, filesSent: files.length });
 }
 
 export function onRequest() {

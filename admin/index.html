@@ -46,6 +46,9 @@ input[type=search]{flex:1;min-width:200px;border:1px solid var(--line);border-ra
 .tag.src-app{background:#FFF1CC;color:#8A5A00}
 .msg.from-app{box-shadow:0 0 0 2px #F5C04A inset}
 .body{white-space:pre-wrap;margin:8px 0;font-size:16px}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px;align-items:center}
+.files img{width:120px;height:120px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.files .voice{display:flex;align-items:center;gap:8px;flex:1 1 280px}.files audio{flex:1;min-width:220px}
 .who{font-size:14px;color:var(--muted)}
 .who b{color:var(--ink)}
 .act{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:10px}
@@ -77,7 +80,7 @@ button.save:disabled{opacity:.5}
 <script>
 (function () {
   "use strict";
-  var APP = {docmatic: "DocMatic", vault: "خزنة الضمانات", "countdown-keeper": "كم مضى وكم بقي", "new-app": "فكرة تطبيق جديد", general: "الموقع / عام"};
+  var APP = {docmatic: "DocMatic", vault: "خزنة الضمانات", "countdown-keeper": "كم مضى وكم بقي", mishkat: "مشكاة المسلم", "new-app": "فكرة تطبيق جديد", general: "الموقع / عام"};
   var TYPE = {message: "💬 رسالة", improve: "💡 تحسين", feature: "🚀 فكرة ميزة", problem: "🐞 مشكلة"};
   var STATUS = {new: "جديدة", review: "قيد الدراسة", done: "نُفّذت", archived: "مؤرشفة"};
   var SOURCE = {app: "📱 من التطبيق (أولوية)", web: "من الموقع"};
@@ -129,6 +132,12 @@ button.save:disabled{opacity:.5}
         (m.flagged ? '<span class="tag flag">مشبوهة (روابط كثيرة)</span>' : "") +
         '<span>#' + m.id + ' · ' + when(m.created_at) + (m.user_lang && m.user_lang !== m.lang ? " · لغته: " + esc(m.user_lang) : (m.lang ? " · " + (m.lang === "ar" ? "عربي" : "English") : "")) + '</span></div>' +
         '<div class="body">' + esc(m.body) + '</div>' +
+        ((m.attachments || []).length ? '<div class="files">' + m.attachments.map(function (a) {
+          var u = "/api/admin/file?id=" + a.id;
+          return a.kind === "image"
+            ? '<a href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="صورة" loading="lazy"></a>'
+            : '<div class="voice">🎙️ ' + (a.seconds ? Math.floor(a.seconds / 60) + ":" + String(a.seconds % 60).padStart(2, "0") + " · " : "") + '<audio controls preload="none" src="' + u + '"></audio></div>';
+        }).join("") + '</div>' : "") +
         ((m.name || m.contact) ? '<div class="who">' + (m.name ? "الاسم: <b>" + esc(m.name) + "</b>" : "") + (m.name && m.contact ? " · " : "") + (m.contact ? "للرد: <b>" + esc(m.contact) + "</b>" : "") + '</div>' : "") +
         '<div class="act"><select data-status>' + opts + '</select>' +
         '<textarea data-note placeholder="ملاحظتك الخاصة…">' + esc(m.note || "") + '</textarea>' +

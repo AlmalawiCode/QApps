@@ -23,6 +23,7 @@ const APP_AR = {
   docmatic: "DocMatic",
   vault: "خزنة الضمانات",
   "countdown-keeper": "كم مضى وكم بقي",
+  mishkat: "مشكاة المسلم",
   "new-app": "فكرة لتطبيق جديد",
   general: "الموقع / رأي عام",
 };
@@ -56,6 +57,28 @@ export async function sendDigest(env, now = new Date()) {
     env.DB.prepare("SELECT COUNT(*) AS n FROM messages WHERE status = 'new'"),
   ]);
   const list = rows.results;
+  // Pictures / voice notes (2026-12-09): a short tag per message. The table
+  // may not exist yet on an old database, so this never stops the email.
+  try {
+    const ids = list.map((m) => m.id);
+    if (ids.length) {
+      const att = await env.DB
+        .prepare(`SELECT message_id, kind, seconds FROM attachments WHERE message_id IN (${ids.map(() => "?").join(",")})`)
+        .bind(...ids)
+        .all();
+      for (const m of list) {
+        const mine = (att.results || []).filter((a) => a.message_id === m.id);
+        const pics = mine.filter((a) => a.kind === "image").length;
+        const voice = mine.find((a) => a.kind === "audio");
+        const parts = [];
+        if (pics) parts.push(`📷 ${pics}`);
+        if (voice) parts.push(`🎙️ ${voice.seconds ? Math.floor(voice.seconds / 60) + ":" + String(voice.seconds % 60).padStart(2, "0") : "صوت"}`);
+        m.files = parts.join(" · ");
+      }
+    }
+  } catch {
+    // no attachments table yet
+  }
   const count = total.results[0]?.n || 0;
   const waiting = open.results[0]?.n || 0;
   const promo = await promoSummary(env.DB, since);
@@ -178,6 +201,7 @@ function renderText(list, count, waiting) {
   for (const m of list) {
     lines.push(`— ${fromAppAr(m)}${APP_AR[m.app] || m.app} · ${TYPE_AR[m.type] || m.type} · ${riyadhTime(m.created_at)}${m.flagged ? " · ⚠ مشبوهة" : ""}`);
     lines.push(cut(m.body));
+    if (m.files) lines.push(`${m.files} (في لوحة الرسائل)`);
     if (m.name || m.contact) lines.push([m.name, m.contact].filter(Boolean).join(" · "));
     lines.push("");
   }
@@ -198,6 +222,7 @@ function renderHtml(list, count, waiting, promoBlock = "") {
         <span style="color:#6b7f7f;font-weight:normal"> · ${esc(riyadhTime(m.created_at))}</span>
         ${m.flagged ? '<span style="color:#b45309"> · ⚠ مشبوهة</span>' : ""}</div>
       <div dir="auto" style="margin-top:6px;font-size:15px;line-height:1.7;color:#1f2d2d;white-space:pre-wrap">${esc(cut(m.body))}</div>
+      ${m.files ? `<div style="margin-top:6px;font-size:13px;color:#8A5A00">${esc(m.files)} — في لوحة الرسائل</div>` : ""}
       ${m.name || m.contact ? `<div style="margin-top:6px;font-size:13px;color:#6b7f7f">${esc([m.name, m.contact].filter(Boolean).join(" · "))}</div>` : ""}
     </td></tr>`).join("");
   const more = count > list.length

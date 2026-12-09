@@ -23,6 +23,22 @@
 <meta name="twitter:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
 <style>
 .fb-form{display:grid;gap:18px}
+.fb-attach{display:grid;gap:8px}
+.fb-attach-row{display:flex;flex-wrap:wrap;gap:10px}
+.fb-form .fb-pick{display:inline-flex;flex-direction:row;align-items:center;gap:8px;position:relative;overflow:hidden;cursor:pointer}
+.fb-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fb-thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.fb-thumbs:empty{display:none}
+.fb-thumb{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.fb-thumb img{width:100%;height:100%;object-fit:cover}
+.fb-thumb .fb-x{position:absolute;top:4px;inset-inline-end:4px}
+.fb-x{width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:14px;line-height:28px;padding:0}
+.fb-voice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.fb-voice audio{flex:1 1 220px;min-width:200px}
+.fb-voice .fb-x{background:#b3261e}
+.fb-rec-dot{width:12px;height:12px;border-radius:50%;background:#d32f2f;animation:fbpulse 1s infinite}
+.fb-rec-dot.off{display:none}
+@keyframes fbpulse{50%{opacity:.25}}
 .fb-form[hidden],.fb-sent[hidden],.fb-fallback[hidden],.fb-status[hidden]{display:none!important}
 .fb-types{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
 .fb-types legend{width:100%;margin-bottom:8px}
@@ -43,7 +59,7 @@
 .fb-sent{text-align:center;display:grid;gap:12px;justify-items:center;padding:36px 24px}
 .fb-sent-icon{width:84px;height:84px;border-radius:50%;background:var(--mint-soft);display:grid;place-items:center;font-size:40px}
 </style>
-<script src="/assets/js/suggest.js?v=9d05161779" defer></script>
+<script src="/assets/js/suggest.js?v=ad0bf65eef" defer></script>
 <link rel="alternate" hreflang="en" href="https://qeuapps.com/suggest/">
 <link rel="alternate" hreflang="ar" href="https://qeuapps.com/suggest/">
 <link rel="alternate" hreflang="x-default" href="https://qeuapps.com/suggest/">
@@ -148,10 +164,20 @@
   <p class="lead">Bize bir mesaj, bir iyileştirme, yeni bir özellik fikri veya karşılaştığınız bir sorunu gönderin. Her mesajı kendimiz okuyoruz. Fikrinizi hayata geçirmek için iyi bir fırsat bulduğumuzda onu herkes için ekliyoruz — size ek bir maliyeti olmadan.</p>
   <form class="card suggest-form fb-form" data-fb-form data-sitekey="" data-email="qeuapps@gmail.com" novalidate>
     <label><span class="lbl"><span>Hangi uygulama?</span></span>
-      <select name="app"><option value="vault" data-en="Vault — Warranty Manager">Vault — Warranty Manager</option><option value="countdown-keeper" data-en="Countdown Keeper">Countdown Keeper</option><option value="new-app" data-en="An idea for a new app">Yeni bir uygulama fikri</option><option value="general" data-en="The website / in general">Web sitesi / genel</option></select></label>
+      <select name="app"><option value="docmatic" data-en="DocMatic" hidden disabled data-hidden-app>DocMatic</option><option value="vault" data-en="Vault — Warranty Manager">Vault — Warranty Manager</option><option value="countdown-keeper" data-en="Countdown Keeper">Countdown Keeper</option><option value="mishkat" data-en="Mishkat Al-Muslim" hidden disabled data-hidden-app>Mishkat Al-Muslim</option><option value="new-app" data-en="An idea for a new app">Yeni bir uygulama fikri</option><option value="general" data-en="The website / in general">Web sitesi / genel</option></select></label>
     <fieldset class="fb-types"><legend class="lbl"><span>Ne göndermek istersiniz?</span></legend><label class="fb-type"><input type="radio" name="type" value="message" data-label-en="Message or question" data-q-en="Mesajınızı yazın" data-ph-en="Merhaba, şunu yapmak mümkün mü…"><span><i aria-hidden="true">💬</i><span>Mesaj veya soru</span></span></label><label class="fb-type"><input type="radio" name="type" value="improve" data-label-en="Improvement" data-q-en="Ne daha iyi olabilir? Nasıl?" data-ph-en="Şöyle olsa daha iyi olurdu…"><span><i aria-hidden="true">💡</i><span>İyileştirme</span></span></label><label class="fb-type"><input type="radio" name="type" value="feature" checked data-label-en="New feature idea" data-q-en="Hangi özelliği isterdiniz? Ve neden ihtiyacınız var?" data-ph-en="Keşke şunu yapabilsem… çünkü…"><span><i aria-hidden="true">🚀</i><span>Yeni özellik fikri</span></span></label><label class="fb-type"><input type="radio" name="type" value="problem" data-label-en="A problem I had" data-q-en="Ne yaptınız? Ne oldu? Ne bekliyordunuz?" data-ph-en="Şuna dokundum… sonra… ve şunu bekliyordum…"><span><i aria-hidden="true">🐞</i><span>Yaşadığım bir sorun</span></span></label></fieldset>
     <label><span class="lbl" data-fb-question></span>
-      <textarea name="message" rows="6" maxlength="2000" required></textarea></label>
+      <textarea name="message" rows="6" maxlength="2000"></textarea></label>
+    <div class="fb-attach">
+      <span class="lbl"><span>A picture or your voice (optional)</span></span>
+      <div class="fb-attach-row">
+        <label class="btn btn-secondary fb-pick">📷 <span>Add a picture</span><input type="file" accept="image/*" multiple data-fb-images></label>
+        <button class="btn btn-secondary" type="button" data-fb-rec>🎙️ <span data-fb-rec-label><span>Record your voice</span></span></button>
+      </div>
+      <div class="fb-thumbs" data-fb-thumbs></div>
+      <div class="fb-voice" data-fb-voice hidden><span class="fb-rec-dot" data-fb-dot></span><b data-fb-time>0:00</b><span>/ 10:00</span><audio controls data-fb-audio hidden></audio><button class="fb-x" type="button" data-fb-voice-del aria-label="Delete">✕</button></div>
+      <p class="fineprint"><span>Up to 3 pictures (a screenshot is enough) and up to 10 minutes of voice — you may speak instead of writing.</span></p>
+    </div>
     <div class="fb-two">
       <label><span class="lbl"><span>Adınız (isteğe bağlı)</span></span>
         <input name="name" type="text" maxlength="80" autocomplete="name"></label>
@@ -165,7 +191,7 @@
     <div class="fb-fallback" data-fb-fallback hidden>
             <button class="btn btn-secondary" type="button" data-fb-mail><span>E-postayla gönder</span></button>
     </div>
-    <p class="fineprint">Dosya veya resim yok. Mesajınızı ve — yalnızca yazarsanız — adınızı ve iletişim bilginizi, onu okuyup yanıtlamak için saklarız; başka hiçbir şey için değil. Bkz. <a href="/tr/privacy/#messages">Gizlilik</a>.</p>
+    <p class="fineprint">We keep your message, the pictures and voice you add, and your name and contact only if you write them, to read and answer it — nothing else. See <a href="/tr/privacy/#messages">Privacy</a>.</p>
     
   </form>
   <div class="card fb-sent" data-fb-sent hidden>

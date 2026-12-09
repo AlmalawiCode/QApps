@@ -23,6 +23,22 @@
 <meta name="twitter:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
 <style>
 .fb-form{display:grid;gap:18px}
+.fb-attach{display:grid;gap:8px}
+.fb-attach-row{display:flex;flex-wrap:wrap;gap:10px}
+.fb-form .fb-pick{display:inline-flex;flex-direction:row;align-items:center;gap:8px;position:relative;overflow:hidden;cursor:pointer}
+.fb-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fb-thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.fb-thumbs:empty{display:none}
+.fb-thumb{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.fb-thumb img{width:100%;height:100%;object-fit:cover}
+.fb-thumb .fb-x{position:absolute;top:4px;inset-inline-end:4px}
+.fb-x{width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:14px;line-height:28px;padding:0}
+.fb-voice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.fb-voice audio{flex:1 1 220px;min-width:200px}
+.fb-voice .fb-x{background:#b3261e}
+.fb-rec-dot{width:12px;height:12px;border-radius:50%;background:#d32f2f;animation:fbpulse 1s infinite}
+.fb-rec-dot.off{display:none}
+@keyframes fbpulse{50%{opacity:.25}}
 .fb-form[hidden],.fb-sent[hidden],.fb-fallback[hidden],.fb-status[hidden]{display:none!important}
 .fb-types{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
 .fb-types legend{width:100%;margin-bottom:8px}
@@ -43,7 +59,7 @@
 .fb-sent{text-align:center;display:grid;gap:12px;justify-items:center;padding:36px 24px}
 .fb-sent-icon{width:84px;height:84px;border-radius:50%;background:var(--mint-soft);display:grid;place-items:center;font-size:40px}
 </style>
-<script src="/assets/js/suggest.js?v=9d05161779" defer></script>
+<script src="/assets/js/suggest.js?v=ad0bf65eef" defer></script>
 <link rel="alternate" hreflang="en" href="https://qeuapps.com/suggest/">
 <link rel="alternate" hreflang="ar" href="https://qeuapps.com/suggest/">
 <link rel="alternate" hreflang="x-default" href="https://qeuapps.com/suggest/">
@@ -147,10 +163,20 @@
   <p class="lead" data-en>Send us a message, an improvement, an idea for a new feature, or a problem you ran into. We read every message ourselves. When we find a good opportunity to build your idea, we add it for everyone — at no extra cost to you.</p><p class="lead" data-ar>أرسل لنا رسالة، أو اقتراح تحسين، أو فكرة ميزة جديدة، أو مشكلة واجهتك. نقرأ كل رسالة بأنفسنا، وإذا وجدنا فرصة مناسبة لتنفيذ فكرتك أضفناها للجميع — دون أي تكلفة إضافية عليك.</p>
   <form class="card suggest-form fb-form" data-fb-form data-sitekey="" data-email="qeuapps@gmail.com" novalidate>
     <label><span class="lbl"><span data-en>Which app?</span><span data-ar>عن أي تطبيق؟</span></span>
-      <select name="app"><option value="vault" data-en="Vault — Warranty Manager" data-ar="خزنة الضمانات">Vault — Warranty Manager — خزنة الضمانات</option><option value="countdown-keeper" data-en="Countdown Keeper" data-ar="كم مضى وكم بقي">Countdown Keeper — كم مضى وكم بقي</option><option value="new-app" data-en="An idea for a new app" data-ar="فكرة لتطبيق جديد">An idea for a new app — فكرة لتطبيق جديد</option><option value="general" data-en="The website / in general" data-ar="الموقع / رأي عام">The website / in general — الموقع / رأي عام</option></select></label>
+      <select name="app"><option value="docmatic" data-en="DocMatic" data-ar="DocMatic" hidden disabled data-hidden-app>DocMatic — DocMatic</option><option value="vault" data-en="Vault — Warranty Manager" data-ar="خزنة الضمانات">Vault — Warranty Manager — خزنة الضمانات</option><option value="countdown-keeper" data-en="Countdown Keeper" data-ar="كم مضى وكم بقي">Countdown Keeper — كم مضى وكم بقي</option><option value="mishkat" data-en="Mishkat Al-Muslim" data-ar="مشكاة المسلم" hidden disabled data-hidden-app>Mishkat Al-Muslim — مشكاة المسلم</option><option value="new-app" data-en="An idea for a new app" data-ar="فكرة لتطبيق جديد">An idea for a new app — فكرة لتطبيق جديد</option><option value="general" data-en="The website / in general" data-ar="الموقع / رأي عام">The website / in general — الموقع / رأي عام</option></select></label>
     <fieldset class="fb-types"><legend class="lbl"><span data-en>What would you like to send?</span><span data-ar>ماذا تريد أن ترسل؟</span></legend><label class="fb-type"><input type="radio" name="type" value="message" data-label-en="Message or question" data-label-ar="رسالة أو سؤال" data-q-en="Write your message" data-q-ar="اكتب رسالتك" data-ph-en="Hello, is it possible to…" data-ph-ar="السلام عليكم، هل يمكن…"><span><i aria-hidden="true">💬</i><span data-en>Message or question</span><span data-ar>رسالة أو سؤال</span></span></label><label class="fb-type"><input type="radio" name="type" value="improve" data-label-en="Improvement" data-label-ar="اقتراح تحسين" data-q-en="What could be better? And how?" data-q-ar="ما الذي تراه يكون أفضل؟ وكيف؟" data-ph-en="It would be better if…" data-ph-ar="سيكون أفضل لو…"><span><i aria-hidden="true">💡</i><span data-en>Improvement</span><span data-ar>اقتراح تحسين</span></span></label><label class="fb-type"><input type="radio" name="type" value="feature" checked data-label-en="New feature idea" data-label-ar="فكرة ميزة جديدة" data-q-en="Which feature do you wish for? And why do you need it?" data-q-ar="ما الميزة التي تتمنّاها؟ ولماذا تحتاجها؟" data-ph-en="I wish I could… because…" data-ph-ar="أتمنى أن أستطيع… لأن…"><span><i aria-hidden="true">🚀</i><span data-en>New feature idea</span><span data-ar>فكرة ميزة جديدة</span></span></label><label class="fb-type"><input type="radio" name="type" value="problem" data-label-en="A problem I had" data-label-ar="مشكلة واجهتني" data-q-en="What did you do? What happened? What did you expect?" data-q-ar="ماذا فعلت؟ وماذا حدث؟ وماذا كنت تتوقع؟" data-ph-en="I tapped… then… and I expected…" data-ph-ar="ضغطت… ثم حدث… وكنت أتوقع…"><span><i aria-hidden="true">🐞</i><span data-en>A problem I had</span><span data-ar>مشكلة واجهتني</span></span></label></fieldset>
     <label><span class="lbl" data-fb-question></span>
-      <textarea name="message" rows="6" maxlength="2000" required></textarea></label>
+      <textarea name="message" rows="6" maxlength="2000"></textarea></label>
+    <div class="fb-attach">
+      <span class="lbl"><span data-en>A picture or your voice (optional)</span><span data-ar>صورة أو صوتك (اختياري)</span></span>
+      <div class="fb-attach-row">
+        <label class="btn btn-secondary fb-pick">📷 <span data-en>Add a picture</span><span data-ar>أضف صورة</span><input type="file" accept="image/*" multiple data-fb-images></label>
+        <button class="btn btn-secondary" type="button" data-fb-rec>🎙️ <span data-fb-rec-label><span data-en>Record your voice</span><span data-ar>سجّل بصوتك</span></span></button>
+      </div>
+      <div class="fb-thumbs" data-fb-thumbs></div>
+      <div class="fb-voice" data-fb-voice hidden><span class="fb-rec-dot" data-fb-dot></span><b data-fb-time>0:00</b><span>/ 10:00</span><audio controls data-fb-audio hidden></audio><button class="fb-x" type="button" data-fb-voice-del aria-label="Delete">✕</button></div>
+      <p class="fineprint"><span data-en>Up to 3 pictures (a screenshot is enough) and up to 10 minutes of voice — you may speak instead of writing.</span><span data-ar>حتى ٣ صور (صورة الشاشة تكفي)، وحتى ١٠ دقائق بصوتك — يمكنك أن تتكلم بدل أن تكتب.</span></p>
+    </div>
     <div class="fb-two">
       <label><span class="lbl"><span data-en>Your name (optional)</span><span data-ar>اسمك (اختياري)</span></span>
         <input name="name" type="text" maxlength="80" autocomplete="name"></label>
@@ -164,8 +190,8 @@
     <div class="fb-fallback" data-fb-fallback hidden>
             <button class="btn btn-secondary" type="button" data-fb-mail><span data-en>Send by email</span><span data-ar>أرسل بالبريد</span></button>
     </div>
-    <p class="fineprint" data-en>No files or pictures. We keep your message, and your name and contact only if you write them, to read and answer it — nothing else. See <a href="/privacy/#messages">Privacy</a>.</p>
-    <p class="fineprint" data-ar>لا ملفات ولا صور. نحفظ رسالتك، واسمك وطريقة التواصل إن كتبتهما، لنقرأها ونرد عليها فقط. انظر <a href="/privacy/#messages">الخصوصية</a>.</p>
+    <p class="fineprint" data-en>We keep your message, the pictures and voice you add, and your name and contact only if you write them, to read and answer it — nothing else. See <a href="/privacy/#messages">Privacy</a>.</p>
+    <p class="fineprint" data-ar>نحفظ رسالتك، والصور والصوت إن أضفتها، واسمك وطريقة التواصل إن كتبتهما، لنقرأها ونرد عليها فقط. انظر <a href="/privacy/#messages">الخصوصية</a>.</p>
   </form>
   <div class="card fb-sent" data-fb-sent hidden>
     <div class="fb-sent-icon" aria-hidden="true">🙏</div>

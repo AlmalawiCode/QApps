@@ -942,10 +942,10 @@ def page_privacy_index():
 <div class="container"><div class="grid grid-2" style="margin-top:20px">{"".join(cards)}</div></div>
 <div class="container prose" id="messages" style="margin-top:44px">
   {h(2, "Messages you send from this website", "الرسائل التي ترسلها من هذا الموقع")}
-  {p("When you send a message, suggestion, idea or problem from the «Contact &amp; suggest» page, we keep what you wrote: the app you chose, the type of message, your text, the page language, and your name and a way to reply only if you write them. We use it only to read and answer your message and to improve our apps. We never sell it, share it, or use it for advertising.",
-     "حين ترسل رسالة أو اقتراحًا أو فكرة أو مشكلة من صفحة «تواصل واقترح»، نحفظ ما كتبته: التطبيق الذي اخترته، ونوع الرسالة، ونصّها، ولغة الصفحة، واسمك وطريقة الرد فقط إن كتبتهما. نستخدمها فقط لنقرأ رسالتك ونرد عليها ولنحسّن تطبيقاتنا، ولا نبيعها ولا نشاركها مع أحد ولا نستخدمها للإعلان.")}
-  {p("To stop robots and floods of messages, the page uses Cloudflare Turnstile (from Cloudflare, which hosts this website), and we keep a fingerprint of your connection's address — salted and one-way, so it cannot be turned back into the address — for no more than 24 hours. Messages are stored in our database on Cloudflare and only we can read them. To have a message deleted, write to us from the same page or by email.",
-     "ولمنع الروبوتات وسيل الرسائل، تستخدم الصفحة Cloudflare Turnstile (من Cloudflare التي تستضيف هذا الموقع)، ونحفظ بصمة مشفّرة لعنوان اتصالك — باتجاه واحد لا يمكن إعادتها إلى العنوان — مدة لا تزيد على 24 ساعة. وتُحفظ الرسائل في قاعدة بياناتنا على Cloudflare، ولا يقرؤها أحد غيرنا. ولحذف رسالة أرسلتها، راسلنا من الصفحة نفسها أو بالبريد.")}
+  {p("When you send a message, suggestion, idea or problem from the «Contact &amp; suggest» page, we keep what you wrote: the app you chose, the type of message, your text, the page language, the pictures and voice recording you choose to add, and your name and a way to reply only if you write them. We use it only to read and answer your message and to improve our apps. We never sell it, share it, or use it for advertising.",
+     "حين ترسل رسالة أو اقتراحًا أو فكرة أو مشكلة من صفحة «تواصل واقترح»، نحفظ ما كتبته: التطبيق الذي اخترته، ونوع الرسالة، ونصّها، ولغة الصفحة، والصور والتسجيل الصوتي إن اخترت إضافتها، واسمك وطريقة الرد فقط إن كتبتهما. نستخدمها فقط لنقرأ رسالتك ونرد عليها ولنحسّن تطبيقاتنا، ولا نبيعها ولا نشاركها مع أحد ولا نستخدمها للإعلان.")}
+  {p("To stop robots and floods of messages, the page uses Cloudflare Turnstile (from Cloudflare, which hosts this website), and we keep a fingerprint of your connection's address — salted and one-way, so it cannot be turned back into the address — for no more than 24 hours. Messages are stored in our database on Cloudflare, and pictures and recordings in private storage on Cloudflare with no public link; only we can read, see or hear them. To have a message deleted, write to us from the same page or by email.",
+     "ولمنع الروبوتات وسيل الرسائل، تستخدم الصفحة Cloudflare Turnstile (من Cloudflare التي تستضيف هذا الموقع)، ونحفظ بصمة مشفّرة لعنوان اتصالك — باتجاه واحد لا يمكن إعادتها إلى العنوان — مدة لا تزيد على 24 ساعة. وتُحفظ الرسائل في قاعدة بياناتنا على Cloudflare، والصور والتسجيلات في مخزن خاص على Cloudflare بلا رابط عام، ولا يقرؤها ولا يراها ولا يسمعها أحد غيرنا. ولحذف رسالة أرسلتها، راسلنا من الصفحة نفسها أو بالبريد.")}
 </div>
 <div class="container prose" id="free" style="margin-top:44px">
   {h(2, "Free-version codes and download taps", "أكواد النسخة المجانية ونقرات التحميل")}
@@ -1371,13 +1371,16 @@ def page_suggest():
     apps = [("docmatic", "DocMatic", "DocMatic"),
             ("vault", "Vault — Warranty Manager", "خزنة الضمانات"),
             ("countdown-keeper", "Countdown Keeper", "كم مضى وكم بقي"),
+            ("mishkat", "Mishkat Al-Muslim", "مشكاة المسلم"),
             ("new-app", "An idea for a new app", "فكرة لتطبيق جديد"),
             ("general", "The website / in general", "الموقع / رأي عام")]
-    # Hidden apps (APPS[slug]["hidden"]) are not offered; the API still accepts
+    # Hidden apps (APPS[slug]["hidden"]) are not offered in the list; their
+    # option is there but hidden, and suggest.js shows it only when the link
+    # asks for it (?app=<slug>, e.g. Mishkat's testers page). The API accepts
     # their slug so messages from an installed copy of the app are not lost.
-    apps = [a for a in apps if not APPS.get(a[0], {}).get("hidden")]
     options = "".join(
-        f'<option value="{k}" data-en="{esc(en)}" data-ar="{esc(ar)}">{esc(en)} — {esc(ar)}</option>'
+        f'<option value="{k}" data-en="{esc(en)}" data-ar="{esc(ar)}"'
+        f'{" hidden disabled data-hidden-app" if APPS.get(k, {}).get("hidden") else ""}>{esc(en)} — {esc(ar)}</option>'
         for k, en, ar in apps)
     types = [
         ("message", "💬", "Message or question", "رسالة أو سؤال",
@@ -1411,7 +1414,17 @@ def page_suggest():
       <select name="app">{options}</select></label>
     <fieldset class="fb-types"><legend class="lbl"><span data-en>What would you like to send?</span><span data-ar>ماذا تريد أن ترسل؟</span></legend>{type_html}</fieldset>
     <label><span class="lbl" data-fb-question></span>
-      <textarea name="message" rows="6" maxlength="2000" required></textarea></label>
+      <textarea name="message" rows="6" maxlength="2000"></textarea></label>
+    <div class="fb-attach">
+      <span class="lbl"><span data-en>A picture or your voice (optional)</span><span data-ar>صورة أو صوتك (اختياري)</span></span>
+      <div class="fb-attach-row">
+        <label class="btn btn-secondary fb-pick">📷 <span data-en>Add a picture</span><span data-ar>أضف صورة</span><input type="file" accept="image/*" multiple data-fb-images></label>
+        <button class="btn btn-secondary" type="button" data-fb-rec>🎙️ <span data-fb-rec-label><span data-en>Record your voice</span><span data-ar>سجّل بصوتك</span></span></button>
+      </div>
+      <div class="fb-thumbs" data-fb-thumbs></div>
+      <div class="fb-voice" data-fb-voice hidden><span class="fb-rec-dot" data-fb-dot></span><b data-fb-time>0:00</b><span>/ 10:00</span><audio controls data-fb-audio hidden></audio><button class="fb-x" type="button" data-fb-voice-del aria-label="Delete">✕</button></div>
+      <p class="fineprint"><span data-en>Up to 3 pictures (a screenshot is enough) and up to 10 minutes of voice — you may speak instead of writing.</span><span data-ar>حتى ٣ صور (صورة الشاشة تكفي)، وحتى ١٠ دقائق بصوتك — يمكنك أن تتكلم بدل أن تكتب.</span></p>
+    </div>
     <div class="fb-two">
       <label><span class="lbl"><span data-en>Your name (optional)</span><span data-ar>اسمك (اختياري)</span></span>
         <input name="name" type="text" maxlength="80" autocomplete="name"></label>
@@ -1425,8 +1438,8 @@ def page_suggest():
     <div class="fb-fallback" data-fb-fallback hidden>
       {wa_fallback}      <button class="btn btn-secondary" type="button" data-fb-mail><span data-en>Send by email</span><span data-ar>أرسل بالبريد</span></button>
     </div>
-    <p class="fineprint" data-en>No files or pictures. We keep your message, and your name and contact only if you write them, to read and answer it — nothing else. See <a href="/privacy/#messages">Privacy</a>.</p>
-    <p class="fineprint" data-ar>لا ملفات ولا صور. نحفظ رسالتك، واسمك وطريقة التواصل إن كتبتهما، لنقرأها ونرد عليها فقط. انظر <a href="/privacy/#messages">الخصوصية</a>.</p>
+    <p class="fineprint" data-en>We keep your message, the pictures and voice you add, and your name and contact only if you write them, to read and answer it — nothing else. See <a href="/privacy/#messages">Privacy</a>.</p>
+    <p class="fineprint" data-ar>نحفظ رسالتك، والصور والصوت إن أضفتها، واسمك وطريقة التواصل إن كتبتهما، لنقرأها ونرد عليها فقط. انظر <a href="/privacy/#messages">الخصوصية</a>.</p>
   </form>
   <div class="card fb-sent" data-fb-sent hidden>
     <div class="fb-sent-icon" aria-hidden="true">🙏</div>
@@ -1458,6 +1471,22 @@ def page_suggest():
 # Page-only styles for /suggest/ (kept out of the shared stylesheet).
 FB_CSS = """
 .fb-form{display:grid;gap:18px}
+.fb-attach{display:grid;gap:8px}
+.fb-attach-row{display:flex;flex-wrap:wrap;gap:10px}
+.fb-form .fb-pick{display:inline-flex;flex-direction:row;align-items:center;gap:8px;position:relative;overflow:hidden;cursor:pointer}
+.fb-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fb-thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.fb-thumbs:empty{display:none}
+.fb-thumb{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.fb-thumb img{width:100%;height:100%;object-fit:cover}
+.fb-thumb .fb-x{position:absolute;top:4px;inset-inline-end:4px}
+.fb-x{width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:14px;line-height:28px;padding:0}
+.fb-voice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.fb-voice audio{flex:1 1 220px;min-width:200px}
+.fb-voice .fb-x{background:#b3261e}
+.fb-rec-dot{width:12px;height:12px;border-radius:50%;background:#d32f2f;animation:fbpulse 1s infinite}
+.fb-rec-dot.off{display:none}
+@keyframes fbpulse{50%{opacity:.25}}
 .fb-form[hidden],.fb-sent[hidden],.fb-fallback[hidden],.fb-status[hidden]{display:none!important}
 .fb-types{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
 .fb-types legend{width:100%;margin-bottom:8px}
