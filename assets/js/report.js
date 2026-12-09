@@ -48,12 +48,107 @@
   }
 
   // ---- 1. the part of the app -------------------------------------------
+  // A light tree (owner, 2026-12-09): one line per problem; a tap opens its
+  // details. Open problems first, fixed ones folded into one group; long
+  // lists show PAGE lines and «more»; a search box filters by words.
+  var PAGE = 8;
+  var CATS = {};
+  root.querySelectorAll(".rp-cat").forEach(function (b) {
+    CATS[b.getAttribute("data-cat")] = { ar: b.getAttribute("data-ar-name"), en: b.getAttribute("data-en-name"), icon: b.querySelector("i").textContent };
+  });
   function loadIssues() {
     if (issues) return Promise.resolve(issues);
     return fetch("/api/issues?app=" + APP).then(function (r) { return r.json(); })
       .then(function (d) { issues = (d && d.issues) || []; return issues; })
       .catch(function () { return []; });
   }
+  // Arabic-friendly matching: no tashkeel, one alef, ى=ي, ة=ه.
+  function norm(t) {
+    return String(t || "").toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+  }
+  function match(x, q) {
+    if (!q) return true;
+    var hay = norm(x.title + " " + (x.workaround || ""));
+    return norm(q).split(/\s+/).filter(Boolean).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function item(x, withCat) {
+    var fixed = x.status === "fixed";
+    var st = fixed
+      ? '<span class="rp-st fixed">✓ ' + T("Fixed", "حُلّت") + (x.fixed_in ? " " + T("in version ", "في الإصدار ") + esc(x.fixed_in) : "") + "</span>"
+      : '<span class="rp-st working">⏳ ' + T("We are working on it", "نعمل عليها") + "</span>";
+    var work = x.workaround
+      ? '<p class="rp-work"><b>' + (fixed ? T("What to do: ", "ماذا تفعل: ") : T("Until it is fixed: ", "حتى الإصلاح: ")) + "</b>" + esc(x.workaround) + "</p>"
+      : "";
+    var c = CATS[x.category];
+    return '<details class="rp-item"><summary><i class="rp-dot' + (fixed ? " fixed" : "") + '"></i><span dir="auto">' + esc(x.title) + "</span>" +
+      (withCat && c ? '<small class="rp-cat-tag">' + c.icon + " " + esc(T(c.en, c.ar)) + "</small>" : "") + "</summary>" +
+      '<div class="rp-body">' + st + work +
+      '<button type="button" class="rp-mine" data-rp-mine="' + x.id + '">' + T("Yes, this is my problem", "نعم، هذه مشكلتي") + "</button></div></details>";
+  }
+  function list(items, withCat) {
+    if (!items.length) return "";
+    var head = items.slice(0, PAGE).map(function (x) { return item(x, withCat); }).join("");
+    var rest = items.slice(PAGE).map(function (x) { return item(x, withCat); }).join("");
+    return '<div class="rp-list">' + head +
+      (rest ? '<div hidden data-rp-rest>' + rest + '</div><button type="button" class="rp-more" data-rp-more>' +
+        T("Show " + (items.length - PAGE) + " more", "عرض " + (items.length - PAGE) + " أخرى") + "</button>" : "") + "</div>";
+  }
+  function tree(items, q, withCat) {
+    var open = items.filter(function (x) { return x.status !== "fixed" && match(x, q); });
+    var fixed = items.filter(function (x) { return x.status === "fixed" && match(x, q); });
+    return list(open, withCat) +
+      (fixed.length ? '<details class="rp-group"' + (q || !open.length ? " open" : "") + '><summary>✓ ' +
+        T("Fixed problems", "مشكلات حُلّت") + " (" + fixed.length + ")</summary>" + list(fixed, withCat) + "</details>" : "");
+  }
+  root.addEventListener("click", function (e) {
+    var m = e.target.closest("[data-rp-more]");
+    if (!m) return;
+    m.previousElementSibling.hidden = false;
+    m.remove();
+  });
+
+  // counts next to each part, and the search over all parts
+  loadIssues().then(function (all) {
+    root.querySelectorAll("[data-count-for]").forEach(function (el) {
+      var n = all.filter(function (x) { return x.category === el.getAttribute("data-count-for"); }).length;
+      el.textContent = n ? String(n) : "";
+    });
+  });
+  var allSearch = root.querySelector("[data-rp-search-all]");
+  var results = root.querySelector("[data-rp-results]");
+  var browse = root.querySelector("[data-rp-browse]");
+  allSearch.addEventListener("input", function () {
+    var q = allSearch.value.trim();
+    browse.hidden = !!q;
+    results.hidden = !q;
+    if (!q) return;
+    loadIssues().then(function (all) {
+      var html = tree(all, q, true);
+      results.innerHTML = html || '<p class="rp-none">' + T("Nothing found.", "لم نجد شيئًا.") + "</p>";
+      results.innerHTML += '<div class="rp-newbar"><span>' + T("Not on the list?", "لم تجد مشكلتك؟") +
+        '</span><button type="button" class="btn btn-accent" data-rp-pick>' + T("Choose the part and report it", "اختر الجزء وأبلغ عنها") + "</button></div>";
+    });
+  });
+  results.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-rp-pick]")) return;
+    allSearch.value = "";
+    browse.hidden = false;
+    results.hidden = true;
+  });
+
+  var catSearch = root.querySelector("[data-rp-search]");
+  function drawCat() {
+    var box = root.querySelector("[data-rp-issues]");
+    loadIssues().then(function (all) {
+      var mine = all.filter(function (x) { return x.category === cat.id; });
+      root.querySelector("[data-rp-none]").hidden = mine.length > 0;
+      catSearch.hidden = mine.length < 6;
+      box.innerHTML = tree(mine, catSearch.value.trim(), false) ||
+        (mine.length ? '<p class="rp-none">' + T("Nothing found.", "لم نجد شيئًا.") + "</p>" : "");
+    });
+  }
+  catSearch.addEventListener("input", drawCat);
   function choose(btn) {
     cat = {
       id: btn.getAttribute("data-cat"),
@@ -63,24 +158,10 @@
     };
     root.querySelectorAll("[data-rp-cat-icon]").forEach(function (el) { el.textContent = cat.icon; });
     placeholders();
-    var list = root.querySelector("[data-rp-issues]");
-    list.innerHTML = '<p class="fineprint">' + T("Loading…", "جارٍ التحميل…") + "</p>";
+    catSearch.value = "";
+    root.querySelector("[data-rp-issues]").innerHTML = '<p class="fineprint">' + T("Loading…", "جارٍ التحميل…") + "</p>";
     step(2);
-    loadIssues().then(function (all) {
-      var mine = all.filter(function (x) { return x.category === cat.id; });
-      root.querySelector("[data-rp-none]").hidden = mine.length > 0;
-      root.querySelector("[data-rp-ask]").hidden = mine.length === 0;
-      list.innerHTML = mine.map(function (x) {
-        var st = x.status === "fixed"
-          ? '<span class="rp-st fixed">✓ ' + T("Fixed", "حُلّت") + (x.fixed_in ? " " + T("in version ", "في الإصدار ") + esc(x.fixed_in) : "") + "</span>"
-          : '<span class="rp-st working">⏳ ' + T("We are working on it", "نعمل عليها") + "</span>";
-        var work = x.workaround && x.status !== "fixed"
-          ? '<p class="rp-work"><span>' + T("Until it is fixed: ", "حتى الإصلاح: ") + "</span><span>" + esc(x.workaround) + "</span></p>"
-          : (x.workaround && x.status === "fixed" ? '<p class="rp-work"><span>' + T("What to do: ", "ماذا تفعل: ") + "</span><span>" + esc(x.workaround) + "</span></p>" : "");
-        return '<div class="rp-issue"><b dir="auto">' + esc(x.title) + "</b>" + st + work +
-          '<button type="button" class="rp-mine" data-rp-mine="' + x.id + '">' + T("Yes, this is my problem", "نعم، هذه مشكلتي") + "</button></div>";
-      }).join("");
-    });
+    drawCat();
   }
   root.querySelectorAll(".rp-cat").forEach(function (b) { b.addEventListener("click", function () { choose(b); }); });
   root.querySelectorAll("[data-rp-back]").forEach(function (b) {
@@ -88,7 +169,7 @@
   });
 
   // ---- 2. «هذه مشكلتي» or a new report ---------------------------------
-  root.querySelector("[data-rp-issues]").addEventListener("click", function (e) {
+  root.addEventListener("click", function (e) {
     var b = e.target.closest("[data-rp-mine]");
     if (!b) return;
     b.disabled = true;

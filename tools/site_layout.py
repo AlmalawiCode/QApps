@@ -10,13 +10,14 @@ page modules only call into it.
 import re
 
 # Order of the apps everywhere (home grid, /apps/, footer).
-APP_ORDER = ["docmatic", "vault", "countdown-keeper"]
+APP_ORDER = ["docmatic", "vault", "countdown-keeper", "mishkat"]
 
 # One short line under each icon (the long taglines are too long for a tile).
 SHORT = {
     "docmatic": ("Photos to PDF · edit &amp; sign", "الصور إلى PDF · تحرير وتوقيع"),
     "vault": ("Invoices &amp; warranties in one place", "فواتيرك وضماناتك في مكان واحد"),
     "countdown-keeper": ("Live counters for your important dates", "عدّادات لتواريخك المهمة"),
+    "mishkat": ("Qur'an, adhkar and prayer times", "المصحف والأذكار ومواقيت الصلاة"),
 }
 
 
@@ -48,6 +49,7 @@ def icon_grid(apps, heading=True, h_tag="h2"):
         app = apps[slug]
         live = app["status"] == "live"
         badge = (f'<span class="badge badge-live">{_two("Available", "متوفر")}</span>' if live else
+                 f'<span class="badge badge-soon">{_two("In testing", "تحت التجربة")}</span>' if app["status"] == "testing" else
                  f'<span class="badge badge-soon">{_two("Coming soon", "قريبًا")}</span>')
         s_en, s_ar = SHORT.get(slug, (app["tagline_en"], app["tagline_ar"]))
         tiles.append(f'''<a class="qa-app" href="/apps/{slug}/">

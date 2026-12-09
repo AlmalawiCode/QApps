@@ -279,12 +279,11 @@ APPS = {
         "icon": "/assets/img/apps/mishkat/icon.png",
         "tagline_en": "Qur'an and recitations, adhkar and misbaha, prayer times and qibla.",
         "tagline_ar": "المصحف وتلاواته، والأذكار والمسبحة، ومواقيت الصلاة والقبلة.",
-        "status": "soon",   # Google Play internal testing (8 Dec 2026)
-        # HIDDEN like DocMatic: not released yet, so no tile or app page.
-        # Only the privacy-policy URLs (/privacy/mishkat/<lang>/) are
-        # generated, because the store listings point at them.
-        "hidden": True,
-        "pages": ["privacy"],
+        # On the site since 2026-12-09 (owner): tile «تحت التجربة», page
+        # /apps/mishkat/ (tools/mishkat_page.py) for testers of the Google Play
+        # closed test, and «الإبلاغ عن مشكلة» at /apps/mishkat/report/.
+        "status": "testing",
+        "pages": ["app", "privacy"],
         "overview_langs": ["en", "ar"],
         "privacy_langs": ["en", "ar"],
         "tutorial_langs": ["en", "ar"],
@@ -731,6 +730,12 @@ def page_app_countdown():
                                    TURNSTILE_SITE_KEY, PROMO_JS_SRC),
              promo_section.CSS)
     return countdown_page.build_page(render, h, p, crumbs, a, store_button, promo)
+
+
+def page_app_mishkat():
+    """/apps/mishkat/ — the vision page, in testing (tools/mishkat_page.py)."""
+    import mishkat_page
+    return mishkat_page.build_page(render, crumbs)
 
 
 def page_app_docmatic():
@@ -1479,7 +1484,8 @@ def page_report_mishkat():
     data = json.load(open(os.path.join(ROOT, "assets", "data", "report-mishkat.json"), encoding="utf-8"))
     cats = "".join(
         f'<button type="button" class="rp-cat" data-cat="{esc(c["id"])}" data-ar-name="{esc(c["ar"])}" data-en-name="{esc(c["en"])}">'
-        f'<i aria-hidden="true">{c["icon"]}</i><span data-en>{esc(c["en"])}</span><span data-ar>{esc(c["ar"])}</span></button>'
+        f'<i aria-hidden="true">{c["icon"]}</i><span class="rp-cat-name"><span data-en>{esc(c["en"])}</span><span data-ar>{esc(c["ar"])}</span></span>'
+        f'<small class="rp-count" data-count-for="{esc(c["id"])}"></small><span class="rp-chev" aria-hidden="true">‹</span></button>'
         for c in data["categories"])
     turnstile = (f'<div class="cf-turnstile" data-sitekey="{TURNSTILE_SITE_KEY}" data-theme="auto" '
                  f'data-language="auto" data-size="flexible"></div>') if TURNSTILE_SITE_KEY else ""
@@ -1488,17 +1494,22 @@ def page_report_mishkat():
     <div>{h(1, "Report a problem", "الإبلاغ عن مشكلة")}<p class="rp-app"><span data-en>Mishkat Al-Muslim</span><span data-ar>مشكاة المسلم</span></p></div></div>
 
   <div class="rp-step" data-rp-step="1">
-    {p("In which part of the app?", "في أي جزء من التطبيق؟", "rp-q")}
+    <input type="search" class="rp-search" data-rp-search-all data-ph-en="Search the known problems…" data-ph-ar="ابحث في المشكلات المعروفة…">
+    <div class="rp-results" data-rp-results hidden></div>
+    <div data-rp-browse>
+    {p("Or choose the part of the app:", "أو اختر جزء التطبيق:", "rp-q")}
     <div class="rp-cats">{cats}</div>
+    </div>
   </div>
 
   <div class="rp-step" data-rp-step="2" hidden>
     <button type="button" class="rp-back" data-rp-back="1">→ <span data-en>Another part</span><span data-ar>جزء آخر</span></button>
     <h2 class="rp-title"><span data-rp-cat-icon></span> <span data-rp-cat-name></span>: <span data-en>known problems</span><span data-ar>مشكلات معروفة</span></h2>
+    <input type="search" class="rp-search" data-rp-search data-ph-en="Search in this part…" data-ph-ar="ابحث في هذا الجزء…">
     <div class="rp-issues" data-rp-issues></div>
     <p class="rp-none" data-rp-none hidden><span data-en>No known problems here yet.</span><span data-ar>لا توجد مشكلات معروفة هنا حتى الآن.</span></p>
-    <p class="rp-q" data-rp-ask><span data-en>Is your problem one of these?</span><span data-ar>هل مشكلتك من هذه؟</span></p>
-    <div class="btn-row"><button type="button" class="btn btn-accent" data-rp-new><span data-en>No — report a new problem</span><span data-ar>لا، أريد الإبلاغ عن مشكلة جديدة</span></button></div>
+    <div class="rp-newbar"><span><span data-en>Not on the list?</span><span data-ar>لم تجد مشكلتك؟</span></span>
+      <button type="button" class="btn btn-accent" data-rp-new><span data-en>Report it</span><span data-ar>أبلغ عنها</span></button></div>
   </div>
 
   <form class="card suggest-form fb-form rp-step" data-rp-step="3" data-rp-form data-sitekey="{TURNSTILE_SITE_KEY}" novalidate hidden>
@@ -1549,21 +1560,39 @@ def page_report_mishkat():
 
 
 RP_CSS = """
+.rp{max-width:720px}
 .rp-head{display:flex;gap:14px;align-items:center;margin-bottom:8px}.rp-head img{border-radius:16px}
-.rp-head h1{margin:0;font-size:clamp(28px,7vw,40px)}.rp-app{margin:0;color:var(--muted,#667)}
-.rp-q{font-size:1.15em;font-weight:700;margin:18px 0 10px}
-.rp-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.rp-cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:inherit}
-.rp-cat i{font-style:normal;font-size:34px}.rp-cat:hover{border-color:var(--accent)}
+.rp-head h1{margin:0;font-size:clamp(26px,6vw,36px)}.rp-app{margin:0;color:var(--muted,#667)}
+.rp-q{font-weight:700;margin:16px 0 6px;color:var(--muted,#667);font-size:.95em}
+.rp-search{width:100%;box-sizing:border-box;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:6px 0 4px}
+.rp-search:focus{outline:2.5px solid var(--accent);border-color:var(--accent)}
+.rp-cats{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.rp-cat{display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-weight:600;cursor:pointer;color:inherit;text-align:start}
+.rp-cat:last-child{border-bottom:0}.rp-cat:hover{background:var(--bg)}
+.rp-cat i{font-style:normal;font-size:22px;width:28px;text-align:center}
+.rp-cat-name{flex:1}.rp-count{color:var(--muted,#667);font-weight:400}.rp-chev{color:var(--muted,#667);font-size:20px}
 .rp-back{justify-self:start;background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0;margin:6px 0}
-.rp-title{margin:8px 0 12px}
-.rp-issue{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--surface)}
-.rp-issue b{display:block;font-size:1.05em}
-.rp-st{display:inline-block;margin-top:6px;font-weight:700;font-size:.92em;border-radius:999px;padding:2px 10px}
+.rp-title{margin:6px 0 8px;font-size:1.25em}
+.rp-list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);margin:8px 0}
+.rp-item{border-bottom:1px solid var(--line)}.rp-item:last-child{border-bottom:0}
+.rp-item>summary,.rp-group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px}
+.rp-item>summary::-webkit-details-marker,.rp-group>summary::-webkit-details-marker{display:none}
+.rp-item>summary::after,.rp-group>summary::after{content:"‹";margin-inline-start:auto;color:var(--muted,#667);transition:transform .15s;font-size:18px}
+.rp-item[open]>summary::after,.rp-group[open]>summary::after{transform:rotate(-90deg)}
+.rp-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#E0A100}.rp-dot.fixed{background:#2F9E5B}
+.rp-item>summary span{flex:1}
+.rp-item[open]>summary{font-weight:700}
+.rp-body{padding:0 14px 12px 14px;margin-inline-start:19px;font-size:.95em}
+.rp-st{display:inline-block;font-weight:700;font-size:.9em;border-radius:999px;padding:1px 10px}
 .rp-st.fixed{background:#E3F3E8;color:#1F6B3A}.rp-st.working{background:#FFF1D6;color:#8A5A00}
-.rp-work{margin:8px 0 0;font-size:.95em}.rp-work span:first-child{font-weight:700}
-.rp-mine{display:block;margin-top:10px;font:inherit;font-size:.92em;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:4px 12px;cursor:pointer}
-.rp-mine[disabled]{opacity:.6;cursor:default}
+.rp-work{margin:8px 0 0}.rp-work b{font-weight:700}
+.rp-cat-tag{color:var(--muted,#667);font-size:.85em;flex:none}
+.rp-mine{margin-top:10px;font:inherit;font-size:.92em;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:4px 14px;cursor:pointer}
+.rp-group{margin:8px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.rp-group>summary{color:var(--muted,#667);font-weight:600}
+.rp-group .rp-list{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.rp-more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--accent);padding:9px;cursor:pointer}
+.rp-newbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border-radius:16px;background:var(--surface);border:1px dashed var(--line);font-weight:600}
 .rp-or{text-align:center;font-weight:700;color:var(--muted,#667);margin:-8px 0}
 .rp .suggest-form{max-width:none;margin-top:8px}
 .rp-rec{font-size:1.05em}
@@ -1722,7 +1751,7 @@ def main():
              page_tutorials, page_tutorial_countdown, page_tutorial_vault,
              page_privacy_index,
              page_support_index, page_support_countdown, page_support_vault,
-             page_contact, page_about, page_terms, page_suggest, page_report_mishkat]
+             page_contact, page_about, page_terms, page_suggest, page_report_mishkat, page_app_mishkat]
     if APPS["docmatic"].get("hidden"):
         # No /apps/docmatic/ page at all while the app is hidden (and remove a
         # previously generated one so it does not stay on the site).

@@ -59,27 +59,45 @@
 .fb-sent{text-align:center;display:grid;gap:12px;justify-items:center;padding:36px 24px}
 .fb-sent-icon{width:84px;height:84px;border-radius:50%;background:var(--mint-soft);display:grid;place-items:center;font-size:40px}
 
+.rp{max-width:720px}
 .rp-head{display:flex;gap:14px;align-items:center;margin-bottom:8px}.rp-head img{border-radius:16px}
-.rp-head h1{margin:0;font-size:clamp(28px,7vw,40px)}.rp-app{margin:0;color:var(--muted,#667)}
-.rp-q{font-size:1.15em;font-weight:700;margin:18px 0 10px}
-.rp-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.rp-cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:inherit}
-.rp-cat i{font-style:normal;font-size:34px}.rp-cat:hover{border-color:var(--accent)}
+.rp-head h1{margin:0;font-size:clamp(26px,6vw,36px)}.rp-app{margin:0;color:var(--muted,#667)}
+.rp-q{font-weight:700;margin:16px 0 6px;color:var(--muted,#667);font-size:.95em}
+.rp-search{width:100%;box-sizing:border-box;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:6px 0 4px}
+.rp-search:focus{outline:2.5px solid var(--accent);border-color:var(--accent)}
+.rp-cats{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.rp-cat{display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-weight:600;cursor:pointer;color:inherit;text-align:start}
+.rp-cat:last-child{border-bottom:0}.rp-cat:hover{background:var(--bg)}
+.rp-cat i{font-style:normal;font-size:22px;width:28px;text-align:center}
+.rp-cat-name{flex:1}.rp-count{color:var(--muted,#667);font-weight:400}.rp-chev{color:var(--muted,#667);font-size:20px}
 .rp-back{justify-self:start;background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0;margin:6px 0}
-.rp-title{margin:8px 0 12px}
-.rp-issue{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--surface)}
-.rp-issue b{display:block;font-size:1.05em}
-.rp-st{display:inline-block;margin-top:6px;font-weight:700;font-size:.92em;border-radius:999px;padding:2px 10px}
+.rp-title{margin:6px 0 8px;font-size:1.25em}
+.rp-list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);margin:8px 0}
+.rp-item{border-bottom:1px solid var(--line)}.rp-item:last-child{border-bottom:0}
+.rp-item>summary,.rp-group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px}
+.rp-item>summary::-webkit-details-marker,.rp-group>summary::-webkit-details-marker{display:none}
+.rp-item>summary::after,.rp-group>summary::after{content:"‹";margin-inline-start:auto;color:var(--muted,#667);transition:transform .15s;font-size:18px}
+.rp-item[open]>summary::after,.rp-group[open]>summary::after{transform:rotate(-90deg)}
+.rp-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#E0A100}.rp-dot.fixed{background:#2F9E5B}
+.rp-item>summary span{flex:1}
+.rp-item[open]>summary{font-weight:700}
+.rp-body{padding:0 14px 12px 14px;margin-inline-start:19px;font-size:.95em}
+.rp-st{display:inline-block;font-weight:700;font-size:.9em;border-radius:999px;padding:1px 10px}
 .rp-st.fixed{background:#E3F3E8;color:#1F6B3A}.rp-st.working{background:#FFF1D6;color:#8A5A00}
-.rp-work{margin:8px 0 0;font-size:.95em}.rp-work span:first-child{font-weight:700}
-.rp-mine{display:block;margin-top:10px;font:inherit;font-size:.92em;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:4px 12px;cursor:pointer}
-.rp-mine[disabled]{opacity:.6;cursor:default}
+.rp-work{margin:8px 0 0}.rp-work b{font-weight:700}
+.rp-cat-tag{color:var(--muted,#667);font-size:.85em;flex:none}
+.rp-mine{margin-top:10px;font:inherit;font-size:.92em;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:4px 14px;cursor:pointer}
+.rp-group{margin:8px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.rp-group>summary{color:var(--muted,#667);font-weight:600}
+.rp-group .rp-list{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.rp-more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--accent);padding:9px;cursor:pointer}
+.rp-newbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border-radius:16px;background:var(--surface);border:1px dashed var(--line);font-weight:600}
 .rp-or{text-align:center;font-weight:700;color:var(--muted,#667);margin:-8px 0}
 .rp .suggest-form{max-width:none;margin-top:8px}
 .rp-rec{font-size:1.05em}
 </style>
 <meta name="robots" content="noindex">
-<script src="/assets/js/report.js?v=fe019f45ca" defer></script>
+<script src="/assets/js/report.js?v=459edd46cf" defer></script>
 <link rel="alternate" hreflang="en" href="https://qeuapps.com/apps/mishkat/report/">
 <link rel="alternate" hreflang="ar" href="https://qeuapps.com/apps/mishkat/report/">
 <link rel="alternate" hreflang="x-default" href="https://qeuapps.com/apps/mishkat/report/">
@@ -182,17 +200,22 @@
     <div><h1 data-en>Report a problem</h1><h1 data-ar>الإبلاغ عن مشكلة</h1><p class="rp-app"><span data-en>Mishkat Al-Muslim</span><span data-ar>مشكاة المسلم</span></p></div></div>
 
   <div class="rp-step" data-rp-step="1">
-    <p class="rp-q" data-en>In which part of the app?</p><p class="rp-q" data-ar>في أي جزء من التطبيق؟</p>
-    <div class="rp-cats"><button type="button" class="rp-cat" data-cat="adhan" data-ar-name="الأذان" data-en-name="The adhan"><i aria-hidden="true">🔔</i><span data-en>The adhan</span><span data-ar>الأذان</span></button><button type="button" class="rp-cat" data-cat="prayer" data-ar-name="الصلاة والقبلة" data-en-name="Prayer times and qibla"><i aria-hidden="true">🕌</i><span data-en>Prayer times and qibla</span><span data-ar>الصلاة والقبلة</span></button><button type="button" class="rp-cat" data-cat="mushaf" data-ar-name="المصحف" data-en-name="The Mushaf"><i aria-hidden="true">📖</i><span data-en>The Mushaf</span><span data-ar>المصحف</span></button><button type="button" class="rp-cat" data-cat="wird" data-ar-name="الورد اليومي" data-en-name="The daily wird"><i aria-hidden="true">📿</i><span data-en>The daily wird</span><span data-ar>الورد اليومي</span></button><button type="button" class="rp-cat" data-cat="adhkar" data-ar-name="الأذكار والسبحة" data-en-name="Adhkar and the misbaha"><i aria-hidden="true">🤲</i><span data-en>Adhkar and the misbaha</span><span data-ar>الأذكار والسبحة</span></button><button type="button" class="rp-cat" data-cat="books" data-ar-name="الكتب" data-en-name="Books"><i aria-hidden="true">📚</i><span data-en>Books</span><span data-ar>الكتب</span></button><button type="button" class="rp-cat" data-cat="tools" data-ar-name="الأدوات" data-en-name="Tools"><i aria-hidden="true">🧰</i><span data-en>Tools</span><span data-ar>الأدوات</span></button><button type="button" class="rp-cat" data-cat="app" data-ar-name="التطبيق عامة" data-en-name="The app in general"><i aria-hidden="true">📱</i><span data-en>The app in general</span><span data-ar>التطبيق عامة</span></button></div>
+    <input type="search" class="rp-search" data-rp-search-all data-ph-en="Search the known problems…" data-ph-ar="ابحث في المشكلات المعروفة…">
+    <div class="rp-results" data-rp-results hidden></div>
+    <div data-rp-browse>
+    <p class="rp-q" data-en>Or choose the part of the app:</p><p class="rp-q" data-ar>أو اختر جزء التطبيق:</p>
+    <div class="rp-cats"><button type="button" class="rp-cat" data-cat="adhan" data-ar-name="الأذان" data-en-name="The adhan"><i aria-hidden="true">🔔</i><span class="rp-cat-name"><span data-en>The adhan</span><span data-ar>الأذان</span></span><small class="rp-count" data-count-for="adhan"></small><span class="rp-chev" aria-hidden="true">‹</span></button><button type="button" class="rp-cat" data-cat="prayer" data-ar-name="الصلاة والقبلة" data-en-name="Prayer times and qibla"><i aria-hidden="true">🕌</i><span class="rp-cat-name"><span data-en>Prayer times and qibla</span><span data-ar>الصلاة والقبلة</span></span><small class="rp-count" data-count-for="prayer"></small><span class="rp-chev" aria-hidden="true">‹</span></button><button type="button" class="rp-cat" data-cat="mushaf" data-ar-name="المصحف" data-en-name="The Mushaf"><i aria-hidden="true">📖</i><span class="rp-cat-name"><span data-en>The Mushaf</span><span data-ar>المصحف</span></span><small class="rp-count" data-count-for="mushaf"></small><span class="rp-chev" aria-hidden="true">‹</span></button><button type="button" class="rp-cat" data-cat="wird" data-ar-name="الورد اليومي" data-en-name="The daily wird"><i aria-hidden="true">📿</i><span class="rp-cat-name"><span data-en>The daily wird</span><span data-ar>الورد اليومي</span></span><small class="rp-count" data-count-for="wird"></small><span class="rp-chev" aria-hidden="true">‹</span></button><button type="button" class="rp-cat" data-cat="adhkar" data-ar-name="الأذكار والسبحة" data-en-name="Adhkar and the misbaha"><i aria-hidden="true">🤲</i><span class="rp-cat-name"><span data-en>Adhkar and the misbaha</span><span data-ar>الأذكار والسبحة</span></span><small class="rp-count" data-count-for="adhkar"></small><span class="rp-chev" aria-hidden="true">‹</span></button><button type="button" class="rp-cat" data-cat="books" data-ar-name="الكتب" data-en-name="Books"><i aria-hidden="true">📚</i><span class="rp-cat-name"><span data-en>Books</span><span data-ar>الكتب</span></span><small class="rp-count" data-count-for="books"></small><span class="rp-chev" aria-hidden="true">‹</span></button><button type="button" class="rp-cat" data-cat="tools" data-ar-name="الأدوات" data-en-name="Tools"><i aria-hidden="true">🧰</i><span class="rp-cat-name"><span data-en>Tools</span><span data-ar>الأدوات</span></span><small class="rp-count" data-count-for="tools"></small><span class="rp-chev" aria-hidden="true">‹</span></button><button type="button" class="rp-cat" data-cat="app" data-ar-name="التطبيق عامة" data-en-name="The app in general"><i aria-hidden="true">📱</i><span class="rp-cat-name"><span data-en>The app in general</span><span data-ar>التطبيق عامة</span></span><small class="rp-count" data-count-for="app"></small><span class="rp-chev" aria-hidden="true">‹</span></button></div>
+    </div>
   </div>
 
   <div class="rp-step" data-rp-step="2" hidden>
     <button type="button" class="rp-back" data-rp-back="1">→ <span data-en>Another part</span><span data-ar>جزء آخر</span></button>
     <h2 class="rp-title"><span data-rp-cat-icon></span> <span data-rp-cat-name></span>: <span data-en>known problems</span><span data-ar>مشكلات معروفة</span></h2>
+    <input type="search" class="rp-search" data-rp-search data-ph-en="Search in this part…" data-ph-ar="ابحث في هذا الجزء…">
     <div class="rp-issues" data-rp-issues></div>
     <p class="rp-none" data-rp-none hidden><span data-en>No known problems here yet.</span><span data-ar>لا توجد مشكلات معروفة هنا حتى الآن.</span></p>
-    <p class="rp-q" data-rp-ask><span data-en>Is your problem one of these?</span><span data-ar>هل مشكلتك من هذه؟</span></p>
-    <div class="btn-row"><button type="button" class="btn btn-accent" data-rp-new><span data-en>No — report a new problem</span><span data-ar>لا، أريد الإبلاغ عن مشكلة جديدة</span></button></div>
+    <div class="rp-newbar"><span><span data-en>Not on the list?</span><span data-ar>لم تجد مشكلتك؟</span></span>
+      <button type="button" class="btn btn-accent" data-rp-new><span data-en>Report it</span><span data-ar>أبلغ عنها</span></button></div>
   </div>
 
   <form class="card suggest-form fb-form rp-step" data-rp-step="3" data-rp-form data-sitekey="" novalidate hidden>
