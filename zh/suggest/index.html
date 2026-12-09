@@ -146,7 +146,7 @@
 .site-footer-min{padding:22px 0;margin-top:40px}
 .site-footer-min .footer-bottom{margin:0;padding:0;border:0;justify-content:center;text-align:center}
 </style>
-<script>window.QAPPS_T={"Please write a little more (at least 10 letters).": "请再多写一点（至少 10 个字）。", "Sending from the website is not ready yet — send it by email below.": "网站发送功能尚未就绪——请通过下方的电子邮件发送。", "One moment — we are checking you are not a robot…": "请稍候——我们正在确认您不是机器人……", "Sending…": "正在发送……", "You have sent several messages already — please try again later.": "您已经发送了多条消息——请稍后再试。", "We could not confirm you are not a robot. Please try again.": "我们无法确认您不是机器人。请重试。", "Your message is too short or too long.": "您的消息太短或太长。", "We could not send it from the website right now — send it by email below.": "暂时无法通过网站发送——请通过下方的电子邮件发送。", "No connection to the website right now — send it by email below.": "暂时无法连接网站——请通过下方的电子邮件发送。", "Open all": "全部展开", "Close all": "全部收起"};</script>
+<script>window.QAPPS_T={"Up to 3 pictures.": "最多 3 张图片。", "One picture could not be read.": "有一张图片无法读取。", "The microphone is not allowed — allow it in the browser, or write instead.": "未允许使用麦克风——请在浏览器中允许，或改为文字输入。", "Stop the recording first.": "请先停止录音。", "Please write a little more (at least 10 letters).": "请再多写一点（至少 10 个字）。", "Sending from the website is not ready yet — send it by email below.": "网站发送功能尚未就绪——请通过下方的电子邮件发送。", "One moment — we are checking you are not a robot…": "请稍候——我们正在确认您不是机器人……", "Sending…": "正在发送……", "You have sent several messages already — please try again later.": "您已经发送了多条消息——请稍后再试。", "We could not confirm you are not a robot. Please try again.": "我们无法确认您不是机器人。请重试。", "A picture or the recording is too large.": "图片或录音太大。", "Only pictures and voice recordings can be sent.": "只能发送图片和语音录音。", "Your message is too short or too long.": "您的消息太短或太长。", "We could not send it from the website right now — send it by email below.": "暂时无法通过网站发送——请通过下方的电子邮件发送。", "No connection to the website right now — send it by email below.": "暂时无法连接网站——请通过下方的电子邮件发送。", "Open all": "全部展开", "Close all": "全部收起"};</script>
 </head>
 <body>
 <a class="skip" href="#main"><span>跳到主要内容</span></a>
@@ -169,14 +169,14 @@
     <label><span class="lbl" data-fb-question></span>
       <textarea name="message" rows="6" maxlength="2000"></textarea></label>
     <div class="fb-attach">
-      <span class="lbl"><span>A picture or your voice (optional)</span></span>
+      <span class="lbl"><span>图片或您的语音（可选）</span></span>
       <div class="fb-attach-row">
-        <label class="btn btn-secondary fb-pick">📷 <span>Add a picture</span><input type="file" accept="image/*" multiple data-fb-images></label>
-        <button class="btn btn-secondary" type="button" data-fb-rec>🎙️ <span data-fb-rec-label><span>Record your voice</span></span></button>
+        <label class="btn btn-secondary fb-pick">📷 <span>添加图片</span><input type="file" accept="image/*" multiple data-fb-images></label>
+        <button class="btn btn-secondary" type="button" data-fb-rec>🎙️ <span data-fb-rec-label><span>录制语音</span></span></button>
       </div>
       <div class="fb-thumbs" data-fb-thumbs></div>
-      <div class="fb-voice" data-fb-voice hidden><span class="fb-rec-dot" data-fb-dot></span><b data-fb-time>0:00</b><span>/ 10:00</span><audio controls data-fb-audio hidden></audio><button class="fb-x" type="button" data-fb-voice-del aria-label="Delete">✕</button></div>
-      <p class="fineprint"><span>Up to 3 pictures (a screenshot is enough) and up to 10 minutes of voice — you may speak instead of writing.</span></p>
+      <div class="fb-voice" data-fb-voice hidden><span class="fb-rec-dot" data-fb-dot></span><b data-fb-time>0:00</b><span>/ 10:00</span><audio controls data-fb-audio hidden></audio><button class="fb-x" type="button" data-fb-voice-del aria-label="删除">✕</button></div>
+      <p class="fineprint"><span>最多 3 张图片（截图即可）和最多 10 分钟语音——您可以直接说话，不必打字。</span></p>
     </div>
     <div class="fb-two">
       <label><span class="lbl"><span>您的姓名（选填）</span></span>
@@ -191,7 +191,7 @@
     <div class="fb-fallback" data-fb-fallback hidden>
             <button class="btn btn-secondary" type="button" data-fb-mail><span>通过电子邮件发送</span></button>
     </div>
-    <p class="fineprint">We keep your message, the pictures and voice you add, and your name and contact only if you write them, to read and answer it — nothing else. See <a href="/zh/privacy/#messages">Privacy</a>.</p>
+    <p class="fineprint">我们会保存您的消息、您添加的图片和语音，以及您填写的姓名和联系方式（仅在您填写时），用于阅读和回复——仅此而已。请参阅<a href="/zh/privacy/#messages">隐私</a>。</p>
     
   </form>
   <div class="card fb-sent" data-fb-sent hidden>
