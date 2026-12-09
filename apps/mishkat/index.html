@@ -31,6 +31,53 @@
 .mk .btn2{display:inline-block;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);text-decoration:none;font-weight:700;border-radius:999px;padding:9px 22px;font-size:17px}
 .mk .call .acts{margin-top:18px}
 .mk .soon{font-size:14px;color:#fbe3cc;margin-top:10px}
+
+.mk .mk-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;max-width:1240px;margin:0 auto;padding:18px 18px 50px;align-items:start}
+.mk .mk-nav{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 2px 12px rgba(90,36,16,.06)}
+.mk .mk-nav a{display:flex;gap:9px;align-items:center;padding:8px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:16.5px;line-height:1.5}
+.mk .mk-nav a:hover{background:var(--cream)}
+.mk .mk-nav a.on{background:var(--leather);color:#fff;font-weight:700}
+.mk .mk-nav a.join{background:var(--brass);color:#2b1a10;font-weight:900;margin-bottom:6px}
+.mk .mk-nav a.join.on{outline:3px solid var(--leather)}
+.mk .mk-nav .sub{padding-inline-start:12px;border-inline-start:2px solid var(--line);margin:2px 16px 6px 0}
+.mk .mk-nav .sub a{font-size:15.5px;padding:5px 10px}
+.mk .mk-nav .gap{height:1px;background:var(--line);margin:8px 6px}
+.mk .mk-nav .grp{font-size:13px;color:var(--muted);padding:4px 12px 0}
+.mk .mk-menu-btn{display:none}
+.mk .mk-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px;margin-bottom:22px;box-shadow:0 2px 12px rgba(90,36,16,.05)}
+.mk.js .mk-panel{display:none}.mk.js .mk-panel.on{display:block}
+.mk .mk-panel section{padding:0;background:none;border:0}
+.mk .mk-panel .wrap{max-width:none;padding:0}
+.mk .mk-panel .hero{border-radius:18px;padding:30px 24px 44px;margin:0 0 26px}
+.mk .mk-panel .hero .wrap{padding:0 6px}
+.mk .mk-panel h2{font-size:30px}
+.mk .mk-panel .call{margin-top:0}
+.mk .feat-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.mk .feat-head .ic{font-size:44px;margin:0}
+.mk .feat-lead{font-size:19.5px;color:#4a3426;margin:6px 0 10px}
+.mk .mk-panel ul{padding-right:22px;margin:0 0 10px}.mk .feat li{margin:4px 0}
+.mk .shots{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.mk .shots img{width:220px;max-width:46%;border-radius:22px;border:5px solid #1d0d05;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.mk .feat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+.mk .feat-list a{display:block;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.mk .feat-list a b{display:block;color:var(--leather);font-size:19px}
+.mk .feat-list a span{font-size:15.5px;color:#5b4536;line-height:1.7;display:block}
+.mk .feat-list a:hover{border-color:var(--brass)}
+.mk .next{margin:22px 0 0;font-size:16px;text-align:left}
+.mk .bigbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.mk .bigbtns a{display:block;border-radius:18px;padding:18px 20px;text-decoration:none;background:var(--leather);color:#fff;line-height:1.7}
+.mk .bigbtns a b{display:block;font-size:20px}.mk .bigbtns a span{color:#fbe3cc;font-size:15.5px}
+.mk .bigbtns a.alt{background:var(--brass);color:#2b1a10}.mk .bigbtns a.alt span{color:#3b2414}
+@media(max-width:860px){
+ .mk .mk-layout{grid-template-columns:1fr;padding:10px 12px 40px;gap:12px}
+ .mk .mk-nav{position:static;max-height:none}
+ .mk.js .mk-nav{display:none}
+ .mk.js .mk-nav.open{display:block;margin-top:8px}
+ .mk.js .mk-menu-btn{display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--leather);color:#fff;border:0;border-radius:16px;padding:12px 16px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+ .mk .mk-panel{padding:20px 16px}
+ .mk .mk-panel .hero{padding:22px 14px 34px}
+ .mk .shots img{width:46%}
+}
 </style>
 <link rel="alternate" hreflang="en" href="https://qeuapps.com/apps/mishkat/">
 <link rel="alternate" hreflang="ar" href="https://qeuapps.com/apps/mishkat/">
@@ -129,27 +176,25 @@
   </div>
 </nav></div></header>
 <main id="main">
-<div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/"><span data-en>Home</span><span data-ar>الرئيسية</span></a><span aria-hidden="true">/</span><a href="/apps/"><span data-en>Apps</span><span data-ar>التطبيقات</span></a><span aria-hidden="true">/</span><span data-en>Mishkat Al-Muslim</span><span data-ar>مشكاة المسلم</span></nav></div><div class="mk" lang="ar" dir="rtl">
-
-<div class="hero"><div class="wrap">
+<div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/"><span data-en>Home</span><span data-ar>الرئيسية</span></a><span aria-hidden="true">/</span><a href="/apps/"><span data-en>Apps</span><span data-ar>التطبيقات</span></a><span aria-hidden="true">/</span><span data-en>Mishkat Al-Muslim</span><span data-ar>مشكاة المسلم</span></nav></div><div class="mk" lang="ar" dir="rtl"><div class="mk-layout"><div><button class="mk-menu-btn" type="button"><span>☰ القائمة</span><b>▾</b></button><nav class="mk-nav" aria-label="أقسام الصفحة"><a class="join" href="#join" data-p="join">🧪 اطلب الانضمام إلى التجربة</a><a href="#overview" data-p="overview">🌙 نظرة عامة</a><a href="#goals" data-p="goals">🎯 ماذا نريد أن نحقّق؟</a><a href="#pillars" data-p="pillars">🏛️ ثلاثة أركان تتواصل</a><a href="#today" data-p="today">📱 ما في التطبيق اليوم</a><div class="sub"><a href="#mushaf" data-p="mushaf">📖 المصحف</a><a href="#library" data-p="library">📚 المكتبة</a><a href="#misbaha" data-p="misbaha">📿 المسبحة</a><a href="#wird" data-p="wird">✅ ورد الأذكار اليومي</a><a href="#adhkar" data-p="adhkar">☀️ أذكار الصباح والمساء</a><a href="#repeat" data-p="repeat">🗣️ ردّد معي</a><a href="#clock" data-p="clock">🕐 الساعة الناطقة</a><a href="#prayer" data-p="prayer">🕌 مواقيت الصلاة والأذان</a><a href="#qibla" data-p="qibla">🧭 اتجاه القبلة</a><a href="#khatma" data-p="khatma">🗓️ ختمة</a><a href="#tasmee" data-p="tasmee">🎙️ التسميع</a><a href="#listen" data-p="listen">🚗 استمع وتفقّه</a><a href="#date" data-p="date">📅 التاريخ والعمر</a><a href="#speed" data-p="speed">🚘 عدّاد السرعة</a></div><div class="gap"></div><div class="grp">شاركنا</div><a href="#share" data-p="share">🤝 رأيك أمانة</a><a href="/apps/mishkat/report/">🛠️ أبلغ عن مشكلة</a><a href="/suggest/?app=mishkat">💡 اقترح فكرة أو أداة</a><div class="gap"></div><a href="/privacy/mishkat/ar/">🔒 سياسة الخصوصية</a></nav></div><div><article class="mk-panel" id="p-join"><div class="feat-head"><div class="ic">🧪</div><h2>اطلب الانضمام إلى التجربة</h2></div>
+<p class="feat-lead">«مشكاة المسلم» الآن تحت التجربة، والتجربة مغلقة: لا يستطيع التحميل إلا من أضفنا بريده.</p>
+<ul><li>اختر نوع جوالك: سامسونج أو أي أندرويد، أو آيفون.</li>
+<li>أرسل لنا بريد حسابك في Google أو Apple.</li>
+<li>نضيفك ونرسل لك رسالة، ثم تتبع خطوات التحميل المشروحة بالصور.</li></ul>
+<div class="bigbtns"><a class="alt" href="/apps/mishkat/join/"><b>اطلب الانضمام إلى التجربة</b><span>خطوات سهلة مشروحة بالصور</span></a>
+<a href="/apps/mishkat/join/#android-ready"><b>قُبلت؟ حمّل التطبيق</b><span>إذا وصلتك رسالة القبول</span></a></div></article><article class="mk-panel" id="p-overview"><div class="hero"><div class="wrap">
   <div class="txt">
     <img class="icon" src="/assets/img/apps/mishkat/icon.png" alt="أيقونة مشكاة المسلم">
     <div class="badge">🧪 تحت التجربة</div>
     <h1>مشكاة المسلم</h1>
     <div class="tag">بعضُ ما يحتاجه المسلم في يومه، في تطبيقٍ واحد</div>
-    <p class="lead">المصحف بتلاواته وتفسيره، والأذكار والمسبحة، ومواقيت الصلاة والقبلة، وأدوات يومية صغيرة. بلا إعلانات، ولا تسجيل دخول، وبياناتك تبقى على جوالك.</p><div class="test"><b>نسخة تجريبية للمنضمين إلى التجربة فقط</b>
-<p>التجربة مغلقة: نضيف بريدك أولًا، ثم تستطيع التحميل. اختر نوع جوالك واتّبع الخطوات، فهي سهلة ومشروحة بالصور.</p>
-<div class="acts"><a class="btn" href="/apps/mishkat/join/">اطلب الانضمام إلى التجربة</a>
-<a class="btn2" href="/apps/mishkat/join/#android-ready">قُبلت؟ حمّل التطبيق</a></div></div>
+    <p class="lead">المصحف بتلاواته وتفسيره، والأذكار والمسبحة، ومواقيت الصلاة والقبلة، وأدوات يومية صغيرة. بلا إعلانات، ولا تسجيل دخول، وبياناتك تبقى على جوالك.</p>
   </div>
   <div class="phones">
     <img src="/assets/img/apps/mishkat/01_home_ar.jpg" loading="lazy" alt="الصفحة الرئيسية">
     <img src="/assets/img/apps/mishkat/02_mushaf_ar.jpg" loading="lazy" alt="المصحف">
   </div>
-</div></div>
-
-<!-- 1. vision -->
-<section><div class="wrap">
+</div></div><section><div class="wrap">
   <div class="kicker">الرؤية</div>
   <h2>لعامة المسلمين، لا للنخبة</h2>
   <p class="intro">الإنسان اليوم لا يكاد ينفصل عن جوّاله. فأردنا أن يكون في هذا الجوّال <b>بعضُ</b> ما يحتاجه المسلم في حياته اليومية من القرآن والأذكار والأدوات النافعة. نقول «بعض» لا «كل»، فنحن لا ندّعي الإحاطة.</p>
@@ -168,10 +213,15 @@
       <li>كثرة الخيارات التي تربك المستخدم.</li>
     </ul></div>
   </div>
-</div></section>
-
-<!-- 2. goals -->
-<section class="alt"><div class="wrap">
+</div></section><div style="height:30px"></div><section><div class="wrap">
+  <div class="kicker">للجميع</div>
+  <h2>حتى لمن لا يقرأ ولا يكتب</h2>
+  <p class="intro">تخيّل امرأة كبيرة في السن، أو رجلًا لا يقرأ ولا يكتب، أو مسلمًا لا يتكلم العربية. هؤلاء يستطيعون الانتفاع بالتطبيق أيضًا، لأن أدوات فيه تعمل بالصوت قبل النص.</p>
+  <div class="people">
+    <div class="person"><div class="ic">🗣️</div><div><h3 style="margin:0;color:var(--leather)">ردّد معي</h3><p style="margin:4px 0 0">يقرأ الذكر بصوت واضح، ثم يسكت لتردّده. فيتعلم الأذكار من لا يقرأ، ويقولها غير العربي بالعربية كما هي.</p></div></div>
+    <div class="person"><div class="ic">🕐</div><div><h3 style="margin:0;color:var(--leather)">الساعة الناطقة</h3><p style="margin:4px 0 0">ضغطة واحدة، فيسمع كم الساعة، وكم بقي على الظهر أو العصر. يكفيه أن يعرف الزر.</p></div></div>
+  </div>
+</div></section><p class="next"><a href="#goals">التالي: ماذا نريد أن نحقّق؟ ←</a></p></article><article class="mk-panel" id="p-goals"><section class="alt"><div class="wrap">
   <div class="kicker">الأهداف</div>
   <h2>ماذا نريد أن نحقّق؟</h2>
   <div class="grid">
@@ -182,10 +232,7 @@
     <div class="card"><div class="ic">✅</div><h3>الصحة قبل كل شيء</h3><p>لا يُعدَّل نصّ ديني، وكل محتوى له مصدر معروف يمكن الرجوع إليه.</p></div>
     <div class="card"><div class="ic">🔒</div><h3>الخصوصية والبساطة</h3><p>بلا حساب ولا إعلانات، وبياناتك على جوالك وحده.</p></div>
   </div>
-</div></section>
-
-<!-- 3. architecture -->
-<section><div class="wrap">
+</div></section><p class="next"><a href="#pillars">التالي: ثلاثة أركان تتواصل ←</a></p></article><article class="mk-panel" id="p-pillars"><section><div class="wrap">
   <div class="kicker">فلسفة التصميم</div>
   <h2>ثلاثة أركان… تتواصل فيما بينها</h2>
   <p class="intro">بُني التطبيق بطريقة هندسية تجعله <b>قابلًا للتوسّع الوظيفي</b> (<span dir="ltr">functional scalability</span>). فهو يقوم على ثلاثة أركان مستقلة، كلٌّ يؤدي عمله وحده، ثم تتواصل فيما بينها بسلاسة. لذلك نضيف الجديد دون أن نهدم القديم أو نربكه.</p>
@@ -211,52 +258,25 @@
     <div class="box"><b>🚗 «استمع وتفقّه»</b><span>تختار المدة، فتسمع فتاوى متتابعة وأنت في السيارة</span></div>
   </div>
   <p class="ex-note">لم نغيّر المكتبة. أضفنا أداة صغيرة تستفيد منها. وبهذه الطريقة يمكن أن تُضاف أدوات كثيرة في المستقبل.</p>
-</div></section>
-
-<!-- 4. tools -->
-<section class="alt"><div class="wrap">
-  <div class="kicker">ما في التطبيق اليوم</div>
-  <h2>المصحف، والمكتبة، والأدوات</h2>
-  <div class="grid">
-    <div class="card"><div class="ic">📖</div><h3>المصحف</h3><p>صفحات المطبوع، وأكثر من عشرين قارئًا متصلي التلاوة آيةً آية، والتفسير، ومعاني الكلمات، والتكرار للحفظ.</p></div>
-    <div class="card"><div class="ic">📚</div><h3>المكتبة</h3><p>«تحفة الأخيار» في الأدعية والأذكار، و«كنوز يومية من الصحيحين»، ومكتبة «نور على الدرب».</p></div>
-    <div class="card"><div class="ic">📿</div><h3>المسبحة</h3><p>العدّ بالخرز أو باللمس أو بالصوت، والأذكار وإحصاءاتها.</p></div>
-    <div class="card"><div class="ic">✅</div><h3>ورد الأذكار اليومي</h3><p>الأذكار التي جاء فضلها بعدد، كل يوم، في أوقاتها.</p></div>
-    <div class="card"><div class="ic">☀️</div><h3>الصباح والمساء</h3><p>أذكار الصباح والمساء من «تحفة الأخيار».</p></div>
-    <div class="card"><div class="ic">🗣️</div><h3>ردّد معي</h3><p>يقول المرشد الذكر بصوت هادئ، ثم يسكت لتردّده بعده.</p></div>
-    <div class="card"><div class="ic">🕐</div><h3>الساعة الناطقة</h3><p>تقول لك الساعة والصلاة القادمة واليوم بالصوت.</p></div>
-    <div class="card"><div class="ic">🕌</div><h3>مواقيت الصلاة</h3><p>مواقيت موقعك، والأذان كاملًا بصوت تختاره، والتذكير قبل الصلاة، والإقامة.</p></div>
-    <div class="card"><div class="ic">🧭</div><h3>اتجاه القبلة</h3><p>بوصلة تشير إلى الكعبة، مع الزاوية والمسافة.</p></div>
-    <div class="card"><div class="ic">🗓️</div><h3>ختمة</h3><p>خطة لختم القرآن، وورد كل يوم، وأين وصلت.</p></div>
-    <div class="card"><div class="ic">🎙️</div><h3>التسميع</h3><p>اقرأ من حفظك والجوال يسمع: تظهر الكلمة حين تقرؤها، وينبّهك عند الخطأ.</p></div>
-    <div class="card"><div class="ic">🚗</div><h3>استمع وتفقّه</h3><p>فتاوى «نور على الدرب» بالصوت، بالمدة التي تختارها.</p></div>
-    <div class="card"><div class="ic">📅</div><h3>التاريخ والعمر</h3><p>تحويل التاريخ بين الهجري والميلادي، وحساب العمر.</p></div>
-    <div class="card"><div class="ic">🚘</div><h3>عدّاد السرعة</h3><p>سرعتك من GPS، مع تنبيه عند تجاوز الحد.</p></div>
-  </div>
-</div></section>
-
-<!-- 5. everyone -->
-<section><div class="wrap">
-  <div class="kicker">للجميع</div>
-  <h2>حتى لمن لا يقرأ ولا يكتب</h2>
-  <p class="intro">تخيّل امرأة كبيرة في السن، أو رجلًا لا يقرأ ولا يكتب، أو مسلمًا لا يتكلم العربية. هؤلاء يستطيعون الانتفاع بالتطبيق أيضًا، لأن أدوات فيه تعمل بالصوت قبل النص.</p>
-  <div class="people">
-    <div class="person"><div class="ic">🗣️</div><div><h3 style="margin:0;color:var(--leather)">ردّد معي</h3><p style="margin:4px 0 0">يقرأ الذكر بصوت واضح، ثم يسكت لتردّده. فيتعلم الأذكار من لا يقرأ، ويقولها غير العربي بالعربية كما هي.</p></div></div>
-    <div class="person"><div class="ic">🕐</div><div><h3 style="margin:0;color:var(--leather)">الساعة الناطقة</h3><p style="margin:4px 0 0">ضغطة واحدة، فيسمع كم الساعة، وكم بقي على الظهر أو العصر. يكفيه أن يعرف الزر.</p></div></div>
-  </div>
-</div></section>
-
-<!-- 6. call -->
-<section><div class="wrap">
+</div></section><p class="next"><a href="#today">التالي: ما في التطبيق اليوم ←</a></p></article><article class="mk-panel" id="p-today"><div class="kicker">ما في التطبيق اليوم</div><h2>المصحف، والمكتبة، والأدوات</h2><p class="intro">اضغط على أي واحدة لترى ماذا تعني وكيف تستعملها.</p><div class="feat-list"><a href="#mushaf"><b>📖 المصحف</b><span>كتاب الله كما تراه في المصحف المطبوع، صفحةً صفحة، تقرأ فيه وتسمع وتفهم.</span></a><a href="#library"><b>📚 المكتبة</b><span>كتب نافعة لعامة المسلمين، سهلة القراءة، تكبر مع الوقت.</span></a><a href="#misbaha"><b>📿 المسبحة</b><span>مسبحة في جوالك تعدّ لك الذكر، فلا تنشغل بالعدّ عن الذكر نفسه.</span></a><a href="#wird"><b>✅ ورد الأذكار اليومي</b><span>الأذكار التي جاء في فضلها عدد معيّن، تقولها كل يوم في وقتها.</span></a><a href="#adhkar"><b>☀️ أذكار الصباح والمساء</b><span>أذكار الصباح والمساء من كتاب «تحفة الأخيار»، كل ذكر بعدده.</span></a><a href="#repeat"><b>🗣️ ردّد معي</b><span>لمن لا يحفظ الأذكار أو لا يقرأ: يقول المرشد الذكر بصوت هادئ، ثم يسكت لتردّده بعده.</span></a><a href="#clock"><b>🕐 الساعة الناطقة</b><span>ضغطة واحدة فتسمع الساعة والصلاة القادمة واليوم.</span></a><a href="#prayer"><b>🕌 مواقيت الصلاة والأذان</b><span>مواقيت الصلاة لموقعك، والأذان كاملًا في وقته ولو كان الجوال صامتًا.</span></a><a href="#qibla"><b>🧭 اتجاه القبلة</b><span>بوصلة تشير إلى الكعبة من مكانك.</span></a><a href="#khatma"><b>🗓️ ختمة</b><span>خطة لختم القرآن تناسب وقتك، وورد كل يوم، وأين وصلت.</span></a><a href="#tasmee"><b>🎙️ التسميع</b><span>اقرأ من حفظك والجوال يسمعك، كأن معك من يسمّع لك.</span></a><a href="#listen"><b>🚗 استمع وتفقّه</b><span>فتاوى «نور على الدرب» بالصوت، متتابعة، بالمدة التي تختارها.</span></a><a href="#date"><b>📅 التاريخ والعمر</b><span>تحويل التاريخ بين الهجري والميلادي، وحساب العمر.</span></a><a href="#speed"><b>🚘 عدّاد السرعة</b><span>سرعتك من GPS الجوال، مع تنبيه إذا تجاوزت الحد.</span></a></div></article><article class="mk-panel" id="p-mushaf"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">📖</div><h2>المصحف</h2></div><p class="feat-lead">كتاب الله كما تراه في المصحف المطبوع، صفحةً صفحة، تقرأ فيه وتسمع وتفهم.</p><ul><li>صفحات مصحف المدينة كما هي في المطبوع.</li><li>أكثر من عشرين قارئًا، تتصل تلاوتهم آيةً بعد آية دون انقطاع.</li><li>التفسير: اضغط على الآية فيظهر تفسيرها.</li><li>معاني الكلمات الغريبة، ملوّنة في الصفحة.</li><li>التكرار للحفظ: تُعاد الآية أو المقطع بالعدد الذي تختاره.</li><li>علامة «وقفة» تحفظ أين توقفت.</li></ul><div class="shots"><img src="/assets/img/apps/mishkat/02_mushaf_ar.jpg" alt="المصحف" loading="lazy"><img src="/assets/img/apps/mishkat/03_tafsir_ar.jpg" alt="المصحف" loading="lazy"></div></div><p class="next"><a href="#library">التالي: المكتبة ←</a></p></article><article class="mk-panel" id="p-library"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">📚</div><h2>المكتبة</h2></div><p class="feat-lead">كتب نافعة لعامة المسلمين، سهلة القراءة، تكبر مع الوقت.</p><ul><li>«تحفة الأخيار» في الأدعية والأذكار.</li><li>«كنوز يومية من الصحيحين»: أحاديث قصيرة من البخاري ومسلم.</li><li>«نور على الدرب»: فتاوى العلماء، تقرؤها وتسمعها.</li><li>تُضاف كتب أخرى لاحقًا، في الصيام والحج وغيرهما.</li></ul></div><p class="next"><a href="#misbaha">التالي: المسبحة ←</a></p></article><article class="mk-panel" id="p-misbaha"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">📿</div><h2>المسبحة</h2></div><p class="feat-lead">مسبحة في جوالك تعدّ لك الذكر، فلا تنشغل بالعدّ عن الذكر نفسه.</p><ul><li>العدّ بتحريك الخرز، أو باللمس، أو بالصوت.</li><li>اختر الذكر والعدد، ويخبرك حين تتمّه.</li><li>ألوان وأشكال تختار منها ما يريحك.</li><li>إحصاءات بسيطة: كم ذكرت اليوم وفي الأيام الماضية.</li></ul><div class="shots"><img src="/assets/img/apps/mishkat/04_misbaha_ar.jpg" alt="المسبحة" loading="lazy"></div></div><p class="next"><a href="#wird">التالي: ورد الأذكار اليومي ←</a></p></article><article class="mk-panel" id="p-wird"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">✅</div><h2>ورد الأذكار اليومي</h2></div><p class="feat-lead">الأذكار التي جاء في فضلها عدد معيّن، تقولها كل يوم في وقتها.</p><ul><li>قائمة قصيرة لكل يوم، مثل أذكار النوم، والتسبيح مئة، والاستغفار مئة.</li><li>تذكير في الأوقات المناسبة.</li><li>زر «بالسبحة» يفتح المسبحة على الذكر نفسه.</li><li>«أيام الورد»: ترى الأيام التي أتممت فيها وردك.</li></ul><div class="shots"><img src="/assets/img/apps/mishkat/07_wird_ar.jpg" alt="ورد الأذكار اليومي" loading="lazy"></div></div><p class="next"><a href="#adhkar">التالي: أذكار الصباح والمساء ←</a></p></article><article class="mk-panel" id="p-adhkar"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">☀️</div><h2>أذكار الصباح والمساء</h2></div><p class="feat-lead">أذكار الصباح والمساء من كتاب «تحفة الأخيار»، كل ذكر بعدده.</p><ul><li>تضغط على الذكر فيُعدّ، حتى يتمّ عدده.</li><li>تبدأ بآية الكرسي، ويمكنك ترتيبها كما تحب.</li><li>النص كما في الكتاب، لا يُغيَّر فيه حرف.</li></ul></div><p class="next"><a href="#repeat">التالي: ردّد معي ←</a></p></article><article class="mk-panel" id="p-repeat"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">🗣️</div><h2>ردّد معي</h2></div><p class="feat-lead">لمن لا يحفظ الأذكار أو لا يقرأ: يقول المرشد الذكر بصوت هادئ، ثم يسكت لتردّده بعده.</p><ul><li>تتعلم الذكر بالسماع، كما يتعلم الطفل.</li><li>تختار طول السكتة بعد كل ذكر لتردّد براحتك.</li><li>ما كان من القرآن يُسمع بتلاوة قارئ حقيقية، لا بصوت آلي.</li></ul></div><p class="next"><a href="#clock">التالي: الساعة الناطقة ←</a></p></article><article class="mk-panel" id="p-clock"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">🕐</div><h2>الساعة الناطقة</h2></div><p class="feat-lead">ضغطة واحدة فتسمع الساعة والصلاة القادمة واليوم.</p><ul><li>مفيدة لكبير السن، ولمن لا يقرأ، ولمن ضعف بصره.</li><li>تقول كم بقي على الصلاة القادمة.</li></ul></div><p class="next"><a href="#prayer">التالي: مواقيت الصلاة والأذان ←</a></p></article><article class="mk-panel" id="p-prayer"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">🕌</div><h2>مواقيت الصلاة والأذان</h2></div><p class="feat-lead">مواقيت الصلاة لموقعك، والأذان كاملًا في وقته ولو كان الجوال صامتًا.</p><ul><li>المواقيت تُحسب على الجوال لموقعك، بلا إنترنت.</li><li>لكل صلاة تختار: صامت، أو إشعار، أو أذان كامل.</li><li>تسمع صوت المؤذن قبل أن تختاره.</li><li>تذكير قبل الصلاة بدقائق تختارها، ووقت الإقامة.</li></ul><div class="shots"><img src="/assets/img/apps/mishkat/05_prayer_ar.jpg" alt="مواقيت الصلاة والأذان" loading="lazy"></div></div><p class="next"><a href="#qibla">التالي: اتجاه القبلة ←</a></p></article><article class="mk-panel" id="p-qibla"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">🧭</div><h2>اتجاه القبلة</h2></div><p class="feat-lead">بوصلة تشير إلى الكعبة من مكانك.</p><ul><li>سهم واضح نحو القبلة.</li><li>الزاوية من الشمال، والمسافة إلى مكة.</li></ul><div class="shots"><img src="/assets/img/apps/mishkat/06_qibla_ar.jpg" alt="اتجاه القبلة" loading="lazy"></div></div><p class="next"><a href="#khatma">التالي: ختمة ←</a></p></article><article class="mk-panel" id="p-khatma"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">🗓️</div><h2>ختمة</h2></div><p class="feat-lead">خطة لختم القرآن تناسب وقتك، وورد كل يوم، وأين وصلت.</p><ul><li>تختار مدة الختمة، فتُقسم لك على الأيام.</li><li>ورد اليوم يفتح في المصحف على موضعه.</li><li>تحفظ ما قرأت والأيام التي فاتتك، ليسهل عليك التعويض.</li></ul><div class="shots"><img src="/assets/img/apps/mishkat/08_khatma_ar.jpg" alt="ختمة" loading="lazy"></div></div><p class="next"><a href="#tasmee">التالي: التسميع ←</a></p></article><article class="mk-panel" id="p-tasmee"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">🎙️</div><h2>التسميع</h2></div><p class="feat-lead">اقرأ من حفظك والجوال يسمعك، كأن معك من يسمّع لك.</p><ul><li>تظهر الكلمة في الشاشة حين تقرؤها.</li><li>ينبّهك إذا أخطأت.</li></ul></div><p class="next"><a href="#listen">التالي: استمع وتفقّه ←</a></p></article><article class="mk-panel" id="p-listen"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">🚗</div><h2>استمع وتفقّه</h2></div><p class="feat-lead">فتاوى «نور على الدرب» بالصوت، متتابعة، بالمدة التي تختارها.</p><ul><li>مناسبة وأنت في السيارة أو في الطريق.</li><li>تختار المدة، فتسمع فتاوى متنوعة حتى تنتهي.</li></ul></div><p class="next"><a href="#date">التالي: التاريخ والعمر ←</a></p></article><article class="mk-panel" id="p-date"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">📅</div><h2>التاريخ والعمر</h2></div><p class="feat-lead">تحويل التاريخ بين الهجري والميلادي، وحساب العمر.</p><ul><li>اكتب تاريخًا فترى مقابله في التقويم الآخر.</li><li>احسب العمر بالسنين والأشهر والأيام.</li></ul></div><p class="next"><a href="#speed">التالي: عدّاد السرعة ←</a></p></article><article class="mk-panel" id="p-speed"><div class="feat"><div class="kicker">ما في التطبيق اليوم</div><div class="feat-head"><div class="ic">🚘</div><h2>عدّاد السرعة</h2></div><p class="feat-lead">سرعتك من GPS الجوال، مع تنبيه إذا تجاوزت الحد.</p><ul><li>عدّاد كبير واضح تقرؤه بنظرة.</li><li>تختار الحد، فينبّهك عند تجاوزه.</li></ul></div><p class="next"><a href="#share">التالي: رأيك أمانة ←</a></p></article><article class="mk-panel" id="p-share"><section><div class="wrap">
   <div class="call">
     <div class="kicker" style="color:var(--brass)">شاركنا في البناء</div>
     <h2>رأيك أمانة، وكل ملاحظة تُؤخذ بجدّ</h2>
     <p>هذا مشروع حسّاس: فيه كتاب الله والأذكار ومواقيت الصلاة، فلا مكان فيه للخطأ. لذلك أهيب بكل من يجرّبه معنا أن يكتب لنا كل ما يراه: خطأً في نصّ أو وقت، أو شيئًا غير واضح، أو فكرة أداة نافعة يتمنّى أن تُضاف. كل رسالة تُقرأ، وتُؤخذ بعين الاعتبار.</p>
-    <div class="acts"><a class="btn" href="/apps/mishkat/report/">🛠️ أبلغ عن مشكلة</a><a class="btn2" href="/suggest/?app=mishkat">💡 اقترح فكرة أو أداة</a></div>
+    
   </div>
-</div></section>
-
-<section><div class="wrap" style="text-align:center;color:var(--muted);font-size:15px">مشكاة المسلم · تنشره Q Apps · <a href="/privacy/mishkat/ar/">سياسة الخصوصية</a></div></section></div>
+</div></section><div class="bigbtns"><a href="/apps/mishkat/report/"><b>🛠️ أبلغ عن مشكلة</b><span>اختر القسم، وانظر هل مشكلتك معروفة، ثم اكتبها أو سجّلها بصوتك</span></a>
+<a class="alt" href="/suggest/?app=mishkat"><b>💡 اقترح فكرة أو أداة</b><span>أداة جديدة أو كتاب نافع، نصًّا أو صورةً أو صوتًا</span></a></div></article></div></div></div><script>
+(function(){var r=document.querySelector('.mk');if(!r)return;r.classList.add('js');
+var nav=r.querySelector('.mk-nav'),btn=r.querySelector('.mk-menu-btn'),cur=r.querySelector('.mk-menu-btn span');
+function show(id,scroll){var p=document.getElementById('p-'+id);if(!p){id='overview';p=document.getElementById('p-overview');}
+r.querySelectorAll('.mk-panel').forEach(function(x){x.classList.toggle('on',x===p);});
+r.querySelectorAll('.mk-nav a[data-p]').forEach(function(a){var on=a.getAttribute('data-p')===id;a.classList.toggle('on',on);if(on&&cur)cur.textContent='☰ '+a.textContent.trim();});
+nav.classList.remove('open');if(scroll){var t=r.getBoundingClientRect().top+window.scrollY-70;if(window.scrollY>t)window.scrollTo(0,t);}}
+btn&&btn.addEventListener('click',function(){nav.classList.toggle('open');});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1),true);});
+show(location.hash.slice(1)||'overview',false);})();
+</script>
 </main>
 <footer class="site-footer site-footer-min"><div class="container">
   <div class="footer-bottom">

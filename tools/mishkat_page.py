@@ -61,34 +61,243 @@ def _scope_css(css):
     return fonts + "".join(out) + extra
 
 
+# --- The page as a menu on the right (owner, 2026-12-09: «قائمة على اليمين…
+# طلب الانضمام، النظرة العامة، ماذا نريد أن نحقق، ثلاثة أركان، ما في التطبيق
+# اليوم (كل واحدة مشروحة)، ثم رأيك أمانة وأبلغ عن مشكلة واقترح فكرة… حتى
+# يكون منضبطًا ومنظّمًا»). One section shows at a time, beside the menu;
+# without JavaScript every section shows, one under the other.
+
+IMG = "/assets/img/apps/mishkat/"
+
+# Each tool of the app: (id, icon, name, what it means, its points, pictures).
+FEATURES = [
+    ("mushaf", "📖", "المصحف",
+     "كتاب الله كما تراه في المصحف المطبوع، صفحةً صفحة، تقرأ فيه وتسمع وتفهم.",
+     ["صفحات مصحف المدينة كما هي في المطبوع.",
+      "أكثر من عشرين قارئًا، تتصل تلاوتهم آيةً بعد آية دون انقطاع.",
+      "التفسير: اضغط على الآية فيظهر تفسيرها.",
+      "معاني الكلمات الغريبة، ملوّنة في الصفحة.",
+      "التكرار للحفظ: تُعاد الآية أو المقطع بالعدد الذي تختاره.",
+      "علامة «وقفة» تحفظ أين توقفت."],
+     ["02_mushaf_ar.jpg", "03_tafsir_ar.jpg"]),
+    ("library", "📚", "المكتبة",
+     "كتب نافعة لعامة المسلمين، سهلة القراءة، تكبر مع الوقت.",
+     ["«تحفة الأخيار» في الأدعية والأذكار.",
+      "«كنوز يومية من الصحيحين»: أحاديث قصيرة من البخاري ومسلم.",
+      "«نور على الدرب»: فتاوى العلماء، تقرؤها وتسمعها.",
+      "تُضاف كتب أخرى لاحقًا، في الصيام والحج وغيرهما."],
+     []),
+    ("misbaha", "📿", "المسبحة",
+     "مسبحة في جوالك تعدّ لك الذكر، فلا تنشغل بالعدّ عن الذكر نفسه.",
+     ["العدّ بتحريك الخرز، أو باللمس، أو بالصوت.",
+      "اختر الذكر والعدد، ويخبرك حين تتمّه.",
+      "ألوان وأشكال تختار منها ما يريحك.",
+      "إحصاءات بسيطة: كم ذكرت اليوم وفي الأيام الماضية."],
+     ["04_misbaha_ar.jpg"]),
+    ("wird", "✅", "ورد الأذكار اليومي",
+     "الأذكار التي جاء في فضلها عدد معيّن، تقولها كل يوم في وقتها.",
+     ["قائمة قصيرة لكل يوم، مثل أذكار النوم، والتسبيح مئة، والاستغفار مئة.",
+      "تذكير في الأوقات المناسبة.",
+      "زر «بالسبحة» يفتح المسبحة على الذكر نفسه.",
+      "«أيام الورد»: ترى الأيام التي أتممت فيها وردك."],
+     ["07_wird_ar.jpg"]),
+    ("adhkar", "☀️", "أذكار الصباح والمساء",
+     "أذكار الصباح والمساء من كتاب «تحفة الأخيار»، كل ذكر بعدده.",
+     ["تضغط على الذكر فيُعدّ، حتى يتمّ عدده.",
+      "تبدأ بآية الكرسي، ويمكنك ترتيبها كما تحب.",
+      "النص كما في الكتاب، لا يُغيَّر فيه حرف."],
+     []),
+    ("repeat", "🗣️", "ردّد معي",
+     "لمن لا يحفظ الأذكار أو لا يقرأ: يقول المرشد الذكر بصوت هادئ، ثم يسكت لتردّده بعده.",
+     ["تتعلم الذكر بالسماع، كما يتعلم الطفل.",
+      "تختار طول السكتة بعد كل ذكر لتردّد براحتك.",
+      "ما كان من القرآن يُسمع بتلاوة قارئ حقيقية، لا بصوت آلي."],
+     []),
+    ("clock", "🕐", "الساعة الناطقة",
+     "ضغطة واحدة فتسمع الساعة والصلاة القادمة واليوم.",
+     ["مفيدة لكبير السن، ولمن لا يقرأ، ولمن ضعف بصره.",
+      "تقول كم بقي على الصلاة القادمة."],
+     []),
+    ("prayer", "🕌", "مواقيت الصلاة والأذان",
+     "مواقيت الصلاة لموقعك، والأذان كاملًا في وقته ولو كان الجوال صامتًا.",
+     ["المواقيت تُحسب على الجوال لموقعك، بلا إنترنت.",
+      "لكل صلاة تختار: صامت، أو إشعار، أو أذان كامل.",
+      "تسمع صوت المؤذن قبل أن تختاره.",
+      "تذكير قبل الصلاة بدقائق تختارها، ووقت الإقامة."],
+     ["05_prayer_ar.jpg"]),
+    ("qibla", "🧭", "اتجاه القبلة",
+     "بوصلة تشير إلى الكعبة من مكانك.",
+     ["سهم واضح نحو القبلة.",
+      "الزاوية من الشمال، والمسافة إلى مكة."],
+     ["06_qibla_ar.jpg"]),
+    ("khatma", "🗓️", "ختمة",
+     "خطة لختم القرآن تناسب وقتك، وورد كل يوم، وأين وصلت.",
+     ["تختار مدة الختمة، فتُقسم لك على الأيام.",
+      "ورد اليوم يفتح في المصحف على موضعه.",
+      "تحفظ ما قرأت والأيام التي فاتتك، ليسهل عليك التعويض."],
+     ["08_khatma_ar.jpg"]),
+    ("tasmee", "🎙️", "التسميع",
+     "اقرأ من حفظك والجوال يسمعك، كأن معك من يسمّع لك.",
+     ["تظهر الكلمة في الشاشة حين تقرؤها.",
+      "ينبّهك إذا أخطأت."],
+     []),
+    ("listen", "🚗", "استمع وتفقّه",
+     "فتاوى «نور على الدرب» بالصوت، متتابعة، بالمدة التي تختارها.",
+     ["مناسبة وأنت في السيارة أو في الطريق.",
+      "تختار المدة، فتسمع فتاوى متنوعة حتى تنتهي."],
+     []),
+    ("date", "📅", "التاريخ والعمر",
+     "تحويل التاريخ بين الهجري والميلادي، وحساب العمر.",
+     ["اكتب تاريخًا فترى مقابله في التقويم الآخر.",
+      "احسب العمر بالسنين والأشهر والأيام."],
+     []),
+    ("speed", "🚘", "عدّاد السرعة",
+     "سرعتك من GPS الجوال، مع تنبيه إذا تجاوزت الحد.",
+     ["عدّاد كبير واضح تقرؤه بنظرة.",
+      "تختار الحد، فينبّهك عند تجاوزه."],
+     []),
+]
+
+CSS_LAYOUT = """
+.mk .mk-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;max-width:1240px;margin:0 auto;padding:18px 18px 50px;align-items:start}
+.mk .mk-nav{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 2px 12px rgba(90,36,16,.06)}
+.mk .mk-nav a{display:flex;gap:9px;align-items:center;padding:8px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:16.5px;line-height:1.5}
+.mk .mk-nav a:hover{background:var(--cream)}
+.mk .mk-nav a.on{background:var(--leather);color:#fff;font-weight:700}
+.mk .mk-nav a.join{background:var(--brass);color:#2b1a10;font-weight:900;margin-bottom:6px}
+.mk .mk-nav a.join.on{outline:3px solid var(--leather)}
+.mk .mk-nav .sub{padding-inline-start:12px;border-inline-start:2px solid var(--line);margin:2px 16px 6px 0}
+.mk .mk-nav .sub a{font-size:15.5px;padding:5px 10px}
+.mk .mk-nav .gap{height:1px;background:var(--line);margin:8px 6px}
+.mk .mk-nav .grp{font-size:13px;color:var(--muted);padding:4px 12px 0}
+.mk .mk-menu-btn{display:none}
+.mk .mk-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px;margin-bottom:22px;box-shadow:0 2px 12px rgba(90,36,16,.05)}
+.mk.js .mk-panel{display:none}.mk.js .mk-panel.on{display:block}
+.mk .mk-panel section{padding:0;background:none;border:0}
+.mk .mk-panel .wrap{max-width:none;padding:0}
+.mk .mk-panel .hero{border-radius:18px;padding:30px 24px 44px;margin:0 0 26px}
+.mk .mk-panel .hero .wrap{padding:0 6px}
+.mk .mk-panel h2{font-size:30px}
+.mk .mk-panel .call{margin-top:0}
+.mk .feat-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.mk .feat-head .ic{font-size:44px;margin:0}
+.mk .feat-lead{font-size:19.5px;color:#4a3426;margin:6px 0 10px}
+.mk .mk-panel ul{padding-right:22px;margin:0 0 10px}.mk .feat li{margin:4px 0}
+.mk .shots{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.mk .shots img{width:220px;max-width:46%;border-radius:22px;border:5px solid #1d0d05;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.mk .feat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+.mk .feat-list a{display:block;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.mk .feat-list a b{display:block;color:var(--leather);font-size:19px}
+.mk .feat-list a span{font-size:15.5px;color:#5b4536;line-height:1.7;display:block}
+.mk .feat-list a:hover{border-color:var(--brass)}
+.mk .next{margin:22px 0 0;font-size:16px;text-align:left}
+.mk .bigbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.mk .bigbtns a{display:block;border-radius:18px;padding:18px 20px;text-decoration:none;background:var(--leather);color:#fff;line-height:1.7}
+.mk .bigbtns a b{display:block;font-size:20px}.mk .bigbtns a span{color:#fbe3cc;font-size:15.5px}
+.mk .bigbtns a.alt{background:var(--brass);color:#2b1a10}.mk .bigbtns a.alt span{color:#3b2414}
+@media(max-width:860px){
+ .mk .mk-layout{grid-template-columns:1fr;padding:10px 12px 40px;gap:12px}
+ .mk .mk-nav{position:static;max-height:none}
+ .mk.js .mk-nav{display:none}
+ .mk.js .mk-nav.open{display:block;margin-top:8px}
+ .mk.js .mk-menu-btn{display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--leather);color:#fff;border:0;border-radius:16px;padding:12px 16px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+ .mk .mk-panel{padding:20px 16px}
+ .mk .mk-panel .hero{padding:22px 14px 34px}
+ .mk .shots img{width:46%}
+}
+"""
+
+JS = """
+(function(){var r=document.querySelector('.mk');if(!r)return;r.classList.add('js');
+var nav=r.querySelector('.mk-nav'),btn=r.querySelector('.mk-menu-btn'),cur=r.querySelector('.mk-menu-btn span');
+function show(id,scroll){var p=document.getElementById('p-'+id);if(!p){id='overview';p=document.getElementById('p-overview');}
+r.querySelectorAll('.mk-panel').forEach(function(x){x.classList.toggle('on',x===p);});
+r.querySelectorAll('.mk-nav a[data-p]').forEach(function(a){var on=a.getAttribute('data-p')===id;a.classList.toggle('on',on);if(on&&cur)cur.textContent='☰ '+a.textContent.trim();});
+nav.classList.remove('open');if(scroll){var t=r.getBoundingClientRect().top+window.scrollY-70;if(window.scrollY>t)window.scrollTo(0,t);}}
+btn&&btn.addEventListener('click',function(){nav.classList.toggle('open');});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1),true);});
+show(location.hash.slice(1)||'overview',false);})();
+"""
+
+JOIN = """<div class="feat-head"><div class="ic">🧪</div><h2>اطلب الانضمام إلى التجربة</h2></div>
+<p class="feat-lead">«مشكاة المسلم» الآن تحت التجربة، والتجربة مغلقة: لا يستطيع التحميل إلا من أضفنا بريده.</p>
+<ul><li>اختر نوع جوالك: سامسونج أو أي أندرويد، أو آيفون.</li>
+<li>أرسل لنا بريد حسابك في Google أو Apple.</li>
+<li>نضيفك ونرسل لك رسالة، ثم تتبع خطوات التحميل المشروحة بالصور.</li></ul>
+<div class="bigbtns"><a class="alt" href="/apps/mishkat/join/"><b>اطلب الانضمام إلى التجربة</b><span>خطوات سهلة مشروحة بالصور</span></a>
+<a href="/apps/mishkat/join/#android-ready"><b>قُبلت؟ حمّل التطبيق</b><span>إذا وصلتك رسالة القبول</span></a></div>"""
+
+SHARE_BTNS = """<div class="bigbtns"><a href="/apps/mishkat/report/"><b>🛠️ أبلغ عن مشكلة</b><span>اختر القسم، وانظر هل مشكلتك معروفة، ثم اكتبها أو سجّلها بصوتك</span></a>
+<a class="alt" href="/suggest/?app=mishkat"><b>💡 اقترح فكرة أو أداة</b><span>أداة جديدة أو كتاب نافع، نصًّا أو صورةً أو صوتًا</span></a></div>"""
+
+
+def _sections(src):
+    body = re.search(r"<body>(.*?)<footer", src, re.S).group(1)
+    hero = re.search(r'<header class="hero">.*?</header>', body, re.S).group(0)
+    hero = hero.replace('<header class="hero">', '<div class="hero">').replace("</header>", "</div>")
+    hero = hero.replace('src="../graphics/icon-512.png"', f'src="{IMG}icon.png"')
+    hero = re.sub(r'src="\.\./\.\./marketing/ar/screenshots/android/([0-9a-z_]+)\.jpg"',
+                  rf'src="{IMG}\1.jpg" loading="lazy"', hero)
+    hero = hero.replace('<div class="badge">نسخة تجريبية للمختبرين</div>', '<div class="badge">🧪 تحت التجربة</div>')
+    out = {"hero": hero}
+    for m in re.finditer(r"<section[^>]*>.*?</section>", body, re.S):
+        k = re.search(r'class="kicker">([^<]*)', m.group(0))
+        out[k.group(1) if k else "call"] = m.group(0)
+    return out
+
+
 def build_page(render, crumbs):
     src = open(SRC, encoding="utf-8").read()
-    css = _scope_css(re.search(r"<style>(.*?)</style>", src, re.S).group(1))
-    body = re.search(r"<body>(.*?)<footer", src, re.S).group(1)
+    css = _scope_css(re.search(r"<style>(.*?)</style>", src, re.S).group(1)) + CSS_LAYOUT
+    sec = _sections(src)
 
-    body = body.replace('<header class="hero">', '<div class="hero">').replace("</div></header>", "</div></div>", 1)
-    body = body.replace('src="../graphics/icon-512.png"', 'src="/assets/img/apps/mishkat/icon.png"')
-    body = re.sub(r'src="\.\./\.\./marketing/ar/screenshots/android/([0-9a-z_]+)\.jpg"',
-                  r'src="/assets/img/apps/mishkat/\1.jpg" loading="lazy"', body)
-    body = body.replace('<div class="badge">نسخة تجريبية للمختبرين</div>',
-                        '<div class="badge">🧪 تحت التجربة</div>')
-    test = '''<div class="test"><b>نسخة تجريبية للمنضمين إلى التجربة فقط</b>
-<p>التجربة مغلقة: نضيف بريدك أولًا، ثم تستطيع التحميل. اختر نوع جوالك واتّبع الخطوات، فهي سهلة ومشروحة بالصور.</p>
-<div class="acts"><a class="btn" href="/apps/mishkat/join/">اطلب الانضمام إلى التجربة</a>
-<a class="btn2" href="/apps/mishkat/join/#android-ready">قُبلت؟ حمّل التطبيق</a></div></div>'''
+    def panel(pid, inner):
+        return f'<article class="mk-panel" id="p-{pid}">{inner}</article>'
 
-    body = body.replace('</p>\n</div>\n<div class="phones">', '</p>\n' + test + '\n</div>\n<div class="phones">', 1)
-    if test not in body:
-        body = re.sub(r'(<p class="lead">.*?</p>)', lambda m: m.group(1) + test, body, count=1, flags=re.S)
-    body = re.sub(r'<div class="steps">.*?</div>\s*</div>\s*<a class="btn"[^>]*>[^<]*</a>',
-                  '<div class="acts"><a class="btn" href="/apps/mishkat/report/">🛠️ أبلغ عن مشكلة</a>'
-                  '<a class="btn2" href="/suggest/?app=mishkat">💡 اقترح فكرة أو أداة</a></div>',
-                  body, count=1, flags=re.S)
-    body += ('<section><div class="wrap" style="text-align:center;color:var(--muted);font-size:15px">'
-             'مشكاة المسلم · تنشره Q Apps · <a href="/privacy/mishkat/ar/">سياسة الخصوصية</a></div></section>')
+    def nxt(pid, label):
+        return f'<p class="next"><a href="#{pid}">التالي: {label} ←</a></p>'
 
+    panels = [panel("join", JOIN)]
+    panels.append(panel("overview", sec["hero"] + sec["الرؤية"] + '<div style="height:30px"></div>'
+                        + sec["للجميع"] + nxt("goals", "ماذا نريد أن نحقّق؟")))
+    panels.append(panel("goals", sec["الأهداف"] + nxt("pillars", "ثلاثة أركان تتواصل")))
+    panels.append(panel("pillars", sec["فلسفة التصميم"] + nxt("today", "ما في التطبيق اليوم")))
+    cards = "".join(f'<a href="#{fid}"><b>{ic} {name}</b><span>{lead}</span></a>'
+                    for fid, ic, name, lead, _, _ in FEATURES)
+    panels.append(panel("today", '<div class="kicker">ما في التطبيق اليوم</div><h2>المصحف، والمكتبة، والأدوات</h2>'
+                        '<p class="intro">اضغط على أي واحدة لترى ماذا تعني وكيف تستعملها.</p>'
+                        f'<div class="feat-list">{cards}</div>'))
+    for i, (fid, ic, name, lead, points, shots) in enumerate(FEATURES):
+        lis = "".join(f"<li>{x}</li>" for x in points)
+        imgs = "".join(f'<img src="{IMG}{f}" alt="{name}" loading="lazy">' for f in shots)
+        after = FEATURES[i + 1] if i + 1 < len(FEATURES) else None
+        panels.append(panel(fid, '<div class="feat"><div class="kicker">ما في التطبيق اليوم</div>'
+                            f'<div class="feat-head"><div class="ic">{ic}</div><h2>{name}</h2></div>'
+                            f'<p class="feat-lead">{lead}</p><ul>{lis}</ul>'
+                            + (f'<div class="shots">{imgs}</div>' if imgs else "") + "</div>"
+                            + (nxt(after[0], after[2]) if after else nxt("share", "رأيك أمانة"))))
+    call = re.sub(r'<div class="steps">.*?</div>\s*</div>\s*<a class="btn"[^>]*>[^<]*</a>', "",
+                  sec["call"], count=1, flags=re.S)
+    panels.append(panel("share", call + SHARE_BTNS))
+
+    sub = "".join(f'<a href="#{fid}" data-p="{fid}">{ic} {name}</a>' for fid, ic, name, *_ in FEATURES)
+    nav = (f'<nav class="mk-nav" aria-label="أقسام الصفحة">'
+           f'<a class="join" href="#join" data-p="join">🧪 اطلب الانضمام إلى التجربة</a>'
+           f'<a href="#overview" data-p="overview">🌙 نظرة عامة</a>'
+           f'<a href="#goals" data-p="goals">🎯 ماذا نريد أن نحقّق؟</a>'
+           f'<a href="#pillars" data-p="pillars">🏛️ ثلاثة أركان تتواصل</a>'
+           f'<a href="#today" data-p="today">📱 ما في التطبيق اليوم</a>'
+           f'<div class="sub">{sub}</div>'
+           f'<div class="gap"></div><div class="grp">شاركنا</div>'
+           f'<a href="#share" data-p="share">🤝 رأيك أمانة</a>'
+           f'<a href="/apps/mishkat/report/">🛠️ أبلغ عن مشكلة</a>'
+           f'<a href="/suggest/?app=mishkat">💡 اقترح فكرة أو أداة</a>'
+           f'<div class="gap"></div><a href="/privacy/mishkat/ar/">🔒 سياسة الخصوصية</a></nav>')
     page = (f'{crumbs([("Home","الرئيسية","/"),("Apps","التطبيقات","/apps/"),("Mishkat Al-Muslim","مشكاة المسلم",None)])}'
-            f'<div class="mk" lang="ar" dir="rtl">{body}</div>')
+            f'<div class="mk" lang="ar" dir="rtl"><div class="mk-layout">'
+            f'<div><button class="mk-menu-btn" type="button"><span>☰ القائمة</span><b>▾</b></button>{nav}</div>'
+            f'<div>{"".join(panels)}</div></div></div>'
+            f'<script>{JS}</script>')
     render("/apps/mishkat/",
            "Mishkat Al-Muslim (testing) — Q Apps",
            "مشكاة المسلم (تحت التجربة) — كيو آبز",
