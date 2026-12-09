@@ -738,6 +738,21 @@ def page_app_mishkat():
     return mishkat_page.build_page(render, crumbs)
 
 
+def page_join_mishkat():
+    """/apps/mishkat/join/ — request to join the closed test, with an
+    illustrated tutorial per phone (tools/mishkat_join.py). Not in the sitemap."""
+    import mishkat_join
+    body, head = mishkat_join.build_page(render, crumbs, TURNSTILE_SITE_KEY)
+    head = head.replace("JOINV", asset_ver("assets/js/join.js")) + '\n<meta name="robots" content="noindex">'
+    render("/apps/mishkat/join/",
+           "Join the Mishkat Al-Muslim test — Q Apps",
+           "انضم إلى تجربة مشكاة المسلم — كيو آبز",
+           "How to join the test of Mishkat Al-Muslim on Android or iPhone.",
+           "كيف تنضم إلى تجربة مشكاة المسلم على أندرويد أو آيفون، خطوة بخطوة.",
+           body, head_extra=head)
+    return None
+
+
 def page_app_docmatic():
     """/apps/docmatic/ — long hand-tuned page kept in tools/docmatic_page.py."""
     import docmatic_page
@@ -951,6 +966,8 @@ def page_privacy_index():
      "حين ترسل رسالة أو اقتراحًا أو فكرة أو مشكلة من صفحة «تواصل واقترح»، نحفظ ما كتبته: التطبيق الذي اخترته، ونوع الرسالة، ونصّها، ولغة الصفحة، والصور والتسجيل الصوتي إن اخترت إضافتها، واسمك وطريقة الرد فقط إن كتبتهما. نستخدمها فقط لنقرأ رسالتك ونرد عليها ولنحسّن تطبيقاتنا، ولا نبيعها ولا نشاركها مع أحد ولا نستخدمها للإعلان.")}
   {p("To stop robots and floods of messages, the page uses Cloudflare Turnstile (from Cloudflare, which hosts this website), and we keep a fingerprint of your connection's address — salted and one-way, so it cannot be turned back into the address — for no more than 24 hours. Messages are stored in our database on Cloudflare, and pictures and recordings in private storage on Cloudflare with no public link; only we can read, see or hear them. To have a message deleted, write to us from the same page or by email.",
      "ولمنع الروبوتات وسيل الرسائل، تستخدم الصفحة Cloudflare Turnstile (من Cloudflare التي تستضيف هذا الموقع)، ونحفظ بصمة مشفّرة لعنوان اتصالك — باتجاه واحد لا يمكن إعادتها إلى العنوان — مدة لا تزيد على 24 ساعة. وتُحفظ الرسائل في قاعدة بياناتنا على Cloudflare، والصور والتسجيلات في مخزن خاص على Cloudflare بلا رابط عام، ولا يقرؤها ولا يراها ولا يسمعها أحد غيرنا. ولحذف رسالة أرسلتها، راسلنا من الصفحة نفسها أو بالبريد.")}
+  {p("When you ask to join an app's test, we keep the email of your Google or Apple account, your name if you write it, and the kind of phone, only to add you to the test and to send you one message about it. We do not use it for anything else, and you can ask us to delete it at any time.",
+     "وحين تطلب الانضمام إلى تجربة تطبيق، نحفظ بريد حسابك في Google أو Apple، واسمك إن كتبته، ونوع جوالك، لنضيفك إلى التجربة ونرسل لك رسالة عنها فقط. ولا نستخدمه في غير ذلك، ولك أن تطلب حذفه متى شئت.")}
 </div>
 <div class="container prose" id="free" style="margin-top:44px">
   {h(2, "Free-version codes and download taps", "أكواد النسخة المجانية ونقرات التحميل")}
@@ -1751,7 +1768,7 @@ def main():
              page_tutorials, page_tutorial_countdown, page_tutorial_vault,
              page_privacy_index,
              page_support_index, page_support_countdown, page_support_vault,
-             page_contact, page_about, page_terms, page_suggest, page_report_mishkat, page_app_mishkat]
+             page_contact, page_about, page_terms, page_suggest, page_report_mishkat, page_app_mishkat, page_join_mishkat]
     if APPS["docmatic"].get("hidden"):
         # No /apps/docmatic/ page at all while the app is hidden (and remove a
         # previously generated one so it does not stay on the site).

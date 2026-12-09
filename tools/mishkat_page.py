@@ -72,11 +72,11 @@ def build_page(render, crumbs):
                   r'src="/assets/img/apps/mishkat/\1.jpg" loading="lazy"', body)
     body = body.replace('<div class="badge">نسخة تجريبية للمختبرين</div>',
                         '<div class="badge">🧪 تحت التجربة</div>')
-    test = f'''<div class="test"><b>نسخة تجريبية للمنضمين إلى التجربة فقط</b>
-<p>التطبيق الآن في مرحلة التجربة على أندرويد. إن كنت ممن انضموا إلى التجربة، فاضغط «انضم إلى التجربة» مرة واحدة، ثم «حمّل من Google Play».</p>
-<div class="acts"><a class="btn" href="{PLAY_TESTING}" target="_blank" rel="noopener">١. انضم إلى التجربة</a>
-<a class="btn2" href="{PLAY_STORE}" target="_blank" rel="noopener">٢. حمّل من Google Play</a></div>
-<div class="soon">الآيفون: قريبًا إن شاء الله.</div></div>'''
+    test = '''<div class="test"><b>نسخة تجريبية للمنضمين إلى التجربة فقط</b>
+<p>التجربة مغلقة: نضيف بريدك أولًا، ثم تستطيع التحميل. اختر نوع جوالك واتّبع الخطوات، فهي سهلة ومشروحة بالصور.</p>
+<div class="acts"><a class="btn" href="/apps/mishkat/join/">اطلب الانضمام إلى التجربة</a>
+<a class="btn2" href="/apps/mishkat/join/#android-ready">قُبلت؟ حمّل التطبيق</a></div></div>'''
+
     body = body.replace('</p>\n</div>\n<div class="phones">', '</p>\n' + test + '\n</div>\n<div class="phones">', 1)
     if test not in body:
         body = re.sub(r'(<p class="lead">.*?</p>)', lambda m: m.group(1) + test, body, count=1, flags=re.S)

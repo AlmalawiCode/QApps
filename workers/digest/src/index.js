@@ -83,19 +83,32 @@ export async function sendDigest(env, now = new Date()) {
   const waiting = open.results[0]?.n || 0;
   const promo = await promoSummary(env.DB, since);
   const promoBusy = promo.some((a) => a.given || a.taps || a.low);
-  if (!count && !promoBusy) {
+  // Requests to join a test that wait for the owner (2026-12-09).
+  let joins = 0;
+  try {
+    const j = await env.DB.prepare("SELECT COUNT(*) AS n FROM tester_requests WHERE status = 'new'").first();
+    joins = j?.n || 0;
+  } catch {
+    // no tester_requests table yet
+  }
+  const joinText = joins ? `\n\nطلبات انضمام إلى التجربة تنتظر قبولك: ${joins}\n${SITE}/admin/testers/` : "";
+  const joinHtml = joins
+    ? `<p style="margin:16px 0;padding:12px 14px;background:#FFF1CC;border-radius:10px;font-size:15px">🧪 طلبات انضمام إلى التجربة تنتظر قبولك: <b>${joins}</b> — <a href="${SITE}/admin/testers/">افتحها</a></p>`
+    : "";
+  if (!count && !promoBusy && !joins) {
     console.log("digest: nothing new");
     return { sent: false, reason: "nothing_new" };
   }
 
   const subject = count
     ? `كيو آبز: ${countAr(count)} من الموقع`
+    : joins ? `كيو آبز: ${joins} طلب انضمام إلى التجربة`
     : "كيو آبز: ملخص الأكواد والتحميل";
   const from = env.DIGEST_FROM || "digest@qeuapps.com";
   const raw = buildMime({
     from, fromName: "Q Apps", to: env.DIGEST_TO, subject,
-    text: renderText(list, count, waiting) + promoText(promo),
-    html: renderHtml(list, count, waiting, promoHtml(promo)),
+    text: renderText(list, count, waiting) + joinText + promoText(promo),
+    html: renderHtml(list, count, waiting, joinHtml + promoHtml(promo)),
   });
   await env.EMAIL.send(new EmailMessage(from, env.DIGEST_TO, raw));
   console.log(`digest: sent ${count} message(s)`);

@@ -184,6 +184,15 @@ arrives as a "problem" message with `category` and `device`. The owner adds and
 edits known problems at **`/admin/issues/`** (or «➕ أضف إلى المشكلات المعروفة»
 under a report). Direct link per part: `/apps/mishkat/report/?cat=adhan`.
 
+**Joining Mishkat's test (2026-12-09).** `/apps/mishkat/join/` asks one
+question (Android or iPhone), then shows only that phone's illustrated steps
+(tools/mishkat_join.py, assets/js/join.js); the tester sends his account email
+to `/api/testers` (Turnstile, 3/day per visitor, 100/day site, one row per
+app+phone+email, table `tester_requests`). Nobody is added automatically: the
+owner accepts at **`/admin/testers/`**, copies the emails into Play Console's
+tester list (Google's API cannot add emails), opens the ready message in
+Gmail (BCC), and marks them told. The daily email counts waiting requests.
+
 **Pictures and voice notes (2026-12-09).** A message may carry up to 3 pictures
 (shrunk in the browser to 1600 px JPEG, ≤ 2 MB each) and one voice note
 (≤ 10 min, ≤ 5 MB); a voice note may stand without text. Files go to the
