@@ -1468,6 +1468,108 @@ def page_suggest():
                   body, active="suggest", head_extra=head)
 
 
+def page_report_mishkat():
+    """/apps/mishkat/report/ — «الإبلاغ عن مشكلة» (owner, 2026-12-09):
+    1) the part of the app (categories: assets/data/report-mishkat.json),
+    2) the known problems of that part (/api/issues, written by the owner in
+    /admin/) — «is yours one of them?», 3) if not: describe it in writing or
+    by voice (optional screenshot) → /api/feedback as type "problem".
+    Testers' page of a hidden app: noindex, not in the sitemap, Arabic and
+    English only (no /<lang>/ copies, see site_i18n.page_files)."""
+    data = json.load(open(os.path.join(ROOT, "assets", "data", "report-mishkat.json"), encoding="utf-8"))
+    cats = "".join(
+        f'<button type="button" class="rp-cat" data-cat="{esc(c["id"])}" data-ar-name="{esc(c["ar"])}" data-en-name="{esc(c["en"])}">'
+        f'<i aria-hidden="true">{c["icon"]}</i><span data-en>{esc(c["en"])}</span><span data-ar>{esc(c["ar"])}</span></button>'
+        for c in data["categories"])
+    turnstile = (f'<div class="cf-turnstile" data-sitekey="{TURNSTILE_SITE_KEY}" data-theme="auto" '
+                 f'data-language="auto" data-size="flexible"></div>') if TURNSTILE_SITE_KEY else ""
+    body = f'''<section class="section"><div class="container prose rp">
+  <div class="rp-head"><img src="{APPS["mishkat"]["icon"]}" alt="" width="64" height="64">
+    <div>{h(1, "Report a problem", "الإبلاغ عن مشكلة")}<p class="rp-app"><span data-en>Mishkat Al-Muslim</span><span data-ar>مشكاة المسلم</span></p></div></div>
+
+  <div class="rp-step" data-rp-step="1">
+    {p("In which part of the app?", "في أي جزء من التطبيق؟", "rp-q")}
+    <div class="rp-cats">{cats}</div>
+  </div>
+
+  <div class="rp-step" data-rp-step="2" hidden>
+    <button type="button" class="rp-back" data-rp-back="1">→ <span data-en>Another part</span><span data-ar>جزء آخر</span></button>
+    <h2 class="rp-title"><span data-rp-cat-icon></span> <span data-rp-cat-name></span>: <span data-en>known problems</span><span data-ar>مشكلات معروفة</span></h2>
+    <div class="rp-issues" data-rp-issues></div>
+    <p class="rp-none" data-rp-none hidden><span data-en>No known problems here yet.</span><span data-ar>لا توجد مشكلات معروفة هنا حتى الآن.</span></p>
+    <p class="rp-q" data-rp-ask><span data-en>Is your problem one of these?</span><span data-ar>هل مشكلتك من هذه؟</span></p>
+    <div class="btn-row"><button type="button" class="btn btn-accent" data-rp-new><span data-en>No — report a new problem</span><span data-ar>لا، أريد الإبلاغ عن مشكلة جديدة</span></button></div>
+  </div>
+
+  <form class="card suggest-form fb-form rp-step" data-rp-step="3" data-rp-form data-sitekey="{TURNSTILE_SITE_KEY}" novalidate hidden>
+    <button type="button" class="rp-back" data-rp-back="2">→ <span data-en>Back to the known problems</span><span data-ar>عُد إلى المشكلات المعروفة</span></button>
+    <h2 class="rp-title"><span data-rp-cat-icon></span> <span data-rp-cat-name></span>: <span data-en>describe the problem</span><span data-ar>صف المشكلة</span></h2>
+    <label><span class="lbl"><span data-en>What happened? What did you expect?</span><span data-ar>ماذا حدث؟ وماذا كنت تتوقع؟</span></span>
+      <textarea name="message" rows="5" maxlength="2000" data-ph-en="Write here…" data-ph-ar="اكتب هنا…"></textarea></label>
+    <div class="rp-or"><span data-en>or</span><span data-ar>أو</span></div>
+    <div class="fb-attach-row">
+      <button class="btn btn-primary rp-rec" type="button" data-fb-rec>🎙️ <span data-fb-rec-label><span data-en>Say it in your voice</span><span data-ar>قلها بصوتك</span></span></button>
+      <label class="btn btn-secondary fb-pick">📷 <span data-en>Screenshot (optional)</span><span data-ar>صورة الشاشة (اختياري)</span><input type="file" accept="image/*" multiple data-fb-images></label>
+    </div>
+    <div class="fb-voice" data-fb-voice hidden><span class="fb-rec-dot" data-fb-dot></span><b data-fb-time>0:00</b><span>/ 10:00</span><audio controls data-fb-audio hidden></audio><button class="fb-x" type="button" data-fb-voice-del aria-label="Delete">✕</button></div>
+    <div class="fb-thumbs" data-fb-thumbs></div>
+    <div class="fb-two">
+      <label><span class="lbl"><span data-en>Your phone</span><span data-ar>جوالك</span></span>
+        <input name="device" type="text" maxlength="80" data-ph-en="e.g. HONOR X9c" data-ph-ar="مثل: HONOR X9c"></label>
+      <label><span class="lbl"><span data-en>How can we reply? (optional)</span><span data-ar>كيف نرد عليك؟ (اختياري)</span></span>
+        <input name="contact" type="text" maxlength="120" autocomplete="email"></label>
+    </div>
+    <label class="fb-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+    {turnstile}
+    <p class="fb-status" data-fb-status role="status" hidden></p>
+    <div class="btn-row"><button class="btn btn-accent" type="submit" data-fb-submit><span data-en>Send</span><span data-ar>أرسل</span></button></div>
+    <p class="fineprint"><span data-en>We keep what you send and your phone's name, only to fix the problem. See <a href="/privacy/#messages">Privacy</a>.</span><span data-ar>نحفظ ما ترسله واسم جوالك لنصلح المشكلة فقط. انظر <a href="/privacy/#messages">الخصوصية</a>.</span></p>
+  </form>
+
+  <div class="card fb-sent rp-step" data-rp-step="4" hidden>
+    <div class="fb-sent-icon" aria-hidden="true">🙏</div>
+    <h2 data-rp-thanks-new><span data-en>Thank you — we got your report</span><span data-ar>شكرًا لك، وصلنا بلاغك</span></h2>
+    <h2 data-rp-thanks-known hidden><span data-en>Thank you — we counted you</span><span data-ar>شكرًا لك، سجّلنا أنها أصابتك</span></h2>
+    {p("We read every report ourselves. When it is fixed, it appears here as «fixed», with the version.",
+       "نقرأ كل بلاغ بأنفسنا. وحين تُصلح تظهر هنا «حُلّت» مع رقم الإصدار.")}
+    <div class="btn-row" style="justify-content:center"><button type="button" class="btn btn-primary" data-rp-back="1"><span data-en>Report another problem</span><span data-ar>أبلغ عن مشكلة أخرى</span></button></div>
+  </div>
+</div></section>'''
+    head = (f"<style>{FB_CSS}{RP_CSS}</style>\n"
+            '<meta name="robots" content="noindex">\n'
+            + ('<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' if TURNSTILE_SITE_KEY else "")
+            + f'<script src="/assets/js/report.js?v={asset_ver("assets/js/report.js")}" defer></script>')
+    render("/apps/mishkat/report/",
+           "Report a problem — Mishkat Al-Muslim",
+           "الإبلاغ عن مشكلة — مشكاة المسلم",
+           "Report a problem in Mishkat Al-Muslim: pick the part of the app, check the known problems, then describe yours in writing or by voice.",
+           "أبلغ عن مشكلة في مشكاة المسلم: اختر جزء التطبيق، وانظر المشكلات المعروفة، ثم صف مشكلتك كتابةً أو بصوتك.",
+           body, head_extra=head)
+    return None  # testers' page: not in the sitemap
+
+
+RP_CSS = """
+.rp-head{display:flex;gap:14px;align-items:center;margin-bottom:8px}.rp-head img{border-radius:16px}
+.rp-head h1{margin:0;font-size:clamp(28px,7vw,40px)}.rp-app{margin:0;color:var(--muted,#667)}
+.rp-q{font-size:1.15em;font-weight:700;margin:18px 0 10px}
+.rp-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rp-cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:inherit}
+.rp-cat i{font-style:normal;font-size:34px}.rp-cat:hover{border-color:var(--accent)}
+.rp-back{justify-self:start;background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0;margin:6px 0}
+.rp-title{margin:8px 0 12px}
+.rp-issue{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.rp-issue b{display:block;font-size:1.05em}
+.rp-st{display:inline-block;margin-top:6px;font-weight:700;font-size:.92em;border-radius:999px;padding:2px 10px}
+.rp-st.fixed{background:#E3F3E8;color:#1F6B3A}.rp-st.working{background:#FFF1D6;color:#8A5A00}
+.rp-work{margin:8px 0 0;font-size:.95em}.rp-work span:first-child{font-weight:700}
+.rp-mine{display:block;margin-top:10px;font:inherit;font-size:.92em;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:4px 12px;cursor:pointer}
+.rp-mine[disabled]{opacity:.6;cursor:default}
+.rp-or{text-align:center;font-weight:700;color:var(--muted,#667);margin:-8px 0}
+.rp .suggest-form{max-width:none;margin-top:8px}
+.rp-rec{font-size:1.05em}
+"""
+
+
 # Page-only styles for /suggest/ (kept out of the shared stylesheet).
 FB_CSS = """
 .fb-form{display:grid;gap:18px}
@@ -1620,7 +1722,7 @@ def main():
              page_tutorials, page_tutorial_countdown, page_tutorial_vault,
              page_privacy_index,
              page_support_index, page_support_countdown, page_support_vault,
-             page_contact, page_about, page_terms, page_suggest]
+             page_contact, page_about, page_terms, page_suggest, page_report_mishkat]
     if APPS["docmatic"].get("hidden"):
         # No /apps/docmatic/ page at all while the app is hidden (and remove a
         # previously generated one so it does not stay on the site).

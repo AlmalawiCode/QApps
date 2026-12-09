@@ -57,6 +57,7 @@ textarea{flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;
 button.save{border:0;border-radius:10px;padding:7px 14px;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
 button.save:disabled{opacity:.5}
 .saved{color:var(--mint);font-size:13px;align-self:center}
+.tolist{align-self:center;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:10px;padding:5px 10px}
 .empty,.err{text-align:center;color:var(--muted);padding:40px 10px;background:var(--surface);border:1px dashed var(--line);border-radius:16px}
 .err{color:var(--bad);border-color:#F3C6C1;background:var(--bad-soft)}
 .more{display:block;margin:16px auto 0;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 18px;font:inherit;cursor:pointer}
@@ -65,7 +66,7 @@ button.save:disabled{opacity:.5}
 <body>
 <header>
   <div><h1><b>كيو</b> آبز · الرسائل</h1><small>تواصل واقترح — لك وحدك</small></div>
-  <nav><a href="/admin/" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent)">الرسائل</a> <a href="/admin/promo/" style="color:#C9D2DE;font-weight:600;text-decoration:none;margin-inline-start:14px">الأكواد والتحميل</a></nav>
+  <nav><a href="/admin/" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent)">الرسائل</a> <a href="/admin/issues/" style="color:#C9D2DE;font-weight:600;text-decoration:none;margin-inline-start:14px">المشكلات المعروفة</a> <a href="/admin/promo/" style="color:#C9D2DE;font-weight:600;text-decoration:none;margin-inline-start:14px">الأكواد والتحميل</a></nav>
 </header>
 <div class="wrap">
   <div class="stats" id="stats"></div>
@@ -73,6 +74,7 @@ button.save:disabled{opacity:.5}
   <div class="bar" id="f-status"><span class="lbl">الحالة</span></div>
   <div class="bar" id="f-app"><span class="lbl">التطبيق</span></div>
   <div class="bar" id="f-type"><span class="lbl">النوع</span></div>
+  <div class="bar" id="f-category"><span class="lbl">جزء التطبيق</span></div>
   <div class="bar"><input type="search" id="q" placeholder="ابحث في النص أو الاسم أو الملاحظة…"></div>
   <div class="list" id="list"></div>
   <button class="more" id="more" hidden>المزيد</button>
@@ -85,7 +87,14 @@ button.save:disabled{opacity:.5}
   var STATUS = {new: "جديدة", review: "قيد الدراسة", done: "نُفّذت", archived: "مؤرشفة"};
   var SOURCE = {app: "📱 من التطبيق (أولوية)", web: "من الموقع"};
   var PLATFORM = {ios: "آيفون", android: "أندرويد"};
-  var state = {source: "", status: "", app: "", type: "", q: "", offset: 0, rows: []};
+  var state = {source: "", status: "", app: "", type: "", category: "", q: "", offset: 0, rows: []};
+  // Parts of the app for «الإبلاغ عن مشكلة» (assets/data/report-mishkat.json).
+  var CATEGORY = {};
+  fetch("/assets/data/report-mishkat.json").then(function (r) { return r.json(); }).then(function (d) {
+    (d.categories || []).forEach(function (c) { CATEGORY[c.id] = c.icon + " " + c.ar; });
+    if (state.rows.length) render(lastData);
+  }).catch(function () {});
+  var lastData = null;
   var $ = function (id) { return document.getElementById(id); };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
@@ -109,6 +118,7 @@ button.save:disabled{opacity:.5}
   }
 
   function render(d) {
+    lastData = d;
     var c = d.counts || {status: {}, app: {}, week: {}};
     var w = c.week || {};
     $("stats").innerHTML =
@@ -120,6 +130,7 @@ button.save:disabled{opacity:.5}
     chips("f-status", "status", STATUS, c.status);
     chips("f-app", "app", APP, c.app);
     chips("f-type", "type", TYPE, null);
+    chips("f-category", "category", CATEGORY, c.category || {});
     var list = $("list");
     if (!state.rows.length) { list.innerHTML = '<div class="empty">لا توجد رسائل هنا.</div>'; $("more").hidden = true; return; }
     list.innerHTML = state.rows.map(function (m) {
@@ -130,6 +141,8 @@ button.save:disabled{opacity:.5}
         (fromApp ? '<span class="tag src-app">📱 من التطبيق' + (m.platform ? " · " + esc(PLATFORM[m.platform] || m.platform) : "") + (m.app_version ? " · " + esc(m.app_version) : "") + '</span>' : "") +
         '<span class="tag app">' + esc(APP[m.app] || m.app) + '</span><span class="tag">' + esc(TYPE[m.type] || m.type) + '</span>' +
         (m.flagged ? '<span class="tag flag">مشبوهة (روابط كثيرة)</span>' : "") +
+        (m.category ? '<span class="tag app">' + esc(CATEGORY[m.category] || m.category) + '</span>' : "") +
+        (m.device ? '<span class="tag">📱 ' + esc(m.device) + '</span>' : "") +
         '<span>#' + m.id + ' · ' + when(m.created_at) + (m.user_lang && m.user_lang !== m.lang ? " · لغته: " + esc(m.user_lang) : (m.lang ? " · " + (m.lang === "ar" ? "عربي" : "English") : "")) + '</span></div>' +
         '<div class="body">' + esc(m.body) + '</div>' +
         ((m.attachments || []).length ? '<div class="files">' + m.attachments.map(function (a) {
@@ -141,14 +154,16 @@ button.save:disabled{opacity:.5}
         ((m.name || m.contact) ? '<div class="who">' + (m.name ? "الاسم: <b>" + esc(m.name) + "</b>" : "") + (m.name && m.contact ? " · " : "") + (m.contact ? "للرد: <b>" + esc(m.contact) + "</b>" : "") + '</div>' : "") +
         '<div class="act"><select data-status>' + opts + '</select>' +
         '<textarea data-note placeholder="ملاحظتك الخاصة…">' + esc(m.note || "") + '</textarea>' +
-        '<button class="save" data-save>حفظ</button><span class="saved" data-saved hidden>✓ حُفظ</span></div></article>';
+        '<button class="save" data-save>حفظ</button><span class="saved" data-saved hidden>✓ حُفظ</span>' +
+        (m.category ? '<a class="tolist" href="/admin/issues/?from=' + m.id + '&app=' + encodeURIComponent(m.app) + '&cat=' + encodeURIComponent(m.category) + '">➕ أضف إلى المشكلات المعروفة</a>' : "") +
+        '</div></article>';
     }).join("");
     $("more").hidden = state.rows.length >= d.total;
   }
 
   function load(reset) {
     if (reset) { state.offset = 0; state.rows = []; }
-    var u = new URLSearchParams({source: state.source, status: state.status, app: state.app, type: state.type, q: state.q, offset: state.offset});
+    var u = new URLSearchParams({source: state.source, status: state.status, app: state.app, type: state.type, category: state.category, q: state.q, offset: state.offset});
     fetch("/api/admin/messages?" + u, {credentials: "same-origin", cache: "no-store"})
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return {code: r.status, d: d}; }); })
       .then(function (res) {

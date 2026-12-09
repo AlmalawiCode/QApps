@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-title-en="Report a problem — Mishkat Al-Muslim" data-title-ar="الإبلاغ عن مشكلة — مشكاة المسلم">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var S=["en", "ar"],R=["ar", "ur"];var q=new URLSearchParams(location.search).get('lang');var X=["fr", "de", "es", "tr", "ja", "ko", "id", "ms", "zh", "pt", "it", "ru", "nl", "ur", "bn", "hi"],P=location.pathname;if(q){try{localStorage.setItem('qapps-lang',q)}catch(e){}}var l=q||localStorage.getItem('qapps-lang');if(!l){l=(navigator.language||navigator.userLanguage||'en').slice(0,2).toLowerCase();}if(X.indexOf(l)>=0&&!/^\/(privacy\/[a-z0-9-]+\/|vault|admin)/.test(P)){location.replace('/'+l+P+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash);return;}if(S.indexOf(l)<0){l='en';}var d=document.documentElement;d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('dir',R.indexOf(l)>=0?'rtl':'ltr');var m={en:d.getAttribute('data-title-en'),ar:d.getAttribute('data-title-ar')};if(m[l]){document.title=m[l];}}catch(e){}})();</script>
+<title>Report a problem — Mishkat Al-Muslim</title>
+<meta name="description" content="Report a problem in Mishkat Al-Muslim: pick the part of the app, check the known problems, then describe yours in writing or by voice.">
+<link rel="canonical" href="https://qeuapps.com/apps/mishkat/report/">
+<meta name="theme-color" content="#0F1B2D">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Q Apps">
+<meta property="og:title" content="Report a problem — Mishkat Al-Muslim">
+<meta property="og:description" content="Report a problem in Mishkat Al-Muslim: pick the part of the app, check the known problems, then describe yours in writing or by voice.">
+<meta property="og:url" content="https://qeuapps.com/apps/mishkat/report/">
+<meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report a problem — Mishkat Al-Muslim">
+<meta name="twitter:description" content="Report a problem in Mishkat Al-Muslim: pick the part of the app, check the known problems, then describe yours in writing or by voice.">
+<meta name="twitter:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
+<style>
+.fb-form{display:grid;gap:18px}
+.fb-attach{display:grid;gap:8px}
+.fb-attach-row{display:flex;flex-wrap:wrap;gap:10px}
+.fb-form .fb-pick{display:inline-flex;flex-direction:row;align-items:center;gap:8px;position:relative;overflow:hidden;cursor:pointer}
+.fb-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fb-thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.fb-thumbs:empty{display:none}
+.fb-thumb{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.fb-thumb img{width:100%;height:100%;object-fit:cover}
+.fb-thumb .fb-x{position:absolute;top:4px;inset-inline-end:4px}
+.fb-x{width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:14px;line-height:28px;padding:0}
+.fb-voice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.fb-voice audio{flex:1 1 220px;min-width:200px}
+.fb-voice .fb-x{background:#b3261e}
+.fb-rec-dot{width:12px;height:12px;border-radius:50%;background:#d32f2f;animation:fbpulse 1s infinite}
+.fb-rec-dot.off{display:none}
+@keyframes fbpulse{50%{opacity:.25}}
+.fb-form[hidden],.fb-sent[hidden],.fb-fallback[hidden],.fb-status[hidden]{display:none!important}
+.fb-types{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.fb-types legend{width:100%;margin-bottom:8px}
+.fb-type{cursor:pointer;position:relative;display:inline-block}
+.fb-type input{position:absolute;top:0;inset-inline-start:0;width:1px!important;height:1px!important;margin:0;padding:0;opacity:0;pointer-events:none}
+.fb-type>span{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:650;color:var(--ink);transition:background .15s,border-color .15s}
+.fb-type i{font-style:normal}
+.fb-type input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fb-type input:focus-visible+span{outline:2.5px solid var(--accent);outline-offset:3px}
+.fb-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.fb-two{grid-template-columns:1fr}}
+.fb-hp{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.fb-form{position:relative}
+.fb-status{margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:600}
+.fb-status.err{background:#FDECEA;color:#8A1C14}
+.fb-status.warn{background:#FFF4DC;color:#6B4A00}
+.fb-fallback{display:flex;flex-wrap:wrap;gap:10px}
+.fb-sent{text-align:center;display:grid;gap:12px;justify-items:center;padding:36px 24px}
+.fb-sent-icon{width:84px;height:84px;border-radius:50%;background:var(--mint-soft);display:grid;place-items:center;font-size:40px}
+
+.rp-head{display:flex;gap:14px;align-items:center;margin-bottom:8px}.rp-head img{border-radius:16px}
+.rp-head h1{margin:0;font-size:clamp(28px,7vw,40px)}.rp-app{margin:0;color:var(--muted,#667)}
+.rp-q{font-size:1.15em;font-weight:700;margin:18px 0 10px}
+.rp-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rp-cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:inherit}
+.rp-cat i{font-style:normal;font-size:34px}.rp-cat:hover{border-color:var(--accent)}
+.rp-back{justify-self:start;background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0;margin:6px 0}
+.rp-title{margin:8px 0 12px}
+.rp-issue{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.rp-issue b{display:block;font-size:1.05em}
+.rp-st{display:inline-block;margin-top:6px;font-weight:700;font-size:.92em;border-radius:999px;padding:2px 10px}
+.rp-st.fixed{background:#E3F3E8;color:#1F6B3A}.rp-st.working{background:#FFF1D6;color:#8A5A00}
+.rp-work{margin:8px 0 0;font-size:.95em}.rp-work span:first-child{font-weight:700}
+.rp-mine{display:block;margin-top:10px;font:inherit;font-size:.92em;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:4px 12px;cursor:pointer}
+.rp-mine[disabled]{opacity:.6;cursor:default}
+.rp-or{text-align:center;font-weight:700;color:var(--muted,#667);margin:-8px 0}
+.rp .suggest-form{max-width:none;margin-top:8px}
+.rp-rec{font-size:1.05em}
+</style>
+<meta name="robots" content="noindex">
+<script src="/assets/js/report.js?v=fe019f45ca" defer></script>
+<link rel="alternate" hreflang="en" href="https://qeuapps.com/apps/mishkat/report/">
+<link rel="alternate" hreflang="ar" href="https://qeuapps.com/apps/mishkat/report/">
+<link rel="alternate" hreflang="x-default" href="https://qeuapps.com/apps/mishkat/report/">
+<link rel="alternate" hreflang="fr" href="https://qeuapps.com/fr/apps/mishkat/report/">
+<link rel="alternate" hreflang="de" href="https://qeuapps.com/de/apps/mishkat/report/">
+<link rel="alternate" hreflang="es" href="https://qeuapps.com/es/apps/mishkat/report/">
+<link rel="alternate" hreflang="tr" href="https://qeuapps.com/tr/apps/mishkat/report/">
+<link rel="alternate" hreflang="ja" href="https://qeuapps.com/ja/apps/mishkat/report/">
+<link rel="alternate" hreflang="ko" href="https://qeuapps.com/ko/apps/mishkat/report/">
+<link rel="alternate" hreflang="id" href="https://qeuapps.com/id/apps/mishkat/report/">
+<link rel="alternate" hreflang="ms" href="https://qeuapps.com/ms/apps/mishkat/report/">
+<link rel="alternate" hreflang="zh" href="https://qeuapps.com/zh/apps/mishkat/report/">
+<link rel="alternate" hreflang="pt" href="https://qeuapps.com/pt/apps/mishkat/report/">
+<link rel="alternate" hreflang="it" href="https://qeuapps.com/it/apps/mishkat/report/">
+<link rel="alternate" hreflang="ru" href="https://qeuapps.com/ru/apps/mishkat/report/">
+<link rel="alternate" hreflang="nl" href="https://qeuapps.com/nl/apps/mishkat/report/">
+<link rel="alternate" hreflang="ur" href="https://qeuapps.com/ur/apps/mishkat/report/">
+<link rel="alternate" hreflang="bn" href="https://qeuapps.com/bn/apps/mishkat/report/">
+<link rel="alternate" hreflang="hi" href="https://qeuapps.com/hi/apps/mishkat/report/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500..700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Manrope:wght@400..800&display=swap">
+<link rel="stylesheet" href="/assets/css/styles.css?v=27122cec70">
+<style>
+.qa-grid-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+.qa-grid-head h1,.qa-grid-head h2{margin:0;font-size:clamp(26px,3vw,36px)}
+.qa-count{color:var(--muted);font-weight:700;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 14px}
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.qa-app{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;text-decoration:none;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 12px 18px;transition:transform .15s,box-shadow .15s}
+.qa-app:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.qa-app img{width:96px;height:96px;border-radius:24px;box-shadow:var(--shadow-md);background:#fff;object-fit:cover;margin-bottom:6px}
+.qa-app b{font-size:17px;line-height:1.35}
+.qa-app small{color:var(--muted);font-size:13.5px;line-height:1.55}
+.qa-app .badge{margin-top:4px}
+.qa-next{border-style:dashed;background:transparent}
+.qa-plus{width:96px;height:96px;border-radius:24px;border:2px dashed var(--line);display:grid;place-items:center;font-size:44px;color:var(--muted);margin-bottom:6px}
+.qa-next b{color:var(--muted)}
+@media (max-width:760px){.qa-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+@media (max-width:560px){
+  .qa-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .qa-app{padding:16px 8px 14px;border-radius:18px;gap:4px}
+  .qa-app img,.qa-plus{width:76px;height:76px;border-radius:19px}
+  .qa-plus{font-size:34px}
+  .qa-app b{font-size:15px}
+  .qa-app small{font-size:12.5px}
+  .qa-app .badge{font-size:11.5px;padding:2px 9px}
+}
+/* home: short intro line above the grid */
+.qa-intro{padding:56px 0 18px}
+.qa-intro h1{font-size:clamp(32px,4.4vw,54px);line-height:1.15;margin:0 0 12px}
+.qa-intro h1 em{font-style:normal;color:var(--accent)}
+.qa-intro .lead{max-width:44em;margin:0}
+.qa-apps{padding:18px 0 40px}
+.qa-quote{padding:8px 0 40px}
+.qa-quote .inspire{margin:0;max-width:none}
+@media (max-width:720px){.qa-intro{padding:30px 0 8px}}
+/* app pages: the section bar */
+.qa-tabs{position:sticky;top:71px;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0}
+.qa-tabs-row{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.qa-tabs-row::-webkit-scrollbar{display:none}
+.qa-tabs-row a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:650;font-size:14.5px;background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.qa-tabs-row a:hover{border-color:var(--accent);color:var(--accent)}
+.qa-tabs + section{padding-top:22px}
+[id="screens"],[id="features"],[id="story"],[id="video"],[id="questions"]{scroll-margin-top:140px}
+/* app pages: help cards */
+.qa-help{padding:40px 0}
+.qa-help-h{font-size:clamp(24px,3vw,32px);margin:0 0 16px}
+.qa-help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.qa-help-grid{grid-template-columns:1fr}}
+.qa-help-card{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:box-shadow .15s}
+.qa-help-card:hover{box-shadow:var(--shadow-md)}
+.qa-help-ic{font-size:24px;margin-bottom:4px}
+.qa-help-card small{color:var(--muted)}
+/* footer: copyright line only */
+.site-footer-min{padding:22px 0;margin-top:40px}
+.site-footer-min .footer-bottom{margin:0;padding:0;border:0;justify-content:center;text-align:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
+<header class="site-header"><div class="container"><nav class="nav" aria-label="Main">
+  <a class="brand" href="/" aria-label="Q Apps"><svg class="qmark" viewBox="0 0 120 120" width="38" height="38" aria-hidden="true"><circle class="qm-ring" cx="56" cy="56" r="37" fill="none" stroke-width="19"/><rect class="qm-tile" x="72" y="72" width="40" height="40" rx="12" stroke-width="7" paint-order="stroke"/><circle class="qm-dot" cx="92" cy="92" r="5"/></svg><span data-en><b>Q</b> Apps</span><span data-ar><b>كيو</b> آبز</span></a>
+  <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Menu">☰</button>
+  <div class="nav-links" id="nav-links"><a href="/apps/"><span data-en>Apps</span><span data-ar>التطبيقات</span></a><a href="/suggest/"><span data-en>Suggest</span><span data-ar>اقترح</span></a><a href="/support/"><span data-en>Support</span><span data-ar>الدعم</span></a><a href="/about/"><span data-en>About</span><span data-ar>من نحن</span></a>
+    <details class="lang-menu"><summary class="lang-sum">🌐 <span data-en>English</span><span data-ar>العربية</span></summary><div class="lang-list"><a href="/apps/mishkat/report/?lang=en" data-set-lang="en" lang="en">English</a><a href="/apps/mishkat/report/?lang=ar" data-set-lang="ar" lang="ar" dir="rtl">العربية</a><a href="/fr/apps/mishkat/report/" data-set-lang="fr" lang="fr">Français</a><a href="/de/apps/mishkat/report/" data-set-lang="de" lang="de">Deutsch</a><a href="/es/apps/mishkat/report/" data-set-lang="es" lang="es">Español</a><a href="/it/apps/mishkat/report/" data-set-lang="it" lang="it">Italiano</a><a href="/pt/apps/mishkat/report/" data-set-lang="pt" lang="pt">Português</a><a href="/nl/apps/mishkat/report/" data-set-lang="nl" lang="nl">Nederlands</a><a href="/ru/apps/mishkat/report/" data-set-lang="ru" lang="ru">Русский</a><a href="/tr/apps/mishkat/report/" data-set-lang="tr" lang="tr">Türkçe</a><a href="/ur/apps/mishkat/report/" data-set-lang="ur" lang="ur" dir="rtl">اردو</a><a href="/hi/apps/mishkat/report/" data-set-lang="hi" lang="hi">हिन्दी</a><a href="/bn/apps/mishkat/report/" data-set-lang="bn" lang="bn">বাংলা</a><a href="/id/apps/mishkat/report/" data-set-lang="id" lang="id">Bahasa Indonesia</a><a href="/ms/apps/mishkat/report/" data-set-lang="ms" lang="ms">Bahasa Melayu</a><a href="/zh/apps/mishkat/report/" data-set-lang="zh" lang="zh">简体中文</a><a href="/ja/apps/mishkat/report/" data-set-lang="ja" lang="ja">日本語</a><a href="/ko/apps/mishkat/report/" data-set-lang="ko" lang="ko">한국어</a></div></details>
+  </div>
+</nav></div></header>
+<main id="main">
+<section class="section"><div class="container prose rp">
+  <div class="rp-head"><img src="/assets/img/apps/mishkat/icon.png" alt="" width="64" height="64">
+    <div><h1 data-en>Report a problem</h1><h1 data-ar>الإبلاغ عن مشكلة</h1><p class="rp-app"><span data-en>Mishkat Al-Muslim</span><span data-ar>مشكاة المسلم</span></p></div></div>
+
+  <div class="rp-step" data-rp-step="1">
+    <p class="rp-q" data-en>In which part of the app?</p><p class="rp-q" data-ar>في أي جزء من التطبيق؟</p>
+    <div class="rp-cats"><button type="button" class="rp-cat" data-cat="adhan" data-ar-name="الأذان" data-en-name="The adhan"><i aria-hidden="true">🔔</i><span data-en>The adhan</span><span data-ar>الأذان</span></button><button type="button" class="rp-cat" data-cat="prayer" data-ar-name="الصلاة والقبلة" data-en-name="Prayer times and qibla"><i aria-hidden="true">🕌</i><span data-en>Prayer times and qibla</span><span data-ar>الصلاة والقبلة</span></button><button type="button" class="rp-cat" data-cat="mushaf" data-ar-name="المصحف" data-en-name="The Mushaf"><i aria-hidden="true">📖</i><span data-en>The Mushaf</span><span data-ar>المصحف</span></button><button type="button" class="rp-cat" data-cat="wird" data-ar-name="الورد اليومي" data-en-name="The daily wird"><i aria-hidden="true">📿</i><span data-en>The daily wird</span><span data-ar>الورد اليومي</span></button><button type="button" class="rp-cat" data-cat="adhkar" data-ar-name="الأذكار والسبحة" data-en-name="Adhkar and the misbaha"><i aria-hidden="true">🤲</i><span data-en>Adhkar and the misbaha</span><span data-ar>الأذكار والسبحة</span></button><button type="button" class="rp-cat" data-cat="books" data-ar-name="الكتب" data-en-name="Books"><i aria-hidden="true">📚</i><span data-en>Books</span><span data-ar>الكتب</span></button><button type="button" class="rp-cat" data-cat="tools" data-ar-name="الأدوات" data-en-name="Tools"><i aria-hidden="true">🧰</i><span data-en>Tools</span><span data-ar>الأدوات</span></button><button type="button" class="rp-cat" data-cat="app" data-ar-name="التطبيق عامة" data-en-name="The app in general"><i aria-hidden="true">📱</i><span data-en>The app in general</span><span data-ar>التطبيق عامة</span></button></div>
+  </div>
+
+  <div class="rp-step" data-rp-step="2" hidden>
+    <button type="button" class="rp-back" data-rp-back="1">→ <span data-en>Another part</span><span data-ar>جزء آخر</span></button>
+    <h2 class="rp-title"><span data-rp-cat-icon></span> <span data-rp-cat-name></span>: <span data-en>known problems</span><span data-ar>مشكلات معروفة</span></h2>
+    <div class="rp-issues" data-rp-issues></div>
+    <p class="rp-none" data-rp-none hidden><span data-en>No known problems here yet.</span><span data-ar>لا توجد مشكلات معروفة هنا حتى الآن.</span></p>
+    <p class="rp-q" data-rp-ask><span data-en>Is your problem one of these?</span><span data-ar>هل مشكلتك من هذه؟</span></p>
+    <div class="btn-row"><button type="button" class="btn btn-accent" data-rp-new><span data-en>No — report a new problem</span><span data-ar>لا، أريد الإبلاغ عن مشكلة جديدة</span></button></div>
+  </div>
+
+  <form class="card suggest-form fb-form rp-step" data-rp-step="3" data-rp-form data-sitekey="" novalidate hidden>
+    <button type="button" class="rp-back" data-rp-back="2">→ <span data-en>Back to the known problems</span><span data-ar>عُد إلى المشكلات المعروفة</span></button>
+    <h2 class="rp-title"><span data-rp-cat-icon></span> <span data-rp-cat-name></span>: <span data-en>describe the problem</span><span data-ar>صف المشكلة</span></h2>
+    <label><span class="lbl"><span data-en>What happened? What did you expect?</span><span data-ar>ماذا حدث؟ وماذا كنت تتوقع؟</span></span>
+      <textarea name="message" rows="5" maxlength="2000" data-ph-en="Write here…" data-ph-ar="اكتب هنا…"></textarea></label>
+    <div class="rp-or"><span data-en>or</span><span data-ar>أو</span></div>
+    <div class="fb-attach-row">
+      <button class="btn btn-primary rp-rec" type="button" data-fb-rec>🎙️ <span data-fb-rec-label><span data-en>Say it in your voice</span><span data-ar>قلها بصوتك</span></span></button>
+      <label class="btn btn-secondary fb-pick">📷 <span data-en>Screenshot (optional)</span><span data-ar>صورة الشاشة (اختياري)</span><input type="file" accept="image/*" multiple data-fb-images></label>
+    </div>
+    <div class="fb-voice" data-fb-voice hidden><span class="fb-rec-dot" data-fb-dot></span><b data-fb-time>0:00</b><span>/ 10:00</span><audio controls data-fb-audio hidden></audio><button class="fb-x" type="button" data-fb-voice-del aria-label="Delete">✕</button></div>
+    <div class="fb-thumbs" data-fb-thumbs></div>
+    <div class="fb-two">
+      <label><span class="lbl"><span data-en>Your phone</span><span data-ar>جوالك</span></span>
+        <input name="device" type="text" maxlength="80" data-ph-en="e.g. HONOR X9c" data-ph-ar="مثل: HONOR X9c"></label>
+      <label><span class="lbl"><span data-en>How can we reply? (optional)</span><span data-ar>كيف نرد عليك؟ (اختياري)</span></span>
+        <input name="contact" type="text" maxlength="120" autocomplete="email"></label>
+    </div>
+    <label class="fb-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+    
+    <p class="fb-status" data-fb-status role="status" hidden></p>
+    <div class="btn-row"><button class="btn btn-accent" type="submit" data-fb-submit><span data-en>Send</span><span data-ar>أرسل</span></button></div>
+    <p class="fineprint"><span data-en>We keep what you send and your phone's name, only to fix the problem. See <a href="/privacy/#messages">Privacy</a>.</span><span data-ar>نحفظ ما ترسله واسم جوالك لنصلح المشكلة فقط. انظر <a href="/privacy/#messages">الخصوصية</a>.</span></p>
+  </form>
+
+  <div class="card fb-sent rp-step" data-rp-step="4" hidden>
+    <div class="fb-sent-icon" aria-hidden="true">🙏</div>
+    <h2 data-rp-thanks-new><span data-en>Thank you — we got your report</span><span data-ar>شكرًا لك، وصلنا بلاغك</span></h2>
+    <h2 data-rp-thanks-known hidden><span data-en>Thank you — we counted you</span><span data-ar>شكرًا لك، سجّلنا أنها أصابتك</span></h2>
+    <p data-en>We read every report ourselves. When it is fixed, it appears here as «fixed», with the version.</p><p data-ar>نقرأ كل بلاغ بأنفسنا. وحين تُصلح تظهر هنا «حُلّت» مع رقم الإصدار.</p>
+    <div class="btn-row" style="justify-content:center"><button type="button" class="btn btn-primary" data-rp-back="1"><span data-en>Report another problem</span><span data-ar>أبلغ عن مشكلة أخرى</span></button></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer site-footer-min"><div class="container">
+  <div class="footer-bottom">
+    <span>&copy; 2026 <span data-en>Q Apps. All rights reserved.</span><span data-ar>كيو آبز. جميع الحقوق محفوظة.</span></span>
+  </div>
+</div></footer>
+<script src="/assets/js/site.js?v=a9f8460cbf" defer></script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;setTimeout(function(){var d=document.documentElement,l=d.getAttribute('data-lang');var m={en:d.getAttribute('data-title-en'),ar:d.getAttribute('data-title-ar')};if(m[l]){document.title=m[l];}},0);});</script>
+</body>
+</html>

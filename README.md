@@ -175,6 +175,15 @@ by the owner on **`/admin/`**.
 | `functions/api/admin/messages.js` | `GET`/`POST /api/admin/messages` — the dashboard's data (Access only) |
 | `functions/api/admin/file.js` | `GET /api/admin/file?id=` — one picture / voice note of a message (Access only) |
 
+**«الإبلاغ عن مشكلة» — Mishkat's problem reports (2026-12-09).** Page
+`/apps/mishkat/report/` (noindex, not in the sitemap, ar/en only): the tester
+picks the part of the app (categories: `assets/data/report-mishkat.json`), sees
+the KNOWN PROBLEMS of that part (`/api/issues`, table `known_issues`) and taps
+«نعم، هذه مشكلتي» (counted) — or reports a new one in writing or by voice; it
+arrives as a "problem" message with `category` and `device`. The owner adds and
+edits known problems at **`/admin/issues/`** (or «➕ أضف إلى المشكلات المعروفة»
+under a report). Direct link per part: `/apps/mishkat/report/?cat=adhan`.
+
 **Pictures and voice notes (2026-12-09).** A message may carry up to 3 pictures
 (shrunk in the browser to 1600 px JPEG, ≤ 2 MB each) and one voice note
 (≤ 10 min, ≤ 5 MB); a voice note may stand without text. Files go to the

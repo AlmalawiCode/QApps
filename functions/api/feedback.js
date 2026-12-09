@@ -17,7 +17,7 @@
 // FILES and described in `attachments`. A voice note may stand without
 // text. Past the site's daily file budget the text is still saved.
 
-import { APPS, TYPES, LANGS, SOURCES, PLATFORMS, LIMITS, FILE_LIMITS, sniff, json, sha256hex, ensureSchema, nowIso } from "../../lib/feedback/common.js";
+import { APPS, TYPES, LANGS, SOURCES, PLATFORMS, LIMITS, FILE_LIMITS, CATEGORY_RE, sniff, json, sha256hex, ensureSchema, nowIso } from "../../lib/feedback/common.js";
 
 const DEFAULT_ORIGINS = ["https://qeuapps.com", "https://www.qeuapps.com"];
 
@@ -90,6 +90,9 @@ export async function onRequestPost({ request, env }) {
   const platform = source === "app" && PLATFORMS.includes(data.platform) ? data.platform : null;
   const appVersion = source === "app" ? clean(data.appVersion, 20).replace(/[^0-9A-Za-z.+-]/g, "") || null : null;
   const userLang = /^[a-z]{2}$/.test(data.userLang || "") ? data.userLang : lang;
+  // «الإبلاغ عن مشكلة»: the part of the app, and the phone if the page knew it.
+  const category = CATEGORY_RE.test(data.category || "") ? data.category : null;
+  const device = clean(data.device, 80) || null;
   if (!APPS.includes(app) || !TYPES.includes(type)) return json({ ok: false, error: "bad_request" }, 400);
   // A voice note may stand alone (owner: some would rather speak than write).
   if (body.length > LIMITS.maxText || (body.length < LIMITS.minText && !hasAudio)) {
@@ -141,9 +144,9 @@ export async function onRequestPost({ request, env }) {
 
   const created = nowIso();
   const row = await db.prepare(
-    "INSERT INTO messages (created_at, app, type, body, name, contact, lang, status, flagged, source, platform, app_version, user_lang) " +
-    "VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, ?, ?, ?) RETURNING id"
-  ).bind(created, app, type, body || "🎙️", name || null, contact || null, lang, flagged, source, platform, appVersion, userLang).first();
+    "INSERT INTO messages (created_at, app, type, body, name, contact, lang, status, flagged, source, platform, app_version, user_lang, category, device) " +
+    "VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, ?, ?, ?, ?, ?) RETURNING id"
+  ).bind(created, app, type, body || "🎙️", name || null, contact || null, lang, flagged, source, platform, appVersion, userLang, category, device).first();
   await db.prepare("INSERT INTO rate_hits (ip_hash, ts) VALUES (?, ?)").bind(ipHash, now).run();
 
   // The files: within the site's budget for the day, else the text alone.

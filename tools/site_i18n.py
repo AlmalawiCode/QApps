@@ -66,8 +66,9 @@ def page_files():
         if top in SKIP_DIRS or top in LANGS:
             dirs[:] = []
             continue
-        # per-app privacy policies are already published in every language
-        if re.match(r"privacy/[a-z-]+(/|$)", rel.replace(os.sep, "/")):
+        # per-app privacy policies are already published in every language;
+        # a hidden app's testers' pages (e.g. /apps/mishkat/report/) are Arabic/English only
+        if re.match(r"privacy/[a-z-]+(/|$)|apps/mishkat(/|$)", rel.replace(os.sep, "/")):
             dirs[:] = []
             continue
         for f in files:

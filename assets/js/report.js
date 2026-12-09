@@ -1,0 +1,316 @@
+/* report.js — «الإبلاغ عن مشكلة» (/apps/mishkat/report/, owner 2026-12-09).
+   1) the visitor picks the part of the app; 2) the known problems of that
+   part come from /api/issues (the owner writes them in /admin/) and he can
+   say «هذه مشكلتي»; 3) if his problem is not there, he describes it in
+   writing or by voice (optional screenshot) and it goes to /api/feedback as
+   a "problem" with its category and the phone's name.
+   ?cat=<id> opens a part directly (e.g. ?cat=adhan). */
+(function () {
+  "use strict";
+
+  var APP = "mishkat";
+  var root = document.querySelector(".rp");
+  if (!root) return;
+  var form = root.querySelector("[data-rp-form]");
+  var siteKey = form.getAttribute("data-sitekey") || "";
+  var status = form.querySelector("[data-fb-status]");
+  var submit = form.querySelector("[data-fb-submit]");
+  var t0 = Date.now();
+  var cat = null;          // {id, ar, en, icon}
+  var issues = null;       // from /api/issues, loaded once
+
+  function lang() { return document.documentElement.getAttribute("data-lang") === "ar" ? "ar" : "en"; }
+  function T(en, ar) { return lang() === "ar" ? ar : en; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function show(msg, kind) {
+    status.textContent = msg;
+    status.className = "fb-status" + (kind ? " " + kind : "");
+    status.hidden = !msg;
+  }
+  function placeholders() {
+    root.querySelectorAll("[data-ph-en]").forEach(function (el) {
+      el.placeholder = T(el.getAttribute("data-ph-en"), el.getAttribute("data-ph-ar"));
+    });
+    if (cat) root.querySelectorAll("[data-rp-cat-name]").forEach(function (el) { el.textContent = T(cat.en, cat.ar); });
+  }
+  new MutationObserver(placeholders).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+  placeholders();
+
+  function step(n) {
+    root.querySelectorAll("[data-rp-step]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-rp-step") !== String(n);
+    });
+    root.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---- 1. the part of the app -------------------------------------------
+  function loadIssues() {
+    if (issues) return Promise.resolve(issues);
+    return fetch("/api/issues?app=" + APP).then(function (r) { return r.json(); })
+      .then(function (d) { issues = (d && d.issues) || []; return issues; })
+      .catch(function () { return []; });
+  }
+  function choose(btn) {
+    cat = {
+      id: btn.getAttribute("data-cat"),
+      ar: btn.getAttribute("data-ar-name"),
+      en: btn.getAttribute("data-en-name"),
+      icon: btn.querySelector("i").textContent
+    };
+    root.querySelectorAll("[data-rp-cat-icon]").forEach(function (el) { el.textContent = cat.icon; });
+    placeholders();
+    var list = root.querySelector("[data-rp-issues]");
+    list.innerHTML = '<p class="fineprint">' + T("Loading…", "جارٍ التحميل…") + "</p>";
+    step(2);
+    loadIssues().then(function (all) {
+      var mine = all.filter(function (x) { return x.category === cat.id; });
+      root.querySelector("[data-rp-none]").hidden = mine.length > 0;
+      root.querySelector("[data-rp-ask]").hidden = mine.length === 0;
+      list.innerHTML = mine.map(function (x) {
+        var st = x.status === "fixed"
+          ? '<span class="rp-st fixed">✓ ' + T("Fixed", "حُلّت") + (x.fixed_in ? " " + T("in version ", "في الإصدار ") + esc(x.fixed_in) : "") + "</span>"
+          : '<span class="rp-st working">⏳ ' + T("We are working on it", "نعمل عليها") + "</span>";
+        var work = x.workaround && x.status !== "fixed"
+          ? '<p class="rp-work"><span>' + T("Until it is fixed: ", "حتى الإصلاح: ") + "</span><span>" + esc(x.workaround) + "</span></p>"
+          : (x.workaround && x.status === "fixed" ? '<p class="rp-work"><span>' + T("What to do: ", "ماذا تفعل: ") + "</span><span>" + esc(x.workaround) + "</span></p>" : "");
+        return '<div class="rp-issue"><b dir="auto">' + esc(x.title) + "</b>" + st + work +
+          '<button type="button" class="rp-mine" data-rp-mine="' + x.id + '">' + T("Yes, this is my problem", "نعم، هذه مشكلتي") + "</button></div>";
+      }).join("");
+    });
+  }
+  root.querySelectorAll(".rp-cat").forEach(function (b) { b.addEventListener("click", function () { choose(b); }); });
+  root.querySelectorAll("[data-rp-back]").forEach(function (b) {
+    b.addEventListener("click", function () { show(""); step(b.getAttribute("data-rp-back")); });
+  });
+
+  // ---- 2. «هذه مشكلتي» or a new report ---------------------------------
+  root.querySelector("[data-rp-issues]").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-rp-mine]");
+    if (!b) return;
+    b.disabled = true;
+    fetch("/api/issues", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: Number(b.getAttribute("data-rp-mine")) })
+    }).catch(function () {});
+    root.querySelector("[data-rp-thanks-new]").hidden = true;
+    root.querySelector("[data-rp-thanks-known]").hidden = false;
+    step(4);
+  });
+  root.querySelector("[data-rp-new]").addEventListener("click", function () { step(3); });
+
+  // The phone's name, when the browser tells it without asking (Chrome on
+  // Android: userAgentData). The visitor can correct it.
+  var deviceField = form.elements.device;
+  try {
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(["model", "platformVersion"]).then(function (v) {
+        if (deviceField.value) return;
+        var parts = [];
+        if (v.model) parts.push(v.model);
+        if (v.platform === "Android" && v.platformVersion) parts.push("Android " + v.platformVersion.split(".")[0]);
+        else if (v.platform) parts.push(v.platform);
+        deviceField.value = parts.join(" · ");
+      }).catch(function () {});
+    } else if (/iPhone|iPad/.test(navigator.userAgent)) {
+      var m = navigator.userAgent.match(/OS (\d+)_/);
+      deviceField.value = (/iPad/.test(navigator.userAgent) ? "iPad" : "iPhone") + (m ? " · iOS " + m[1] : "");
+    }
+  } catch (x) {}
+
+  // ---- 3. pictures and voice (same limits as /suggest/) ----------------
+  var MAX_IMAGES = 3, MAX_SIDE = 1600, MAX_IMAGE_BYTES = 2 * 1024 * 1024, MAX_SECONDS = 600;
+  var images = [], voice = null;
+  var thumbs = form.querySelector("[data-fb-thumbs]");
+  var picker = form.querySelector("[data-fb-images]");
+  var recBtn = form.querySelector("[data-fb-rec]");
+  var recLabel = form.querySelector("[data-fb-rec-label]");
+  var voiceBox = form.querySelector("[data-fb-voice]");
+  var voiceTime = form.querySelector("[data-fb-time]");
+  var voiceDot = form.querySelector("[data-fb-dot]");
+  var voiceAudio = form.querySelector("[data-fb-audio]");
+
+  function shrink(file) {
+    return new Promise(function (resolve) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var k = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * k);
+        c.height = Math.round(img.naturalHeight * k);
+        var g = c.getContext("2d");
+        g.fillStyle = "#fff";
+        g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        (function tryQ(q) {
+          c.toBlob(function (b) {
+            if (b && b.size > MAX_IMAGE_BYTES && q > 0.4) return tryQ(q - 0.2);
+            resolve(b && b.size <= MAX_IMAGE_BYTES ? b : null);
+          }, "image/jpeg", q);
+        })(0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+  function drawThumbs() {
+    thumbs.innerHTML = "";
+    images.forEach(function (im, i) {
+      var d = document.createElement("div");
+      d.className = "fb-thumb";
+      d.innerHTML = '<img alt=""><button class="fb-x" type="button" aria-label="Delete">✕</button>';
+      d.querySelector("img").src = im.url;
+      d.querySelector("button").addEventListener("click", function () {
+        URL.revokeObjectURL(im.url);
+        images.splice(i, 1);
+        drawThumbs();
+      });
+      thumbs.appendChild(d);
+    });
+  }
+  picker.addEventListener("change", function () {
+    var list = Array.prototype.slice.call(picker.files || []);
+    picker.value = "";
+    if (images.length + list.length > MAX_IMAGES) show(T("Up to 3 pictures.", "حتى ٣ صور فقط."), "warn");
+    list = list.slice(0, MAX_IMAGES - images.length);
+    Promise.all(list.map(shrink)).then(function (blobs) {
+      blobs.forEach(function (b) { if (b) images.push({ blob: b, url: URL.createObjectURL(b) }); });
+      drawThumbs();
+    });
+  });
+
+  var rec = null, recTimer = null, recStart = 0;
+  function fmt(sec) { return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+  function setRecLabel(on) {
+    recLabel.innerHTML = on
+      ? '<span data-en>Stop recording</span><span data-ar>أوقف التسجيل</span>'
+      : '<span data-en>Say it in your voice</span><span data-ar>قلها بصوتك</span>';
+    recBtn.firstChild.nodeValue = on ? "⏹ " : "🎙️ ";
+  }
+  function stopRec() { if (rec && rec.state !== "inactive") rec.stop(); }
+  function clearVoice() {
+    if (voiceAudio.src) URL.revokeObjectURL(voiceAudio.src);
+    voice = null;
+    voiceAudio.removeAttribute("src");
+    voiceAudio.hidden = true;
+    voiceBox.hidden = true;
+  }
+  if (!window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) recBtn.hidden = true;
+  recBtn.addEventListener("click", function () {
+    if (rec && rec.state === "recording") return stopRec();
+    clearVoice();
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var types = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"];
+      var type = types.filter(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); })[0];
+      var opts = { audioBitsPerSecond: 32000 };
+      if (type) opts.mimeType = type;
+      var chunks = [];
+      rec = new MediaRecorder(stream, opts);
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        clearInterval(recTimer);
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        var seconds = Math.min(MAX_SECONDS, Math.round((Date.now() - recStart) / 1000));
+        var mime = rec.mimeType || type || "audio/webm";
+        var blob = new Blob(chunks, { type: mime });
+        rec = null;
+        setRecLabel(false);
+        voiceDot.classList.add("off");
+        if (!blob.size || seconds < 1) { voiceBox.hidden = true; return; }
+        voice = { blob: blob, seconds: seconds, ext: /mp4/.test(mime) ? "m4a" : (/ogg/.test(mime) ? "ogg" : "webm") };
+        voiceTime.textContent = fmt(seconds);
+        voiceAudio.src = URL.createObjectURL(blob);
+        voiceAudio.hidden = false;
+      };
+      recStart = Date.now();
+      rec.start(1000);
+      setRecLabel(true);
+      voiceBox.hidden = false;
+      voiceDot.classList.remove("off");
+      voiceAudio.hidden = true;
+      voiceTime.textContent = "0:00";
+      recTimer = setInterval(function () {
+        var sec = Math.round((Date.now() - recStart) / 1000);
+        voiceTime.textContent = fmt(Math.min(sec, MAX_SECONDS));
+        if (sec >= MAX_SECONDS) stopRec();
+      }, 500);
+    }).catch(function () {
+      show(T("The microphone is not allowed — allow it in the browser, or write instead.",
+             "لم يُسمح بالميكروفون — اسمح به في المتصفح، أو اكتب بدلًا من ذلك."), "warn");
+    });
+  });
+  form.querySelector("[data-fb-voice-del]").addEventListener("click", function () { stopRec(); clearVoice(); });
+
+  // ---- send ---------------------------------------------------------------
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = form.elements.message.value.trim();
+    if (rec && rec.state === "recording") return show(T("Stop the recording first.", "أوقف التسجيل أولًا."), "warn");
+    if (text.length < 10 && !voice) {
+      show(T("Write a little more (at least 10 letters), or say it in your voice.",
+             "اكتب أكثر قليلًا (١٠ أحرف على الأقل)، أو قلها بصوتك."), "err");
+      return;
+    }
+    if (!siteKey) return show(T("Sending is not ready yet.", "الإرسال غير جاهز بعد."), "err");
+    var tokenField = form.querySelector('[name="cf-turnstile-response"]');
+    var token = tokenField ? tokenField.value : "";
+    if (!token) return show(T("One moment — we are checking you are not a robot…", "لحظة — نتحقق أنك لست روبوتًا…"), "");
+    var data = {
+      app: APP, type: "problem", category: cat ? cat.id : null,
+      message: text,
+      device: deviceField.value, contact: form.elements.contact.value, name: "",
+      lang: lang(), source: "web", userLang: lang(),
+      website: form.elements.website.value, t: Date.now() - t0, token: token
+    };
+    var req;
+    if (images.length || voice) {
+      var fd = new FormData();
+      fd.append("data", JSON.stringify(data));
+      images.forEach(function (im, i) { fd.append("image" + i, im.blob, "picture" + (i + 1) + ".jpg"); });
+      if (voice) { fd.append("audio", voice.blob, "voice." + voice.ext); fd.append("seconds", String(voice.seconds)); }
+      req = { method: "POST", body: fd };
+    } else {
+      req = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) };
+    }
+    submit.disabled = true;
+    show(T("Sending…", "جارٍ الإرسال…"), "");
+    fetch("/api/feedback", req).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { code: r.status, d: d }; });
+    }).then(function (res) {
+      submit.disabled = false;
+      if (res.code === 200 && res.d.ok) {
+        show("");
+        form.elements.message.value = "";
+        clearVoice();
+        images = [];
+        drawThumbs();
+        t0 = Date.now();
+        if (window.turnstile) try { window.turnstile.reset(); } catch (x) {}
+        root.querySelector("[data-rp-thanks-new]").hidden = false;
+        root.querySelector("[data-rp-thanks-known]").hidden = true;
+        return step(4);
+      }
+      if (window.turnstile) try { window.turnstile.reset(); } catch (x) {}
+      var err = res.d.error;
+      if (err === "rate_limited") return show(T("You have sent several reports already — please try again later.", "أرسلت عدة بلاغات — حاول مرة أخرى لاحقًا."), "err");
+      if (err === "bot_check") return show(T("We could not confirm you are not a robot. Please try again.", "تعذّر التأكد أنك لست روبوتًا. حاول مرة أخرى."), "err");
+      if (err === "file_too_large" || err === "too_large" || err === "audio_too_long") return show(T("A picture or the recording is too large.", "إحدى الصور أو التسجيل أكبر من المسموح."), "err");
+      if (err === "file_type") return show(T("Only pictures and voice recordings can be sent.", "تُرسل الصور والتسجيلات الصوتية فقط."), "err");
+      if (err === "length") return show(T("Your report is too short or too long.", "البلاغ قصير جدًا أو طويل جدًا."), "err");
+      show(T("We could not send it right now — please try again.", "تعذّر الإرسال الآن — حاول مرة أخرى."), "err");
+    }).catch(function () {
+      submit.disabled = false;
+      show(T("No connection right now — please try again.", "لا اتصال الآن — حاول مرة أخرى."), "err");
+    });
+  });
+
+  // ?cat=adhan opens that part directly (links sent to testers).
+  var want = new URLSearchParams(location.search).get("cat");
+  var wantBtn = want && root.querySelector('.rp-cat[data-cat="' + want.replace(/[^a-z0-9-]/g, "") + '"]');
+  if (wantBtn) choose(wantBtn);
+})();

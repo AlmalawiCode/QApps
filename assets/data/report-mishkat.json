@@ -1,0 +1,14 @@
+{
+  "app": "mishkat",
+  "note": "Categories of «الإبلاغ عن مشكلة» for Mishkat Al-Muslim (owner, 2026-12-09). Read by tools/build.py (the page) and admin/index.html (labels). Add a category here, rebuild, push.",
+  "categories": [
+    {"id": "adhan",  "icon": "🔔", "ar": "الأذان",            "en": "The adhan"},
+    {"id": "prayer", "icon": "🕌", "ar": "الصلاة والقبلة",     "en": "Prayer times and qibla"},
+    {"id": "mushaf", "icon": "📖", "ar": "المصحف",            "en": "The Mushaf"},
+    {"id": "wird",   "icon": "📿", "ar": "الورد اليومي",       "en": "The daily wird"},
+    {"id": "adhkar", "icon": "🤲", "ar": "الأذكار والسبحة",    "en": "Adhkar and the misbaha"},
+    {"id": "books",  "icon": "📚", "ar": "الكتب",             "en": "Books"},
+    {"id": "tools",  "icon": "🧰", "ar": "الأدوات",           "en": "Tools"},
+    {"id": "app",    "icon": "📱", "ar": "التطبيق عامة",       "en": "The app in general"}
+  ]
+}
