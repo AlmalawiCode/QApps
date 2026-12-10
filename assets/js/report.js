@@ -187,6 +187,15 @@
   // The phone's name, when the browser tells it without asking (Chrome on
   // Android: userAgentData). The visitor can correct it.
   var deviceField = form.elements.device;
+  // Opened from inside the app («أبلغ عن مشكلة»): the app sends its version
+  // and the phone, so the tester is not asked for them.
+  var Q = new URLSearchParams(location.search);
+  var fromApp = {
+    v: (Q.get("v") || "").replace(/[^0-9A-Za-z.+-]/g, "").slice(0, 20),
+    device: (Q.get("device") || "").slice(0, 80),
+    platform: /^(ios|android)$/.test(Q.get("platform") || "") ? Q.get("platform") : null
+  };
+  if (fromApp.device) deviceField.value = fromApp.device;
   try {
     if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
       navigator.userAgentData.getHighEntropyValues(["model", "platformVersion"]).then(function (v) {
@@ -199,7 +208,7 @@
       }).catch(function () {});
     } else if (/iPhone|iPad/.test(navigator.userAgent)) {
       var m = navigator.userAgent.match(/OS (\d+)_/);
-      deviceField.value = (/iPad/.test(navigator.userAgent) ? "iPad" : "iPhone") + (m ? " · iOS " + m[1] : "");
+      if (!deviceField.value) deviceField.value = (/iPad/.test(navigator.userAgent) ? "iPad" : "iPhone") + (m ? " · iOS " + m[1] : "");
     }
   } catch (x) {}
 
@@ -345,7 +354,8 @@
       app: APP, type: "problem", category: cat ? cat.id : null,
       message: text,
       device: deviceField.value, contact: form.elements.contact.value, name: "",
-      lang: lang(), source: "web", userLang: lang(),
+      lang: lang(), source: fromApp.v ? "app" : "web", userLang: lang(),
+      platform: fromApp.platform, appVersion: fromApp.v,
       website: form.elements.website.value, t: Date.now() - t0, token: token
     };
     var req;
