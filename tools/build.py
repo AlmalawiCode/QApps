@@ -272,6 +272,26 @@ APPS = {
         "support_langs": ["en", "ar"],
         "screens": [],
     },
+    "onetalk": {
+        "slug": "onetalk",
+        "name_en": "One Talk",
+        "name_ar": "One Talk",
+        "icon": "/assets/img/apps/docmatic/icon.png",  # not shown: the app is hidden
+        "tagline_en": "A private one-to-one conversation, each in their own language.",
+        "tagline_ar": "محادثة خاصة بين شخصين، كلٌّ بلغته.",
+        "status": "soon",
+        # HIDDEN (owner, 2026-12-10): the app is not released yet. Only its
+        # privacy-policy URLs (/privacy/onetalk/<lang>/) are generated, as for
+        # DocMatic — the owner asked for the policy to be on the site from
+        # the start. To show the app, delete this flag and rebuild.
+        "hidden": True,
+        "pages": ["privacy"],
+        "overview_langs": ["en", "ar"],
+        "privacy_langs": ["en", "ar"],
+        "tutorial_langs": ["en", "ar"],
+        "support_langs": ["en", "ar"],
+        "screens": [],
+    },
     "mishkat": {
         "slug": "mishkat",
         "name_en": "Mishkat Al-Muslim",

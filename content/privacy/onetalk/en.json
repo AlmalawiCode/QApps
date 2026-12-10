@@ -1,0 +1,125 @@
+{
+  "lang": "en",
+  "lang_name": "English",
+  "dir": "ltr",
+  "title": "Privacy Policy for One Talk",
+  "effective": "Last updated: 10 December 2026",
+  "blocks": [
+    {
+      "t": "p",
+      "html": "One Talk (“the app”) is a mobile app published by Q Apps. It lets two people hold a private one-to-one conversation while each writes and reads in their own language. To do that, every message has to be translated — and we want you to know exactly what that means for your privacy before you write a single word."
+    },
+    {
+      "t": "h2",
+      "html": "The honest summary"
+    },
+    {
+      "t": "html",
+      "html": "<ul><li><strong>One Talk is not end-to-end encrypted.</strong> A message cannot be translated without being read by a translation system, so it cannot be locked from everyone except the two phones.</li><li>Your message travels <strong>encrypted in transit</strong> on every leg of its journey, is translated by an <strong>artificial-intelligence service</strong>, and is delivered to the other person.</li><li><strong>We do not keep it.</strong> The moment the other phone confirms it received the message, its text and its translation are deleted from our server automatically.</li><li>Your conversations live <strong>on the two phones</strong>, not with us.</li><li>No advertising. No tracking. No selling or sharing of your messages for marketing. Ever.</li></ul>"
+    },
+    {
+      "t": "h2",
+      "html": "The journey of one message"
+    },
+    {
+      "t": "html",
+      "html": "<ol><li><strong>From your phone to our server.</strong> The message leaves your phone over an encrypted connection (TLS), so nobody on the network between your phone and the server can read it.</li><li><strong>Translation.</strong> Our server passes the text, again over an encrypted connection, to an artificial-intelligence translation service. Only the text is sent: no name, no email, no phone number, no account identifier.</li><li><strong>From our server to the other phone.</strong> The translation comes back and is delivered to the other person's phone over an encrypted connection.</li><li><strong>Receipt.</strong> The other phone saves the message in the app and tells the server “received”. You see the double tick.</li><li><strong>Automatic deletion.</strong> At that moment the server deletes the text and its translation. Nothing of what you wrote remains with us.</li></ol>"
+    },
+    {
+      "t": "h2",
+      "html": "What this means, plainly"
+    },
+    {
+      "t": "html",
+      "html": "<ul><li>During steps 1 to 4 the text exists on our server and is processed by the artificial-intelligence service. This is the part that end-to-end encryption would prevent, and the reason we tell you about it first.</li><li>No person at Q Apps reads your messages, and message text is never written to our logs.</li><li>The artificial-intelligence service is an outside provider. We send it your text for one purpose only: to translate it. Its handling of that text is governed by its own terms, which may allow it to keep the text for a limited time for safety and abuse monitoring.</li><li>For that reason, <strong>do not use the app to send what must never leave your phone</strong>: passwords, bank card numbers, verification codes.</li></ul>"
+    },
+    {
+      "t": "h2",
+      "html": "What stays on the server, and for how long"
+    },
+    {
+      "t": "html",
+      "html": "<ul><li><strong>A message that has been received</strong>: no text. Only its identifier, which side sent it and when, for up to 24 hours (plus the time the automatic clean-up takes). This lets its sender delete or edit it on both phones — the identifier is enough; the text is not needed.</li><li><strong>A message that has not been received yet</strong> (the other phone is off or has not opened the conversation): its text and translation wait on the server until it is received, and are deleted automatically after 30 days if it never is.</li><li><strong>The conversation record</strong>: its title, the display name of the person who created it, the two languages, counters (number of messages, unread counts, points used) and the secret key of its link. No message text. It is deleted when its creator deletes the conversation, or automatically 30 days after the last message.</li><li><strong>A notification address</strong> (push token) for each of the two phones.</li></ul>"
+    },
+    {
+      "t": "h2",
+      "html": "Notifications"
+    },
+    {
+      "t": "p",
+      "html": "So that a new message can appear on the lock screen, the alert carries the translated text through Apple's or Google's notification service to the phone. You can turn notifications off in the phone's settings; messages then appear when you open the app."
+    },
+    {
+      "t": "h2",
+      "html": "One conversation, two people"
+    },
+    {
+      "t": "p",
+      "html": "A conversation belongs to exactly two people: the person who created it and the first person who opens its link. Nobody else can join it or read it, even with the link. Only these two phones can read its messages, and nothing can be written to the database except through our server's checks."
+    },
+    {
+      "t": "h2",
+      "html": "Accounts"
+    },
+    {
+      "t": "html",
+      "html": "<ul><li><strong>The person who creates conversations</strong> signs in with Apple or Google. We receive the account identifier, the email and the name as Apple or Google provide them (Apple may provide a hidden relay email). They are used only to keep your conversations and your points — never for marketing.</li><li><strong>The invited person</strong> does not create an account: the app uses an automatic anonymous identifier, with no name, email or phone number.</li><li>We never ask for your phone number or your contacts.</li></ul>"
+    },
+    {
+      "t": "h2",
+      "html": "Points and purchases"
+    },
+    {
+      "t": "p",
+      "html": "Creating conversations and sending messages uses paid points, bought through the App Store or Google Play. Only the person who created a conversation pays. We keep the balance, a history of purchases and usage, and the store's transaction identifier (to verify a purchase and to handle refunds). We never see your card details."
+    },
+    {
+      "t": "h2",
+      "html": "What stays on your device"
+    },
+    {
+      "t": "p",
+      "html": "The messages of your conversations (what was written and its translation) and your settings, in the app's private storage. Removing the app removes them. They cannot be restored from our server, because they are not there."
+    },
+    {
+      "t": "h2",
+      "html": "Deleting your data"
+    },
+    {
+      "t": "html",
+      "html": "<ul><li><strong>A message</strong>: its sender can delete it from both phones within 24 hours.</li><li><strong>A conversation</strong>: its creator can delete it at any time; everything about it leaves the server.</li><li><strong>Your account</strong>: “Delete account” in the app deletes the account, its points and its conversations from the server.</li><li>You can also write to us: <a href=\"mailto:qeuapps@gmail.com\">qeuapps@gmail.com</a>.</li></ul>"
+    },
+    {
+      "t": "h2",
+      "html": "Third-party services"
+    },
+    {
+      "t": "html",
+      "html": "<ul><li><strong>Google Firebase</strong> (servers in the European Union): the relay server, sign-in, notifications, and checking that requests come from the genuine app.</li><li><strong>An artificial-intelligence translation service</strong>: receives the text of each message in order to translate it, and nothing else about you.</li><li><strong>Apple and Google</strong>: sign-in, purchases and the delivery of notifications.</li></ul>"
+    },
+    {
+      "t": "h2",
+      "html": "Children's privacy"
+    },
+    {
+      "t": "p",
+      "html": "The app is not directed to children under 13 and does not knowingly collect their data."
+    },
+    {
+      "t": "h2",
+      "html": "Changes to this policy"
+    },
+    {
+      "t": "p",
+      "html": "If the way the app handles your messages changes, this page changes first, with its date."
+    },
+    {
+      "t": "h2",
+      "html": "Contact"
+    },
+    {
+      "t": "p",
+      "html": "For any question or a deletion request: <a href=\"mailto:qeuapps@gmail.com\">qeuapps@gmail.com</a>."
+    }
+  ]
+}
