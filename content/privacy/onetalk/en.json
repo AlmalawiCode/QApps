@@ -3,7 +3,7 @@
   "lang_name": "English",
   "dir": "ltr",
   "title": "Privacy Policy for One Talk",
-  "effective": "Last updated: 10 December 2026",
+  "effective": "Last updated: 11 December 2026",
   "blocks": [
     {
       "t": "p",
@@ -24,6 +24,14 @@
     {
       "t": "html",
       "html": "<ol><li><strong>From your phone to our server.</strong> The message leaves your phone over an encrypted connection (TLS), so nobody on the network between your phone and the server can read it.</li><li><strong>Translation.</strong> Our server passes the text, again over an encrypted connection, to an artificial-intelligence translation service. Only the text is sent: no name, no email, no phone number, no account identifier.</li><li><strong>From our server to the other phone.</strong> The translation comes back and is delivered to the other person's phone over an encrypted connection.</li><li><strong>Receipt.</strong> The other phone saves the message in the app and tells the server “received”. You see the double tick.</li><li><strong>Automatic deletion.</strong> At that moment the server deletes the text and its translation. Nothing of what you wrote remains with us.</li></ol>"
+    },
+    {
+      "t": "h2",
+      "html": "Voice messages"
+    },
+    {
+      "t": "html",
+      "html": "<ul><li>When you send a voice message, the <strong>recording</strong> travels encrypted to our server and is passed to the same artificial-intelligence service, which turns it into text.</li><li>From then on it is an ordinary message: the text is translated, delivered, and deleted from our server as soon as the other phone receives it.</li><li><strong>The recording itself is never stored</strong> by us and never reaches the other person: they receive the translated text, and their phone can read it aloud with its own voice.</li></ul>"
     },
     {
       "t": "h2",
