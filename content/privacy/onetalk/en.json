@@ -31,7 +31,7 @@
     },
     {
       "t": "html",
-      "html": "<ul><li>When you send a voice message, the <strong>recording</strong> travels encrypted to our server and is passed to the same artificial-intelligence service, which turns it into text.</li><li>From then on it is an ordinary message: the text is translated, delivered, and deleted from our server as soon as the other phone receives it.</li><li><strong>The recording itself is never stored</strong> by us and never reaches the other person: they receive the translated text, and their phone can read it aloud with its own voice.</li></ul>"
+      "html": "<ul><li>When you send a voice message, the <strong>recording</strong> travels encrypted to our server and is passed to the same artificial-intelligence service, which turns it into text.</li><li>From then on it is an ordinary message: the text is translated, delivered, and deleted from our server as soon as the other phone receives it.</li><li><strong>The recording itself is never stored</strong> by us and never reaches the other person: they receive the translated text.</li><li>So that a person who cannot read can still understand, the <strong>translation</strong> of a voice message is also turned into speech in the reader's language by a text-to-speech service. That spoken file is kept on our server only until the other phone receives it, then deleted, like the text.</li></ul>"
     },
     {
       "t": "h2",
