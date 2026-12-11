@@ -51,6 +51,14 @@
     },
     {
       "t": "h2",
+      "html": "If the text is deleted from the server, how can I delete or edit my message?"
+    },
+    {
+      "t": "html",
+      "html": "<p>For each message we keep <strong>only an identifier</strong>: a number that carries no word of the message. We do not keep the text, the translation or the audio. When you delete your message, we send this number to the other phone, and that phone deletes its copy itself. When you edit it, we translate the new text and send it with the same number, and the phone replaces the old message with the new one. The identifier stays for <strong>24 hours</strong> and is then deleted for good. After that the message exists only on the two phones, and nobody can delete or edit it remotely.</p>"
+    },
+    {
+      "t": "h2",
       "html": "Notifications"
     },
     {
