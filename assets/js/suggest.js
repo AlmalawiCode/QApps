@@ -40,6 +40,9 @@
     if (wantOpt.hasAttribute("data-hidden-app")) { wantOpt.hidden = false; wantOpt.disabled = false; }
     form.elements.app.value = want;
   }
+  // ?type=problem etc. picks the kind of message (an app's «أبلغ عن مشكلة»).
+  var wantType = form.querySelector('input[name="type"][value="' + (P.get("type") || "").replace(/[^a-z]/g, "") + '"]');
+  if (wantType) wantType.checked = true;
 
   // ---- Pictures and a voice note (owner, 2026-12-09) -------------------
   // Up to 3 pictures, shrunk here to 1600 px JPEG before sending; one voice

@@ -68,7 +68,7 @@ def page_files():
             continue
         # per-app privacy policies are already published in every language;
         # a hidden app's testers' pages (e.g. /apps/mishkat/report/) are Arabic/English only
-        if re.match(r"privacy/[a-z-]+(/|$)|apps/mishkat(/|$)", rel.replace(os.sep, "/")):
+        if re.match(r"privacy/[a-z-]+(/|$)|terms/[a-z-]+(/|$)|apps/mishkat(/|$)", rel.replace(os.sep, "/")):
             dirs[:] = []
             continue
         for f in files:

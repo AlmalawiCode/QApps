@@ -1,0 +1,61 @@
+{
+  "lang": "en",
+  "lang_name": "English",
+  "dir": "ltr",
+  "title": "Terms of Use for One Talk",
+  "effective": "Last updated: 12 December 2026",
+  "blocks": [
+    {
+      "t": "p",
+      "html": "These terms apply to One Talk (“the app”), a private one-to-one conversation in which each person writes and reads in their own language. By ticking «I have read this and agree to the Terms of use» in the app, or by using it, you agree to them."
+    },
+    {
+      "t": "h2",
+      "html": "Translations can be wrong"
+    },
+    {
+      "t": "p",
+      "html": "<strong>Translations are made automatically by artificial intelligence and may be wrong, incomplete or change the meaning. Do not rely on them alone for medical, medication, legal, financial or emergency matters, or for anything that could cause harm; for these, use a qualified human interpreter, and in an emergency call the emergency services directly. You alone are responsible for what you send and for anything you do based on a translation. To the extent permitted by law, neither this app nor its developer accepts any liability for any harm resulting from a translation error.</strong>"
+    },
+    {
+      "t": "h2",
+      "html": "What you send"
+    },
+    {
+      "t": "p",
+      "html": "You are responsible for the messages, voice messages, pictures and videos you send. Do not use the app to harm, threaten or deceive anyone, or for anything unlawful. Either person in a conversation can report it."
+    },
+    {
+      "t": "h2",
+      "html": "Points and purchases"
+    },
+    {
+      "t": "p",
+      "html": "Creating conversations and sending messages uses points, bought through the App Store or Google Play; those stores' own terms also apply. Refunds are handled by Apple or Google under their rules, and the points of a refunded purchase are taken back."
+    },
+    {
+      "t": "h2",
+      "html": "Privacy"
+    },
+    {
+      "t": "p",
+      "html": "How your messages are handled is explained in the <a href=\"/privacy/onetalk/en/\">Privacy Policy for One Talk</a>."
+    },
+    {
+      "t": "h2",
+      "html": "No warranty"
+    },
+    {
+      "t": "p",
+      "html": "The app is provided as it is, without any promise that it will be free of errors or always available. To the extent permitted by law, the developer is not liable for any loss caused by using, or not being able to use, the app."
+    },
+    {
+      "t": "h2",
+      "html": "Changes and contact"
+    },
+    {
+      "t": "p",
+      "html": "We may update these terms; the date above shows the latest version. Questions: <a href=\"mailto:qeuapps@gmail.com\">qeuapps@gmail.com</a>."
+    }
+  ]
+}

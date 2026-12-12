@@ -1151,6 +1151,25 @@ def gen_privacy(slug):
     return sitemap_urls
 
 
+def gen_app_terms(slug):
+    """/terms/<slug>/<lang>/ — an app's own Terms of use (One Talk, owner
+    2026-12-12: the app's «Terms of use» must open ITS terms, not the site's).
+    Same standalone document as the privacy pages; content/terms/<slug>/."""
+    app = APPS[slug]
+    langs = [L for L in app["privacy_langs"]
+             if os.path.exists(os.path.join(ROOT, "content", "terms", slug, f"{L}.json"))]
+    urls = []
+    for L in langs:
+        with open(os.path.join(ROOT, "content", "terms", slug, f"{L}.json"), encoding="utf-8") as f:
+            data = json.load(f)
+        html = privacy_doc(app, L, data, f"{SITE_URL}/terms/{slug}/{L}/").replace(f"/privacy/{slug}/", f"/terms/{slug}/")
+        # The privacy link inside the terms stays a privacy link.
+        html = html.replace(f'href="/terms/{slug}/{L}/">{"Privacy Policy for One Talk" if L == "en" else "سياسة الخصوصية لتطبيق One Talk"}',
+                            f'href="/privacy/{slug}/{L}/">{"Privacy Policy for One Talk" if L == "en" else "سياسة الخصوصية لتطبيق One Talk"}')
+        urls.append(_write(f"/terms/{slug}/{L}/", html))
+    return urls
+
+
 # ---------------------------- support --------------------------------------
 
 def page_support_index():
@@ -1359,8 +1378,8 @@ def page_terms():
     quota form and linked from /privacy/. Plain words, English + Arabic."""
     S = [
         ("About these terms", "عن هذه الشروط",
-         ["These terms cover the Q Apps website (qeuapps.com), our apps (Countdown Keeper, Vault — Warranty Manager and any app we add), the free-version codes we give out, and our YouTube channels. By using any of them you agree to these terms.",
-          "تشمل هذه الشروط موقع كيو آبز (qeuapps.com)، وتطبيقاتنا («كم مضى وكم بقي» و«خزنة الضمانات» وأي تطبيق نضيفه)، وأكواد النسخة المجانية التي نوزّعها، وقنواتنا على YouTube. باستخدامك أيًّا منها فإنك توافق على هذه الشروط."]),
+         ["These terms cover the Q Apps website (qeuapps.com), our apps (Countdown Keeper, Vault — Warranty Manager, Mishkat Al-Muslim, One Talk and any app we add), the free-version codes we give out, and our YouTube channels. By using any of them you agree to these terms.",
+          "تشمل هذه الشروط موقع كيو آبز (qeuapps.com)، وتطبيقاتنا («كم مضى وكم بقي» و«خزنة الضمانات» و«مشكاة المسلم» وOne Talk وأي تطبيق نضيفه)، وأكواد النسخة المجانية التي نوزّعها، وقنواتنا على YouTube. باستخدامك أيًّا منها فإنك توافق على هذه الشروط."]),
         ("Our apps and purchases", "تطبيقاتنا والمشتريات",
          ["You download our apps from the App Store or Google Play, and those stores' own terms also apply. Paid features are a one-time purchase made through the store: you pay once and keep them, with no renewal fees, for as long as the app is offered in that store. Refunds are handled by Apple or Google under their refund rules.",
           "تحمّل تطبيقاتنا من App Store أو Google Play، وتسري عليك أيضًا شروط ذلك المتجر. والميزات المدفوعة شراء لمرّة واحدة يتمّ عبر المتجر: تدفع مرّة وتبقى لك بلا رسوم تجديد، طالما كان التطبيق متاحًا في ذلك المتجر. والاسترداد تتولّاه Apple أو Google وفق قواعدهما."]),
@@ -1370,6 +1389,11 @@ def page_terms():
         ("Calculations are estimates", "الحسابات تقديرية",
          ["Our apps count time and include date tools such as age, retirement, school entry and the Hijri ↔ Gregorian converter. Results depend on what you enter and on the calendar rules in the app; they are estimates, not official decisions. Always check important dates with the official source: your employer, school, authority or the official calendar.",
           "تعدّ تطبيقاتنا الوقت وتضمّ أدوات للتواريخ مثل العمر والتقاعد ودخول المدرسة ومحوّل الهجري ↔ الميلادي. وتعتمد النتائج على ما تُدخله وعلى قواعد التقويم في التطبيق؛ فهي تقديرية وليست قرارات رسمية. تحقّق دائمًا من التواريخ المهمّة من المصدر الرسمي: جهة عملك أو المدرسة أو الجهة المختصّة أو التقويم الرسمي."]),
+        # One Talk (owner 2026-12-12): the app asks for a tick on these terms
+        # after showing the same words, before anything is translated.
+        ("Translations in One Talk can be wrong", "الترجمة في One Talk قد تخطئ",
+         ["Translations are made automatically by artificial intelligence and may be wrong, incomplete or change the meaning. Do not rely on them alone for medical, medication, legal, financial or emergency matters, or for anything that could cause harm; for these, use a qualified human interpreter, and in an emergency call the emergency services directly. You alone are responsible for what you send and for anything you do based on a translation. To the extent permitted by law, neither this app nor its developer accepts any liability for any harm resulting from a translation error.",
+          "الترجمة تتم آليًا بالذكاء الاصطناعي، وقد تكون خاطئة أو ناقصة أو تغيّر المعنى. لا تعتمد عليها وحدها في الأمور الطبية أو الدوائية أو القانونية أو المالية أو الطارئة، ولا في أي أمر قد يسبب ضررًا؛ في هذه الأمور استعن بمترجم بشري مختص، وفي الطوارئ اتصل بالإسعاف أو الجهات المختصة مباشرة. أنت وحدك المسؤول عمّا ترسله وعمّا تفعله بناءً على أي ترجمة. وفي حدود ما يسمح به النظام، لا يتحمّل هذا التطبيق ولا مطوّره أي مسؤولية عن أي ضرر ينتج عن خطأ في الترجمة."]),
         ("Your data", "بياناتك",
          ['Our apps keep your data on your device; we have no copy of it, so keeping backups is your responsibility. What this website and our tools handle is described on the <a href="/privacy/">Privacy</a> page.',
           'تحفظ تطبيقاتنا بياناتك على جهازك ولا نملك نسخة منها، لذا فالاحتفاظ بنسخ احتياطية مسؤوليتك. وما يتعامل معه هذا الموقع وأدواتنا موصوف في صفحة <a href="/privacy/">الخصوصية</a>.']),
@@ -1391,7 +1415,7 @@ def page_terms():
 <section class="section"><div class="container prose">
   {h(1, "Terms of use", "شروط الاستخدام")}
   {secs}
-  {p("Last updated: 15 November 2026", "آخر تحديث: 15 نوفمبر 2026", "fineprint")}
+  {p("Last updated: 12 December 2026", "آخر تحديث: 12 ديسمبر 2026", "fineprint")}
 </div></section>'''
     return render("/terms/",
                   "Terms of use — Q Apps",
@@ -1414,6 +1438,9 @@ def page_suggest():
             ("vault", "Vault — Warranty Manager", "خزنة الضمانات"),
             ("countdown-keeper", "Countdown Keeper", "كم مضى وكم بقي"),
             ("mishkat", "Mishkat Al-Muslim", "مشكاة المسلم"),
+            # Hidden like DocMatic until released; the app's «نسمعك» links
+            # here with ?app=onetalk (owner, 2026-12-12).
+            ("onetalk", "One Talk", "One Talk"),
             ("new-app", "An idea for a new app", "فكرة لتطبيق جديد"),
             ("general", "The website / in general", "الموقع / رأي عام")]
     # Hidden apps (APPS[slug]["hidden"]) are not offered in the list; their
@@ -1812,6 +1839,8 @@ def main():
         if not APPS[slug].get("hidden"):
             urls.extend(localized)      # /privacy/<slug>/<lang>/ in sitemap
         priv_count += len(localized)
+        if os.path.isdir(os.path.join(ROOT, "content", "terms", slug)):
+            gen_app_terms(slug)
     page_vault_redirect()  # branded /vault redirect, not in sitemap
     page_vaultnew()  # v2 campaign frontend (staging), not in sitemap
     page_countdown_campaign()  # /countdown/ campaign page, not in sitemap
