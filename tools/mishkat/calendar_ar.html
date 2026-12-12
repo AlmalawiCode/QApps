@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة «التقويم» — مشكاة المسلم</title>
+<style>
+@font-face{font-family:'Haradh';src:url('fonts/haradh/haradh-regular.otf') format('opentype');font-weight:400}
+@font-face{font-family:'Haradh';src:url('fonts/haradh/haradh-bold.otf') format('opentype');font-weight:700}
+@font-face{font-family:'Haradh';src:url('fonts/haradh/haradh-heavy.otf') format('opentype');font-weight:800}
+:root{--bg:#F6F5EF;--ink:#1B2923;--muted:#66736C;--green:#2F5D48;--gold:#B08A3C;--card:#fff;--line:#DCE1DC;--soft:#E3EFE6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Haradh',Tahoma,sans-serif;font-size:17px;line-height:1.9}
+.wrap{max-width:980px;margin:0 auto;padding:32px 16px 70px}
+h1{font-weight:800;font-size:30px;margin:0;color:var(--green)}
+h2{font-size:23px;margin:30px 0 10px;color:var(--green);border-bottom:2px solid var(--line);padding-bottom:4px}
+.lead{color:var(--muted);margin:6px 0 0}
+.phones{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.phone{width:300px;min-height:600px;border:9px solid #22302a;border-radius:32px;background:#FBFAF5;padding:12px 12px 0;font-size:14px;position:relative;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--ink);margin-bottom:10px}
+.top .t{font-size:17px}
+.ico{color:var(--muted);font-size:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:10px}
+.q{font-weight:800;color:var(--ink);font-size:15px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.num{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.seg span{flex:1;text-align:center;padding:8px 0;font-weight:700;color:var(--muted);border-left:1px solid var(--line)}
+.seg span:last-child{border-left:none}
+.seg .on{background:var(--green);color:#fff}
+.row{display:flex;align-items:center;gap:10px;padding:7px 2px;border-top:1px solid #EEF0EC}
+.row:first-of-type{border-top:none}
+.av{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.nm{flex:1}.nm b{display:block;font-size:14px}.nm small{color:var(--muted);font-size:11.5px}
+.ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+.ck.on{background:var(--green);border-color:var(--green)}
+.sw{width:42px;height:24px;border-radius:12px;background:var(--green);position:relative}
+.sw:after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.bottom{margin-top:auto;background:#fff;border-top:1px solid var(--line);margin-left:-12px;margin-right:-12px;padding:10px 14px 14px;border-radius:0 0 22px 22px}
+.sum{text-align:center;color:var(--muted);font-size:12.5px;margin-bottom:6px}
+.go{background:var(--green);color:#fff;border-radius:16px;text-align:center;padding:12px;font-weight:800;font-size:19px}
+.ring{width:190px;height:190px;border-radius:50%;margin:8px auto 10px;background:conic-gradient(var(--gold) 0 40%, var(--soft) 40% 100%);display:flex;align-items:center;justify-content:center}
+.ring div{width:160px;height:160px;border-radius:50%;background:#FBFAF5;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:32px;color:var(--green)}.ring small{color:var(--muted)}
+.ttl{text-align:center;font-weight:800;font-size:17px;line-height:1.6}
+.sch{text-align:center;color:var(--green);font-weight:700;font-size:13px}
+.ctr{display:flex;justify-content:center;align-items:center;gap:26px;margin:14px 0}
+.c1{font-size:26px;color:var(--green);text-align:center}.c1 small{display:block;font-size:11px;color:var(--muted)}
+.play{width:84px;height:84px;border-radius:50%;background:var(--green);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center}
+.bar{height:5px;background:var(--soft);border-radius:4px}.bar i{display:block;height:100%;width:55%;background:var(--green);border-radius:4px}
+.dec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.dec h3{margin:0;font-size:17px}.dec h3 em{font-style:normal;color:#fff;background:var(--green);border-radius:8px;padding:0 9px;margin-left:8px}
+.dec p{margin:4px 0 0}.rec{color:var(--green);font-weight:700}
+.alt{color:var(--muted);font-size:15px}
+
+.phones{gap:16px}
+.phone{margin-bottom:34px}
+.cap{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-weight:800;color:var(--green);font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;direction:rtl}
+.wd{text-align:center;font-size:10.5px;color:var(--muted);font-weight:700}
+.d{position:relative;background:#fff;border:1px solid #EEF0EC;border-radius:10px;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.d.e{background:transparent;border:none}
+.d b{font-size:16px;color:var(--ink)}
+.d small{font-size:9.5px;color:var(--muted)}
+.d small.m{color:var(--gold);font-weight:800}
+.d.fri b{color:var(--green)}
+.d.today{border:2px solid var(--green);background:var(--soft)}
+.d.occ{background:#F3EBD8;border-color:#E2CF9F}
+.d.dash{border:1.5px dashed #B9C2BC;background:transparent}
+.d .lb{position:absolute;bottom:1px;font-size:8.5px;color:#8A6A28;font-weight:800}
+.d.occ small{display:none}
+.d .mn{position:absolute;top:1px;left:1px;line-height:0}
+.d .dot{position:absolute;bottom:3px;right:4px;width:6px;height:6px;border-radius:50%}
+.bl{background:#3E6FA8}.g{background:#E2CF9F}
+.mh{text-align:center;margin:2px 0 8px}
+.mh b{font-size:21px;color:var(--green);display:block;line-height:1.3}
+.mh small{color:var(--muted);font-size:11.5px}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.nav span{font-size:20px;color:var(--muted);padding:0 6px}
+.chip{display:inline-block;background:var(--soft);color:var(--green);border-radius:10px;padding:0 10px;font-size:13px;font-weight:800}
+.chip.gl{background:#F3EBD8;color:#8A6A28}
+.leg{display:flex;gap:12px;justify-content:center;font-size:11px;color:var(--muted);margin:6px 0}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px}
+.leg i.ds{border:1.5px dashed #B9C2BC;border-radius:3px}
+.strip{display:flex;gap:10px;align-items:center}
+.strip .tx b{display:block;font-size:14px}.strip .tx small{color:var(--muted);font-size:11.5px}
+.sheetbg{position:absolute;inset:0;background:rgba(20,30,25,.35);border-radius:22px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FBFAF5;border-radius:22px;padding:10px 14px 14px;text-align:center}
+.grab{width:40px;height:4px;background:var(--line);border-radius:3px;margin:0 auto 8px}
+.big{font-size:20px;font-weight:800;color:var(--green);line-height:1.4}
+.pick{display:flex;gap:6px}
+.pick span{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:10px 2px;font-weight:800;font-size:13px;background:#fff;line-height:1.3}
+.pick span small{display:block;font-weight:400;color:var(--muted);font-size:10.5px}
+.pick .on{background:var(--green);border-color:var(--green);color:#fff}
+.three{display:flex;gap:5px;margin:8px 0}
+.three div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 2px;line-height:1.3}
+.three small{display:block;color:var(--muted);font-size:10.5px}.three b{font-size:12px}
+.facts{display:flex;justify-content:space-around;margin:6px 0}
+.facts div{font-size:11px;color:var(--muted)}.facts b{display:block;font-size:14px;color:var(--ink)}
+.plus{border:1.5px dashed var(--line);border-radius:12px;padding:6px;color:var(--green);font-weight:700;margin-top:6px}
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:8px 0;color:var(--muted);font-size:15px}
+.note b{color:var(--ink)}
+.cta{display:block;text-align:center;background:var(--green);color:#fff;border-radius:16px;padding:14px;font-weight:800;font-size:19px;text-decoration:none;margin:14px auto;max-width:420px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>أداة «التقويم»: أم القرى والرؤية والميلادي، والقمر كما هو</h1>
+<p class="lead">أداة «التقويم» في «مشكاة المسلم»: ثلاثة تقاويم في أداة واحدة: أم القرى، والرؤية التي تضبطها أنت، والميلادي. القمر يظهر في منازله، وإذا لمست يومًا رأيت تواريخه الثلاثة.</p>
+<h2>الشاشات</h2>
+
+<div class="phones">
+
+<div class="phone">
+ <div class="top"><span class="ico">ⓘ</span><span class="t">التقويم</span><span class="ico">→</span></div><div class="seg" style="margin-bottom:8px"><span class="on">أم القرى</span><span class="">الرؤية</span><span class="">ميلادي</span></div>
+ <div class="nav"><span>›</span><div class="mh"><b>رجب ١٤٤٨</b><small>ديسمبر ٢٠٢٦ – يناير ٢٠٢٧</small></div><span>‹</span></div>
+ <div class="cal"><div class="wd">أحد</div><div class="wd">إثنين</div><div class="wd">ثلاثاء</div><div class="wd">أربعاء</div><div class="wd">خميس</div><div class="wd">جمعة</div><div class="wd">سبت</div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A6.37 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١</b><small>١٠</small></div><div class="d fri"><b>٢</b><small>١١</small></div><div class="d today"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A5.28 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٣</b><small>١٢</small></div><div class="d"><b>٤</b><small>١٣</small></div><div class="d"><b>٥</b><small>١٤</small></div><div class="d"><b>٦</b><small>١٥</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A0.63 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٧</b><small>١٦</small></div><div class="d"><b>٨</b><small>١٧</small></div><div class="d fri"><b>٩</b><small>١٨</small></div><div class="d"><b>١٠</b><small>١٩</small></div><div class="d"><b>١١</b><small>٢٠</small></div><div class="d"><b>١٢</b><small>٢١</small></div><div class="d"><b>١٣</b><small>٢٢</small></div><div class="d"><b>١٤</b><small>٢٣</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 0 7.5 14.0A6.50 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١٥</b><small>٢٤</small></div><div class="d fri"><b>١٦</b><small>٢٥</small></div><div class="d"><b>١٧</b><small>٢٦</small></div><div class="d"><b>١٨</b><small>٢٧</small></div><div class="d"><b>١٩</b><small>٢٨</small></div><div class="d"><b>٢٠</b><small>٢٩</small><span class="dot bl"></span></div><div class="d"><b>٢١</b><small>٣٠</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 0 7.5 14.0A0.30 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٢٢</b><small>٣١</small></div><div class="d fri"><b>٢٣</b><small class="m">يناير</small></div><div class="d"><b>٢٤</b><small>٢</small></div><div class="d"><b>٢٥</b><small>٣</small></div><div class="d"><b>٢٦</b><small>٤</small></div><div class="d"><b>٢٧</b><small>٥</small></div><div class="d"><b>٢٨</b><small>٦</small></div><div class="d"><b>٢٩</b><small>٧</small></div><div class="d fri"><b>٣٠</b><small>٨</small></div></div>
+ <div class="leg"><span><i class="bl"></i>علامتك</span></div>
+ <div class="bottom">
+  <div class="strip"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21.0" cy="21.0" r="20.0" fill="#4A5852"/><path d="M21.0 1.0A20.0 20.0 0 0 1 21.0 41.0A16.24 20.0 0 0 0 21.0 1.0Z" fill="#F3E6BE"/></svg><div class="tx"><b>اليوم: السبت ٣ رجب</b><small>١٢ ديسمبر ٢٠٢٦ · هلال ٩٪</small></div></div>
+ </div>
+ <div class="cap">١ · أم القرى</div>
+</div>
+
+<div class="phone">
+ <div class="top"><span class="ico">ⓘ</span><span class="t">التقويم</span><span class="ico">→</span></div><div class="seg" style="margin-bottom:8px"><span class="">أم القرى</span><span class="on">الرؤية</span><span class="">ميلادي</span></div>
+ <div class="nav"><span>›</span><div class="mh"><b>ذو الحجة ١٤٤٨</b><small>حسب الرؤية</small></div><span>‹</span></div>
+ <div class="cal"><div class="wd">أحد</div><div class="wd">إثنين</div><div class="wd">ثلاثاء</div><div class="wd">أربعاء</div><div class="wd">خميس</div><div class="wd">جمعة</div><div class="wd">سبت</div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d today"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A5.75 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١</b><small>٨</small></div><div class="d"><b>٢</b><small>٩</small></div><div class="d"><b>٣</b><small>١٠</small></div><div class="d"><b>٤</b><small>١١</small></div><div class="d"><b>٥</b><small>١٢</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A0.15 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٦</b><small>١٣</small></div><div class="d fri"><b>٧</b><small>١٤</small></div><div class="d"><b>٨</b><small>١٥</small></div><div class="d"><b>٩</b><small>١٦</small></div><div class="d occ"><b>١٠</b><small>١٧</small><span class="lb">العيد</span></div><div class="d"><b>١١</b><small>١٨</small></div><div class="d"><b>١٢</b><small>١٩</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A6.46 6.5 0 0 1 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١٣</b><small>٢٠</small></div><div class="d fri"><b>١٤</b><small>٢١</small></div><div class="d"><b>١٥</b><small>٢٢</small></div><div class="d"><b>١٦</b><small>٢٣</small></div><div class="d"><b>١٧</b><small>٢٤</small></div><div class="d"><b>١٨</b><small>٢٥</small></div><div class="d"><b>١٩</b><small>٢٦</small></div><div class="d"><b>٢٠</b><small>٢٧</small></div><div class="d fri"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 0 7.5 14.0A0.18 6.5 0 0 1 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٢١</b><small>٢٨</small></div><div class="d"><b>٢٢</b><small>٢٩</small></div><div class="d"><b>٢٣</b><small>٣٠</small></div><div class="d"><b>٢٤</b><small>٣١</small></div><div class="d"><b>٢٥</b><small class="m">يونيو</small></div><div class="d"><b>٢٦</b><small>٢</small></div><div class="d"><b>٢٧</b><small>٣</small></div><div class="d fri"><b>٢٨</b><small>٤</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A6.42 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٢٩</b><small>٥</small></div><div class="d dash"><b>٣٠</b><small>٦</small></div></div>
+ <div class="sheetbg"></div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <div class="big" style="font-size:18px">كم تاريخ اليوم حسب الرؤية؟</div>
+  <div style="color:var(--muted);font-size:13px;margin-bottom:8px">اليوم السبت ٨ مايو ٢٠٢٧</div>
+  <div class="pick"><span class="on">١ ذو الحجة</span><span>٢ ذو الحجة<small>أم القرى</small></span><span>٣ ذو الحجة</span></div>
+  <div style="color:var(--muted);font-size:12px;margin:8px 0">يبقى كما ضبطته حتى تغيّره</div>
+  <div class="go">حفظ</div>
+ </div>
+ <div class="cap">٢ · تضبط تاريخ اليوم</div>
+</div>
+
+<div class="phone">
+ <div class="top"><span class="ico">ⓘ</span><span class="t">التقويم</span><span class="ico">→</span></div><div class="seg" style="margin-bottom:8px"><span class="">أم القرى</span><span class="on">الرؤية</span><span class="">ميلادي</span></div>
+ <div class="nav"><span>›</span><div class="mh"><b>ذو الحجة ١٤٤٨</b><small>حسب الرؤية · ضبطتَه يوم السبت ٨ مايو</small></div><span>‹</span></div>
+ <div class="cal"><div class="wd">أحد</div><div class="wd">إثنين</div><div class="wd">ثلاثاء</div><div class="wd">أربعاء</div><div class="wd">خميس</div><div class="wd">جمعة</div><div class="wd">سبت</div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d today"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A5.75 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١</b><small>٨</small></div><div class="d"><b>٢</b><small>٩</small></div><div class="d"><b>٣</b><small>١٠</small></div><div class="d"><b>٤</b><small>١١</small></div><div class="d"><b>٥</b><small>١٢</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A0.15 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٦</b><small>١٣</small></div><div class="d fri"><b>٧</b><small>١٤</small></div><div class="d"><b>٨</b><small>١٥</small></div><div class="d"><b>٩</b><small>١٦</small></div><div class="d occ"><b>١٠</b><small>١٧</small><span class="lb">العيد</span></div><div class="d"><b>١١</b><small>١٨</small></div><div class="d"><b>١٢</b><small>١٩</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A6.46 6.5 0 0 1 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١٣</b><small>٢٠</small></div><div class="d fri"><b>١٤</b><small>٢١</small></div><div class="d"><b>١٥</b><small>٢٢</small></div><div class="d"><b>١٦</b><small>٢٣</small></div><div class="d"><b>١٧</b><small>٢٤</small></div><div class="d"><b>١٨</b><small>٢٥</small></div><div class="d"><b>١٩</b><small>٢٦</small></div><div class="d"><b>٢٠</b><small>٢٧</small></div><div class="d fri"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 0 7.5 14.0A0.18 6.5 0 0 1 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٢١</b><small>٢٨</small></div><div class="d"><b>٢٢</b><small>٢٩</small></div><div class="d"><b>٢٣</b><small>٣٠</small></div><div class="d"><b>٢٤</b><small>٣١</small></div><div class="d"><b>٢٥</b><small class="m">يونيو</small></div><div class="d"><b>٢٦</b><small>٢</small></div><div class="d"><b>٢٧</b><small>٣</small></div><div class="d fri"><b>٢٨</b><small>٤</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A6.42 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٢٩</b><small>٥</small></div><div class="d dash"><b>٣٠</b><small>٦</small></div></div>
+ <div class="leg"><span><i class="g"></i>العيد</span><span><i class="ds"></i>اليوم ٣٠ إن لم يُرَ الهلال</span></div>
+ <div class="bottom">
+  <div class="sum">الكبير حسب الرؤية، والصغير ميلادي</div>
+  <div class="go" style="background:#fff;color:var(--green);border:1.5px solid var(--green);font-size:16px;padding:8px">✎ اضبط تاريخ اليوم</div>
+ </div>
+ <div class="cap">٣ · الشهر كله يتبع ضبطك</div>
+</div>
+
+<div class="phone">
+ <div class="top"><span class="ico">ⓘ</span><span class="t">التقويم</span><span class="ico">→</span></div><div class="seg" style="margin-bottom:8px"><span class="">أم القرى</span><span class="on">الرؤية</span><span class="">ميلادي</span></div>
+ <div class="nav"><span>›</span><div class="mh"><b>ذو الحجة ١٤٤٨</b><small>حسب الرؤية</small></div><span>‹</span></div>
+ <div class="cal"><div class="wd">أحد</div><div class="wd">إثنين</div><div class="wd">ثلاثاء</div><div class="wd">أربعاء</div><div class="wd">خميس</div><div class="wd">جمعة</div><div class="wd">سبت</div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d e"></div><div class="d today"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A5.75 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١</b><small>٨</small></div><div class="d"><b>٢</b><small>٩</small></div><div class="d"><b>٣</b><small>١٠</small></div><div class="d"><b>٤</b><small>١١</small></div><div class="d"><b>٥</b><small>١٢</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A0.15 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٦</b><small>١٣</small></div><div class="d fri"><b>٧</b><small>١٤</small></div><div class="d"><b>٨</b><small>١٥</small></div><div class="d"><b>٩</b><small>١٦</small></div><div class="d occ"><b>١٠</b><small>١٧</small><span class="lb">العيد</span></div><div class="d"><b>١١</b><small>١٨</small></div><div class="d"><b>١٢</b><small>١٩</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A6.46 6.5 0 0 1 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١٣</b><small>٢٠</small></div><div class="d fri"><b>١٤</b><small>٢١</small></div><div class="d"><b>١٥</b><small>٢٢</small></div><div class="d"><b>١٦</b><small>٢٣</small></div><div class="d"><b>١٧</b><small>٢٤</small></div><div class="d"><b>١٨</b><small>٢٥</small></div><div class="d"><b>١٩</b><small>٢٦</small></div><div class="d"><b>٢٠</b><small>٢٧</small></div><div class="d fri"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 0 7.5 14.0A0.18 6.5 0 0 1 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٢١</b><small>٢٨</small></div><div class="d"><b>٢٢</b><small>٢٩</small></div><div class="d"><b>٢٣</b><small>٣٠</small></div><div class="d"><b>٢٤</b><small>٣١</small></div><div class="d"><b>٢٥</b><small class="m">يونيو</small></div><div class="d"><b>٢٦</b><small>٢</small></div><div class="d"><b>٢٧</b><small>٣</small></div><div class="d fri"><b>٢٨</b><small>٤</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A6.42 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٢٩</b><small>٥</small></div><div class="d dash"><b>٣٠</b><small>٦</small></div></div>
+ <div class="sheetbg"></div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40.0" cy="40.0" r="39.0" fill="#4A5852"/><path d="M40.0 1.0A39.0 39.0 0 0 1 40.0 79.0A28.74 39.0 0 0 1 40.0 1.0Z" fill="#F3E6BE"/></svg>
+  <div class="big">الإثنين ١٠ ذو الحجة</div>
+  <span class="chip gl">عيد الأضحى</span>
+  <div class="three">
+   <div><small>الرؤية</small><b>١٠ ذو الحجة</b></div>
+   <div><small>أم القرى</small><b>١١ ذو الحجة</b></div>
+   <div><small>ميلادي</small><b>١٧ مايو ٢٠٢٧</b></div>
+  </div>
+  <div class="facts"><div><b>أحدب</b>القمر</div><div><b>٨٧٪</b>مضاء</div><div><b>بعد ٩ أيام</b>من اليوم</div></div>
+  <div class="plus">＋ علامة لهذا اليوم</div>
+ </div>
+ <div class="cap">٤ · لمسة على يوم العيد</div>
+</div>
+
+<div class="phone">
+ <div class="top"><span class="ico">ⓘ</span><span class="t">التقويم</span><span class="ico">→</span></div><div class="seg" style="margin-bottom:8px"><span class="">أم القرى</span><span class="">الرؤية</span><span class="on">ميلادي</span></div>
+ <div class="nav"><span>›</span><div class="mh"><b>ديسمبر ٢٠٢٦</b><small>جمادى الآخرة – رجب ١٤٤٨</small></div><span>‹</span></div>
+ <div class="cal"><div class="wd">أحد</div><div class="wd">إثنين</div><div class="wd">ثلاثاء</div><div class="wd">أربعاء</div><div class="wd">خميس</div><div class="wd">جمعة</div><div class="wd">سبت</div><div class="d e"></div><div class="d e"></div><div class="d"><b>١</b><small>٢١</small></div><div class="d"><b>٢</b><small>٢٢</small></div><div class="d"><b>٣</b><small>٢٣</small></div><div class="d fri"><b>٤</b><small>٢٤</small></div><div class="d"><b>٥</b><small>٢٥</small></div><div class="d"><b>٦</b><small>٢٦</small></div><div class="d"><b>٧</b><small>٢٧</small></div><div class="d"><b>٨</b><small>٢٨</small></div><div class="d"><b>٩</b><small>٢٩</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A6.37 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١٠</b><small class="m">رجب</small></div><div class="d fri"><b>١١</b><small>٢</small></div><div class="d today"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A5.28 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١٢</b><small>٣</small></div><div class="d"><b>١٣</b><small>٤</small></div><div class="d"><b>١٤</b><small>٥</small></div><div class="d"><b>١٥</b><small>٦</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 1 7.5 14.0A0.63 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>١٦</b><small>٧</small></div><div class="d"><b>١٧</b><small>٨</small></div><div class="d fri"><b>١٨</b><small>٩</small></div><div class="d"><b>١٩</b><small>١٠</small></div><div class="d"><b>٢٠</b><small>١١</small></div><div class="d"><b>٢١</b><small>١٢</small></div><div class="d"><b>٢٢</b><small>١٣</small></div><div class="d"><b>٢٣</b><small>١٤</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 0 7.5 14.0A6.50 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٢٤</b><small>١٥</small></div><div class="d fri"><b>٢٥</b><small>١٦</small></div><div class="d"><b>٢٦</b><small>١٧</small></div><div class="d"><b>٢٧</b><small>١٨</small></div><div class="d"><b>٢٨</b><small>١٩</small></div><div class="d"><b>٢٩</b><small>٢٠</small><span class="dot bl"></span></div><div class="d"><b>٣٠</b><small>٢١</small></div><div class="d"><span class="mn"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6.5" fill="#4A5852"/><path d="M7.5 1.0A6.5 6.5 0 0 0 7.5 14.0A0.30 6.5 0 0 0 7.5 1.0Z" fill="#F3E6BE"/></svg></span><b>٣١</b><small>٢٢</small></div></div>
+ <div class="leg"><span><i class="bl"></i>علامتك</span></div>
+ <div class="bottom">
+  <div class="sum">الكبير ميلادي، والصغير هجري</div>
+ </div>
+ <div class="cap">٥ · ميلادي</div>
+</div>
+
+</div>
+<p class="alt" style="text-align:center">رجب ١٤٤٨ وذو الحجة ١٤٤٨ بحساب أم القرى الذي في التطبيق نفسه. ومثال الرؤية: هلال ذي الحجة رُئي بعد أم القرى بيوم.</p>
+
+
+<h2>كيف يعمل</h2>
+<div class="note">● <b>ثلاثة تقاويم بمفتاح واحد:</b> «أم القرى» و«الرؤية» و«ميلادي». في كل مربع تاريخان: الكبير من التقويم المختار، والصغير هو الآخر.</div>
+<div class="note">● <b>أم القرى</b> محسوب مسبقًا، وهو التقويم الرسمي في السعودية. قد يختلف بدء الشهر عنه يومًا عند الرؤية.</div>
+<div class="note">● <b>الرؤية</b> لا يمكن أن تُحسب مسبقًا، فأنت تضبطها: إذا أُعلن مثلًا أن اليوم ١ ذو الحجة، تختار «١ ذو الحجة» مرة واحدة، فيتبعه الشهر كله: يوم العيد في مكانه الصحيح، وفي رمضان تظهر العشر الأواخر في أيامها.</div>
+<div class="note">● <b>القمر</b> يُحسب على الجوال نفسه بالفلك: شكله ونسبة إضاءته لكل يوم، بلا إنترنت.</div>
+<div class="note">● <b>علامتك:</b> تضع على أي يوم كلمة قصيرة (موعد، صيام قضاء…) تبقى على جوالك فقط.</div>
+
+<h2>عندك ملاحظة؟</h2>
+<p>اكتبها لنا، أو أرسل صورة أو رسالة صوتية.</p>
+<a class="cta" href="/suggest/?app=mishkat">💬 أرسل ملاحظتك</a>
+</div></body></html>

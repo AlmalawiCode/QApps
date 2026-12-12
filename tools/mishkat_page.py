@@ -227,6 +227,11 @@ JOIN = """<div class="feat-head"><div class="ic">🧪</div><h2>اطلب الان
 <div class="bigbtns"><a class="alt" href="/apps/mishkat/join/"><b>اطلب الانضمام إلى التجربة</b><span>خطوات سهلة مشروحة بالصور</span></a>
 <a href="/apps/mishkat/join/#android-ready"><b>قُبلت؟ حمّل التطبيق</b><span>إذا وصلتك رسالة القبول</span></a></div>"""
 
+IDEAS = """<div class="feat-head"><div class="ic">🌱</div><h2>المقترحات</h2></div>
+<p class="intro">أفكار أرسلها إلينا مستخدمو التطبيق، ونعمل عليها.</p>
+<div class="bigbtns"><a href="/apps/mishkat/ideas/calendar/"><b>📅 التقويم</b><span>شكرًا جزيلًا لمن اقترح علينا أداة التقويم. هذه فكرتها وكيف تعمل: أم القرى والرؤية والميلادي، والقمر كما هو.</span></a>
+<a class="alt" href="/suggest/?app=mishkat"><b>💬 عندك ملاحظات؟</b><span>أرسلها لنا مرة أخرى، نصًّا أو صورةً أو صوتًا</span></a></div>"""
+
 SHARE_BTNS = """<div class="bigbtns"><a href="/apps/mishkat/report/"><b>🛠️ أبلغ عن مشكلة</b><span>اختر القسم، وانظر هل مشكلتك معروفة، ثم اكتبها أو سجّلها بصوتك</span></a>
 <a class="alt" href="/suggest/?app=mishkat"><b>💡 اقترح فكرة أو أداة</b><span>أداة جديدة أو كتاب نافع، نصًّا أو صورةً أو صوتًا</span></a></div>"""
 
@@ -279,6 +284,7 @@ def build_page(render, crumbs):
     call = re.sub(r'<div class="steps">.*?</div>\s*</div>\s*<a class="btn"[^>]*>[^<]*</a>', "",
                   sec["call"], count=1, flags=re.S)
     panels.append(panel("share", call + SHARE_BTNS))
+    panels.append(panel("ideas", IDEAS))
 
     sub = "".join(f'<a href="#{fid}" data-p="{fid}">{ic} {name}</a>' for fid, ic, name, *_ in FEATURES)
     nav = (f'<nav class="mk-nav" aria-label="أقسام الصفحة">'
@@ -291,6 +297,7 @@ def build_page(render, crumbs):
            f'<div class="gap"></div><div class="grp">شاركنا</div>'
            f'<a href="#share" data-p="share">🤝 رأيك أمانة</a>'
            f'<a href="/apps/mishkat/report/">🛠️ أبلغ عن مشكلة</a>'
+           f'<a href="#ideas" data-p="ideas">🌱 المقترحات</a>'
            f'<a href="/suggest/?app=mishkat">💡 اقترح فكرة أو أداة</a>'
            f'<div class="gap"></div><a href="/privacy/mishkat/ar/">🔒 سياسة الخصوصية</a></nav>')
     page = (f'{crumbs([("Home","الرئيسية","/"),("Apps","التطبيقات","/apps/"),("Mishkat Al-Muslim","مشكاة المسلم",None)])}'

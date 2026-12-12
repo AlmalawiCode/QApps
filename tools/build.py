@@ -1510,6 +1510,13 @@ def page_suggest():
                   body, active="suggest", head_extra=head)
 
 
+def page_calendar_mishkat():
+    """/apps/mishkat/ideas/calendar/ — the calendar tool proposal for the user
+    who suggested it (tools/mishkat_calendar.py). Not in the sitemap."""
+    import mishkat_calendar
+    return mishkat_calendar.build_page(render, crumbs)
+
+
 def page_report_mishkat():
     """/apps/mishkat/report/ — «الإبلاغ عن مشكلة» (owner, 2026-12-09):
     1) the part of the app (categories: assets/data/report-mishkat.json),
@@ -1788,7 +1795,7 @@ def main():
              page_tutorials, page_tutorial_countdown, page_tutorial_vault,
              page_privacy_index,
              page_support_index, page_support_countdown, page_support_vault,
-             page_contact, page_about, page_terms, page_suggest, page_report_mishkat, page_app_mishkat, page_join_mishkat]
+             page_contact, page_about, page_terms, page_suggest, page_report_mishkat, page_app_mishkat, page_join_mishkat, page_calendar_mishkat]
     if APPS["docmatic"].get("hidden"):
         # No /apps/docmatic/ page at all while the app is hidden (and remove a
         # previously generated one so it does not stay on the site).
