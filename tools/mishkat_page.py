@@ -93,7 +93,7 @@ FEATURES = [
       "اختر الذكر والعدد، ويخبرك حين تتمّه.",
       "ألوان وأشكال تختار منها ما يريحك.",
       "إحصاءات بسيطة: كم ذكرت اليوم وفي الأيام الماضية."],
-     ["04_misbaha_ar.jpg"]),
+     ["04_misbaha_ar.jpg|بالسحب", "19_misbaha_tap_ar.jpg|بالضغط", "20_misbaha_voice_ar.jpg|بالصوت"]),
     ("wird", "✅", "ورد الأذكار اليومي",
      "الأذكار التي جاء في فضلها عدد معيّن، تقولها كل يوم في وقتها.",
      ["قائمة قصيرة لكل يوم، مثل أذكار النوم، والتسبيح مئة، والاستغفار مئة.",
@@ -300,6 +300,10 @@ CSS_LAYOUT = """
 .mk .mk-panel ul{padding-right:22px;margin:0 0 10px}.mk .feat li{margin:4px 0}
 .mk .shots{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
 .mk .shots img{width:220px;max-width:46%;border-radius:22px;border:5px solid #1d0d05;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.mk .shots figure{margin:0;width:200px;max-width:31%;text-align:center}
+.mk .shots figure img{width:100%;max-width:100%}
+.mk .shots figcaption{margin-top:8px;font-weight:700;color:var(--leather);font-size:17px}
+@media (max-width:700px){.mk .shots{gap:8px;flex-wrap:nowrap}.mk .shots figure{max-width:none;flex:1 1 0;width:auto}.mk .shots figcaption{font-size:15px}}
 .mk .feat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
 .mk .feat-list a{display:block;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink)}
 .mk .feat-list a b{display:block;color:var(--leather);font-size:19px}
@@ -389,13 +393,20 @@ def build_page(render, crumbs):
                         f'<div class="feat-list">{cards}</div>'))
     for i, (fid, ic, name, lead, points, shots) in enumerate(FEATURES):
         lis = "".join(f"<li>{x}</li>" for x in points)
-        imgs = "".join(f'<img src="{IMG}{f}" alt="{name}" loading="lazy">' for f in shots)
+        def shot(f):
+            # «file|caption»: a picture with its name under it.
+            f, _, cap = f.partition("|")
+            img = f'<img src="{IMG}{f}" alt="{cap or name}" loading="lazy">'
+            return f'<figure>{img}<figcaption>{cap}</figcaption></figure>' if cap else img
+        imgs = "".join(shot(f) for f in shots)
         after = FEATURES[i + 1] if i + 1 < len(FEATURES) else None
         panels.append(panel(fid, '<div class="feat"><div class="kicker">ما في التطبيق اليوم</div>'
                             f'<div class="feat-head"><div class="ic">{ic}</div><h2>{name}</h2></div>'
                             f'<p class="feat-lead">{lead}</p>'
-                            + (DETAILS[fid] if fid in DETAILS else f'<ul>{lis}</ul>')
-                            + (f'<div class="shots">{imgs}</div>' if imgs else "") + "</div>"
+                            # The pictures first, under the title (owner,
+                            # 2026-12-15: below a long explanation nobody saw them).
+                            + (f'<div class="shots">{imgs}</div>' if imgs else "")
+                            + (DETAILS[fid] if fid in DETAILS else f'<ul>{lis}</ul>') + "</div>"
                             + (nxt(after[0], after[2]) if after else nxt("share", "رأيك أمانة"))))
     call = re.sub(r'<div class="steps">.*?</div>\s*</div>\s*<a class="btn"[^>]*>[^<]*</a>', "",
                   sec["call"], count=1, flags=re.S)
