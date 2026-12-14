@@ -158,6 +158,115 @@ FEATURES = [
      []),
 ]
 
+# --- Full explanations (owner, 2026-12-15: «ما عطيت تفاصيل… شروحات كاملة عن
+# كل جزء… مثلاً السبحة، تشرح السبحة وتشرح طريقتها»). A tool with an entry
+# here shows it under its lead line instead of the short points. Every fact
+# was read from the app's code (masbahati repo, lib/features/<tool>); keep it
+# in step with the app when the tool changes.
+DETAILS = {}
+
+DETAILS["misbaha"] = """
+<div class="dt-where"><b>أين تجدها؟</b> في شريط التطبيق السفلي اضغط <b>«الأدوات»</b> ثم <b>«المسبحة»</b>.
+ولتصل إليها بضغطة واحدة ثبّتها في «الرئيسية» بزر الدبوس 📌 بجانبها في قائمة الأدوات.</div>
+
+<h3 class="dt-h">شاشة المسبحة</h3>
+<ol class="dt-parts">
+<li><b>العدّاد</b> في الأعلى: كم ذكرت من هذا الذكر.</li>
+<li>بجانب العدّاد زرّان: <b>«تغيير الذكر»</b> و<b>«إعادة»</b> (تُرجع عدّ هذا الذكر إلى صفر).</li>
+<li>تحت العدّاد <b>نص الذكر</b>. إذا كان الذكر طويلًا اضغط عليه لتقرأه كاملًا.</li>
+<li>تحت ذلك <b>منطقة العدّ</b>، وشكلها يتغيّر حسب الطريقة التي اخترتها (الخرز، أو اليد، أو الميكروفون).</li>
+<li>في الزاوية العليا <b>زر القائمة ☰</b>، وفيه: «طريقة التسبيح»، «الإحصاءات»، «إعدادات الأذكار»، «إعدادات السبحة».</li>
+</ol>
+<p class="dt-note">الشاشة تبقى قائمة ولا تدور إذا أدرت الجوال، لأن المسبحة تُمسك والجوال قائم.</p>
+
+<h3 class="dt-h">طرق العدّ الثلاث</h3>
+<p>تختار الطريقة من <b>☰ ← «طريقة التسبيح»</b>. يحفظ التطبيق اختيارك، فتفتح المسبحة على طريقتك كل مرة.</p>
+<div class="dt-ways">
+<div class="dt-way"><div class="dt-way-h"><span>①</span>بالسحب <em>الطريقة الأولى عند أول استعمال</em></div>
+<p>مسبحة حقيقية الشكل على الشاشة: خيط مغلق فيه خرز، وفي أحد جانبيه فراغ فيه خرزة واحدة هي التي تسحبها.</p>
+<ol><li>ضع إصبعك على الخرزة واسحبها إلى الأسفل.</li>
+<li>إذا تجاوزت نصف المسافة ثم رفعت إصبعك أكملت الخرزة طريقها وحدها، <b>وحُسبت تسبيحة</b>، ودار الخيط خرزةً واحدة.</li>
+<li>إذا رفعت إصبعك قبل النصف رجعت الخرزة مكانها <b>ولم تُحسب</b>. هذا يمنع العدّ الخطأ إذا لمست الشاشة بلا قصد.</li></ol>
+<p class="dt-note">إذا حرّكت الجوال يتمايل الطرف الآخر من الخيط كالمسبحة الحقيقية. التمايل للشكل فقط ولا يُحسب أبدًا. لا يُحسب إلا سحب إصبعك.</p></div>
+
+<div class="dt-way"><div class="dt-way-h"><span>②</span>بالضغط</div>
+<ol><li>اضغط في أي مكان من منطقة العدّ. رسم اليد علامة فقط، والمنطقة كلها تقبل الضغط.</li>
+<li>كل ضغطة = تسبيحة واحدة، وتُحسب لحظة لمس الشاشة.</li></ol>
+<p class="dt-note">أسهل طريقة لكبير السن، ولمن يذكر وهو يمشي.</p></div>
+
+<div class="dt-way"><div class="dt-way-h"><span>③</span>بالصوت</div>
+<ol><li>اضغط دائرة الميكروفون الكبيرة. وهي خضراء فيبدأ الاستماع ويصير لونها أحمر.</li>
+<li>قل الذكر المكتوب على الشاشة، مثل «سبحان الله»، فيُحسب وحده. تستطيع أن تقوله سريعًا متتابعًا، أو بطيئًا كلمةً كلمة.</li>
+<li>لا يُحسب إلا <b>الذكر المختار</b>. أي كلام آخر، أو ذكر غير المختار، يُتجاهل.</li>
+<li>اضغط الدائرة مرة أخرى لتوقف الاستماع.</li></ol>
+<p class="dt-note">الميكروفون لا يُفتح إلا بضغطك، ويُغلق إذا خرجت من التطبيق أو غيّرت الطريقة. في أول مرة يطلب الجوال إذن الميكروفون.<br>
+التعرّف على الكلام تقوم به خدمة الجوال نفسه (خدمة Google أو Samsung في أندرويد، والإملاء في آيفون). التطبيق لا يرسل صوتك إلى أي مكان. لكن خدمة الجوال قد تحتاج الإنترنت. لتعمل بلا إنترنت في أندرويد نزّل حزمة العربية من إعدادات Google ← الصوت ← التعرّف على الكلام دون اتصال.</p></div>
+</div>
+
+<h3 class="dt-h">الذكر والعدد</h3>
+<ul>
+<li><b>تغيير الذكر:</b> اضغط «تغيير الذكر» بجانب العدّاد، فتظهر قائمة «اختر الذكر». بجانب كل ذكر هدفه، وكم قلته اليوم.</li>
+<li><b>الأذكار الجاهزة وأهدافها:</b> سبحان الله (٣٣)، الحمد لله (٣٣)، الله أكبر (٣٤)، أستغفر الله (١٠٠)، لا إله إلا الله (١٠٠)، سبحان الله وبحمده (١٠٠)، سبحان الله العظيم (١٠٠)، الصلاة على النبي ﷺ (١٠٠).</li>
+<li><b>لكل ذكر عدّه الخاص:</b> إذا انتقلت من «سبحان الله» إلى «الحمد لله» ثم رجعت، تجد عدّ «سبحان الله» كما تركته.</li>
+<li><b>عند تمام العدد</b> (مثل ٣٣) يهتزّ الجوال ثلاث هزّات. العدّاد لا يتجاوز الهدف: التسبيحة التالية تبدأ دورة جديدة من ١.</li>
+<li><b>إعادة:</b> تُرجع عدّ الذكر الحالي إلى صفر، ولا تمسح شيئًا من الإحصاءات.</li>
+</ul>
+
+<h3 class="dt-h">إدارة الأذكار: أضف ذكرك ورتّب القائمة</h3>
+<p>افتحها من <b>☰ ← «إعدادات الأذكار»</b>، أو من زر «إدارة أذكار العدّ» أسفل قائمة «اختر الذكر». فيها:</p>
+<ul>
+<li><b>إضافة ذكر:</b> اكتب نص الذكر والهدف. العدّ بالصوت يعمل مع الذكر الجديد مباشرة.</li>
+<li><b>تغيير الهدف:</b> ٣٣ أو ٣٤ أو ١٠٠ أو ١٠٠٠، أو أي عدد تكتبه.</li>
+<li><b>إخفاء ذكر</b> لا تستعمله، فلا يظهر في القائمة. ويبقى ذكر واحد على الأقل.</li>
+<li><b>الترتيب:</b> اسحب الذكر إلى مكانه في القائمة.</li>
+<li><b>حذف</b> ما أضفته أنت. الأذكار الجاهزة لا تُحذف، لكن تستطيع إخفاءها.</li>
+</ul>
+
+<h3 class="dt-h">الإحصاءات</h3>
+<p>من <b>☰ ← «الإحصاءات»</b> تفتح «سجل الذكر»: <b>مجموع اليوم</b>، ثم <b>حسب الذكر</b> (كم قلت من كل ذكر اليوم)، ثم <b>الأيام السابقة</b> لنحو ثلاثة أشهر. السجل محفوظ في جوالك فقط.</p>
+
+<h3 class="dt-h">إعدادات السبحة: الشكل والاهتزاز</h3>
+<ul>
+<li><b>المظهر:</b> «حسب الجوال» أو «فاتح» أو «داكن»، ثم لون المسبحة: «يتبع التطبيق» أو أحد الألوان. اللون للمسبحة وحدها، ولا يغيّر لون بقية التطبيق.</li>
+<li><b>اهتزاز كل تسبيحة:</b> هزّة خفيفة مع كل تسبيحة، باللمس أو السحب أو الصوت. يعمل من البداية، وتستطيع إطفاءه.</li>
+<li><b>اهتزاز عند تمام العدد:</b> ثلاث هزّات عند بلوغ الهدف، ولو أطفأت اهتزاز كل تسبيحة. يعمل من البداية.</li>
+</ul>
+<p class="dt-note">لا يوجد في المسبحة صوت نقر. التنبيه بالاهتزاز فقط، حتى لا تزعج من حولك.</p>
+
+<h3 class="dt-h">المسبحة مع «ورد الأذكار اليومي»</h3>
+<p>في الورد اليومي زر <b>«بالسبحة»</b> يفتح المسبحة على ذكر الورد نفسه. تعدّ بطريقتك المعتادة، وتحت الخرز شريط يبيّن أين وصلت في الورد، و✕ للرجوع. هنا لا يظهر في الزاوية إلا زر واحد لتغيير «طريقة التسبيح». إذا تمّ الذكر رجعت المسبحة وحدها إلى الورد، وعليه علامة ✓.</p>
+
+<h3 class="dt-h">أسئلة وأجوبة</h3>
+<div class="dt-qa">
+<details><summary>سحبت الخرزة ولم تُحسب، لماذا؟</summary><p>رفعت إصبعك قبل نصف المسافة، فرجعت الخرزة ولم تُحسب. اسحبها أبعد من النصف ثم ارفع إصبعك.</p></details>
+<details><summary>هل يُحسب إذا تحرّك الجوال في جيبي أو يدي؟</summary><p>لا. حركة الجوال تحرّك شكل الخيط فقط. العدّ بالسحب لا يكون إلا بإصبعك.</p></details>
+<details><summary>العدّ بالصوت لا يعمل، ماذا أفعل؟</summary><p>إذا ظهرت رسالة الإذن، اسمح للتطبيق بالميكروفون من إعدادات الجوال. وإذا ظهرت رسالة «يحتاج اتصالًا بالإنترنت»، فاتصل بالإنترنت أو نزّل حزمة العربية دون اتصال كما في الشرح أعلاه. وتأكد أن الدائرة حمراء، فالاستماع لا يبدأ إلا بضغطها.</p></details>
+<details><summary>هل يسمع التطبيق كلامي أو يحفظه؟</summary><p>لا يفتح التطبيق الميكروفون إلا حين تضغط الدائرة، ولا يحفظ صوتك ولا يرسله. ولا يُحسب إلا الذكر المختار، وأي كلام آخر يُتجاهل.</p></details>
+<details><summary>أريد أن أذكر ذكرًا غير موجود في القائمة.</summary><p>☰ ← «إعدادات الأذكار» ← «إضافة ذكر». اكتب الذكر وعدده، ويعمل معه العدّ بالطرق الثلاث، ومنها الصوت.</p></details>
+<details><summary>وصلت ٣٣، فماذا يحدث بعدها؟</summary><p>يهتزّ الجوال ثلاث هزّات. والتسبيحة التالية تبدأ دورة جديدة من ١. لتنتقل إلى ذكر آخر اضغط «تغيير الذكر».</p></details>
+<details><summary>ضغطت «إعادة» بالخطأ، هل ضاعت إحصاءاتي؟</summary><p>لا. «إعادة» تُرجع العدّاد الظاهر إلى صفر فقط. ما ذكرته اليوم يبقى محفوظًا في «الإحصاءات».</p></details>
+<details><summary>هل أحتاج الإنترنت للمسبحة؟</summary><p>لا، في السحب والضغط. أما الصوت فقد يحتاجه، حسب خدمة التعرّف على الكلام في جوالك.</p></details>
+<details><summary>إذا غيّرت جوالي هل تنتقل إحصاءاتي؟</summary><p>الإحصاءات محفوظة في الجوال نفسه، ولا تُرفع إلى أي خادم.</p></details>
+</div>
+"""
+
+CSS_DETAILS = """
+.mk .dt-where{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0 6px;line-height:1.9}
+.mk .dt-h{font-size:22px;color:var(--leather);margin:26px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.mk .dt-parts li,.mk .dt-way li{margin:4px 0}
+.mk .dt-note{font-size:15.5px;color:#6b5040;background:#fbf4ea;border-inline-start:4px solid var(--brass);border-radius:8px;padding:8px 12px;margin:10px 0}
+.mk .dt-ways{display:grid;gap:14px}
+.mk .dt-way{border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:#fff}
+.mk .dt-way-h{font-size:20px;font-weight:900;color:var(--leather);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mk .dt-way-h span{color:var(--brass);font-size:24px}
+.mk .dt-way-h em{font-style:normal;font-size:13.5px;font-weight:700;background:var(--brass);color:#2b1a10;border-radius:999px;padding:1px 10px}
+.mk .dt-way ol{padding-right:22px;margin:6px 0}
+.mk .dt-qa details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.mk .dt-qa summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--ink)}
+.mk .dt-qa details[open] summary{color:var(--leather);border-bottom:1px solid var(--line)}
+.mk .dt-qa details p{margin:0;padding:10px 16px 12px;line-height:1.9}
+"""
+
 CSS_LAYOUT = """
 .mk .mk-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;max-width:1240px;margin:0 auto;padding:18px 18px 50px;align-items:start}
 .mk .mk-nav{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 2px 12px rgba(90,36,16,.06)}
@@ -253,7 +362,7 @@ def _sections(src):
 
 def build_page(render, crumbs):
     src = open(SRC, encoding="utf-8").read()
-    css = _scope_css(re.search(r"<style>(.*?)</style>", src, re.S).group(1)) + CSS_LAYOUT
+    css = _scope_css(re.search(r"<style>(.*?)</style>", src, re.S).group(1)) + CSS_LAYOUT + CSS_DETAILS
     sec = _sections(src)
 
     def panel(pid, inner):
@@ -278,7 +387,8 @@ def build_page(render, crumbs):
         after = FEATURES[i + 1] if i + 1 < len(FEATURES) else None
         panels.append(panel(fid, '<div class="feat"><div class="kicker">ما في التطبيق اليوم</div>'
                             f'<div class="feat-head"><div class="ic">{ic}</div><h2>{name}</h2></div>'
-                            f'<p class="feat-lead">{lead}</p><ul>{lis}</ul>'
+                            f'<p class="feat-lead">{lead}</p>'
+                            + (DETAILS[fid] if fid in DETAILS else f'<ul>{lis}</ul>')
                             + (f'<div class="shots">{imgs}</div>' if imgs else "") + "</div>"
                             + (nxt(after[0], after[2]) if after else nxt("share", "رأيك أمانة"))))
     call = re.sub(r'<div class="steps">.*?</div>\s*</div>\s*<a class="btn"[^>]*>[^<]*</a>', "",
