@@ -4,7 +4,7 @@
 //   POST /api/issues {id}               → «نعم، هذه مشكلتي» (+1 to found)
 // The owner writes them in /admin/ (functions/api/admin/issues.js).
 
-import { APPS, json, sha256hex, ensureSchema, nowIso } from "../../lib/feedback/common.js";
+import { APPS, json, sha256hex, ensureSchema, nowIso, readLimited, parseJsonBytes } from "../../lib/feedback/common.js";
 
 const DEFAULT_ORIGINS = ["https://qeuapps.com", "https://www.qeuapps.com"];
 const VOTES_PER_DAY = 30;
@@ -30,10 +30,12 @@ export async function onRequestPost({ request, env }) {
   if (!(origins.length ? origins : DEFAULT_ORIGINS).includes(request.headers.get("Origin") || "")) {
     return json({ ok: false, error: "origin" }, 403);
   }
-  if (Number(request.headers.get("content-length") || 0) > 1000) return json({ ok: false, error: "too_large" }, 413);
+  const raw = await readLimited(request, 1000);
+  if (!raw) return json({ ok: false, error: "too_large" }, 413);
   let data;
   try {
-    data = await request.json();
+    data = parseJsonBytes(raw);
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("not an object");
   } catch {
     return json({ ok: false, error: "bad_request" }, 400);
   }

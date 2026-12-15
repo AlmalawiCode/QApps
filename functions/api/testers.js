@@ -4,7 +4,7 @@
 // Protection: same-origin, Turnstile, 3 requests a day per visitor, 100 a
 // day for the whole site, email shape, one row per app+phone+email.
 
-import { APPS, TESTER_PLATFORMS, TESTER_LIMITS, EMAIL_RE, json, sha256hex, ensureSchema, nowIso } from "../../lib/feedback/common.js";
+import { APPS, TESTER_PLATFORMS, TESTER_LIMITS, EMAIL_RE, json, sha256hex, ensureSchema, nowIso, readLimited, parseJsonBytes } from "../../lib/feedback/common.js";
 
 const DEFAULT_ORIGINS = ["https://qeuapps.com", "https://www.qeuapps.com"];
 const clean = (v, max) => (typeof v === "string" ? v.replace(/\u0000/g, "").trim().slice(0, max) : "");
@@ -15,10 +15,12 @@ export async function onRequestPost({ request, env }) {
   if (!(origins.length ? origins : DEFAULT_ORIGINS).includes(request.headers.get("Origin") || "")) {
     return json({ ok: false, error: "origin" }, 403);
   }
-  if (Number(request.headers.get("content-length") || 0) > 6000) return json({ ok: false, error: "too_large" }, 413);
+  const raw = await readLimited(request, 6000);
+  if (!raw) return json({ ok: false, error: "too_large" }, 413);
   let d;
   try {
-    d = await request.json();
+    d = parseJsonBytes(raw);
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("not an object");
   } catch {
     return json({ ok: false, error: "bad_request" }, 400);
   }

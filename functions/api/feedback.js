@@ -17,7 +17,7 @@
 // FILES and described in `attachments`. A voice note may stand without
 // text. Past the site's daily file budget the text is still saved.
 
-import { APPS, TYPES, LANGS, SOURCES, PLATFORMS, LIMITS, FILE_LIMITS, CATEGORY_RE, sniff, json, sha256hex, ensureSchema, nowIso } from "../../lib/feedback/common.js";
+import { APPS, TYPES, LANGS, SOURCES, PLATFORMS, LIMITS, FILE_LIMITS, CATEGORY_RE, sniff, json, sha256hex, ensureSchema, nowIso, readLimited, parseJsonBytes } from "../../lib/feedback/common.js";
 
 const DEFAULT_ORIGINS = ["https://qeuapps.com", "https://www.qeuapps.com"];
 
@@ -36,16 +36,15 @@ export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin") || "";
   if (!allowed.includes(origin)) return json({ ok: false, error: "origin" }, 403);
 
-  const multipart = (request.headers.get("content-type") || "").startsWith("multipart/form-data");
-  const size = Number(request.headers.get("content-length") || 0);
-  if (size > (multipart ? FILE_LIMITS.maxRequestBytes : 16_000)) {
-    return json({ ok: false, error: "too_large" }, 413);
-  }
+  const ctype = request.headers.get("content-type") || "";
+  const multipart = ctype.startsWith("multipart/form-data");
+  const raw = await readLimited(request, multipart ? FILE_LIMITS.maxRequestBytes : 16_000);
+  if (!raw) return json({ ok: false, error: "too_large" }, 413);
   let data;
   const files = []; // {kind, mime, ext, bytes: Uint8Array, seconds}
   try {
     if (multipart) {
-      const form = await request.formData();
+      const form = await new Response(raw, { headers: { "content-type": ctype } }).formData();
       data = JSON.parse(String(form.get("data") || "{}"));
       for (let i = 0; i < FILE_LIMITS.maxImages; i++) {
         const f = form.get("image" + i);
@@ -56,11 +55,12 @@ export async function onRequestPost({ request, env }) {
         files.push({ part: "audio", f: a, seconds: Math.round(Number(form.get("seconds")) || 0) });
       }
     } else {
-      data = await request.json();
+      data = parseJsonBytes(raw);
     }
   } catch {
     return json({ ok: false, error: "bad_request" }, 400);
   }
+  if (!data || typeof data !== "object" || Array.isArray(data)) return json({ ok: false, error: "bad_request" }, 400);
   for (const x of files) {
     const max = x.part === "image" ? FILE_LIMITS.maxImageBytes : FILE_LIMITS.maxAudioBytes;
     if (x.f.size > max) return json({ ok: false, error: "file_too_large" }, 413);

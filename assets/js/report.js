@@ -290,17 +290,55 @@
     voiceAudio.hidden = true;
     voiceBox.hidden = true;
   }
-  if (!window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) recBtn.hidden = true;
+
+  // A clear message right under the record button (not far below near «أرسل»), and a busy look while the
+  // browser opens the microphone or waits for the permission question (owner rule: show waiting at once).
+  var micMsg = document.createElement("p");
+  micMsg.className = "fb-mic-msg";
+  micMsg.hidden = true;
+  voiceBox.parentNode.insertBefore(micMsg, voiceBox.nextSibling);
+  function micSay(en, ar) { micMsg.textContent = en ? T(en, ar) : ""; micMsg.hidden = !en; }
+  function micBusy(on) {
+    recBtn.disabled = on;
+    recBtn.classList.toggle("is-busy", on);
+    if (on) {
+      recLabel.innerHTML = '<span class="fb-spin" aria-hidden="true"></span><span data-en>Opening the microphone…</span><span data-ar>جارٍ فتح الميكروفون…</span>';
+      recBtn.firstChild.nodeValue = "";
+    }
+  }
+  function micError(err) {
+    var n = (err && err.name) || "";
+    if (n === "NotAllowedError" || n === "SecurityError" || n === "PermissionDeniedError")
+      return micSay("The microphone is not allowed. Allow it for this site in the browser settings (the lock icon next to the address), then tap again — or write instead.",
+                    "لم يُسمح بالميكروفون. اسمح به لهذا الموقع من إعدادات المتصفح (رمز القفل بجانب العنوان) ثم اضغط مرة أخرى، أو اكتب بدلًا من ذلك.");
+    if (n === "NotFoundError" || n === "DevicesNotFoundError" || n === "OverconstrainedError")
+      return micSay("No microphone was found on this device. Connect one, or write instead.",
+                    "لم نجد ميكروفونًا في هذا الجهاز. وصّل ميكروفونًا، أو اكتب بدلًا من ذلك.");
+    if (n === "NotReadableError" || n === "TrackStartError" || n === "AbortError")
+      return micSay("The microphone is busy with another app (a call or a recording). Close it and tap again.",
+                    "الميكروفون مشغول ببرنامج آخر (مكالمة أو تسجيل). أغلقه ثم اضغط مرة أخرى.");
+    micSay("The recording could not start in this browser. Open the page in Safari or Chrome, or write instead.",
+           "تعذّر بدء التسجيل في هذا المتصفح. افتح الصفحة في Safari أو Chrome، أو اكتب بدلًا من ذلك.");
+  }
+  var canRecord = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  // The button stays even where recording is impossible: a tap then says why, instead of a missing button.
   recBtn.addEventListener("click", function () {
     if (rec && rec.state === "recording") return stopRec();
+    if (recBtn.disabled) return;
     clearVoice();
+    micSay("");
+    if (!canRecord) return micError(null); // e.g. an app's own browser (WhatsApp, Instagram) or a very old one
+    micBusy(true);
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      micBusy(false);
+      setRecLabel(false);
       var types = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"];
       var type = types.filter(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); })[0];
       var opts = { audioBitsPerSecond: 32000 };
       if (type) opts.mimeType = type;
       var chunks = [];
-      rec = new MediaRecorder(stream, opts);
+      try { rec = new MediaRecorder(stream, opts); }
+      catch (x) { rec = new MediaRecorder(stream); type = ""; } // some Safari versions refuse the options
       rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = function () {
         clearInterval(recTimer);
@@ -329,9 +367,12 @@
         voiceTime.textContent = fmt(Math.min(sec, MAX_SECONDS));
         if (sec >= MAX_SECONDS) stopRec();
       }, 500);
-    }).catch(function () {
-      show(T("The microphone is not allowed — allow it in the browser, or write instead.",
-             "لم يُسمح بالميكروفون — اسمح به في المتصفح، أو اكتب بدلًا من ذلك."), "warn");
+    }).catch(function (err) {
+      micBusy(false);
+      setRecLabel(false);
+      stopRec();
+      voiceBox.hidden = true;
+      micError(err);
     });
   });
   form.querySelector("[data-fb-voice-del]").addEventListener("click", function () { stopRec(); clearVoice(); });

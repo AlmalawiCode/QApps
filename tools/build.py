@@ -1689,7 +1689,11 @@ FB_CSS = """
 .fb-rec-dot{width:12px;height:12px;border-radius:50%;background:#d32f2f;animation:fbpulse 1s infinite}
 .fb-rec-dot.off{display:none}
 @keyframes fbpulse{50%{opacity:.25}}
-.fb-form[hidden],.fb-sent[hidden],.fb-fallback[hidden],.fb-status[hidden]{display:none!important}
+.fb-form[hidden],.fb-sent[hidden],.fb-fallback[hidden],.fb-status[hidden],.fb-voice[hidden],.fb-mic-msg[hidden]{display:none!important}
+.fb-mic-msg{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fff4e5;color:#7a4b00;border:1px solid #f0c27a;font-size:15px;line-height:1.6}
+.fb-spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:fbspin .8s linear infinite;vertical-align:-3px;margin-inline-end:6px}
+@keyframes fbspin{to{transform:rotate(360deg)}}
+[data-fb-rec].is-busy{opacity:.8;cursor:progress}
 .fb-types{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
 .fb-types legend{width:100%;margin-bottom:8px}
 .fb-type{cursor:pointer;position:relative;display:inline-block}
