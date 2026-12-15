@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     /turtle — «ماذا سترسم السلحفاة؟» : a Logo-style turtle playground.
+     Hand-tuned page (like the campaign pages). Pure static HTML + JS + canvas:
+     no backend, no cookies, no sign-up. The program lives in the URL (#p=...)
+     so a shared link redraws the same picture. Only the language choice is
+     kept in localStorage, under the site's own key "qapps-lang".
+     Linked from the end of the video «ماذا سترسم السلحفاة؟» (QR code).
+     ======================================================================= -->
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ماذا سترسم السلحفاة؟ | ارسم بالأوامر — Q Apps</title>
+  <meta name="description" content="اكتب أوامر بسيطة للسلحفاة: ارسم شكلًا، استدر، كرّر… ثم انظر ماذا سترسم. لعبة مجانية لتعلّم البرمجة بلغة «لوغو» من Q Apps.">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://qeuapps.com/turtle/">
+  <meta property="og:title" content="ماذا سترسم السلحفاة؟ — Q Apps">
+  <meta property="og:description" content="ارسم شكلًا، استدر، كرّر… وانتظر شكلًا لم تتوقّعه.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qeuapps.com/turtle/">
+  <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --navy:#0F1B2D; --orange:#FF5B2E; --ink:#1f2328; --muted:#5b6577; --paper:#f7f3ea; --card:#ffffff;
+      --line:#e4e0d6; --shape:#4f7cf0; --move:#2e8b57; --rep:#e4572e; --col:#8b5cf6; --radius:18px;
+    }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; background:var(--paper); color:var(--ink);
+      font-family: "Tajawal", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+    html[data-lang="ar"] [data-en], html[data-lang="en"] [data-ar] { display:none !important; }
+    a { color:inherit; }
+    /* header */
+    header { background:var(--navy); color:#fff; }
+    .bar { max-width:1240px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; gap:14px; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; font-size:20px; direction:ltr; }
+    .brand img { width:36px; height:36px; }
+    .spacer { flex:1; }
+    .lang { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.5); border-radius:999px; padding:6px 14px; font:inherit; font-weight:700; cursor:pointer; }
+    .hero { max-width:1240px; margin:0 auto; padding:22px 18px 6px; }
+    .hero h1 { margin:0; font-size:clamp(26px, 4vw, 40px); line-height:1.25; }
+    .hero p { margin:6px 0 0; color:var(--muted); font-size:18px; }
+    /* layout */
+    .wrap { max-width:1240px; margin:0 auto; padding:14px 18px 40px; display:grid; grid-template-columns: minmax(330px, 440px) 1fr; gap:18px; align-items:start; }
+    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .stagecard { order:-1; position:static; } }
+    .wrap > * { min-width:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 10px 30px -18px rgba(15,27,45,.35); }
+    .panel { padding:16px; }
+    .panel h2 { margin:0 0 10px; font-size:19px; }
+    /* ready examples: a gallery of picture cards, separate from "your program" */
+    .gallery { max-width:1240px; margin:0 auto; padding:10px 18px 0; }
+    .gallery h2 { margin:0; font-size:22px; }
+    .gallery .lead { margin:2px 0 10px; color:var(--muted); }
+    .exgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; }
+    .excard { background:#fff; border:2px solid var(--line); border-radius:16px; padding:8px; cursor:pointer; font:inherit; text-align:center; display:flex; flex-direction:column; gap:4px; transition:border-color .15s, transform .15s; }
+    .excard:hover { border-color:var(--navy); transform:translateY(-2px); }
+    .excard.on { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,91,46,.25); }
+    .excard canvas { width:100%; aspect-ratio:1/1; background:var(--paper); border-radius:10px; }
+    .excard b { font-size:16px; }
+    .excard small { color:var(--muted); font-size:13px; line-height:1.4; }
+    .proghead { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+    .proghead h2 { margin:0; }
+    .proghead .spacer { flex:1; }
+    .small { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:5px 12px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
+    .from { color:var(--muted); font-size:15px; margin:0 0 6px; min-height:22px; }
+    /* examples */
+    .examples { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; scrollbar-width:thin; }
+    .ex { flex:0 0 auto; border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font:inherit; font-weight:700; font-size:15px; cursor:pointer; }
+    .ex:hover, .ex:focus-visible { border-color:var(--navy); }
+    /* blocks */
+    .prog { min-height:60px; }
+    .blk { border-radius:14px; color:#fff; padding:8px 10px; margin:7px 0; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-weight:700; font-size:16px; position:relative; transition:box-shadow .15s; }
+    .blk.shape { background:var(--shape); } .blk.fd { background:var(--move); } .blk.turn { background:#23966f; }
+    .blk.color { background:var(--col); } .blk.repeat { background:var(--rep); }
+    .blk.hl { box-shadow:0 0 0 4px #ffd54a, 0 0 0 7px var(--navy); }
+    .blk select, .blk input { font:inherit; font-weight:800; font-size:15px; border:none; border-radius:8px; padding:3px 6px; background:rgba(255,255,255,.92); color:var(--ink); }
+    .blk input[type=number] { width:68px; text-align:center; direction:ltr; }
+    .blk .ctl { margin-inline-start:auto; display:flex; gap:2px; }
+    .blk .ctl button { background:rgba(0,0,0,.16); color:#fff; border:none; border-radius:7px; width:28px; height:28px; font-size:14px; cursor:pointer; }
+    .blk .ctl button:hover { background:rgba(0,0,0,.3); }
+    .body { width:100%; margin:2px 0 0; padding:4px 8px 6px; border-inline-start:4px solid rgba(255,255,255,.6); background:rgba(255,255,255,.14); border-radius:10px; }
+    .body .blk { margin:6px 0; }
+    .add { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+    .add button { border:1.5px dashed rgba(0,0,0,.25); background:#fff; color:var(--ink); border-radius:10px; padding:5px 10px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
+    .body .add button { border-color:rgba(255,255,255,.7); background:rgba(255,255,255,.18); color:#fff; }
+    .add .plus { font-weight:900; }
+    .empty { color:var(--muted); font-size:15px; padding:8px 2px; }
+    /* stage */
+    .stagecard { padding:12px; position:sticky; top:12px; }
+    .canvases { position:relative; width:100%; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:var(--paper); border:1px solid var(--line); cursor:crosshair; touch-action:manipulation; }
+    .canvases canvas { position:absolute; inset:0; width:100%; height:100%; }
+    .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+    .btn { border:none; border-radius:12px; padding:11px 18px; font:inherit; font-weight:800; font-size:17px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
+    .btn.primary { background:var(--navy); color:#fff; min-width:150px; justify-content:center; }
+    .btn.primary:hover { background:#1b2c47; }
+    .btn.ghost { background:#fff; border:1.5px solid var(--line); color:var(--ink); }
+    .btn[disabled] { opacity:.6; cursor:wait; }
+    .spin { width:18px; height:18px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; }
+    @keyframes sp { to { transform:rotate(360deg); } }
+    .speed { display:flex; align-items:center; gap:8px; font-weight:700; color:var(--muted); }
+    .speed input { width:120px; accent-color:var(--orange); }
+    .info { min-height:30px; margin-top:10px; font-weight:700; font-size:16px; color:var(--navy); }
+    .info.warn { color:#b3261e; }
+    .tip { color:var(--muted); font-size:15px; margin-top:4px; }
+    /* code view */
+    details { margin-top:12px; }
+    summary { cursor:pointer; font-weight:800; }
+    pre { direction:ltr; text-align:left; background:#0F1B2D; color:#e8ecf3; border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.55; overflow:auto; max-height:260px; }
+    .codehead { display:flex; gap:6px; margin:8px 0 0; }
+    .codehead button { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font:inherit; font-weight:700; cursor:pointer; }
+    .codehead button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+    /* toast + footer */
+    .toast { position:fixed; inset-inline:0; bottom:22px; margin:auto; width:max-content; max-width:90vw; background:var(--navy); color:#fff; padding:10px 18px; border-radius:999px; font-weight:700; opacity:0; transform:translateY(10px); transition:.25s; pointer-events:none; }
+    .toast.show { opacity:1; transform:none; }
+    footer { text-align:center; color:var(--muted); padding:10px 18px 30px; font-size:15px; }
+    footer a { font-weight:700; color:var(--navy); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/img/brand/logo.svg" alt="">Q Apps</a>
+    <span class="spacer"></span>
+    <button class="lang" id="lang" type="button"><span data-ar>English</span><span data-en>العربية</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1><span data-ar>ماذا سترسم السلحفاة؟</span><span data-en>What will the turtle draw?</span></h1>
+  <p><span data-ar>ركّب أوامرك: ارسم شكلًا، استدر، كرّر… ثم اضغط «ارسم» وانتظر شكلًا لم تتوقّعه.</span>
+     <span data-en>Build your commands: draw a shape, turn, repeat… then press “Draw” and wait for a shape you did not expect.</span></p>
+</section>
+
+<section class="gallery" aria-labelledby="exTitle">
+  <h2 id="exTitle"><span data-ar>أمثلة جاهزة</span><span data-en>Ready examples</span></h2>
+  <p class="lead"><span data-ar>اختر مثالًا لتراه يُرسم، ثم غيّر أرقامه في «برنامجك» وانظر ماذا يتغيّر.</span>
+    <span data-en>Pick an example to watch it drawn, then change its numbers in “Your program” and see what changes.</span></p>
+  <div class="exgrid" id="examples"></div>
+</section>
+
+<main class="wrap">
+  <section class="card panel" aria-labelledby="progTitle">
+    <div class="proghead">
+      <h2 id="progTitle"><span data-ar>برنامجك</span><span data-en>Your program</span></h2>
+      <span class="spacer"></span>
+      <button class="small" id="blank" type="button"><span data-ar>ابدأ من الصفر</span><span data-en>Start from scratch</span></button>
+    </div>
+    <p class="from" id="from"></p>
+    <div class="prog" id="prog"></div>
+    <details id="codebox">
+      <summary><span data-ar>اعرض الكود</span><span data-en>Show the code</span></summary>
+      <div class="codehead">
+        <button type="button" data-code="logo" class="on">Logo</button>
+        <button type="button" data-code="py">Python turtle</button>
+      </div>
+      <pre id="code"></pre>
+    </details>
+  </section>
+
+  <section class="card stagecard" aria-label="drawing">
+    <div class="canvases" id="canvases">
+      <canvas id="ink" width="1000" height="1000"></canvas>
+      <canvas id="top" width="1000" height="1000"></canvas>
+    </div>
+    <div class="tools">
+      <button class="btn primary" id="run" type="button"></button>
+      <label class="speed"><span data-ar>السرعة</span><span data-en>Speed</span>
+        <input type="range" id="speed" min="1" max="10" value="6"></label>
+      <span class="spacer"></span>
+      <button class="btn ghost" id="share" type="button">🔗 <span data-ar>شارك</span><span data-en>Share</span></button>
+      <button class="btn ghost" id="save" type="button">⬇ <span data-ar>صورة</span><span data-en>Image</span></button>
+    </div>
+    <div class="info" id="info"></div>
+    <div class="tip"><span data-ar>💡 أوقف الرسم ثم اضغط على أي خط، لترى الأمر الذي رسمه.</span>
+      <span data-en>💡 Pause the drawing, then tap any line to see the command that drew it.</span></div>
+  </section>
+</main>
+
+<footer>
+  <span data-ar>من <a href="/">Q Apps</a> · مجانية، بلا تسجيل، وبلا إعلانات</span>
+  <span data-en>By <a href="/">Q Apps</a> · free, no sign-up, no ads</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const html = document.documentElement;
+let L = "ar";
+try { const s = localStorage.getItem("qapps-lang"); if (s === "en" || s === "ar") L = s; } catch (e) {}
+const T = (ar, en) => L === "ar" ? ar : en;
+
+/* ---------------- vocabulary ---------------- */
+const SHAPES = {
+  tri:  { n: 3, ar: "مثلث",  en: "triangle" },
+  sq:   { n: 4, ar: "مربع",  en: "square" },
+  pent: { n: 5, ar: "خماسي", en: "pentagon" },
+  hex:  { n: 6, ar: "سداسي", en: "hexagon" },
+  star: { star: true, ar: "نجمة", en: "star" },
+  circ: { circle: true, ar: "دائرة", en: "circle" },
+};
+const COLORS = {
+  ink: { ar: "أسود", en: "black", v: "#1f2328" }, red: { ar: "أحمر", en: "red", v: "#e4572e" },
+  blue: { ar: "أزرق", en: "blue", v: "#2f6fde" }, green: { ar: "أخضر", en: "green", v: "#2e8b57" },
+  purple: { ar: "بنفسجي", en: "purple", v: "#7c3aed" }, random: { ar: "ألوان عشوائية 🎨", en: "random colours 🎨", v: null },
+};
+// colours for "random": clearly different from each other; two shapes in a row never share one
+const PALETTE = ["#e4572e", "#2f6fde", "#2e8b57", "#7c3aed", "#f2a900", "#d6336c", "#0f9fb5", "#8d5524", "#1f2328", "#ff7f11", "#5c7cfa", "#37b24d"];
+const LIMITS = { repeat: 360, size: 400, fd: 400, depth: 3, blocks: 40, segments: 250000 };
+
+/* ---------------- examples (all original) ---------------- */
+const R = (n, ...body) => ({ t: "repeat", n, body });
+const S = (shape, size) => ({ t: "shape", shape, size });
+const TURN = (deg, dir = "r") => ({ t: "turn", dir, deg });
+const FD = n => ({ t: "fd", n });
+const COL = c => ({ t: "color", c });
+const EXAMPLES = [
+  { ar: "وردة المثلثات", en: "Triangle rose", p: [R(180, S("tri", 160), TURN(2))] },
+  { ar: "مثلث ودائرة", en: "Triangle & circle", p: [R(60, S("tri", 130), S("circ", 90), FD(12), TURN(6))] },
+  { ar: "زهرة المربعات", en: "Square flower", p: [COL("random"), R(36, S("sq", 150), TURN(10))] },
+  { ar: "دوائر متداخلة", en: "Circle ring", p: [COL("blue"), R(36, S("circ", 170), TURN(10))] },
+  { ar: "نجوم دوّارة", en: "Spinning stars", p: [COL("purple"), R(24, S("star", 220), TURN(15))] },
+  { ar: "سداسيات", en: "Hexagons", p: [COL("green"), R(18, S("hex", 90), TURN(20))] },
+  { ar: "شبكة خماسية", en: "Pentagon web", p: [R(8, COL("random"), R(12, S("pent", 50), TURN(30)), FD(130), TURN(45))] },
+  { ar: "حلزون", en: "Spiral", p: [COL("red"), R(120, S("sq", 60), FD(6), TURN(9))] },
+];
+
+/* ---------------- program state ---------------- */
+let prog = JSON.parse(JSON.stringify(EXAMPLES[0].p));
+
+function sanitize(list, depth = 0) {               // accept only known blocks and safe numbers (shared links)
+  if (!Array.isArray(list) || depth > LIMITS.depth) return [];
+  const num = (v, lo, hi, d) => { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  const out = [];
+  for (const b of list.slice(0, LIMITS.blocks)) {
+    if (!b || typeof b !== "object") continue;
+    if (b.t === "shape" && SHAPES[b.shape]) out.push(S(b.shape, num(b.size, 5, LIMITS.size, 100)));
+    else if (b.t === "fd") out.push(FD(num(b.n, -LIMITS.fd, LIMITS.fd, 50)));
+    else if (b.t === "turn") out.push(TURN(num(b.deg, 0, 360, 10), b.dir === "l" ? "l" : "r"));
+    else if (b.t === "color" && (COLORS[b.c] || b.c === "rainbow")) out.push(COL(b.c === "rainbow" ? "random" : b.c));
+    else if (b.t === "repeat") out.push(R(num(b.n, 1, LIMITS.repeat, 10), ...sanitize(b.body, depth + 1)));
+  }
+  return out;
+}
+
+/* ---------------- run the program -> line segments ---------------- */
+// each segment: [x1, y1, x2, y2, color, path, iters]  (path = block id "0.1", iters = loop counters)
+function compile(p) {
+  const segs = []; let x = 0, y = 0, h = -90, color = COLORS.ink.v, random = false, over = false;
+  const walk = (n, path, it) => {
+    const r = h * Math.PI / 180, nx = x + n * Math.cos(r), ny = y + n * Math.sin(r);
+    if (segs.length >= LIMITS.segments) { over = true; return; }
+    segs.push([x, y, nx, ny, color, path, it]); x = nx; y = ny;
+  };
+  const run = (list, prefix, it) => {
+    list.forEach((b, i) => {
+      if (over) return;
+      const path = prefix + i;
+      if (b.t === "shape") {
+        if (random) { const pool = PALETTE.filter(c => c !== color); color = pool[Math.floor(Math.random() * pool.length)]; }
+        const s = SHAPES[b.shape];
+        if (s.circle) { const k = 36, side = Math.PI * b.size / k; for (let j = 0; j < k; j++) { walk(side, path, it); h += 360 / k; } }
+        else if (s.star) { for (let j = 0; j < 5; j++) { walk(b.size, path, it); h += 144; } }
+        else for (let j = 0; j < s.n; j++) { walk(b.size, path, it); h += 360 / s.n; }
+      } else if (b.t === "fd") walk(b.n, path, it);
+      else if (b.t === "turn") h += b.dir === "l" ? -b.deg : b.deg;
+      else if (b.t === "color") { random = b.c === "random"; if (!random) color = COLORS[b.c].v; }
+      else if (b.t === "repeat") for (let k = 0; k < b.n && !over; k++) run(b.body, path + ".", it.concat(k + 1));
+    });
+  };
+  run(p, "", []);
+  return { segs, over, end: { x, y, h } };
+}
+
+/* ---------------- drawing ---------------- */
+const ink = $("ink").getContext("2d"), top = $("top").getContext("2d"), N = 1000;
+let job = null;               // { segs, fit, done, paused, end }
+let pick = null;              // highlighted segment index
+
+function fitOf(segs) {
+  let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+  for (const s of segs) { a = Math.min(a, s[0], s[2]); b = Math.min(b, s[1], s[3]); c = Math.max(c, s[0], s[2]); d = Math.max(d, s[1], s[3]); }
+  if (!segs.length) { a = b = -1; c = d = 1; }
+  const w = Math.max(c - a, 1), hh = Math.max(d - b, 1), k = Math.min(3, (N - 120) / Math.max(w, hh));
+  return { k, ox: N / 2 - k * (a + c) / 2, oy: N / 2 - k * (b + d) / 2 };
+}
+const X = (f, v) => f.ox + f.k * v, Y = (f, v) => f.oy + f.k * v;
+
+function clearInk() { ink.clearRect(0, 0, N, N); top.clearRect(0, 0, N, N); }
+function drawSegs(from, to) {
+  const { segs, fit } = job;
+  ink.lineWidth = segs.length > 20000 ? 1 : 1.6; ink.lineCap = "round"; ink.globalAlpha = segs.length > 20000 ? .7 : .9;
+  for (let i = from; i < to; i++) {
+    const s = segs[i]; ink.strokeStyle = s[4];
+    ink.beginPath(); ink.moveTo(X(fit, s[0]), Y(fit, s[1])); ink.lineTo(X(fit, s[2]), Y(fit, s[3])); ink.stroke();
+  }
+  ink.globalAlpha = 1;
+}
+function drawTurtle(x, y, headDeg) {
+  top.save(); top.translate(x, y); top.rotate((headDeg + 90) * Math.PI / 180);
+  top.fillStyle = "#2e8b57"; top.strokeStyle = "#0F1B2D"; top.lineWidth = 2.5;
+  for (const [lx, ly] of [[-13, -8], [13, -8], [-13, 10], [13, 10]]) { top.beginPath(); top.ellipse(lx, ly, 6, 4.5, 0, 0, 7); top.fill(); top.stroke(); }
+  top.beginPath(); top.ellipse(0, -21, 7, 8, 0, 0, 7); top.fill(); top.stroke();
+  top.beginPath(); top.ellipse(0, 0, 14, 18, 0, 0, 7); top.fillStyle = "#3aa36b"; top.fill(); top.stroke();
+  top.restore();
+}
+function drawTop() {
+  top.clearRect(0, 0, N, N); if (!job) return;
+  const { segs, fit } = job;
+  if (pick !== null) {
+    top.strokeStyle = "#FF5B2E"; top.lineWidth = 7; top.lineCap = "round";
+    const s = segs[pick]; top.beginPath(); top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, s[2]), Y(fit, s[3])); top.stroke();
+    top.fillStyle = "#FF5B2E"; top.beginPath(); top.arc(X(fit, (s[0] + s[2]) / 2), Y(fit, (s[1] + s[3]) / 2), 9, 0, 7); top.fill();
+  }
+  if (job.done < segs.length) {
+    const s = segs[Math.max(0, job.done - 1)] || segs[0];
+    if (s) drawTurtle(X(fit, s[2]), Y(fit, s[3]), Math.atan2(s[3] - s[1], s[2] - s[0]) * 180 / Math.PI);
+  } else drawTurtle(X(fit, job.end.x), Y(fit, job.end.y), job.end.h);
+}
+const RATE = [1, 2, 4, 8, 16, 40, 100, 300, 1200, Infinity];
+function tick() {
+  if (!job || job.paused) return;
+  const n = Math.min(job.segs.length, job.done + RATE[+$("speed").value - 1]);
+  drawSegs(job.done, n); job.done = n; drawTop();
+  if (job.done < job.segs.length) requestAnimationFrame(tick);
+  else { setRun("again"); showInfo(job.over ? T("توقّفت السلحفاة: الرسم أكبر من الحدّ المسموح. قلّل عدد التكرار.", "The turtle stopped: the drawing is too big. Use fewer repeats.") : "", job.over); }
+}
+
+/* ---------------- run button (busy state from the first tap) ---------------- */
+let runState = "draw";
+function setRun(state) {
+  runState = state; const b = $("run"); b.disabled = state === "busy";
+  b.innerHTML = state === "busy" ? `<span class="spin"></span>${T("يجهّز…", "Preparing…")}`
+    : state === "pause" ? `⏸ ${T("إيقاف", "Pause")}`
+    : state === "resume" ? `▶ ${T("أكمل", "Resume")}`
+    : state === "again" ? `↻ ${T("ارسم من جديد", "Draw again")}`
+    : `▶ ${T("ارسم", "Draw")}`;
+}
+function start() {
+  setRun("busy"); showInfo(""); pick = null; unhighlight();
+  setTimeout(() => {                               // let the spinner paint before the heavy work
+    const c = compile(prog);
+    job = { segs: c.segs, over: c.over, end: c.end, fit: fitOf(c.segs), done: 0, paused: false };
+    clearInk();
+    if (!c.segs.length) { setRun("draw"); showInfo(T("البرنامج لا يرسم شيئًا بعد: أضف «ارسم شكلًا» أو «تقدّم».", "Nothing to draw yet: add “draw a shape” or “forward”."), true); drawTop(); return; }
+    setRun("pause"); requestAnimationFrame(tick);
+  }, 30);
+}
+$("run").onclick = () => {
+  if (runState === "busy") return;
+  if (runState === "pause") { job.paused = true; setRun("resume"); showInfo(T("الرسم متوقّف. اضغط على أي خط لترى الأمر الذي رسمه.", "Paused. Tap any line to see the command that drew it.")); return; }
+  if (runState === "resume") { job.paused = false; pick = null; unhighlight(); showInfo(""); setRun("pause"); requestAnimationFrame(tick); return; }
+  start();
+};
+function stale() {                               // the program changed: offer a fresh drawing
+  if (job && !job.paused && job.done < job.segs.length) job.paused = true;
+  if (runState !== "busy") setRun("draw");
+}
+
+/* ---------------- pause and point ---------------- */
+$("canvases").addEventListener("click", e => {
+  if (!job || (!job.paused && job.done < job.segs.length)) {
+    if (job && job.done < job.segs.length) showInfo(T("أوقف الرسم أولًا، ثم اضغط على خط.", "Pause first, then tap a line."));
+    return;
+  }
+  const r = $("canvases").getBoundingClientRect(), px = (e.clientX - r.left) * N / r.width, py = (e.clientY - r.top) * N / r.height;
+  const { segs, fit } = job; let best = -1, bd = 14 * N / r.width;
+  for (let i = job.done - 1; i >= 0; i--) {
+    const s = segs[i], ax = X(fit, s[0]), ay = Y(fit, s[1]), bx = X(fit, s[2]), by = Y(fit, s[3]);
+    const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L2));
+    const d = Math.hypot(px - ax - u * dx, py - ay - u * dy); if (d < bd) { bd = d; best = i; }
+  }
+  unhighlight();
+  if (best < 0) { pick = null; drawTop(); showInfo(T("لا يوجد خط هنا. اضغط على خط مرسوم.", "No line here. Tap a drawn line.")); return; }
+  pick = best; drawTop();
+  const s = segs[best], el = document.querySelector(`[data-path="${s[5]}"]`);
+  if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  const b = blockAt(s[5]);
+  const loops = s[6].length ? T(" — في التكرار ", " — in repeat ") + s[6].join(" ← ") : "";
+  showInfo(`👉 ${T("هذا الخط رسمه:", "This line was drawn by:")} «${blockText(b)}»${loops}`);
+});
+function unhighlight() { document.querySelectorAll(".blk.hl").forEach(x => x.classList.remove("hl")); }
+function blockAt(path) { let list = prog, b = null; for (const i of path.split(".")) { b = list[+i]; list = b && b.body; } return b; }
+function blockText(b) {
+  if (!b) return "";
+  if (b.t === "shape") return T(`ارسم ${SHAPES[b.shape].ar} بطول ${b.size}`, `draw ${SHAPES[b.shape].en} size ${b.size}`);
+  if (b.t === "fd") return T(`تقدّم ${b.n}`, `forward ${b.n}`);
+  return "";
+}
+
+/* ---------------- block editor ---------------- */
+const KIND = {
+  shape: { ar: "ارسم شكلًا", en: "Draw a shape", make: () => S("tri", 100) },
+  fd: { ar: "تقدّم", en: "Forward", make: () => FD(50) },
+  turn: { ar: "استدر", en: "Turn", make: () => TURN(10) },
+  repeat: { ar: "كرّر", en: "Repeat", make: () => R(10) },
+  color: { ar: "لون", en: "Colour", make: () => COL("red") },
+};
+function opts(map, cur) { return Object.entries(map).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${L === "ar" ? v.ar : v.en}</option>`).join(""); }
+function numIn(key, v, lo, hi) { return `<input type="number" inputmode="numeric" data-k="${key}" value="${v}" min="${lo}" max="${hi}">`; }
+
+function blockHTML(b, path, depth) {
+  const ctl = `<span class="ctl"><button type="button" data-act="up" title="${T("أعلى", "Up")}">▲</button><button type="button" data-act="down" title="${T("أسفل", "Down")}">▼</button><button type="button" data-act="del" title="${T("احذف", "Delete")}">✕</button></span>`;
+  let inner = "";
+  if (b.t === "shape") inner = `${T("ارسم", "Draw")} <select data-k="shape">${opts(SHAPES, b.shape)}</select> ${T("بطول", "size")} ${numIn("size", b.size, 5, LIMITS.size)}`;
+  else if (b.t === "fd") inner = `${T("تقدّم", "Forward")} ${numIn("n", b.n, -LIMITS.fd, LIMITS.fd)}`;
+  else if (b.t === "turn") inner = `${T("استدر", "Turn")} <select data-k="dir"><option value="r"${b.dir === "r" ? " selected" : ""}>${T("يمينًا", "right")}</option><option value="l"${b.dir === "l" ? " selected" : ""}>${T("يسارًا", "left")}</option></select> ${numIn("deg", b.deg, 0, 360)} ${T("درجة", "°")}`;
+  else if (b.t === "color") inner = `${T("اللون", "Colour")} <select data-k="c">${opts(COLORS, b.c)}</select>`;
+  else if (b.t === "repeat") inner = `${T("كرّر", "Repeat")} ${numIn("n", b.n, 1, LIMITS.repeat)} ${T("مرة", "times")}${ctl}<div class="body">${listHTML(b.body, path + ".", depth + 1)}</div>`;
+  return `<div class="blk ${b.t}" data-path="${path}">${inner}${b.t === "repeat" ? "" : ctl}</div>`;
+}
+function listHTML(list, prefix, depth) {
+  const items = list.map((b, i) => blockHTML(b, prefix + i, depth)).join("");
+  const kinds = Object.entries(KIND).filter(([k]) => k !== "repeat" || depth < LIMITS.depth - 1);
+  const add = `<div class="add" data-list="${prefix}">${kinds.map(([k, v]) => `<button type="button" data-add="${k}"><span class="plus">＋</span> ${L === "ar" ? v.ar : v.en}</button>`).join("")}</div>`;
+  const empty = !list.length ? `<div class="empty">${depth ? T("فارغ: أضف أمرًا داخل التكرار", "Empty: add a command inside the repeat") : T("أضف أول أمر:", "Add your first command:")}</div>` : "";
+  return empty + items + add;
+}
+function listAt(prefix) { if (!prefix) return prog; return blockAt(prefix.slice(0, -1)).body; }
+function render() { $("prog").innerHTML = listHTML(prog, "", 0); renderCode(); }
+
+$("prog").addEventListener("change", e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  const b = blockAt(el.closest(".blk").dataset.path);
+  if (el.tagName === "SELECT") b[k] = el.value;
+  else { const lo = +el.min, hi = +el.max; let v = Math.round(+el.value); if (!Number.isFinite(v)) v = lo; b[k] = Math.min(hi, Math.max(lo, v)); el.value = b[k]; }
+  renderCode(); stale(); saveHash();
+});
+$("prog").addEventListener("click", e => {
+  const add = e.target.closest("[data-add]"), act = e.target.closest("[data-act]");
+  if (add) {
+    const list = listAt(add.closest(".add").dataset.list);
+    if (countBlocks(prog) >= LIMITS.blocks) { toast(T("وصلت إلى أقصى عدد من الأوامر", "Command limit reached")); return; }
+    list.push(KIND[add.dataset.add].make()); render(); stale(); saveHash(); return;
+  }
+  if (act) {
+    const path = act.closest(".blk").dataset.path, parts = path.split("."), i = +parts.pop();
+    const list = listAt(parts.length ? parts.join(".") + "." : "");
+    if (act.dataset.act === "del") list.splice(i, 1);
+    else { const j = act.dataset.act === "up" ? i - 1 : i + 1; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; }
+    render(); stale(); saveHash();
+  }
+});
+function countBlocks(list) { return list.reduce((n, b) => n + 1 + (b.body ? countBlocks(b.body) : 0), 0); }
+
+/* ---------------- code view ---------------- */
+let codeKind = "logo";
+function logoCode(list, ind) {
+  return list.map(b => {
+    if (b.t === "shape" && logoRnd) return " ".repeat(ind) + "MAKE \"c 1 + REMAINDER (:c + RANDOM 14) 15 SETPENCOLOR :c\n" + logoShape(b, ind);
+    if (b.t === "shape") return logoShape(b, ind);
+    const p = " ".repeat(ind);
+    if (b.t === "color") { logoRnd = b.c === "random"; if (logoRnd) return `${p}; ${T("لون عشوائي لكل شكل، لا يتكرر مع الشكل الذي قبله", "a random colour for each shape, never the same as the one before")}\n${p}MAKE "c 1`; }
+    if (b.t === "fd") return `${p}FD ${b.n}`;
+    if (b.t === "turn") return `${p}${b.dir === "l" ? "LT" : "RT"} ${b.deg}`;
+    if (b.t === "color") return `${p}SETPENCOLOR "${COLORS[b.c].en}`;
+    if (b.t === "repeat") return `${p}REPEAT ${b.n} [\n${logoCode(b.body, ind + 2)}\n${p}]`;
+  }).join("\n");
+}
+let logoRnd = false;
+function logoShape(b, ind) {
+  const p = " ".repeat(ind), s = SHAPES[b.shape];
+  if (s.circle) return `${p}REPEAT 36 [FD ${(Math.PI * b.size / 36).toFixed(2)} RT 10]`;
+  if (s.star) return `${p}REPEAT 5 [FD ${b.size} RT 144]`;
+  return `${p}REPEAT ${s.n} [FD ${b.size} RT ${+(360 / s.n).toFixed(2)}]`;
+}
+function pyCode(list, ind) {
+  return list.map(b => {
+    const p = " ".repeat(ind);
+    if (b.t === "shape") { const s = SHAPES[b.shape];
+      if (s.circle) return `${p}circle_shape(${b.size})`;
+      if (s.star) return `${p}star(${b.size})`;
+      return `${p}polygon(${s.n}, ${b.size})`; }
+    if (b.t === "fd") return `${p}t.forward(${b.n})`;
+    if (b.t === "turn") return `${p}t.${b.dir === "l" ? "left" : "right"}(${b.deg})`;
+    if (b.t === "color") return b.c === "random" ? `${p}random_colors = True` : `${p}random_colors = False\n${p}t.pencolor("${COLORS[b.c].en}")`;
+    if (b.t === "repeat") return `${p}for _ in range(${b.n}):\n${b.body.length ? pyCode(b.body, ind + 4) : p + "    pass"}`;
+  }).join("\n");
+}
+function renderCode() {
+  logoRnd = false;
+  $("code").textContent = codeKind === "logo" ? (logoCode(prog, 0) || "; " + T("فارغ", "empty"))
+    : `import random\nimport turtle\nt = turtle.Turtle()\nt.speed(0)\n\nCOLORS = ${JSON.stringify(PALETTE).replace(/,/g, ", ")}\nrandom_colors = False\nlast = None\n\ndef next_color():\n    # a new colour, never the same as the shape before\n    global last\n    if random_colors:\n        last = random.choice([c for c in COLORS if c != last])\n        t.pencolor(last)\n\ndef polygon(n, size):\n    next_color()\n    for _ in range(n):\n        t.forward(size)\n        t.right(360 / n)\n\ndef star(size):\n    next_color()\n    for _ in range(5):\n        t.forward(size)\n        t.right(144)\n\ndef circle_shape(d):\n    next_color()\n    for _ in range(36):\n        t.forward(3.14159 * d / 36)\n        t.right(10)\n\n${pyCode(prog, 0)}\n\nturtle.done()`;
+}
+document.querySelectorAll("[data-code]").forEach(b => b.onclick = () => {
+  codeKind = b.dataset.code; document.querySelectorAll("[data-code]").forEach(x => x.classList.toggle("on", x === b)); renderCode();
+});
+
+/* ---------------- examples ---------------- */
+let chosen = null;                                // index of the example now in "Your program"
+function summary(list) {                          // one short line, e.g. «كرّر 36: مربع 150، استدر 10°»
+  return list.map(b => {
+    if (b.t === "shape") return `${T(SHAPES[b.shape].ar, SHAPES[b.shape].en)} ${b.size}`;
+    if (b.t === "fd") return `${T("تقدّم", "forward")} ${b.n}`;
+    if (b.t === "turn") return T(`استدر ${b.deg}`, `turn ${b.deg}°`);
+    if (b.t === "color") return `${T("لون", "colour")}: ${T(COLORS[b.c].ar, COLORS[b.c].en)}`;
+    if (b.t === "repeat") return `${T("كرّر", "repeat")} ${b.n}: ${summary(b.body)}`;
+  }).join(T("، ", ", "));
+}
+function thumb(cv, p) {
+  const g = cv.getContext("2d"), n = cv.width, c = compile(p), segs = c.segs;
+  let a = Infinity, b = Infinity, cc = -Infinity, d = -Infinity;
+  for (const s of segs) { a = Math.min(a, s[0], s[2]); b = Math.min(b, s[1], s[3]); cc = Math.max(cc, s[0], s[2]); d = Math.max(d, s[1], s[3]); }
+  const k = (n - 16) / Math.max(cc - a, d - b, 1), ox = n / 2 - k * (a + cc) / 2, oy = n / 2 - k * (b + d) / 2;
+  g.clearRect(0, 0, n, n); g.lineWidth = segs.length > 5000 ? .5 : .8; g.globalAlpha = .85;
+  for (const s of segs) { g.strokeStyle = s[4]; g.beginPath(); g.moveTo(ox + k * s[0], oy + k * s[1]); g.lineTo(ox + k * s[2], oy + k * s[3]); g.stroke(); }
+}
+function renderExamples() {
+  $("examples").innerHTML = EXAMPLES.map((x, i) => `<button type="button" class="excard${i === chosen ? " on" : ""}" data-ex="${i}">
+    <canvas width="240" height="240"></canvas><b>${L === "ar" ? x.ar : x.en}</b><small>${summary(x.p)}</small></button>`).join("");
+  document.querySelectorAll(".excard canvas").forEach((cv, i) => thumb(cv, EXAMPLES[i].p));
+  renderFrom();
+}
+function renderFrom() {
+  $("from").textContent = chosen === null ? "" : T(`نسخة من المثال «${EXAMPLES[chosen].ar}»: غيّر الأرقام وجرّب، فالمثال الأصلي لا يتغيّر.`,
+    `A copy of the example “${EXAMPLES[chosen].en}”: change the numbers and try; the example itself stays as it is.`);
+}
+$("examples").addEventListener("click", e => {
+  const b = e.target.closest("[data-ex]"); if (!b) return;
+  chosen = +b.dataset.ex; prog = JSON.parse(JSON.stringify(EXAMPLES[chosen].p));
+  document.querySelectorAll(".excard").forEach(x => x.classList.toggle("on", x === b));
+  render(); renderFrom(); saveHash(); start();
+  $("progTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("blank").onclick = () => {
+  chosen = null; prog = []; document.querySelectorAll(".excard.on").forEach(x => x.classList.remove("on"));
+  render(); renderFrom(); saveHash(); stale(); clearInk(); job = null; showInfo(T("ابدأ بإضافة أمر: «ارسم شكلًا» مثلًا.", "Start by adding a command, e.g. “Draw a shape”."));
+};
+
+/* ---------------- share, image, link ---------------- */
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))));
+function saveHash() { history.replaceState(null, "", "#p=" + enc(prog)); }
+function loadHash() {
+  const m = location.hash.match(/p=([A-Za-z0-9_-]+)/); if (!m) return false;
+  try { const p = sanitize(dec(m[1])); if (p.length) { prog = p; return true; } } catch (e) {}
+  return false;
+}
+$("share").onclick = async () => {
+  const b = $("share"); if (b.disabled) return; b.disabled = true;
+  saveHash(); const url = location.href;
+  try {
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) await navigator.share({ title: document.title, text: T("انظر ماذا رسمت السلحفاة!", "See what the turtle drew!"), url });
+    else { await navigator.clipboard.writeText(url); toast(T("تم نسخ الرابط ✓", "Link copied ✓")); }
+  } catch (e) { if (e && e.name !== "AbortError") toast(T("انسخ الرابط من شريط العنوان", "Copy the link from the address bar")); }
+  b.disabled = false;
+};
+$("save").onclick = () => {
+  if (!job || !job.done) { toast(T("ارسم أولًا", "Draw first")); return; }
+  const b = $("save"); if (b.disabled) return; b.disabled = true;
+  const c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d");
+  g.fillStyle = "#f7f3ea"; g.fillRect(0, 0, N, N); g.drawImage($("ink"), 0, 0);
+  g.font = "700 26px Tajawal, Arial, sans-serif"; g.fillStyle = "rgba(15,27,45,.55)"; g.textAlign = "left"; g.fillText("qeuapps.com/turtle", 24, N - 26);
+  c.toBlob(blob => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "turtle-qeuapps.png"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000); b.disabled = false;
+  }, "image/png");
+};
+
+/* ---------------- language ---------------- */
+function applyLang() {
+  html.lang = L; html.dir = L === "ar" ? "rtl" : "ltr"; html.dataset.lang = L;
+  render(); renderExamples(); setRun(runState === "busy" ? "draw" : runState);
+}
+$("lang").onclick = () => { L = L === "ar" ? "en" : "ar"; try { localStorage.setItem("qapps-lang", L); } catch (e) {} applyLang(); };
+
+/* ---------------- misc ---------------- */
+function showInfo(s, warn) { $("info").textContent = s; $("info").classList.toggle("warn", !!warn); }
+let tt; function toast(s) { const el = $("toast"); el.textContent = s; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
+
+if (!loadHash()) chosen = 0;
+applyLang();
+start();
+})();
+</script>
+</body>
+</html>
