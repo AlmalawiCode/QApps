@@ -297,7 +297,11 @@
   micMsg.className = "fb-mic-msg";
   micMsg.hidden = true;
   voiceBox.parentNode.insertBefore(micMsg, voiceBox.nextSibling);
-  function micSay(en, ar) { micMsg.textContent = en ? T(en, ar) : ""; micMsg.hidden = !en; }
+  function micSay(en, ar, kind) {
+    micMsg.textContent = en ? T(en, ar) : "";
+    micMsg.hidden = !en;
+    micMsg.className = "fb-mic-msg" + (kind ? " " + kind : "");
+  }
   function micBusy(on) {
     recBtn.disabled = on;
     recBtn.classList.toggle("is-busy", on);
@@ -354,6 +358,11 @@
         voiceTime.textContent = fmt(seconds);
         voiceAudio.src = URL.createObjectURL(blob);
         voiceAudio.hidden = false;
+        voice.heard = false;
+        recLabel.innerHTML = '<span data-en>Record again</span><span data-ar>أعد التسجيل</span>';
+        recBtn.firstChild.nodeValue = "🎙️ ";
+        micSay("▶ Listen to your recording before sending: tap play. Not right? Tap «Record again» or ✕.",
+               "▶ استمع إلى تسجيلك قبل الإرسال: اضغط زر التشغيل. لم يعجبك؟ اضغط «أعد التسجيل» أو ✕.", "info");
       };
       recStart = Date.now();
       rec.start(1000);
@@ -375,13 +384,28 @@
       micError(err);
     });
   });
-  form.querySelector("[data-fb-voice-del]").addEventListener("click", function () { stopRec(); clearVoice(); });
+  form.querySelector("[data-fb-voice-del]").addEventListener("click", function () { stopRec(); clearVoice(); micSay(""); setRecLabel(false); });
+  // Owner, 15 Dec 2026: the sender stops the recording and hears it before it can go.
+  voiceAudio.addEventListener("play", function () {
+    if (!voice || voice.heard) return;
+    voice.heard = true;
+    micSay("✓ You listened to it. Send it, or record again.", "✓ استمعت إليه. أرسله، أو أعد التسجيل.", "ok");
+  });
 
   // ---- send ---------------------------------------------------------------
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var text = form.elements.message.value.trim();
-    if (rec && rec.state === "recording") return show(T("Stop the recording first.", "أوقف التسجيل أولًا."), "warn");
+    if (rec && rec.state === "recording") {
+      micSay("Stop the recording first (⏹), then listen to it.", "أوقف التسجيل أولًا (⏹)، ثم استمع إليه.");
+      micMsg.scrollIntoView({ block: "center", behavior: "smooth" });
+      return show(T("Stop the recording first.", "أوقف التسجيل أولًا."), "warn");
+    }
+    if (voice && !voice.heard) {
+      micSay("Listen to your recording first: tap play (▶). Then send.", "استمع إلى تسجيلك أولًا: اضغط زر التشغيل (▶)، ثم أرسل.");
+      micMsg.scrollIntoView({ block: "center", behavior: "smooth" });
+      return show(T("Listen to your recording before sending.", "استمع إلى تسجيلك قبل الإرسال."), "warn");
+    }
     if (text.length < 10 && !voice) {
       show(T("Write a little more (at least 10 letters), or say it in your voice.",
              "اكتب أكثر قليلًا (١٠ أحرف على الأقل)، أو قلها بصوتك."), "err");

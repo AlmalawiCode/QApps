@@ -1694,6 +1694,8 @@ FB_CSS = """
 .fb-spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:fbspin .8s linear infinite;vertical-align:-3px;margin-inline-end:6px}
 @keyframes fbspin{to{transform:rotate(360deg)}}
 [data-fb-rec].is-busy{opacity:.8;cursor:progress}
+.fb-mic-msg.info{background:#e8f1fb;color:#0b4a8b;border-color:#9cc3ee}
+.fb-mic-msg.ok{background:#e9f6ec;color:#1d6b33;border-color:#9fd3ad}
 .fb-types{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
 .fb-types legend{width:100%;margin-bottom:8px}
 .fb-type{cursor:pointer;position:relative;display:inline-block}
