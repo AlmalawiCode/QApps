@@ -298,11 +298,11 @@ DETAILS["mushaf"] = """
 
 <h3 class="dt-h">الجوال قائم أو مائل (أفقي)</h3>
 <p>لا تحتاج أن تختار شيئًا: أدِر الجوال فيتغيّر العرض وحده.</p>
-<div class="ma-box ma-turn" data-anim="turn" aria-label="رسم متحرك: الجوال يُدار من قائم إلى مائل">
-<div class="ma-stage"><div class="ma-up"><img src="/assets/img/apps/mishkat/anim/upright_ar.jpg" alt="" loading="lazy"></div><div class="ma-side"><div class="ma-strip"></div></div><span class="ma-rot">↺</span></div>
-<p class="ma-cap"><span class="c1">قائم: صفحة واحدة، تقلّبها بالسحب</span><span class="c2">أمِلْه: الصفحة بعرض الشاشة والخط أكبر</span></p>
+<div class="ma-box ma-turn" data-anim="turn" aria-label="رسم متحرك: الجوال يُدار من قائم إلى مائل، ثم تصعد الآيات وحدها">
+<div class="ma-stage"><div class="ma-up"><img src="/assets/img/apps/mishkat/anim/upright_ar.jpg" alt="" loading="lazy"></div><div class="ma-side"><div class="ma-screen"><div class="ma-strip"></div><img class="ma-veil" src="/assets/img/apps/mishkat/anim/veil_ar.jpg" alt="" loading="lazy"><span class="ma-pill"></span><i class="ma-finger"></i></div></div><span class="ma-rot">↺</span></div>
+<p class="ma-say"><span data-say="0">① الجوال قائم: صفحة واحدة، تقلّبها بالسحب</span><span data-say="1">② أمِل الجوال: الصفحة بعرض الشاشة، والخط أكبر</span><span data-say="2">③ اضغط على الصفحة فيظهر الشريطان، ثم اضغط <b>«تمرير تلقائي» ⏬</b></span><span data-say="3">④ <b>تصعد الآيات وحدها</b>، صفحة بعد صفحة (هنا بسرعة ٦٣٥ كلمة في الدقيقة)</span></p>
 </div>
-<p>وما إن تُميل الجوال حتى تصير الصفحات <b>متصلة</b> كالشريط الطويل: تنزل فيها بإصبعك. ويمكن أن تجعلها <b>تصعد وحدها</b> وتتحكم في سرعتها بإصبعك، كما في الرسم المتحرك في <a href="#mushaf-move">«القراءة بلا تقليب، والتحكم في السرعة»</a>.</p>
+<p>وما إن تُميل الجوال حتى تصير الصفحات <b>متصلة</b> كالشريط الطويل: تنزل فيها بإصبعك، أو تجعلها <b>تصعد وحدها</b> بزر «تمرير تلقائي». وتتحكم في سرعتها بإصبعك، كما في الرسمين المتحركين في <a href="#mushaf-move">«القراءة بلا تقليب، والتحكم في السرعة»</a>.</p>
 <div class="shots dt-shots"><figure class="wide"><img src="/assets/img/apps/mishkat/23_mushaf_side_phone_ar.jpg" alt="الجوال مائلًا: الصفحة بعرض الشاشة وخط أكبر" loading="lazy"><figcaption>الجوال مائلًا: الصفحة بعرض الشاشة وخط أكبر</figcaption></figure></div>
 <ul>
 <li><b>الجوال قائم:</b> صفحة واحدة، تقلّبها بالسحب.</li>
@@ -377,11 +377,11 @@ DETAILS["mushaf"] = """
 <div class="ma-pair">
 <div class="ma-box" data-anim="hold" aria-label="رسم متحرك: إصبع واحدة توقف الصفحة">
 <div class="ma-phone"><div class="ma-screen"><div class="ma-strip"></div><span class="ma-pill"></span><i class="ma-finger"></i></div></div>
-<p class="ma-say"><span data-say="0">① الصفحة تصعد وحدها (١٠٠ كلمة في الدقيقة)</span><span data-say="1">② ضع <b>إصبعًا واحدة</b> على الصفحة: تقف</span><span data-say="2">③ ارفع إصبعك: تكمل من حيث وقفت</span></p>
+<p class="ma-say"><span data-say="0">① الصفحة تصعد وحدها (١٦٠ كلمة في الدقيقة)</span><span data-say="1">② ضع <b>إصبعًا واحدة</b> على الصفحة: تقف</span><span data-say="2">③ ارفع إصبعك: تكمل من حيث وقفت</span></p>
 </div>
 <div class="ma-box" data-anim="speed" aria-label="رسم متحرك: إصبعان نحو اليسار للإسراع ونحو اليمين للإبطاء">
 <div class="ma-phone"><div class="ma-screen"><div class="ma-strip"></div><span class="ma-meter"></span><span class="ma-pill"></span><i class="ma-finger"></i><i class="ma-finger"></i></div></div>
-<p class="ma-say"><span data-say="0">① تصعد ببطء: ٤٠ كلمة في الدقيقة</span><span data-say="1">② <b>إصبعان معًا نحو اليسار</b>: أسرع، والإبرة تتحرك</span><span data-say="2">③ ارفعهما: تبقى السرعة الجديدة (٢٥٠)، ويختفي العدّاد</span><span data-say="3">④ <b>إصبعان نحو اليمين</b>: أبطأ</span><span data-say="4">⑤ رجعت إلى ٤٠ كلمة في الدقيقة</span></p>
+<p class="ma-say"><span data-say="0">① تصعد على مهل: ١٠٠ كلمة في الدقيقة</span><span data-say="1">② <b>إصبعان معًا نحو اليسار</b>: أسرع، والإبرة تتحرك</span><span data-say="2">③ ارفعهما: تبقى السرعة الجديدة (٦٣٥)، ويختفي العدّاد</span><span data-say="3">④ <b>إصبعان نحو اليمين</b>: أبطأ</span><span data-say="4">⑤ رجعت إلى ١٠٠ كلمة في الدقيقة</span></p>
 </div>
 </div>
 <ul>
@@ -455,23 +455,21 @@ CSS_DETAILS = """
 .mk .ma-say{position:relative;min-height:3.2em;margin:10px 4px 0;font-size:15.5px;line-height:1.6}
 .mk .ma-say span{position:absolute;inset:0;opacity:0;transition:opacity .3s}
 .mk .ma-say span.on{opacity:1}
-.mk .ma-stage{position:relative;aspect-ratio:16/9;max-width:560px;margin:0 auto;overflow:hidden}
-.mk .ma-up,.mk .ma-side{position:absolute;left:50%;top:50%;background:#1d1712;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.mk .ma-up{height:88%;aspect-ratio:432/960;padding:1.4% 1%;border-radius:16px;transform:translate(-50%,-50%);animation:maUp 9s infinite ease-in-out}
+.mk .ma-stage{position:relative;aspect-ratio:16/9;max-width:620px;margin:0 auto;overflow:hidden}
+.mk .ma-up{position:absolute;left:50%;top:50%;height:88%;aspect-ratio:432/960;padding:1.4% 1%;border-radius:16px;background:#1d1712;box-shadow:0 6px 18px rgba(0,0,0,.18);transform:translate(-50%,-50%)}
 .mk .ma-up img{display:block;width:100%;height:100%;border-radius:8px}
-.mk .ma-side{width:86%;aspect-ratio:960/432;padding:1% 1.6%;border-radius:16px;transform:translate(-50%,-50%);opacity:0;animation:maSide 9s infinite ease-in-out}
-.mk .ma-side .ma-strip{inset:1% 1.6%;border-radius:8px}
-.mk .ma-rot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:64px;color:#c0662a;text-shadow:0 2px 6px rgba(255,255,255,.8);opacity:0;animation:maRot 9s infinite}
-.mk .ma-cap{position:relative;min-height:1.8em;text-align:center;margin:10px 0 0;font-size:15.5px}
-.mk .ma-cap span{position:absolute;inset:0;opacity:0}
-.mk .ma-cap .c1{animation:maC1 9s infinite}.mk .ma-cap .c2{animation:maC2 9s infinite}
-@keyframes maUp{0%,22%{transform:translate(-50%,-50%) rotate(0);opacity:1}40%{transform:translate(-50%,-50%) rotate(-90deg) scale(1.7);opacity:1}46%{transform:translate(-50%,-50%) rotate(-90deg) scale(1.7);opacity:0}92%{transform:translate(-50%,-50%) rotate(0);opacity:0}100%{transform:translate(-50%,-50%) rotate(0);opacity:1}}
-@keyframes maSide{0%,38%{opacity:0}46%,88%{opacity:1}94%,100%{opacity:0}}
-@keyframes maRot{0%,16%{opacity:0}24%,34%{opacity:1}40%,100%{opacity:0}}
-@keyframes maC1{0%,36%{opacity:1}42%,92%{opacity:0}98%,100%{opacity:1}}
-@keyframes maC2{0%,40%{opacity:0}46%,88%{opacity:1}94%,100%{opacity:0}}
-.mk .ma-turn.still .ma-up,.mk .ma-turn.still .ma-rot,.mk .ma-turn.still .c1{animation:none;opacity:0}
-.mk .ma-turn.still .ma-side,.mk .ma-turn.still .c2{animation:none;opacity:1}
+.mk .ma-turn.st-turning .ma-up{transition:transform 1s ease-in-out,opacity .35s ease .85s;transform:translate(-50%,-50%) rotate(-90deg) scale(1.75);opacity:0}
+.mk .ma-turn.st-side .ma-up{opacity:0;transform:translate(-50%,-50%) rotate(-90deg) scale(1.75)}
+.mk .ma-turn .ma-side{position:absolute;left:50%;top:50%;width:90%;transform:translate(-50%,-50%);opacity:0;padding:0;box-shadow:none;background:none}
+.mk .ma-turn .ma-side .ma-screen{border:9px solid #1d1712;border-width:9px 14px;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.18);box-sizing:content-box}
+.mk .ma-turn.st-turning .ma-side{transition:opacity .35s ease .85s;opacity:1}
+.mk .ma-turn.st-side .ma-side{opacity:1}
+.mk .ma-rot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:64px;color:#c0662a;text-shadow:0 2px 6px rgba(255,255,255,.8);opacity:0;pointer-events:none}
+.mk .ma-turn.st-turning .ma-rot{opacity:1;transition:opacity .2s}
+.mk .ma-veil{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s}
+.mk .ma-veil.on{opacity:1}
+.mk .ma-turn .ma-pill{opacity:0;transition:opacity .25s}
+.mk .ma-turn .ma-pill.on{opacity:1}
 .mk .dt-shots{margin:12px 0 14px}
 .mk .dt-shots figure.wide{width:auto;max-width:100%;flex:1 1 100%}
 .mk .dt-shots figure.wide img{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:14px}

@@ -1,70 +1,95 @@
 /* The muṣḥaf on its side, shown moving (owner, 15 Dec 2026).
    Every picture is a real frame of the app (widget-test harness):
-   the long page strip, the speed meter and the control bar at each speed.
+   the upright page, the long page strip, the bars with «تمرير تلقائي»,
+   and the speed meter and control bar at each speed.
    The timings follow the app: the reading speed in words a minute moves
-   the page as the app does (a page ≈ 140 words), two fingers slid 40% of
-   the screen to the left take 40 → 250 words a minute (the meter frames
-   were drawn at each step of that same slide), the meter fades 1.5 s after
-   the fingers lift, and one finger on the page holds it still. */
+   the page as the app does (a page ≈ 140 words when its count is unknown);
+   two fingers slid 40% of the screen to the left take 100 → 635 words a
+   minute (the meter frames were drawn at each step of that same slide);
+   the meter fades 1.5 s after the fingers lift; one finger on the page
+   holds it still. */
 (function () {
   "use strict";
-  var SPEEDS = [40, 50, 65, 80, 100, 125, 160, 200, 250];
+  var SPEEDS = [100, 125, 160, 200, 250, 320, 400, 505, 635];
+  var PILL_W = [287, 290, 288, 289, 291, 292, 290, 291, 294];
   var STRIP_W = 960, STRIP_H = 3732, VIEW_H = 432;   // strip pixels
   var PAGE_PX = 2087;            // one page of the long scroll, strip pixels
-  var PAGE_WORDS = 140;          // the app's guess when a page's count is unknown
-  var PILL_W = [288, 288, 288, 288, 290, 292, 290, 291, 294], PILL_H = 40;
+  var PAGE_WORDS = 140;
+  var BUTTON = [36 / 960, 402 / 432];                // «تمرير تلقائي» on the side-turned phone
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function pxPerSec(wpm) { return PAGE_PX / (PAGE_WORDS * 60 / wpm); }
+  function pxPerSec(wpm) { return wpm ? PAGE_PX / (PAGE_WORDS * 60 / wpm) : 0; }
   function idxOf(wpm) { var b = 0; for (var i = 0; i < SPEEDS.length; i++) if (SPEEDS[i] <= wpm) b = i; return b; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
 
-  // The scenes, in seconds. Each returns what the screen shows at time t.
+  // The scenes, in seconds: what the screen shows at time t.
   var SCENES = {
+    turn: { length: 15, at: function (t) {
+      var s = { wpm: 0, show: 635, fingers: [], pill: 0, veil: 0 };
+      if (t < 2.5) { s.stage = "up"; s.say = 0; }
+      else if (t < 3.8) { s.stage = "turning"; s.say = 1; }
+      else if (t < 5) { s.stage = "side"; s.say = 1; }
+      else if (t < 7) {
+        s.stage = "side"; s.say = 2;
+        if (t < 5.4) s.fingers = [[.5, .45]];         // a tap on the page…
+        s.veil = t >= 5.4 ? 1 : 0;                     // …shows the bars
+        if (t >= 6.3 && t < 6.8) s.fingers = [BUTTON]; // and «تمرير تلقائي»
+      }
+      else { s.stage = "side"; s.say = 3; s.pill = 1; s.wpm = 635; }
+      return s;
+    } },
     hold: { length: 12, at: function (t) {
       var finger = t >= 4 && t < 7.5;
-      return { wpm: finger ? 0 : 100, show: 100, fingers: finger ? [[.5, .5]] : [],
+      return { wpm: finger ? 0 : 160, show: 160, pill: 1, fingers: finger ? [[.5, .5]] : [],
                say: t < 4 ? 0 : finger ? 1 : 2 };
     } },
-    speed: { length: 22, at: function (t) {
-      var s = { fingers: [], meter: 0, say: 0 };
-      if (t < 3) { s.wpm = 40; }
+    speed: { length: 20, at: function (t) {
+      var s = { fingers: [], meter: 0, say: 0, pill: 1 };
+      if (t < 3) { s.wpm = 100; }
       else if (t < 5.4) {                        // two fingers slide left
         var p = ease(clamp((t - 3.4) / 2, 0, 1));
         s.idx = Math.round(p * 8); s.wpm = SPEEDS[s.idx];
         var x = .55 - .40 * p; s.fingers = [[x, .55], [x, .75]]; s.meter = 1; s.say = 1;
       }
-      else if (t < 11) { s.wpm = 250; s.meter = t < 6.9 ? 1 : 0; s.say = 2; }
+      else if (t < 11) { s.wpm = 635; s.meter = t < 6.9 ? 1 : 0; s.say = 2; }
       else if (t < 13.4) {                       // and right again
         var q = ease(clamp((t - 11.4) / 2, 0, 1));
         s.idx = 8 - Math.round(q * 8); s.wpm = SPEEDS[s.idx];
         var y = .15 + .40 * q; s.fingers = [[y, .55], [y, .75]]; s.meter = 1; s.say = 3;
       }
-      else { s.wpm = 40; s.meter = t < 14.9 ? 1 : 0; s.say = 4; }
+      else { s.wpm = 100; s.meter = t < 14.9 ? 1 : 0; s.say = 4; }
       if (s.idx === undefined) s.idx = idxOf(s.wpm);
       s.show = s.wpm;
       return s;
     } }
   };
 
-  function scroller(box) {
-    var scene = SCENES[box.getAttribute("data-anim")];
+  function run(box) {
+    var name = box.getAttribute("data-anim");
+    var scene = SCENES[name];
     var strip = box.querySelector(".ma-strip");
     var meter = box.querySelector(".ma-meter");
     var pill = box.querySelector(".ma-pill");
+    var veil = box.querySelector(".ma-veil");
     var dots = box.querySelectorAll(".ma-finger");
     var says = box.querySelectorAll("[data-say]");
-    var y = 0, last = null, t0 = null, running = false, lastSay = -1;
+    var y = 0, last = null, t0 = null, running = false, lastSay = -1, lastStage = "";
 
     function draw(s) {
+      if (s.stage && s.stage !== lastStage) {
+        if (lastStage) box.classList.remove("st-" + lastStage);
+        box.classList.add("st-" + s.stage); lastStage = s.stage;
+      }
       var k = strip.clientWidth / STRIP_W;
       strip.style.backgroundPosition = "0 " + (-y * k) + "px";
       var i = s.idx !== undefined ? s.idx : idxOf(s.show);
       if (pill) {
         pill.style.width = (PILL_W[i] / STRIP_W * 100) + "%";
         pill.style.backgroundPosition = "0 " + (i * 100 / 8) + "%";
+        pill.classList.toggle("on", !!s.pill);
       }
+      if (veil) veil.classList.toggle("on", !!s.veil);
       if (meter) {
         meter.style.backgroundPosition = "0 " + (i * 100 / 8) + "%";
         meter.classList.toggle("on", !!s.meter);
@@ -94,12 +119,15 @@
     }
     function play(on) {
       if (on === running) return;
-      running = on; last = null;
+      running = on; last = null; t0 = null; y = 0;
       if (on) requestAnimationFrame(frame);
     }
-    if (reduce) { draw(box.getAttribute("data-anim") === "speed"
-        ? { show: 250, idx: 8, meter: 1, fingers: [[.15, .55], [.15, .75]], say: 2 }
-        : { show: 100, fingers: [[.5, .5]], say: 1 }); return; }
+    if (reduce) {
+      draw(name === "speed" ? { show: 635, idx: 8, pill: 1, meter: 1, fingers: [[.15, .55], [.15, .75]], say: 2 }
+         : name === "turn" ? { stage: "side", show: 635, pill: 1, fingers: [], say: 3 }
+         : { show: 160, pill: 1, fingers: [[.5, .5]], say: 1 });
+      return;
+    }
     draw(scene.at(0));
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) { play(es[0].isIntersecting); }, { threshold: .2 }).observe(box);
@@ -108,11 +136,7 @@
 
   function init() {
     var boxes = document.querySelectorAll(".ma-box[data-anim]");
-    for (var i = 0; i < boxes.length; i++) {
-      if (boxes[i].getAttribute("data-anim") === "turn") {
-        if (reduce) boxes[i].classList.add("still");
-      } else scroller(boxes[i]);
-    }
+    for (var i = 0; i < boxes.length; i++) run(boxes[i]);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
