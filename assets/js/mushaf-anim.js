@@ -141,3 +141,36 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* The misbaha films (owner, 15 Dec 2026): real app frames made into short
+   videos; played at half speed so each step can be followed, a caption for
+   each step (data-t = seconds into the video), a pause, then again. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function film(box) {
+    var v = box.querySelector("video"), says = box.querySelectorAll("[data-t]"), wait = null;
+    function cue() {
+      var t = v.currentTime, on = 0;
+      for (var i = 0; i < says.length; i++) if (+says[i].getAttribute("data-t") <= t + .01) on = i;
+      for (var j = 0; j < says.length; j++) says[j].classList.toggle("on", j === on);
+      if (!v.paused) requestAnimationFrame(cue);
+    }
+    says.length && says[0].classList.add("on");
+    if (reduce) { v.controls = true; v.addEventListener("timeupdate", cue); return; }
+    v.playbackRate = .5; v.defaultPlaybackRate = .5;
+    v.addEventListener("play", function () { v.playbackRate = .5; requestAnimationFrame(cue); });
+    v.addEventListener("ended", function () {
+      wait = setTimeout(function () { v.currentTime = 0; v.play().catch(function () {}); }, 1600);
+    });
+    function play(on) {
+      clearTimeout(wait);
+      if (on) v.play().catch(function () { v.controls = true; }); else v.pause();
+    }
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(function (es) { play(es[0].isIntersecting); }, { threshold: .3 }).observe(box);
+    else play(true);
+  }
+  function init() { var b = document.querySelectorAll(".mv-box"); for (var i = 0; i < b.length; i++) film(b[i]); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();

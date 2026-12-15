@@ -195,6 +195,7 @@ DETAILS["misbaha"] = """
 
 <h3 class="dt-h">طرق العدّ الثلاث</h3>
 <p>تختار الطريقة من <b>☰ ← «طريقة التسبيح»</b>. يحفظ التطبيق اختيارك، فتفتح المسبحة على طريقتك كل مرة.</p>
+<div class="mv-grid"><div class="mv-box"><div class="mv-h">① بالسحب</div><div class="mv-phone"><video src="/assets/img/apps/mishkat/anim/misbaha_swipe_ar.mp4" poster="/assets/img/apps/mishkat/anim/misbaha_swipe_ar.jpg" muted playsinline preload="metadata"></video></div><p class="mv-say"><span data-t="0">ضع إصبعك على الخرزة التي فوق الفراغ</span><span data-t="0.48">اسحبها إلى الأسفل</span><span data-t="1.08">تجاوزت النصف ورفعت إصبعك: أكملت وحدها، ودار الخيط، والعدّاد <b>٣٢</b></span><span data-t="2.2">مرة أخرى: <b>٣٣</b>، تمّ العدد ويهتز الجوال ثلاث هزّات</span><span data-t="4.0">سحبة قصيرة دون النصف: ترجع الخرزة <b>ولا تُحسب</b></span></p></div><div class="mv-box"><div class="mv-h">② بالضغط</div><div class="mv-phone"><video src="/assets/img/apps/mishkat/anim/misbaha_tap_ar.mp4" poster="/assets/img/apps/mishkat/anim/misbaha_tap_ar.jpg" muted playsinline preload="metadata"></video></div><p class="mv-say"><span data-t="0">اضغط في أي مكان من منطقة العدّ</span><span data-t="0.4">كل ضغطة تسبيحة: <b>٦، ٧، ٨، ٩</b></span></p></div><div class="mv-box"><div class="mv-h">③ بالصوت</div><div class="mv-phone"><video src="/assets/img/apps/mishkat/anim/misbaha_voice_ar.mp4" poster="/assets/img/apps/mishkat/anim/misbaha_voice_ar.jpg" muted playsinline preload="metadata"></video></div><p class="mv-say"><span data-t="0">اضغط دائرة الميكروفون</span><span data-t="0.48">يستمع: الميكروفون أحمر، و«أستمع إليك…»</span><span data-t="1.16">قل «سبحان الله»: <b>١١</b></span><span data-t="2.04">«سبحان الله»: <b>١٢</b></span><span data-t="2.92">«سبحان الله»: <b>١٣</b></span></p></div></div><p class="dt-note">رسوم متحركة من صور التطبيق نفسه، تُعرض أبطأ من الحقيقة لتتضح. والعدّ بالصوت في الرسم من تجربة تحاكي خدمة التعرّف على الكلام في الجوال.</p>
 <div class="dt-ways">
 <div class="dt-way"><div class="dt-way-h"><span>①</span>بالسحب <em>الطريقة الأولى عند أول استعمال</em></div>
 <p>مسبحة حقيقية الشكل على الشاشة: خيط مغلق فيه خرز، وفي أحد جانبيه فراغ فيه خرزة واحدة هي التي تسحبها.</p>
@@ -209,7 +210,7 @@ DETAILS["misbaha"] = """
 <p class="dt-note">أسهل طريقة لكبير السن، ولمن يذكر وهو يمشي.</p></div>
 
 <div class="dt-way"><div class="dt-way-h"><span>③</span>بالصوت</div>
-<ol><li>اضغط دائرة الميكروفون الكبيرة. وهي خضراء فيبدأ الاستماع ويصير لونها أحمر.</li>
+<ol><li>اضغط دائرة الميكروفون الكبيرة فيبدأ الاستماع: يصير الميكروفون أحمر، وتظهر «أستمع إليك…». (وهو قبل ذلك بلون المسبحة.)</li>
 <li>قل الذكر المكتوب على الشاشة، مثل «سبحان الله»، فيُحسب وحده. تستطيع أن تقوله سريعًا متتابعًا، أو بطيئًا كلمةً كلمة.</li>
 <li>لا يُحسب إلا <b>الذكر المختار</b>. أي كلام آخر، أو ذكر غير المختار، يُتجاهل.</li>
 <li>اضغط الدائرة مرة أخرى لتوقف الاستماع.</li></ol>
@@ -441,6 +442,15 @@ DETAILS["mushaf"] = """
 """
 
 CSS_DETAILS = """
+.mk .mv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+@media (max-width:860px){.mk .mv-grid{grid-template-columns:1fr;max-width:320px;margin-inline:auto}}
+.mk .mv-box{background:var(--card,#fff);border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:10px}
+.mk .mv-h{font-weight:700;text-align:center;margin-bottom:8px}
+.mk .mv-phone{background:#1d1712;border-radius:22px;padding:10px 8px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.mk .mv-phone video{display:block;width:100%;aspect-ratio:432/800;border-radius:12px;background:#f6ead8}
+.mk .mv-say{position:relative;min-height:3.4em;margin:10px 2px 0;font-size:15px;line-height:1.6}
+.mk .mv-say span{position:absolute;inset:0;opacity:0;transition:opacity .25s}
+.mk .mv-say span.on{opacity:1}
 .mk .ma-box{margin:14px 0;background:var(--card,#fff);border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:12px}
 .mk .ma-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:860px){.mk .ma-pair{grid-template-columns:1fr}}
