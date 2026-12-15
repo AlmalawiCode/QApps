@@ -91,7 +91,7 @@
     .empty { color:var(--muted); font-size:15px; padding:8px 2px; }
     /* stage */
     .stagecard { padding:12px; position:sticky; top:12px; }
-    .canvases { position:relative; width:100%; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:var(--paper); border:1px solid var(--line); cursor:crosshair; touch-action:manipulation; }
+    .canvases { position:relative; width:min(100%, calc(100vh - 230px)); min-width:min(100%, 300px); margin:0 auto; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:var(--paper); border:1px solid var(--line); cursor:crosshair; touch-action:manipulation; }
     .canvases canvas { position:absolute; inset:0; width:100%; height:100%; }
     .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
     .btn { border:none; border-radius:12px; padding:11px 18px; font:inherit; font-weight:800; font-size:17px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
@@ -106,6 +106,28 @@
     .info { min-height:30px; margin-top:10px; font-weight:700; font-size:16px; color:var(--navy); }
     .info.warn { color:#b3261e; }
     .tip { color:var(--muted); font-size:15px; margin-top:4px; }
+    /* phones and tablets: examples become one row you swipe, bigger touch targets, 16px fields (no iOS zoom) */
+    @media (max-width: 900px) {
+      .exgrid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
+      .excard { flex:0 0 132px; scroll-snap-align:start; }
+      .excard small { display:none; }
+      .stagecard { position:static; }          /* no sticky panel on phones/tablets: it would cover the program */
+      .hero p { font-size:16px; }
+    }
+    @media (pointer: coarse) {
+      .blk .ctl button { width:38px; height:38px; font-size:15px; }
+      .blk select, .blk input { font-size:16px; min-height:38px; }
+      .blk input[type=number] { width:74px; }
+      .add button, .small, .codehead button { min-height:40px; }
+      .btn { min-height:48px; }
+      .speed input { width:140px; height:32px; }
+    }
+    /* floating Draw button on phones when the drawing is out of view (editing the program below) */
+    .fab { position:fixed; inset-inline-start:50%; transform:translateX(50%); bottom:calc(16px + env(safe-area-inset-bottom)); z-index:5;
+      background:var(--orange); color:#fff; border:none; border-radius:999px; padding:14px 26px; font:inherit; font-weight:800; font-size:18px;
+      box-shadow:0 10px 30px -8px rgba(15,27,45,.5); display:none; cursor:pointer; }
+    html[dir="ltr"] .fab { transform:translateX(-50%); }
+    .fab.show { display:block; }
     /* code view */
     details { margin-top:12px; }
     summary { cursor:pointer; font-weight:800; }
@@ -184,6 +206,7 @@
   <span data-ar>من <a href="/">Q Apps</a> · مجانية، بلا تسجيل، وبلا إعلانات</span>
   <span data-en>By <a href="/">Q Apps</a> · free, no sign-up, no ads</span>
 </footer>
+<button class="fab" id="fab" type="button">▶ <span data-ar>ارسم وشاهد</span><span data-en>Draw &amp; watch</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -573,6 +596,11 @@ $("lang").onclick = () => { L = L === "ar" ? "en" : "ar"; try { localStorage.set
 function showInfo(s, warn) { $("info").textContent = s; $("info").classList.toggle("warn", !!warn); }
 let tt; function toast(s) { const el = $("toast"); el.textContent = s; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
 
+// phones/tablets: when the drawing is scrolled away, a floating button brings it back and draws
+if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
+  $("fab").classList.toggle("show", !e.isIntersecting && innerWidth <= 900);
+}).observe($("canvases"));
+$("fab").onclick = () => { if (runState === "busy") return; $("canvases").scrollIntoView({ behavior: "smooth", block: "center" }); start(); };
 if (!loadHash()) chosen = 0;
 applyLang();
 start();
