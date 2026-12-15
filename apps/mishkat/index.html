@@ -83,6 +83,37 @@
  .mk .shots img{width:46%}
 }
 
+.mk .ma-box{margin:14px 0;background:var(--card,#fff);border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:12px}
+.mk .ma-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:860px){.mk .ma-pair{grid-template-columns:1fr}}
+.mk .ma-phone{background:#1d1712;border-radius:22px;padding:9px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);direction:ltr}
+.mk .ma-screen{position:relative;aspect-ratio:960/432;overflow:hidden;border-radius:10px;container-type:inline-size;background:#fffaee}
+.mk .ma-strip{position:absolute;inset:0;background:url(/assets/img/apps/mishkat/anim/side_strip_ar.jpg) 0 0/100% auto no-repeat}
+.mk .ma-meter{position:absolute;left:33.4%;top:5.6%;width:33.3%;height:47.3%;border-radius:2.5cqw;background:url(/assets/img/apps/mishkat/anim/meter_sprite_ar.jpg) 0 0/100% 900% no-repeat;box-shadow:0 3px 10px rgba(0,0,0,.22);opacity:0;transition:opacity .22s}
+.mk .ma-meter.on{opacity:1}
+.mk .ma-pill{position:absolute;left:.83%;top:88.9%;width:30%;height:9.26%;background:url(/assets/img/apps/mishkat/anim/pill_sprite_ar.png) 0 0/auto 900% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.mk .ma-finger{position:absolute;width:8cqw;height:8cqw;margin:-4cqw 0 0 -4cqw;border-radius:50%;background:rgba(214,120,60,.45);border:3px solid rgba(160,70,20,.85);box-shadow:0 0 0 6px rgba(214,120,60,.18);opacity:0;transform:scale(1.4);transition:opacity .15s,transform .15s;pointer-events:none}
+.mk .ma-finger.on{opacity:1;transform:scale(1)}
+.mk .ma-say{position:relative;min-height:3.2em;margin:10px 4px 0;font-size:15.5px;line-height:1.6}
+.mk .ma-say span{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.mk .ma-say span.on{opacity:1}
+.mk .ma-stage{position:relative;aspect-ratio:16/9;max-width:560px;margin:0 auto;overflow:hidden}
+.mk .ma-up,.mk .ma-side{position:absolute;left:50%;top:50%;background:#1d1712;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.mk .ma-up{height:88%;aspect-ratio:432/960;padding:1.4% 1%;border-radius:16px;transform:translate(-50%,-50%);animation:maUp 9s infinite ease-in-out}
+.mk .ma-up img{display:block;width:100%;height:100%;border-radius:8px}
+.mk .ma-side{width:86%;aspect-ratio:960/432;padding:1% 1.6%;border-radius:16px;transform:translate(-50%,-50%);opacity:0;animation:maSide 9s infinite ease-in-out}
+.mk .ma-side .ma-strip{inset:1% 1.6%;border-radius:8px}
+.mk .ma-rot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:64px;color:#c0662a;text-shadow:0 2px 6px rgba(255,255,255,.8);opacity:0;animation:maRot 9s infinite}
+.mk .ma-cap{position:relative;min-height:1.8em;text-align:center;margin:10px 0 0;font-size:15.5px}
+.mk .ma-cap span{position:absolute;inset:0;opacity:0}
+.mk .ma-cap .c1{animation:maC1 9s infinite}.mk .ma-cap .c2{animation:maC2 9s infinite}
+@keyframes maUp{0%,22%{transform:translate(-50%,-50%) rotate(0);opacity:1}40%{transform:translate(-50%,-50%) rotate(-90deg) scale(1.7);opacity:1}46%{transform:translate(-50%,-50%) rotate(-90deg) scale(1.7);opacity:0}92%{transform:translate(-50%,-50%) rotate(0);opacity:0}100%{transform:translate(-50%,-50%) rotate(0);opacity:1}}
+@keyframes maSide{0%,38%{opacity:0}46%,88%{opacity:1}94%,100%{opacity:0}}
+@keyframes maRot{0%,16%{opacity:0}24%,34%{opacity:1}40%,100%{opacity:0}}
+@keyframes maC1{0%,36%{opacity:1}42%,92%{opacity:0}98%,100%{opacity:1}}
+@keyframes maC2{0%,40%{opacity:0}46%,88%{opacity:1}94%,100%{opacity:0}}
+.mk .ma-turn.still .ma-up,.mk .ma-turn.still .ma-rot,.mk .ma-turn.still .c1{animation:none;opacity:0}
+.mk .ma-turn.still .ma-side,.mk .ma-turn.still .c2{animation:none;opacity:1}
 .mk .dt-shots{margin:12px 0 14px}
 .mk .dt-shots figure.wide{width:auto;max-width:100%;flex:1 1 100%}
 .mk .dt-shots figure.wide img{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:14px}
@@ -315,6 +346,11 @@
 
 <h3 class="dt-h">الجوال قائم أو مائل (أفقي)</h3>
 <p>لا تحتاج أن تختار شيئًا: أدِر الجوال فيتغيّر العرض وحده.</p>
+<div class="ma-box ma-turn" data-anim="turn" aria-label="رسم متحرك: الجوال يُدار من قائم إلى مائل">
+<div class="ma-stage"><div class="ma-up"><img src="/assets/img/apps/mishkat/anim/upright_ar.jpg" alt="" loading="lazy"></div><div class="ma-side"><div class="ma-strip"></div></div><span class="ma-rot">↺</span></div>
+<p class="ma-cap"><span class="c1">قائم: صفحة واحدة، تقلّبها بالسحب</span><span class="c2">أمِلْه: الصفحة بعرض الشاشة والخط أكبر</span></p>
+</div>
+<p>وما إن تُميل الجوال حتى تصير الصفحات <b>متصلة</b> كالشريط الطويل: تنزل فيها بإصبعك. ويمكن أن تجعلها <b>تصعد وحدها</b> وتتحكم في سرعتها بإصبعك، كما في الرسم المتحرك في <a href="#mushaf-move">«القراءة بلا تقليب، والتحكم في السرعة»</a>.</p>
 <div class="shots dt-shots"><figure class="wide"><img src="/assets/img/apps/mishkat/23_mushaf_side_phone_ar.jpg" alt="الجوال مائلًا: الصفحة بعرض الشاشة وخط أكبر" loading="lazy"><figcaption>الجوال مائلًا: الصفحة بعرض الشاشة وخط أكبر</figcaption></figure></div>
 <ul>
 <li><b>الجوال قائم:</b> صفحة واحدة، تقلّبها بالسحب.</li>
@@ -365,7 +401,7 @@
 <li><b>«المرات»</b>: ١، ٢، ٣ (الأصل)، ٥، ١٠، أو ∞ (بلا توقف حتى توقفه أنت). ثم اضغط ▶. ويظهر في أسفل الشاشة أين وصلت، مثل «٢/٣».</li>
 </ul>
 
-<h3 class="dt-h">القراءة بلا تقليب، والتحكم في السرعة</h3>
+<h3 class="dt-h" id="mushaf-move">القراءة بلا تقليب، والتحكم في السرعة</h3>
 <p>طريقتان تقرأ فيهما والمصحف يتحرك وحده، وكلتاهما بسرعة واحدة تُقاس <b>بعدد الكلمات في الدقيقة</b> (الأصل ٤٠ كلمة، من ١٠ إلى ١٠٠٠)، ويحفظ التطبيق السرعة التي اخترتها.</p>
 <div class="shots dt-shots"><figure><img src="/assets/img/apps/mishkat/27_mushaf_auto_ar.jpg" alt="تمرير تلقائي" loading="lazy"><figcaption>تمرير تلقائي</figcaption></figure><figure><img src="/assets/img/apps/mishkat/28_mushaf_large_ar.jpg" alt="قراءة مكبّرة" loading="lazy"><figcaption>قراءة مكبّرة</figcaption></figure></div>
 <div class="dt-ways">
@@ -384,6 +420,24 @@
 <li><b>انقل الشريط</b> إلى أي مكان بسحبه من مقبضه ⠿. وزر ≪ يخبّئه في طرف الشاشة لسان صغير، اضغطه ليعود. ويحفظ التطبيق مكانه.</li>
 <li><b>بإصبعين:</b> حرّك إصبعين على الشاشة <b>نحو اليسار لتسرع</b>، و<b>نحو اليمين لتبطئ</b>. يظهر عدّاد بإبرة مثل عدّاد السيارة، ويهتز الجوال هزة خفيفة مع كل درجة، ويختفي العدّاد بعد أن ترفع إصبعيك.</li>
 </ul>
+<h4 class="dt-h4">بإصبعك: أوقفها، وأسرِع، وأبطئ</h4>
+<p>رسمان متحركان من صور التطبيق نفسه، والجوال مائل و«تمرير تلقائي» يعمل:</p>
+<div class="ma-pair">
+<div class="ma-box" data-anim="hold" aria-label="رسم متحرك: إصبع واحدة توقف الصفحة">
+<div class="ma-phone"><div class="ma-screen"><div class="ma-strip"></div><span class="ma-pill"></span><i class="ma-finger"></i></div></div>
+<p class="ma-say"><span data-say="0">① الصفحة تصعد وحدها (١٠٠ كلمة في الدقيقة)</span><span data-say="1">② ضع <b>إصبعًا واحدة</b> على الصفحة: تقف</span><span data-say="2">③ ارفع إصبعك: تكمل من حيث وقفت</span></p>
+</div>
+<div class="ma-box" data-anim="speed" aria-label="رسم متحرك: إصبعان نحو اليسار للإسراع ونحو اليمين للإبطاء">
+<div class="ma-phone"><div class="ma-screen"><div class="ma-strip"></div><span class="ma-meter"></span><span class="ma-pill"></span><i class="ma-finger"></i><i class="ma-finger"></i></div></div>
+<p class="ma-say"><span data-say="0">① تصعد ببطء: ٤٠ كلمة في الدقيقة</span><span data-say="1">② <b>إصبعان معًا نحو اليسار</b>: أسرع، والإبرة تتحرك</span><span data-say="2">③ ارفعهما: تبقى السرعة الجديدة (٢٥٠)، ويختفي العدّاد</span><span data-say="3">④ <b>إصبعان نحو اليمين</b>: أبطأ</span><span data-say="4">⑤ رجعت إلى ٤٠ كلمة في الدقيقة</span></p>
+</div>
+</div>
+<ul>
+<li><b>إصبع واحدة</b> على الصفحة توقفها ما دامت عليها، ولا تغيّر السرعة.</li>
+<li><b>إصبعان</b>: كل عرض الشاشة يقطع العدّاد من أوله إلى آخره. فحركة قصيرة تغيّر قليلًا، وحركة طويلة تغيّر كثيرًا. والصفحة تبقى تتحرك وأنت تغيّر السرعة، فترى أثرها في الحال.</li>
+<li>والإصبعان يعملان كذلك في «القراءة المكبّرة».</li>
+</ul>
+<p class="dt-note">العدّاد في الرسم هو عدّاد التطبيق نفسه، رُسم عند كل خطوة من حركة الإصبعين. وسرعة الصفحة في الرسم محسوبة كما يحسبها التطبيق، على صفحة من نحو ١٤٠ كلمة.</p>
 
 <h3 class="dt-h" id="mushaf-look">التحكم في المظهر</h3>
 <p>افتحه من ⚙ في رأس الصفحة ← قسم <b>«المصحف»</b>.</p>
@@ -536,7 +590,7 @@ nav.classList.remove('open');if(scroll){var t=r.getBoundingClientRect().top+wind
 btn&&btn.addEventListener('click',function(){nav.classList.toggle('open');});
 window.addEventListener('hashchange',function(){show(location.hash.slice(1),true);});
 show(location.hash.slice(1)||'overview',false);})();
-</script>
+</script><script src="/assets/js/mushaf-anim.js?v=7dc0f1b6ae" defer></script>
 </main>
 <footer class="site-footer site-footer-min"><div class="container">
   <div class="footer-bottom">
