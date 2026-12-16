@@ -220,8 +220,11 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const html = document.documentElement;
-let L = "ar";
+// language: ?lang=en|ar in the link, else the visitor's saved choice, else the phone/browser language
+// (English video viewers land on English, Arabic phones on Arabic)
+let L = /^ar\b/i.test(navigator.language || "ar") ? "ar" : "en";
 try { const s = localStorage.getItem("qapps-lang"); if (s === "en" || s === "ar") L = s; } catch (e) {}
+try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "ar") L = q; } catch (e) {}
 const T = (ar, en) => L === "ar" ? ar : en;
 
 /* ---------------- vocabulary ---------------- */
