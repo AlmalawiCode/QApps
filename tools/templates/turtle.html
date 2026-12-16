@@ -75,22 +75,29 @@
       .panel { min-height:0; overflow-y:scroll; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-width:auto; scrollbar-color:#9aa3b2 #eef0f4; }
       .panel::-webkit-scrollbar { width:14px; } .panel::-webkit-scrollbar-track { background:#eef0f4; border-radius:10px; }
       .panel::-webkit-scrollbar-thumb { background:#9aa3b2; border-radius:10px; border:3px solid #eef0f4; } .panel::-webkit-scrollbar-thumb:hover { background:#6b7486; }
-      /* the drawing takes the full height; buttons and the step-by-step bar sit in a column beside it (owner, 17 Dec 2026) */
-      .stagecard { position:static; min-height:0; overflow:hidden; display:flex; gap:14px; align-items:flex-start; justify-content:center; }
+      /* the drawing takes the full height, next to «برنامجك»; under it ONE thin strip of icon buttons (name on mouse-over).
+         Step by step uses the same strip, so the drawing never moves or resizes (owner, 17 Dec 2026) */
+      .stagecard { position:static; min-height:0; overflow:hidden; display:flex; flex-direction:column; align-items:flex-start; gap:8px; justify-self:start; width:max-content; max-width:100%; }
       .stagecard .canvases { flex:0 0 auto; margin:0; }
-      .side { order:-1; flex:0 0 244px; width:244px;   /* the buttons sit next to «برنامجك»: edit, then draw */
-         max-height:100%; overflow-y:auto; display:flex; flex-direction:column; gap:8px; scrollbar-width:thin; }
-      .side .tools { order:1; flex-direction:column; align-items:stretch; gap:6px; margin:0; }
-      .side .tools .spacer { display:none; }
-      .side .tools .btn { justify-content:center; padding:9px 12px; font-size:16px; min-height:44px; }
-      .side .speed { justify-content:space-between; padding:2px 4px; } .side .speed input { width:110px; }
-      .side .btn.vote { order:2; margin:0; font-size:14px; min-height:44px; padding:9px 6px; white-space:nowrap; gap:5px; }
-      .side .stepbar { order:3; margin:0; padding:8px; gap:6px; }
-      .side .stephead { flex-direction:column; align-items:flex-start; gap:4px; font-size:15px; }
-      .side .stepchip { padding:6px 10px; font-size:16px; }
-      .side .stepbtns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px; gap:5px; } .side .stepbtns .btn { min-width:0; overflow:hidden; } .side #stepExit { padding:0; justify-content:center; } .side .stepbtns .btn { min-height:42px; padding:6px 4px; font-size:13px; white-space:nowrap; gap:3px; }
-      .side .stepbtns #stepNext { grid-column:1 / -1; order:-1; }
-      .side .info { order:4; margin:0; font-size:15px; min-height:0; } .side .tip { order:5; font-size:14px; margin:0; }
+      .side { flex:0 0 auto; height:96px; display:flex; flex-direction:column; gap:4px; }
+      .side .lbl, .side .tip { display:none; } .side .ic.tiponly { display:inline; }
+      .side .tools { margin:0; flex-wrap:nowrap; gap:6px; align-items:center; }
+      .side .tools .spacer { flex:1; }
+      .side .btn { min-height:44px; min-width:44px; padding:6px 12px; justify-content:center; font-size:20px; gap:0; }
+      .side .btn.primary { min-width:64px; } .side .btn.vote { margin:0; width:auto; background:#1f9d55; color:#fff; }
+      .side .speed { gap:4px; font-size:18px; } .side .speed input { width:110px; }
+      .side .info { margin:0; min-height:0; font-size:14px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      .side:has(.stepbar:not([hidden])) .tools, .side:has(.stepbar:not([hidden])) .info { display:none; }
+      .side .stepbar { margin:0; padding:0; border:none; background:none; gap:4px; }
+      .side .stephead { gap:4px 10px; font-size:14px; flex-wrap:nowrap; white-space:nowrap; overflow:hidden; }
+      .side .stephead .pen { padding:1px 8px 1px 6px; font-size:13px; }
+      .side .stepchip-row { display:flex; gap:6px; align-items:center; }
+      .side .stepbtns { display:flex; gap:6px; flex:0 0 auto; }
+      .side .stepchip { flex:1; min-width:0; padding:8px 12px; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .side .stepchip small { display:inline; margin-inline-start:8px; font-size:13px; }
+      .side [data-tip] { position:relative; }
+      .side [data-tip]:hover::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
+        background:var(--navy); color:#fff; padding:5px 11px; border-radius:8px; font-size:14px; font-weight:700; white-space:nowrap; z-index:30; pointer-events:none; }
       footer { padding:2px 18px 6px; font-size:13px; }
     }
     .exgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; }
@@ -186,6 +193,7 @@
     .vdlg details { font-size:15px; color:var(--muted); } .vdlg details summary { color:var(--navy); }
     .vdlg ol { margin:6px 0 0; padding-inline-start:20px; } .vdlg .hint { font-size:14px; color:var(--muted); margin:0; }
     .btn[disabled] { opacity:.6; cursor:wait; }
+    .tiponly { display:none; }                       /* names used only for the mouse-over hint on computers */
     .spin { width:18px; height:18px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; }
     @keyframes sp { to { transform:rotate(360deg); } }
     .speed { display:flex; align-items:center; gap:8px; font-weight:700; color:var(--muted); }
@@ -276,24 +284,26 @@
     <div class="side">
     <div class="stepbar" id="stepbar" hidden>
       <div class="stephead"><span id="stepN"></span><span class="pen" id="stepPen"></span><span class="loops" id="stepLoops"></span></div>
+      <div class="stepchip-row">
       <div class="stepchip" id="stepChip"></div>
       <div class="stepbtns">
-        <button class="btn ghost" id="stepPrev" type="button"><span data-ar>➡ السابقة</span><span data-en>⬅ Back</span></button>
-        <button class="btn primary" id="stepNext" type="button"><span data-ar>الخطوة التالية ⬅</span><span data-en>Next step ➡</span></button>
-        <button class="btn ghost" id="stepRest" type="button">⏩ <span data-ar>ارسم الباقي</span><span data-en>Draw the rest</span></button>
-        <button class="btn ghost" id="stepExit" type="button" aria-label="close">✕</button>
+        <button class="btn ghost" id="stepPrev" type="button"><span class="ic"><span data-ar>➡</span><span data-en>⬅</span></span><span class="lbl"><span data-ar>السابقة</span><span data-en>Back</span></span></button>
+        <button class="btn primary" id="stepNext" type="button"><span class="lbl"><span data-ar>الخطوة التالية</span><span data-en>Next step</span></span><span class="ic"><span data-ar>⬅</span><span data-en>➡</span></span></button>
+        <button class="btn ghost" id="stepRest" type="button"><span class="ic">⏩</span><span class="lbl"><span data-ar>ارسم الباقي</span><span data-en>Draw the rest</span></span></button>
+        <button class="btn ghost" id="stepExit" type="button" aria-label="close"><span class="ic">✕</span><span class="lbl tiponly"><span data-ar>أغلق خطوة بخطوة</span><span data-en>Close step by step</span></span></button>
+      </div>
       </div>
     </div>
     <div class="tools">
       <button class="btn primary" id="run" type="button"></button>
-      <button class="btn ghost" id="step" type="button">👣 <span data-ar>خطوة بخطوة</span><span data-en>Step by step</span></button>
-      <label class="speed"><span data-ar>السرعة</span><span data-en>Speed</span>
-        <input type="range" id="speed" min="1" max="10" value="6"></label>
+      <button class="btn ghost" id="step" type="button"><span class="ic">👣</span><span class="lbl"><span data-ar>خطوة بخطوة</span><span data-en>Step by step</span></span></button>
+      <label class="speed"><span class="ic tiponly">🐢</span><span class="lbl"><span data-ar>السرعة</span><span data-en>Speed</span></span>
+        <input type="range" id="speed" min="1" max="10" value="6"><span class="ic tiponly">🐇</span></label>
       <span class="spacer"></span>
-      <button class="btn ghost" id="share" type="button">🔗 <span data-ar>شارك</span><span data-en>Share</span></button>
-      <button class="btn ghost" id="save" type="button">⬇ <span data-ar>صورة</span><span data-en>Image</span></button>
+      <button class="btn ghost" id="share" type="button"><span class="ic">🔗</span><span class="lbl"><span data-ar>شارك</span><span data-en>Share</span></span></button>
+      <button class="btn ghost" id="save" type="button"><span class="ic">⬇</span><span class="lbl"><span data-ar>صورة</span><span data-en>Image</span></span></button>
+      <button class="btn vote" id="vote" type="button"><span class="ic">📲</span><span class="lbl"><span data-ar>شارك للتصويت في واتساب</span><span data-en>Share to vote on WhatsApp</span></span></button>
     </div>
-    <button class="btn vote" id="vote" type="button">📲 <span data-ar>شارك للتصويت في واتساب</span><span data-en>Share to vote on WhatsApp</span></button>
     <div class="info" id="info"></div>
     <div class="tip"><span data-ar>💡 أوقف الرسم ثم اضغط على أي خط، لترى الأمر الذي رسمه.</span>
       <span data-en>💡 Pause the drawing, then tap any line to see the command that drew it.</span></div>
@@ -554,11 +564,11 @@ function tick() {
 let runState = "draw";
 function setRun(state) {
   runState = state; const b = $("run"); b.disabled = state === "busy";
-  b.innerHTML = state === "busy" ? `<span class="spin"></span>${T("يجهّز…", "Preparing…")}`
-    : state === "pause" ? `⏸ ${T("إيقاف", "Pause")}`
-    : state === "resume" ? `▶ ${T("أكمل", "Resume")}`
-    : state === "again" ? `↻ ${T("ارسم من جديد", "Draw again")}`
-    : `▶ ${T("ارسم", "Draw")}`;
+  const ic = state === "pause" ? "⏸" : state === "resume" ? "▶" : state === "again" ? "↻" : "▶";
+  const lb = state === "busy" ? T("يجهّز…", "Preparing…") : state === "pause" ? T("إيقاف", "Pause") : state === "resume" ? T("أكمل", "Resume")
+    : state === "again" ? T("ارسم من جديد", "Draw again") : T("ارسم", "Draw");
+  b.innerHTML = (state === "busy" ? `<span class="spin"></span>` : `<span class="ic">${ic}</span>`) + `<span class="lbl">${lb}</span>`;
+  tips();
 }
 function start() {
   stepEnd(); setRun("busy"); showInfo(""); pick = null; unhighlight();
@@ -626,7 +636,7 @@ function stepShow() {
 }
 $("step").onclick = () => {
   const b = $("step"); if (b.disabled || runState === "busy") return;
-  b.disabled = true; const html0 = b.innerHTML; b.innerHTML = `<span class="spin"></span>${T("يجهّز…", "Preparing…")}`;
+  b.disabled = true; const html0 = b.innerHTML; b.innerHTML = `<span class="spin"></span><span class="lbl">${T("يجهّز…", "Preparing…")}</span>`;
   setTimeout(() => {                               // let the spinner paint before the work
     try {
       stepEnd(); showInfo(""); unhighlight();
@@ -1069,7 +1079,14 @@ $("voteGo").onclick = async () => {
 /* ---------------- language ---------------- */
 function applyLang() {
   html.lang = L; html.dir = L === "ar" ? "rtl" : "ltr"; html.dataset.lang = L;
-  render(); renderExamples(); setRun(runState === "busy" ? "draw" : runState);
+  render(); renderExamples(); setRun(runState === "busy" ? "draw" : runState); tips();
+}
+// computers: the buttons under the drawing show only icons; the name appears when the mouse is over one
+function tips() {
+  document.querySelectorAll(".side .lbl").forEach(l => {
+    const own = l.querySelector(L === "ar" ? "[data-ar]" : "[data-en]"), host = l.closest("button, label");
+    if (host) host.dataset.tip = (own || l).textContent.trim();
+  });
 }
 $("lang").onclick = () => { L = L === "ar" ? "en" : "ar"; try { localStorage.setItem("qapps-lang", L); } catch (e) {} applyLang(); };
 
@@ -1082,12 +1099,13 @@ if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
   $("fab").classList.toggle("show", !e.isIntersecting && innerWidth <= 900);
 }).observe($("canvases"));
 $("fab").onclick = () => { if (runState === "busy") return; $("canvases").scrollIntoView({ behavior: "smooth", block: "center" }); start(); };
-// computers: the biggest drawing that fits; buttons and the step-by-step bar are in a column beside it (so nothing moves)
+// computers: the biggest drawing that fits, with the strip of buttons under it (so nothing moves)
 function fitStage() {
-  const c = $("canvases"), st = c.closest(".stagecard");
-  if (innerWidth <= 900) { c.style.width = ""; return; }
-  const side = st.querySelector(".side").offsetWidth + 14;
-  c.style.width = Math.max(260, Math.min(st.clientHeight - 24, st.clientWidth - 24 - side)) + "px";
+  const c = $("canvases"), st = c.closest(".stagecard"), side = st.querySelector(".side");
+  if (innerWidth <= 900) { c.style.width = side.style.width = ""; return; }
+  const col = st.parentNode.getBoundingClientRect().width - st.previousElementSibling.getBoundingClientRect().width - 18;   // the grid column
+  const size = Math.max(260, Math.min(col - 26, st.clientHeight - 24 - side.offsetHeight - 8));
+  c.style.width = side.style.width = size + "px";
 }
 addEventListener("resize", fitStage);
 if (!loadHash()) chosen = 0;
