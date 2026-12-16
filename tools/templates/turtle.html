@@ -44,6 +44,11 @@
     .hero { max-width:1240px; margin:0 auto; padding:22px 18px 6px; }
     .hero h1 { margin:0; font-size:clamp(26px, 4vw, 40px); line-height:1.25; }
     .hero p { margin:6px 0 0; color:var(--muted); font-size:18px; }
+    /* link to the how-to video (owner, 17 Dec 2026) */
+    .howto { display:inline-flex; align-items:center; gap:8px; margin-top:12px; padding:9px 16px; border-radius:999px; background:#fff;
+             border:1.5px solid var(--line); color:var(--navy); font-weight:800; font-size:16px; text-decoration:none; min-height:44px; box-sizing:border-box; }
+    .howto:hover, .howto:focus-visible { border-color:var(--navy); }
+    .howto .yt { display:inline-flex; width:30px; height:21px; border-radius:6px; background:#e62117; color:#fff; align-items:center; justify-content:center; font-size:11px; }
     /* layout */
     .wrap { max-width:1240px; margin:0 auto; padding:14px 18px 40px; display:grid; grid-template-columns: minmax(330px, 440px) 1fr; gap:18px; align-items:start; }
     @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .stagecard { order:-1; position:static; } }
@@ -166,6 +171,8 @@
   <h1><span data-ar>ماذا سترسم السلحفاة؟</span><span data-en>What will the turtle draw?</span></h1>
   <p><span data-ar>ركّب أوامرك: ارسم شكلًا، استدر، كرّر… ثم اضغط «ارسم» وانتظر شكلًا لم تتوقّعه.</span>
      <span data-en>Build your commands: draw a shape, turn, repeat… then press “Draw” and wait for a shape you did not expect.</span></p>
+  <a class="howto" data-ar href="https://youtu.be/aBvdmqzGauU" target="_blank" rel="noopener"><span class="yt">▶</span>شاهد شرح الاستخدام (دقيقتان)</a>
+  <a class="howto" data-en href="https://youtu.be/jWy0y_XPMSc" target="_blank" rel="noopener"><span class="yt">▶</span>Watch the how-to video (2 min)</a>
 </section>
 
 <section class="gallery" aria-labelledby="exTitle">
