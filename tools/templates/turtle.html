@@ -70,17 +70,26 @@
       .bar { padding:8px 18px; } .brand img { width:30px; height:30px; }
       .hero { width:100%; display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px; padding:10px 18px 2px; }
       .hero h1 { font-size:28px; } .hero p { margin:0; font-size:16px; flex:1 1 300px; } .howto { margin-top:0; min-height:38px; padding:6px 14px; font-size:15px; }
-      .wrap { flex:1 1 auto; min-height:0; width:100%; padding:10px 18px; grid-template-rows:minmax(0, 1fr); align-items:stretch; }
+      .wrap { flex:1 1 auto; min-height:0; width:100%; max-width:none; padding:10px 18px; grid-template-columns:minmax(330px, 420px) 1fr; grid-template-rows:minmax(0, 1fr); align-items:stretch; }
+      .hero { max-width:none; }
       .panel { min-height:0; overflow-y:scroll; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-width:auto; scrollbar-color:#9aa3b2 #eef0f4; }
       .panel::-webkit-scrollbar { width:14px; } .panel::-webkit-scrollbar-track { background:#eef0f4; border-radius:10px; }
       .panel::-webkit-scrollbar-thumb { background:#9aa3b2; border-radius:10px; border:3px solid #eef0f4; } .panel::-webkit-scrollbar-thumb:hover { background:#6b7486; }
-      .stagecard { position:static; min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-start; }
-      .stagecard .canvases { flex:0 0 auto; }
-      .stagecard .tools { flex-wrap:wrap; gap:6px; order:1; } .stagecard .stepbar { order:2; } .stagecard .info { order:3; } .stagecard .tools .btn { padding:8px 12px; font-size:15px; min-height:40px; white-space:nowrap; }
-      .stagecard .tools .btn.primary { min-width:120px; } .speed input { width:90px; }
-      .tools .btn.vote { width:auto; margin:0; background:#1f9d55; color:#fff; }
-      .stagecard .tip { display:none; } .stagecard .info { min-height:24px; margin-top:6px; font-size:15px; }
-      .stepbar { gap:6px; padding:8px 10px; margin-top:10px; } .stepchip { padding:6px 10px; font-size:16px; } .stepbtns .btn { min-height:40px; padding:6px 12px; font-size:15px; }
+      /* the drawing takes the full height; buttons and the step-by-step bar sit in a column beside it (owner, 17 Dec 2026) */
+      .stagecard { position:static; min-height:0; overflow:hidden; display:flex; gap:14px; align-items:flex-start; justify-content:center; }
+      .stagecard .canvases { flex:0 0 auto; margin:0; }
+      .side { flex:0 0 224px; width:224px; max-height:100%; overflow-y:auto; display:flex; flex-direction:column; gap:8px; scrollbar-width:thin; }
+      .side .tools { order:1; flex-direction:column; align-items:stretch; gap:6px; margin:0; }
+      .side .tools .spacer { display:none; }
+      .side .tools .btn { justify-content:center; padding:9px 12px; font-size:16px; min-height:44px; }
+      .side .speed { justify-content:space-between; padding:2px 4px; } .side .speed input { width:110px; }
+      .side .btn.vote { order:2; margin:0; font-size:14px; min-height:44px; padding:9px 6px; white-space:nowrap; gap:5px; }
+      .side .stepbar { order:3; margin:0; padding:8px; gap:6px; }
+      .side .stephead { flex-direction:column; align-items:flex-start; gap:4px; font-size:15px; }
+      .side .stepchip { padding:6px 10px; font-size:16px; }
+      .side .stepbtns { display:grid; grid-template-columns:1fr 1fr 36px; gap:5px; } .side #stepExit { padding:0; justify-content:center; } .side .stepbtns .btn { min-height:42px; padding:6px 6px; font-size:14px; white-space:nowrap; gap:4px; }
+      .side .stepbtns #stepNext { grid-column:1 / -1; order:-1; }
+      .side .info { order:4; margin:0; font-size:15px; min-height:0; } .side .tip { order:5; font-size:14px; margin:0; }
       footer { padding:2px 18px 6px; font-size:13px; }
     }
     .exgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; }
@@ -188,6 +197,7 @@
       .exgrid { grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); }
       .excard small { display:none; }
       .stagecard { position:static; }          /* no sticky panel on phones/tablets: it would cover the program */
+      .side { display:contents; }
       .hero p { font-size:16px; }
     }
     @media (pointer: coarse) {
@@ -262,6 +272,7 @@
       <canvas id="ink" width="1000" height="1000"></canvas>
       <canvas id="top" width="1000" height="1000"></canvas>
     </div>
+    <div class="side">
     <div class="stepbar" id="stepbar" hidden>
       <div class="stephead"><span id="stepN"></span><span class="pen" id="stepPen"></span><span class="loops" id="stepLoops"></span></div>
       <div class="stepchip" id="stepChip"></div>
@@ -285,6 +296,7 @@
     <div class="info" id="info"></div>
     <div class="tip"><span data-ar>💡 أوقف الرسم ثم اضغط على أي خط، لترى الأمر الذي رسمه.</span>
       <span data-en>💡 Pause the drawing, then tap any line to see the command that drew it.</span></div>
+    </div>
   </section>
 </main>
 
@@ -1069,17 +1081,12 @@ if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
   $("fab").classList.toggle("show", !e.isIntersecting && innerWidth <= 900);
 }).observe($("canvases"));
 $("fab").onclick = () => { if (runState === "busy") return; $("canvases").scrollIntoView({ behavior: "smooth", block: "center" }); start(); };
-// computers: the biggest drawing that fits beside the program, with room kept for the step-by-step bar (so nothing moves)
+// computers: the biggest drawing that fits; buttons and the step-by-step bar are in a column beside it (so nothing moves)
 function fitStage() {
-  const c = $("canvases"), st = c.closest(".stagecard"), tools = st.querySelector(".tools");
-  if (innerWidth <= 900) { c.style.width = ""; if ($("vote").parentNode === tools) tools.after($("vote")); return; }
-  if ($("vote").parentNode !== tools) tools.appendChild($("vote"));          // one row of buttons on a computer
-  let used = 0; for (const el of st.children) if (el !== c && el !== $("stepbar") && !el.hidden) used += el.offsetHeight;
-  const sb = $("stepbar"), was = sb.hidden; sb.style.visibility = "hidden"; sb.hidden = false;
-  const keep = Math.max(sb.offsetHeight, 185) + 10;                // the step-by-step bar opens into this room: the drawing never resizes
-  sb.hidden = was; sb.style.visibility = "";
-  const size = Math.max(220, Math.min(st.clientWidth - 24, st.clientHeight - 24 - used - keep - 20));
-  c.style.width = size + "px";
+  const c = $("canvases"), st = c.closest(".stagecard");
+  if (innerWidth <= 900) { c.style.width = ""; return; }
+  const side = st.querySelector(".side").offsetWidth + 14;
+  c.style.width = Math.max(260, Math.min(st.clientHeight - 24, st.clientWidth - 24 - side)) + "px";
 }
 addEventListener("resize", fitStage);
 if (!loadHash()) chosen = 0;
