@@ -91,6 +91,18 @@
     .blk.cond .branch { width:100%; }
     .blk.cond .blab { display:inline-block; font-size:13px; font-weight:800; background:rgba(255,255,255,.95); color:#0b8ba1; border-radius:999px; padding:1px 9px; margin-top:4px; }
     .blk.cond .branch.no .blab { color:#9a3b12; }
+    .blk.bk { background:#1f6f46; }
+    /* step by step (owner, 16 Dec 2026): one command per press, like a debugger */
+    .stepbar { margin-top:12px; border:2px solid var(--navy); border-radius:16px; padding:10px 12px; background:#fff; display:flex; flex-direction:column; gap:8px; }
+    .stepbar[hidden] { display:none; }
+    .stephead { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-weight:800; color:var(--navy); }
+    .stephead .loops { font-weight:700; font-size:14px; color:var(--muted); }
+    .stepchip { border-radius:12px; color:#fff; padding:8px 12px; font-weight:800; font-size:17px; background:var(--navy); }
+    .stepchip.shape { background:var(--shape); } .stepchip.fd { background:var(--move); } .stepchip.bk { background:#1f6f46; }
+    .stepchip.turn { background:#23966f; } .stepchip.color { background:var(--col); } .stepchip.lap { background:var(--rep); } .stepchip.if { background:#0b8ba1; }
+    .stepbtns { display:flex; flex-wrap:wrap; gap:8px; }
+    .stepbtns .btn { flex:1 1 auto; justify-content:center; min-height:46px; }
+    .stepbtns #stepExit { flex:0 0 auto; }
     .blk.hl { box-shadow:0 0 0 4px #ffd54a, 0 0 0 7px var(--navy); }
     .blk select, .blk input { font:inherit; font-weight:800; font-size:15px; border:none; border-radius:8px; padding:3px 6px; background:rgba(255,255,255,.92); color:var(--ink); }
     .blk input[type=number] { width:58px; text-align:center; direction:ltr; -moz-appearance:textfield; appearance:textfield; }
@@ -228,8 +240,19 @@
       <canvas id="ink" width="1000" height="1000"></canvas>
       <canvas id="top" width="1000" height="1000"></canvas>
     </div>
+    <div class="stepbar" id="stepbar" hidden>
+      <div class="stephead"><span id="stepN"></span><span class="loops" id="stepLoops"></span></div>
+      <div class="stepchip" id="stepChip"></div>
+      <div class="stepbtns">
+        <button class="btn ghost" id="stepPrev" type="button"><span data-ar>➡ السابقة</span><span data-en>⬅ Back</span></button>
+        <button class="btn primary" id="stepNext" type="button"><span data-ar>الخطوة التالية ⬅</span><span data-en>Next step ➡</span></button>
+        <button class="btn ghost" id="stepRest" type="button">⏩ <span data-ar>ارسم الباقي</span><span data-en>Draw the rest</span></button>
+        <button class="btn ghost" id="stepExit" type="button" aria-label="close">✕</button>
+      </div>
+    </div>
     <div class="tools">
       <button class="btn primary" id="run" type="button"></button>
+      <button class="btn ghost" id="step" type="button">👣 <span data-ar>خطوة بخطوة</span><span data-en>Step by step</span></button>
       <label class="speed"><span data-ar>السرعة</span><span data-en>Speed</span>
         <input type="range" id="speed" min="1" max="10" value="6"></label>
       <span class="spacer"></span>
@@ -317,6 +340,7 @@ const R = (n, ...body) => ({ t: "repeat", n, body });
 const S = (shape, size) => ({ t: "shape", shape, size });
 const TURN = (deg, dir = "r") => ({ t: "turn", dir, deg });
 const FD = n => ({ t: "fd", n });
+const BK = n => ({ t: "bk", n });
 const COL = c => ({ t: "color", c });
 const IF = (k, n, then, alt = [], lv = 0) => ({ t: "if", k, n, lv, body: then, alt });
 const TESTS = {                                      // questions about the lap number (laps count from 1)
@@ -352,6 +376,7 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
     if (!b || typeof b !== "object") continue;
     if (b.t === "shape" && SHAPES[b.shape]) out.push(S(b.shape, num(b.size, 5, LIMITS.size, 100)));
     else if (b.t === "fd") out.push(FD(num(b.n, -LIMITS.fd, LIMITS.fd, 50)));
+    else if (b.t === "bk") out.push(BK(num(b.n, 0, LIMITS.fd, 50)));
     else if (b.t === "turn") out.push(TURN(num(b.deg, 0, 360, 10), b.dir === "l" ? "l" : "r"));
     else if (b.t === "color" && (COLORS[b.c] || b.c === "rainbow")) out.push(COL(b.c === "rainbow" ? "random" : b.c));
     else if (b.t === "repeat") out.push(R(num(b.n, 1, LIMITS.repeat, 10), ...sanitize(b.body, depth + 1, nest + 1)));
@@ -363,29 +388,42 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
 
 /* ---------------- run the program -> line segments ---------------- */
 // each segment: [x1, y1, x2, y2, color, path, iters]  (path = block id "0.1", iters = loop counters)
-function compile(p) {
+// trace (step by step): one entry per command run: { b, kind, path, it, ns, s0, s1, x, y, h, yes }
+const MAXTRACE = 5000;
+function compile(p, trace) {
   const segs = []; let x = 0, y = 0, h = -90, color = COLORS.ink.v, random = false, over = false;
+  const note = (b, kind, path, it, ns, s0, extra) => {
+    if (!trace) return;
+    if (trace.length >= MAXTRACE) { trace.cut = true; return; }
+    trace.push(Object.assign({ b, kind, path, it, ns, s0, s1: segs.length, x, y, h }, extra));
+  };
   const walk = (n, path, it) => {
     const r = h * Math.PI / 180, nx = x + n * Math.cos(r), ny = y + n * Math.sin(r);
     if (segs.length >= LIMITS.segments) { over = true; return; }
     segs.push([x, y, nx, ny, color, path, it]); x = nx; y = ny;
   };
-  const run = (list, prefix, it) => {
+  const run = (list, prefix, it, ns = []) => {
     list.forEach((b, i) => {
       if (over) return;
-      const path = prefix + i;
+      const path = prefix + i, s0 = segs.length;
       if (b.t === "shape") {
         if (random) { const pool = PALETTE.filter(c => c !== color); color = pool[Math.floor(Math.random() * pool.length)]; }
         const s = SHAPES[b.shape];
         if (s.circle) { const k = 36, side = Math.PI * b.size / k; for (let j = 0; j < k; j++) { walk(side, path, it); h += 360 / k; } }
         else if (s.star) { for (let j = 0; j < 5; j++) { walk(b.size, path, it); h += 144; } }
         else for (let j = 0; j < s.n; j++) { walk(b.size, path, it); h += 360 / s.n; }
-      } else if (b.t === "fd") walk(b.n, path, it);
-      else if (b.t === "turn") h += b.dir === "l" ? -b.deg : b.deg;
-      else if (b.t === "color") { random = b.c === "random"; if (!random) color = COLORS[b.c].v; }
-      else if (b.t === "repeat") for (let k = 0; k < b.n && !over; k++) run(b.body, path + ".", it.concat(k + 1));
+        note(b, "shape", path, it, ns, s0);
+      } else if (b.t === "fd") { walk(b.n, path, it); note(b, "fd", path, it, ns, s0); }
+      else if (b.t === "bk") { walk(-b.n, path, it); note(b, "bk", path, it, ns, s0); }
+      else if (b.t === "turn") { h += b.dir === "l" ? -b.deg : b.deg; note(b, "turn", path, it, ns, s0); }
+      else if (b.t === "color") { random = b.c === "random"; if (!random) color = COLORS[b.c].v; note(b, "color", path, it, ns, s0); }
+      else if (b.t === "repeat") for (let k = 0; k < b.n && !over; k++) {
+        note(b, "lap", path, it.concat(k + 1), ns.concat(b.n), segs.length);
+        run(b.body, path + ".", it.concat(k + 1), ns.concat(b.n));
+      }
       else if (b.t === "if" && it.length) {
-        if (passes(b, it)) run(b.body, path + ".", it); else run(b.alt, path + ".e.", it);
+        const yes = passes(b, it); note(b, "if", path, it, ns, s0, { yes });
+        if (yes) run(b.body, path + ".", it, ns); else run(b.alt, path + ".e.", it, ns);
       }
     });
   };
@@ -440,6 +478,15 @@ function drawTop() {
     const s = segs[pick]; top.beginPath(); top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, s[2]), Y(fit, s[3])); top.stroke();
     top.fillStyle = "#FF5B2E"; top.beginPath(); top.arc(X(fit, (s[0] + s[2]) / 2), Y(fit, (s[1] + s[3]) / 2), 9, 0, 7); top.fill();
   }
+  if (job.pose) {                                  // step by step: the turtle where this command left it
+    if (job.cur && job.cur[1] > job.cur[0]) {
+      top.lineCap = "round"; top.strokeStyle = "rgba(255,200,40,.6)"; top.lineWidth = 12; top.beginPath();   // a yellow glow…
+      for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, s[2]), Y(fit, s[3])); }
+      top.stroke(); top.lineWidth = 3.5;                                                                     // …and the line in its own colour
+      for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; top.strokeStyle = s[4]; top.beginPath(); top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, s[2]), Y(fit, s[3])); top.stroke(); }
+    }
+    drawTurtle(X(fit, job.pose.x), Y(fit, job.pose.y), job.pose.h); return;
+  }
   if (job.done < segs.length) {
     const s = segs[Math.max(0, job.done - 1)] || segs[0];
     if (s) drawTurtle(X(fit, s[2]), Y(fit, s[3]), Math.atan2(s[3] - s[1], s[2] - s[0]) * 180 / Math.PI);
@@ -465,7 +512,7 @@ function setRun(state) {
     : `▶ ${T("ارسم", "Draw")}`;
 }
 function start() {
-  setRun("busy"); showInfo(""); pick = null; unhighlight();
+  stepEnd(); setRun("busy"); showInfo(""); pick = null; unhighlight();
   setTimeout(() => {                               // let the spinner paint before the heavy work
     const c = compile(prog);
     job = { segs: c.segs, over: c.over, end: c.end, fit: fitOf(c.segs), done: 0, paused: false };
@@ -477,13 +524,89 @@ function start() {
 $("run").onclick = () => {
   if (runState === "busy") return;
   if (runState === "pause") { job.paused = true; setRun("resume"); showInfo(T("الرسم متوقّف. اضغط على أي خط لترى الأمر الذي رسمه.", "Paused. Tap any line to see the command that drew it.")); return; }
-  if (runState === "resume") { job.paused = false; pick = null; unhighlight(); showInfo(""); setRun("pause"); requestAnimationFrame(tick); return; }
+  if (runState === "resume") { stepEnd(); job.paused = false; pick = null; unhighlight(); showInfo(""); setRun("pause"); requestAnimationFrame(tick); return; }
   start();
 };
 function stale() {                               // the program changed: offer a fresh drawing
+  if (step) { stepEnd(); job = null; clearInk(); }
   if (job && !job.paused && job.done < job.segs.length) job.paused = true;
   if (runState !== "busy") setRun("draw");
 }
+
+/* ---------------- step by step ---------------- */
+let step = null;                                   // { trace, i }
+function stepEnd() {
+  if (!step) return;
+  step = null; $("stepbar").hidden = true; unhighlight();
+  if (job) { job.pose = null; job.cur = null; drawTop(); }
+}
+function loopsText(it, ns) {
+  if (!it.length) return "";
+  const nm = d => it.length === 1 ? T("اللفة", "Lap") : d === 0 ? T("الخارجية", "Outer") : d === it.length - 1 ? T("الداخلية", "Inner") : T("الوسطى", "Middle");
+  return it.map((k, d) => `${nm(d)} ${k} ${T("من", "of")} ${ns[d]}`).join(" · ");
+}
+function stepText(e) {
+  const b = e.b;
+  if (e.kind === "lap") return T(`كرّر: بداية اللفة ${e.it[e.it.length - 1]} من ${b.n}`, `Repeat: lap ${e.it[e.it.length - 1]} of ${b.n} starts`);
+  if (e.kind === "if") { const t = TESTS[b.k], n = t.num ? " " + b.n : "", lap = lapOf(b, e.it);
+    return T(`إذا: هل اللفة ${lap} ${t.ar}${n}؟ ${e.yes ? "نعم ← نفّذ" : "لا ← وإلا"}`, `If: is lap ${lap} ${t.en}${n}? ${e.yes ? "Yes → then" : "No → else"}`); }
+  if (e.kind === "turn") return T(`استدر ${b.dir === "l" ? "يسارًا" : "يمينًا"} ${b.deg} درجة`, `Turn ${b.dir === "l" ? "left" : "right"} ${b.deg}°`);
+  if (e.kind === "color") return T(`غيّر اللون: ${COLORS[b.c].ar}`, `Change colour: ${COLORS[b.c].en}`);
+  return blockText(b);
+}
+function stepShow() {
+  const e = step.trace[step.i];
+  if (e.s1 < job.done) { clearInk(); drawSegs(0, e.s1); } else drawSegs(job.done, e.s1);   // forward: only the new lines
+  job.done = e.s1;
+  job.pose = { x: e.x, y: e.y, h: e.h }; job.cur = [e.s0, e.s1]; pick = null; drawTop();
+  $("stepN").textContent = T(`الخطوة ${step.i + 1} من ${step.trace.length}${step.trace.cut ? "+" : ""}`, `Step ${step.i + 1} of ${step.trace.length}${step.trace.cut ? "+" : ""}`);
+  $("stepLoops").textContent = loopsText(e.it, e.ns);
+  $("stepChip").className = "stepchip " + e.kind; $("stepChip").textContent = stepText(e);
+  $("stepPrev").disabled = step.i === 0;
+  unhighlight();
+  const el = document.querySelector(`#prog [data-path="${e.path}"]`);
+  if (el) { el.classList.add("hl"); if (matchMedia("(min-width: 901px)").matches) el.scrollIntoView({ block: "nearest" }); }
+}
+$("step").onclick = () => {
+  const b = $("step"); if (b.disabled || runState === "busy") return;
+  b.disabled = true; const html0 = b.innerHTML; b.innerHTML = `<span class="spin"></span>${T("يجهّز…", "Preparing…")}`;
+  setTimeout(() => {                               // let the spinner paint before the work
+    try {
+      stepEnd(); showInfo(""); unhighlight();
+      const trace = [], c = compile(prog, trace);
+      if (!trace.length) { showInfo(T("البرنامج فارغ: أضف أمرًا أولًا.", "The program is empty: add a command first."), true); return; }
+      job = { segs: c.segs, over: c.over, end: c.end, fit: fitOf(c.segs), done: 0, paused: true }; clearInk();
+      step = { trace, i: 0 }; $("stepbar").hidden = false; setRun("resume"); stepShow();
+      // keep the drawing and the step bar in view together (phone: drawing on top, bar right under it)
+      if (matchMedia("(max-width: 900px)").matches) $("canvases").scrollIntoView({ block: "start", behavior: "smooth" });
+      else $("stepbar").scrollIntoView({ block: "nearest" });
+    } finally { b.disabled = false; b.innerHTML = html0; }
+  }, 30);
+};
+function stepGo(d) {
+  if (!step) return false;
+  const i = step.i + d;
+  if (i < 0) return false;
+  if (i >= step.trace.length) {
+    if (step.trace.cut) { toast(T("خطوات كثيرة: اضغط «ارسم الباقي»", "Too many steps: press “Draw the rest”")); return false; }
+    stepEnd(); drawSegs(job.done, job.segs.length); job.done = job.segs.length; drawTop(); setRun("again");
+    showInfo(T("✓ انتهى البرنامج.", "✓ The program has finished.")); return false;
+  }
+  step.i = i; stepShow(); return true;
+}
+$("stepPrev").onclick = () => stepGo(-1);
+$("stepExit").onclick = () => { stepEnd(); showInfo(T("الرسم متوقّف. اضغط «أكمل» أو على خط لتعرف من رسمه.", "Paused. Press “Resume”, or tap a line to see what drew it.")); };
+$("stepRest").onclick = () => { stepEnd(); if (!job) return; job.paused = false; setRun("pause"); requestAnimationFrame(tick); };
+// «الخطوة التالية»: tap = one step; hold = keeps stepping
+let stepHold = null, stepHeld = false;
+$("stepNext").addEventListener("pointerdown", () => {
+  stepHeld = false; clearTimeout(stepHold); let n = 0;
+  const go = () => { stepHeld = true; if (!stepGo(1)) return; n++; stepHold = setTimeout(go, n > 10 ? 60 : 160); };
+  stepHold = setTimeout(go, 450);
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("stepNext").addEventListener(ev, () => clearTimeout(stepHold)));
+$("stepNext").addEventListener("click", () => { if (stepHeld) { stepHeld = false; return; } stepGo(1); });
+$("stepNext").addEventListener("contextmenu", e => e.preventDefault());
 
 /* ---------------- pause and point ---------------- */
 $("canvases").addEventListener("click", e => {
@@ -535,6 +658,7 @@ function blockText(b) {
   if (!b) return "";
   if (b.t === "shape") return T(`ارسم ${SHAPES[b.shape].ar} بطول ${b.size}`, `draw ${SHAPES[b.shape].en} size ${b.size}`);
   if (b.t === "fd") return T(`تقدّم ${b.n}`, `forward ${b.n}`);
+  if (b.t === "bk") return T(`ارجع ${b.n}`, `back ${b.n}`);
   return "";
 }
 
@@ -542,6 +666,7 @@ function blockText(b) {
 const KIND = {
   shape: { ar: "ارسم شكلًا", en: "Draw a shape", make: () => S("tri", 100) },
   fd: { ar: "تقدّم", en: "Forward", make: () => FD(50) },
+  bk: { ar: "ارجع", en: "Back", make: () => BK(50) },
   turn: { ar: "استدر", en: "Turn", make: () => TURN(10) },
   repeat: { ar: "كرّر", en: "Repeat", make: () => R(10) },
   color: { ar: "لون", en: "Colour", make: () => COL("red") },
@@ -562,6 +687,7 @@ function blockHTML(b, path, depth) {
   let inner = "";
   if (b.t === "shape") inner = `${T("ارسم", "Draw")} <select data-k="shape">${opts(SHAPES, b.shape)}</select> ${T("بطول", "size")} ${numIn("size", b.size, 5, LIMITS.size)}`;
   else if (b.t === "fd") inner = `${T("تقدّم", "Forward")} ${numIn("n", b.n, -LIMITS.fd, LIMITS.fd, 10)}`;
+  else if (b.t === "bk") inner = `${T("ارجع", "Back")} ${numIn("n", b.n, 0, LIMITS.fd, 10)}`;
   else if (b.t === "turn") inner = `${T("استدر", "Turn")} <select data-k="dir"><option value="r"${b.dir === "r" ? " selected" : ""}>${T("يمينًا", "right")}</option><option value="l"${b.dir === "l" ? " selected" : ""}>${T("يسارًا", "left")}</option></select> ${numIn("deg", b.deg, 0, 360)} ${T("درجة", "°")}`;
   else if (b.t === "color") inner = `${T("اللون", "Colour")} <select data-k="c">${opts(COLORS, b.c)}</select>`;
   else if (b.t === "if") {
@@ -652,6 +778,7 @@ function logoCode(list, ind, depth = 0) {
     const p = " ".repeat(ind);
     if (b.t === "color") { logoRnd = b.c === "random"; if (logoRnd) return `${p}; ${T("لون عشوائي لكل شكل، لا يتكرر مع الشكل الذي قبله", "a random colour for each shape, never the same as the one before")}\n${p}MAKE "c 1`; }
     if (b.t === "fd") return `${p}FD ${b.n}`;
+    if (b.t === "bk") return `${p}BK ${b.n}`;
     if (b.t === "turn") return `${p}${b.dir === "l" ? "LT" : "RT"} ${b.deg}`;
     if (b.t === "color") return `${p}SETPENCOLOR "${COLORS[b.c].en}`;
     if (b.t === "repeat") return `${p}REPEAT ${b.n} [\n${lapUsed(b.body, 0) ? `${p}  MAKE "${VARS[depth]} REPCOUNT\n` : ""}${logoCode(b.body, ind + 2, depth + 1)}\n${p}]`;
@@ -677,6 +804,7 @@ function pyCode(list, ind, depth = 0) {
       if (s.star) return `${p}star(${b.size})`;
       return `${p}polygon(${s.n}, ${b.size})`; }
     if (b.t === "fd") return `${p}t.forward(${b.n})`;
+    if (b.t === "bk") return `${p}t.backward(${b.n})`;
     if (b.t === "turn") return `${p}t.${b.dir === "l" ? "left" : "right"}(${b.deg})`;
     if (b.t === "color") return b.c === "random" ? `${p}random_colors = True` : `${p}random_colors = False\n${p}t.pencolor("${COLORS[b.c].en}")`;
     if (b.t === "repeat") {                         // laps count from 1, as on the page
@@ -705,6 +833,7 @@ function summary(list) {                          // one short line, e.g. «كر
   return list.map(b => {
     if (b.t === "shape") return `${T(SHAPES[b.shape].ar, SHAPES[b.shape].en)} ${b.size}`;
     if (b.t === "fd") return `${T("تقدّم", "forward")} ${b.n}`;
+    if (b.t === "bk") return `${T("ارجع", "back")} ${b.n}`;
     if (b.t === "turn") return T(`استدر ${b.deg}`, `turn ${b.deg}°`);
     if (b.t === "color") return `${T("لون", "colour")}: ${T(COLORS[b.c].ar, COLORS[b.c].en)}`;
     if (b.t === "repeat") return `${T("كرّر", "repeat")} ${b.n}: ${summary(b.body)}`;
