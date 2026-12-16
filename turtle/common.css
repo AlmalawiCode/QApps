@@ -1,6 +1,6 @@
     :root {
       --navy:#0F1B2D; --orange:#FF5B2E; --ink:#1f2328; --muted:#5b6577; --paper:#f7f3ea; --card:#ffffff;
-      --line:#e4e0d6; --bar:#0F1B2D; --strong:#0F1B2D; --surface:#ffffff; --chip:#f3efe6; --primary-hover:#1b2c47; --shape:#4f7cf0; --move:#2e8b57; --rep:#e4572e; --col:#8b5cf6; --radius:18px;
+      --line:#e4e0d6; --bar:#0F1B2D; --strong:#0F1B2D; --surface:#ffffff; --chip:#f3efe6; --primary-hover:#1b2c47; --shape:#4f7cf0; --move:#2e8b57; --rep:#e4572e; --col:#8b5cf6; --turn:#23966f; --if:#0b8ba1; --bk:#1f6f46; --lv1:#b0297a; --lv1-line:#ffd1ea; --lv2:#8a5a12; --else:#9a3b12; --radius:18px;
     }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
     body { margin:0; background:var(--paper); color:var(--ink);
@@ -55,19 +55,19 @@
     /* blocks */
     .prog { min-height:60px; }
     .blk { border-radius:14px; color:#fff; padding:8px 10px; margin:7px 0; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-weight:700; font-size:16px; position:relative; transition:box-shadow .15s; }
-    .blk.shape { background:var(--shape); } .blk.fd { background:var(--move); } .blk.turn { background:#23966f; }
+    .blk.shape { background:var(--shape); } .blk.fd { background:var(--move); } .blk.turn { background:var(--turn); }
     .blk.color { background:var(--col); } .blk.repeat { background:var(--rep); }
     /* every loop level has its own colour, so a nested loop is easy to see (owner, 16 Dec 2026) */
-    .blk.repeat.lv1 { background:#b0297a; } .blk.repeat.lv2 { background:#8a5a12; }
-    .blk.repeat.lv1 > .body { border-inline-start-color:#ffd1ea; }
+    .blk.repeat.lv1 { background:var(--lv1); } .blk.repeat.lv2 { background:var(--lv2); }
+    .blk.repeat.lv1 > .body { border-inline-start-color:var(--lv1-line); }
     .lvl { font-size:12px; font-weight:800; background:rgba(255,255,255,.95); color:var(--rep); border-radius:999px; padding:2px 8px; }
-    .blk.repeat.lv1 .lvl { color:#b0297a; }
+    .blk.repeat.lv1 .lvl { color:var(--lv1); }
     /* «إذا… وإلا»: a condition on the lap number (owner chose 1-A 2-A 3-A, 16 Dec 2026) */
-    .blk.cond { background:#0b8ba1; }
+    .blk.cond { background:var(--if); }
     .blk.cond .branch { width:100%; }
-    .blk.cond .blab { display:inline-block; font-size:13px; font-weight:800; background:rgba(255,255,255,.95); color:#0b8ba1; border-radius:999px; padding:1px 9px; margin-top:4px; }
-    .blk.cond .branch.no .blab { color:#9a3b12; }
-    .blk.bk { background:#1f6f46; }
+    .blk.cond .blab { display:inline-block; font-size:13px; font-weight:800; background:rgba(255,255,255,.95); color:var(--if); border-radius:999px; padding:1px 9px; margin-top:4px; }
+    .blk.cond .branch.no .blab { color:var(--else); }
+    .blk.bk { background:var(--bk); }
     /* step by step (owner, 16 Dec 2026): one command per press, like a debugger */
     .stepbar { margin-top:12px; border:2px solid var(--strong); border-radius:16px; padding:10px 12px; background:var(--surface); display:flex; flex-direction:column; gap:8px; }
     .stepbar[hidden] { display:none; }
@@ -79,8 +79,8 @@
     .stepchip small { display:block; font-weight:700; font-size:14px; opacity:.95; margin-top:2px; }
     .stephead .loops { font-weight:700; font-size:14px; color:var(--muted); }
     .stepchip { border-radius:12px; color:#fff; padding:8px 12px; font-weight:800; font-size:17px; background:var(--navy); }
-    .stepchip.shape { background:var(--shape); } .stepchip.fd { background:var(--move); } .stepchip.bk { background:#1f6f46; }
-    .stepchip.turn { background:#23966f; } .stepchip.color { background:var(--col); } .stepchip.lap { background:var(--rep); } .stepchip.if { background:#0b8ba1; }
+    .stepchip.shape { background:var(--shape); } .stepchip.fd { background:var(--move); } .stepchip.bk { background:var(--bk); }
+    .stepchip.turn { background:var(--turn); } .stepchip.color { background:var(--col); } .stepchip.lap { background:var(--rep); } .stepchip.if { background:var(--if); }
     .stepbtns { display:flex; flex-wrap:wrap; gap:8px; }
     .stepbtns .btn { flex:1 1 auto; justify-content:center; min-height:46px; }
     .stepbtns #stepExit { flex:0 0 auto; }
@@ -206,13 +206,17 @@
     /* ---- themes (owner, 17 Dec 2026): the visitor picks one with 🎨; kept on the device. The drawing paper stays white. ---- */
     body { background:var(--paper); color:var(--ink); }
     html[data-theme="night"] { --bar:#0b1220; --navy:#3b82f6; --primary-hover:#2563eb; --orange:#f59e0b; --paper:#111827; --card:#1f2937; --surface:#273449;
-      --line:#374151; --ink:#e5e7eb; --muted:#9ca3af; --strong:#e5e7eb; --chip:#374151; color-scheme:dark; }
+      --line:#374151; --ink:#e5e7eb; --muted:#9ca3af; --strong:#e5e7eb; --chip:#374151; color-scheme:dark;
+      --rep:#c2410c; --shape:#2563eb; --move:#15803d; --turn:#0f766e; --col:#6d28d9; --if:#0e7490; --bk:#166534; --lv1:#9d174d; --lv1-line:#f9a8d4; --lv2:#854d0e; --else:#c2410c; }
     html[data-theme="sky"] { --bar:#1e4e8c; --navy:#1e4e8c; --primary-hover:#163d6e; --orange:#ff8a00; --paper:#e8f3ff; --card:#ffffff; --surface:#ffffff;
-      --line:#cfe0f5; --ink:#14213d; --muted:#4a6285; --strong:#1e4e8c; --chip:#e2eefc; }
+      --line:#cfe0f5; --ink:#14213d; --muted:#4a6285; --strong:#1e4e8c; --chip:#e2eefc;
+      --rep:#1e40af; --shape:#0284c7; --move:#0d9488; --turn:#0f766e; --col:#6366f1; --if:#0891b2; --bk:#115e59; --lv1:#7c3aed; --lv1-line:#ddd6fe; --lv2:#a16207; --else:#b45309; }
     html[data-theme="candy"] { --bar:#7c3aed; --navy:#7c3aed; --primary-hover:#6d28d9; --orange:#ec4899; --paper:#fff0f7; --card:#ffffff; --surface:#ffffff;
-      --line:#f6d1e6; --ink:#3b0a45; --muted:#8a5a99; --strong:#7c3aed; --chip:#fbe3f1; }
+      --line:#f6d1e6; --ink:#3b0a45; --muted:#8a5a99; --strong:#7c3aed; --chip:#fbe3f1;
+      --rep:#db2777; --shape:#7c3aed; --move:#ea580c; --turn:#0d9488; --col:#0284c7; --if:#a21caf; --bk:#9a3412; --lv1:#be123c; --lv1-line:#fecdd3; --lv2:#6d28d9; --else:#be123c; }
     html[data-theme="forest"] { --bar:#1f5135; --navy:#1f5135; --primary-hover:#163d28; --orange:#e9a23b; --paper:#eef6ee; --card:#ffffff; --surface:#ffffff;
-      --line:#d3e6d3; --ink:#1b2e22; --muted:#55705d; --strong:#1f5135; --chip:#e3f0e3; }
+      --line:#d3e6d3; --ink:#1b2e22; --muted:#55705d; --strong:#1f5135; --chip:#e3f0e3;
+      --rep:#b45309; --shape:#2f855a; --move:#4d7c0f; --turn:#0f766e; --col:#9d174d; --if:#0e7490; --bk:#365314; --lv1:#92400e; --lv1-line:#fde68a; --lv2:#6b21a8; --else:#9a3412; }
     /* theme window */
     dialog.themedlg { border:none; border-radius:20px; padding:16px 18px 18px; width:min(94vw, 520px); box-shadow:0 30px 80px -20px rgba(0,0,0,.5); color:var(--ink); background:var(--card); }
     dialog.themedlg::backdrop { background:rgba(15,27,45,.55); }
