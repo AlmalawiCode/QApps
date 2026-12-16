@@ -1,0 +1,204 @@
+    :root {
+      --navy:#0F1B2D; --orange:#FF5B2E; --ink:#1f2328; --muted:#5b6577; --paper:#f7f3ea; --card:#ffffff;
+      --line:#e4e0d6; --shape:#4f7cf0; --move:#2e8b57; --rep:#e4572e; --col:#8b5cf6; --radius:18px;
+    }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; background:var(--paper); color:var(--ink);
+      font-family: "Tajawal", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+    html[data-lang="ar"] [data-en], html[data-lang="en"] [data-ar] { display:none !important; }
+    a { color:inherit; }
+    /* header */
+    header { background:var(--navy); color:#fff; }
+    .bar { max-width:1240px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; gap:14px; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; font-size:20px; direction:ltr; }
+    .brand img { width:36px; height:36px; }
+    .spacer { flex:1; }
+    .lang { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.5); border-radius:999px; padding:6px 14px; font:inherit; font-weight:700; cursor:pointer; }
+    .ttl { margin:0; font-size:20px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    /* small round icons in the top bar: how-to video, help */
+    .hb { width:34px; height:34px; border-radius:50%; border:none; background:rgba(255,255,255,.16); color:#fff; font:inherit; font-weight:900; font-size:16px;
+          display:inline-flex; align-items:center; justify-content:center; text-decoration:none; cursor:pointer; flex:0 0 auto; }
+    .hb:hover { background:rgba(255,255,255,.3); }
+    .hb.yt { background:#e62117; border-radius:9px; width:40px; height:28px; font-size:13px; }
+    /* layout */
+    .wrap { max-width:1240px; margin:0 auto; padding:14px 18px 40px; display:grid; grid-template-columns: minmax(330px, 440px) 1fr; gap:18px; align-items:start; }
+
+    .wrap > * { min-width:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 10px 30px -18px rgba(15,27,45,.35); }
+    .panel { padding:16px; }
+    .panel h2 { margin:0 0 10px; font-size:19px; }
+    /* ready examples: picture cards in a dialog, opened by «أمثلة جاهزة» in the program panel */
+    dialog.exdlg { border:none; border-radius:20px; padding:16px 18px 18px; width:min(94vw, 980px); max-height:88vh; overflow:auto; box-shadow:0 30px 80px -20px rgba(0,0,0,.5); color:var(--ink); background:var(--paper); }
+    dialog.exdlg::backdrop { background:rgba(15,27,45,.55); }
+    .exhead { display:flex; align-items:center; gap:10px; } .exhead h2 { margin:0; font-size:22px; flex:1; }
+    .exdlg .lead { margin:2px 0 12px; color:var(--muted); }
+    .small.exbtn { background:var(--navy); color:#fff; border-color:var(--navy); }
+    /* computers: a fixed screen, like an app (owner, 17 Dec 2026). The page never scrolls; the drawing stays still in the
+       middle; only «برنامجك» scrolls, with its own scroll bar. The drawing's size is set by fitStage() in the script. */
+
+    .exgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; }
+    .excard { background:#fff; border:2px solid var(--line); border-radius:16px; padding:8px; cursor:pointer; font:inherit; text-align:center; display:flex; flex-direction:column; gap:4px; transition:border-color .15s, transform .15s; }
+    .excard:hover { border-color:var(--navy); transform:translateY(-2px); }
+    .excard.on { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,91,46,.25); }
+    .excard canvas { width:100%; aspect-ratio:1/1; background:#fff; border-radius:10px; }
+    .excard b { font-size:16px; }
+    .excard small { color:var(--muted); font-size:13px; line-height:1.4; }
+    .proghead { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+    .proghead h2 { margin:0; }
+    .proghead .spacer { flex:1; }
+    .small { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:5px 12px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
+    .from { color:var(--muted); font-size:15px; margin:0 0 6px; min-height:22px; }
+    /* examples */
+    .examples { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; scrollbar-width:thin; }
+    .ex { flex:0 0 auto; border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font:inherit; font-weight:700; font-size:15px; cursor:pointer; }
+    .ex:hover, .ex:focus-visible { border-color:var(--navy); }
+    /* blocks */
+    .prog { min-height:60px; }
+    .blk { border-radius:14px; color:#fff; padding:8px 10px; margin:7px 0; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-weight:700; font-size:16px; position:relative; transition:box-shadow .15s; }
+    .blk.shape { background:var(--shape); } .blk.fd { background:var(--move); } .blk.turn { background:#23966f; }
+    .blk.color { background:var(--col); } .blk.repeat { background:var(--rep); }
+    /* every loop level has its own colour, so a nested loop is easy to see (owner, 16 Dec 2026) */
+    .blk.repeat.lv1 { background:#b0297a; } .blk.repeat.lv2 { background:#8a5a12; }
+    .blk.repeat.lv1 > .body { border-inline-start-color:#ffd1ea; }
+    .lvl { font-size:12px; font-weight:800; background:rgba(255,255,255,.95); color:var(--rep); border-radius:999px; padding:2px 8px; }
+    .blk.repeat.lv1 .lvl { color:#b0297a; }
+    /* «إذا… وإلا»: a condition on the lap number (owner chose 1-A 2-A 3-A, 16 Dec 2026) */
+    .blk.cond { background:#0b8ba1; }
+    .blk.cond .branch { width:100%; }
+    .blk.cond .blab { display:inline-block; font-size:13px; font-weight:800; background:rgba(255,255,255,.95); color:#0b8ba1; border-radius:999px; padding:1px 9px; margin-top:4px; }
+    .blk.cond .branch.no .blab { color:#9a3b12; }
+    .blk.bk { background:#1f6f46; }
+    /* step by step (owner, 16 Dec 2026): one command per press, like a debugger */
+    .stepbar { margin-top:12px; border:2px solid var(--navy); border-radius:16px; padding:10px 12px; background:#fff; display:flex; flex-direction:column; gap:8px; }
+    .stepbar[hidden] { display:none; }
+    .stephead { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-weight:800; color:var(--navy); }
+    .stephead .pen { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:800; color:var(--ink); background:#f3efe6; border-radius:999px; padding:3px 10px 3px 8px; }
+    .stephead .pen i { width:18px; height:18px; border-radius:5px; border:1.5px solid rgba(0,0,0,.25); display:inline-block; }
+    .stephead .pen.changed { animation:penflash 1s ease-out; }
+    @keyframes penflash { 0% { box-shadow:0 0 0 0 rgba(255,200,40,.95); transform:scale(1.12); } 100% { box-shadow:0 0 0 12px rgba(255,200,40,0); transform:scale(1); } }
+    .stepchip small { display:block; font-weight:700; font-size:14px; opacity:.95; margin-top:2px; }
+    .stephead .loops { font-weight:700; font-size:14px; color:var(--muted); }
+    .stepchip { border-radius:12px; color:#fff; padding:8px 12px; font-weight:800; font-size:17px; background:var(--navy); }
+    .stepchip.shape { background:var(--shape); } .stepchip.fd { background:var(--move); } .stepchip.bk { background:#1f6f46; }
+    .stepchip.turn { background:#23966f; } .stepchip.color { background:var(--col); } .stepchip.lap { background:var(--rep); } .stepchip.if { background:#0b8ba1; }
+    .stepbtns { display:flex; flex-wrap:wrap; gap:8px; }
+    .stepbtns .btn { flex:1 1 auto; justify-content:center; min-height:46px; }
+    .stepbtns #stepExit { flex:0 0 auto; }
+    .blk.hl { box-shadow:0 0 0 4px #ffd54a, 0 0 0 7px var(--navy); }
+    .blk select, .blk input { font:inherit; font-weight:800; font-size:15px; border:none; border-radius:8px; padding:3px 6px; background:rgba(255,255,255,.92); color:var(--ink); }
+    .blk input[type=number] { width:58px; text-align:center; direction:ltr; -moz-appearance:textfield; appearance:textfield; }
+    .blk input[type=number]::-webkit-inner-spin-button, .blk input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+    /* − number ＋ : phones hide the browser's arrows, so every number has its own buttons (owner, 16 Dec 2026) */
+    .num { display:inline-flex; align-items:center; gap:3px; direction:ltr; }
+    .num button { width:30px; height:30px; border:none; border-radius:8px; background:rgba(255,255,255,.28); color:#fff; font:inherit; font-weight:900; font-size:18px; line-height:1; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+    .num button:hover { background:rgba(255,255,255,.42); } .num button:active { background:rgba(255,255,255,.6); }
+    .blk .ctl { margin-inline-start:auto; display:flex; gap:2px; }
+    .blk .ctl button { background:rgba(0,0,0,.16); color:#fff; border:none; border-radius:7px; width:28px; height:28px; font-size:14px; cursor:pointer; }
+    .blk .ctl button:hover { background:rgba(0,0,0,.3); }
+    .body { width:100%; margin:2px 0 0; padding:4px 8px 6px; border-inline-start:4px solid rgba(255,255,255,.6); background:rgba(255,255,255,.14); border-radius:10px; }
+    .body .blk { margin:6px 0; }
+    .add { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+    .add button { border:1.5px dashed rgba(0,0,0,.25); background:#fff; color:var(--ink); border-radius:10px; padding:5px 10px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
+    .body .add button { border-color:rgba(255,255,255,.7); background:rgba(255,255,255,.18); color:#fff; }
+    .add .plus { font-weight:900; }
+    .empty { color:var(--muted); font-size:15px; padding:8px 2px; }
+    /* stage */
+    .stagecard { padding:12px; position:sticky; top:12px; }
+    .canvases { position:relative; width:min(100%, calc(100vh - 230px)); min-width:min(100%, 300px); margin:0 auto; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:#fff; border:1.5px solid var(--line);   /* white drawing paper (owner, 17 Dec 2026) */ cursor:crosshair; touch-action:manipulation; }
+    .canvases canvas { position:absolute; inset:0; width:100%; height:100%; }
+    .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+    .btn { border:none; border-radius:12px; padding:11px 18px; font:inherit; font-weight:800; font-size:17px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
+    .btn.primary { background:var(--navy); color:#fff; min-width:150px; justify-content:center; }
+    .btn.primary:hover { background:#1b2c47; }
+    .btn.ghost { background:#fff; border:1.5px solid var(--line); color:var(--ink); }
+    /* «شارك للتصويت»: its own button and window (owner, 17 Dec 2026) */
+    .btn.vote { width:100%; justify-content:center; margin-top:12px; background:#1f9d55; color:#fff; font-size:18px; min-height:52px; }
+    .btn.vote:hover { background:#188a4a; }
+    .btn[disabled] { opacity:.75; cursor:progress; }
+    dialog.vdlg { border:none; border-radius:20px; padding:0; width:min(94vw, 460px); max-height:92vh; box-shadow:0 30px 80px -20px rgba(0,0,0,.5); color:var(--ink); }
+    dialog.vdlg::backdrop { background:rgba(15,27,45,.55); }
+    .vdlg form { padding:18px 18px 16px; display:flex; flex-direction:column; gap:12px; }
+    .vdlg h3 { margin:0; font-size:21px; }
+    .vdlg .prev { width:100%; aspect-ratio:1080/1350; max-height:42vh; object-fit:contain; background:#f7f3ea; border-radius:12px; border:1px solid var(--line); }
+    .vdlg .row { display:flex; gap:10px; }
+    .vdlg label { display:flex; flex-direction:column; gap:4px; font-weight:700; font-size:15px; flex:1; }
+    .vdlg label.num { flex:0 0 96px; }
+    .vdlg input { font:inherit; font-size:16px; border:1.5px solid var(--line); border-radius:10px; padding:9px 10px; min-height:44px; box-sizing:border-box; width:100%; }
+    .vdlg .acts { display:flex; gap:10px; }
+    .vdlg .acts .btn { flex:1; justify-content:center; min-height:48px; }
+    .vdlg details { font-size:15px; color:var(--muted); } .vdlg details summary { color:var(--navy); }
+    .vdlg ol { margin:6px 0 0; padding-inline-start:20px; } .vdlg .hint { font-size:14px; color:var(--muted); margin:0; }
+    .btn[disabled] { opacity:.6; cursor:wait; }
+    .tiponly { display:none; }                       /* names used only for the mouse-over hint on computers */
+    .spin { width:18px; height:18px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; }
+    @keyframes sp { to { transform:rotate(360deg); } }
+    .speed { display:flex; align-items:center; gap:8px; font-weight:700; color:var(--muted); }
+    .speed input { width:120px; accent-color:var(--orange); }
+    .info { min-height:30px; margin-top:10px; font-weight:700; font-size:16px; color:var(--navy); }
+    .info.warn { color:#b3261e; }
+    .tip { color:var(--muted); font-size:15px; margin-top:4px; }
+    /* phones and tablets: examples become one row you swipe, bigger touch targets, 16px fields (no iOS zoom) */
+
+    @media (pointer: coarse) {
+      .blk .ctl button { width:38px; height:38px; font-size:15px; }
+      .blk select, .blk input { font-size:16px; min-height:38px; }
+      .blk input[type=number] { width:60px; }
+      .num button { width:40px; height:40px; font-size:22px; }
+      .add button, .small, .codehead button { min-height:40px; }
+      .btn { min-height:48px; }
+      .speed input { width:140px; height:32px; }
+    }
+    /* floating Draw button on phones when the drawing is out of view (editing the program below) */
+    .fab { position:fixed; inset-inline-start:50%; transform:translateX(50%); bottom:calc(16px + env(safe-area-inset-bottom)); z-index:5;
+      background:var(--orange); color:#fff; border:none; border-radius:999px; padding:14px 26px; font:inherit; font-weight:800; font-size:18px;
+      box-shadow:0 10px 30px -8px rgba(15,27,45,.5); display:none; cursor:pointer; }
+    html[dir="ltr"] .fab { transform:translateX(-50%); }
+    .fab.show { display:block; }
+    /* code view */
+    details { margin-top:12px; }
+    summary { cursor:pointer; font-weight:800; }
+    pre { direction:ltr; text-align:left; background:#0F1B2D; color:#e8ecf3; border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.55; overflow:auto; max-height:260px; }
+    .codehead { display:flex; gap:6px; margin:8px 0 0; }
+    .codehead button { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font:inherit; font-weight:700; cursor:pointer; }
+    .codehead button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+    /* toast + footer */
+    .toast { position:fixed; inset-inline:0; bottom:22px; margin:auto; width:max-content; max-width:90vw; background:var(--navy); color:#fff; padding:10px 18px; border-radius:999px; font-weight:700; opacity:0; transform:translateY(10px); transition:.25s; pointer-events:none; }
+    .toast.show { opacity:1; transform:none; }
+    footer { text-align:center; color:var(--muted); padding:10px 18px 30px; font-size:15px; }
+    footer a { font-weight:700; color:var(--navy); }
+
+    /* ---- the strip of icon buttons under the drawing (computers and phones). Names: mouse-over on computers, «?» everywhere ---- */
+    .stagecard { position:relative; }
+    .side { display:flex; flex-direction:column; gap:6px; }
+    .side .lbl, .side .tip { display:none; } .side .ic.tiponly { display:inline; }
+    .side .tools { margin:0; flex-wrap:nowrap; gap:6px; align-items:center; }
+    .side .tools .spacer { flex:1; }
+    .side .btn { min-height:44px; min-width:44px; padding:6px 10px; justify-content:center; font-size:20px; gap:0; }
+    .side .btn.primary { min-width:60px; } .side .btn.vote { margin:0; width:auto; min-height:44px; font-size:20px; }
+    .side .speed { gap:4px; font-size:17px; } .side .speed input { width:100px; }
+    .side .info { margin:0; min-height:0; font-size:14px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .side:has(.stepbar:not([hidden])) .tools, .side:has(.stepbar:not([hidden])) .info { display:none; }
+    .side .stepbar { margin:0; padding:0; border:none; background:none; gap:4px; }
+    /* step header (step N, pen colour, laps): a small label on the drawing's top corner, so the strip stays one size */
+    .side .stephead { position:absolute; top:18px; inset-inline-start:18px; z-index:3; max-width:calc(100% - 36px); background:rgba(255,255,255,.93);
+      border:1px solid var(--line); border-radius:12px; padding:3px 10px; gap:4px 10px; font-size:14px; box-shadow:0 4px 12px -6px rgba(0,0,0,.3); }
+    .side .stephead .pen { padding:1px 8px 1px 6px; font-size:13px; }
+    .side .stepchip-row { display:flex; gap:6px; align-items:center; }
+    .side .stepbtns { display:flex; gap:6px; flex:0 0 auto; }
+    .side .stepbtns .btn { min-height:44px; font-size:18px; }
+    .side .stepchip { flex:1; min-width:0; padding:8px 12px; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .side .stepchip small { display:inline; margin-inline-start:8px; font-size:13px; }
+    @media (hover: hover) {
+      .side [data-tip] { position:relative; }
+      .side [data-tip]:hover::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
+        background:var(--navy); color:#fff; padding:5px 11px; border-radius:8px; font-size:14px; font-weight:700; white-space:nowrap; z-index:30; pointer-events:none; }
+    }
+    /* help window («?») */
+    dialog.helpdlg { border:none; border-radius:20px; padding:16px 18px 18px; width:min(94vw, 520px); max-height:88vh; overflow:auto; box-shadow:0 30px 80px -20px rgba(0,0,0,.5); color:var(--ink); }
+    dialog.helpdlg::backdrop { background:rgba(15,27,45,.55); }
+    .helplist { list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; font-size:16px; line-height:1.5; }
+    .helplist li { display:flex; gap:12px; align-items:center; }
+    .helplist .hi { flex:0 0 76px; min-height:40px; border:1.5px solid var(--line); border-radius:10px; display:inline-flex; align-items:center; justify-content:center; font-size:18px; background:#fff; }
+    .helplist .hi.pri { background:var(--navy); color:#fff; border-color:var(--navy); } .helplist .hi.vote { background:#1f9d55; color:#fff; border-color:#1f9d55; }
+    /* phone-only parts, hidden unless phone.css shows them */
+    .tabbar, .runbar, .expanel { display:none; }

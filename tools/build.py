@@ -1827,12 +1827,27 @@ def page_countdown_campaign():
 
 def page_turtle():
     """/turtle/ — «ماذا سترسم السلحفاة؟», the Logo-style turtle playground linked (QR code) from the
-    educational video of the same name (~/Tathqifi/01_turtle_blackbox). Hand-tuned in
-    tools/templates/turtle.html: static HTML + JS + canvas, no backend, no cookies. In the sitemap."""
-    with open(os.path.join(HERE, "templates", "turtle.html"), encoding="utf-8") as f:
-        html = f.read()
+    educational video of the same name (~/Tathqifi/01_turtle_blackbox). Hand-tuned in tools/templates/turtle/:
+    index.html (markup), turtle.js (the turtle: shared by both screens), common.css, desktop.css (computers),
+    phone.css + phone.js (phones and upright tablets: tabs). Static, no backend, no cookies. In the sitemap.
+    Each css/js link gets ?v=<content hash>, so a phone never mixes an old script with a new page."""
+    import hashlib
+    src = os.path.join(HERE, "templates", "turtle")
     out_dir = os.path.join(ROOT, "turtle")
     os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(src, "index.html"), encoding="utf-8") as f:
+        html = f.read()
+    for name in sorted(os.listdir(src)):
+        if name == "index.html" or not name.endswith((".css", ".js")):
+            continue
+        with open(os.path.join(src, name), "rb") as f:
+            data = f.read()
+        with open(os.path.join(out_dir, name), "wb") as f:
+            f.write(data)
+        ver = hashlib.sha256(data).hexdigest()[:10]
+        attr = "href" if name.endswith(".css") else "src"
+        assert f'{attr}="{name}"' in html, name
+        html = html.replace(f'{attr}="{name}"', f'{attr}="{name}?v={ver}"')
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
     return SITE_URL + "/turtle/"

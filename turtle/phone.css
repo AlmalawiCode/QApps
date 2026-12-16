@@ -1,0 +1,57 @@
+/* /turtle on a phone, or a tablet held upright: one screen like an app (owner chose 1-A 2-A 3-A 4-A 5-A, 17 Dec 2026).
+   Top: small icons only. Bottom: three tabs — 🎨 drawing · 🧩 code · 📚 examples (phone.js switches them).
+   The drawing is as big as the screen allows (fitStage() in turtle.js); under it one strip of icon buttons. */
+html, body { height:100%; overflow:hidden; }
+body { display:flex; flex-direction:column; height:100dvh; background:#fff; }
+.bar { padding:6px 10px; gap:8px; padding-top:calc(6px + env(safe-area-inset-top)); }
+.brand { font-size:16px; gap:6px; } .brand img { width:26px; height:26px; }
+.ttl { display:none; }                               /* 3-A: no title text on the phone */
+.lang { padding:4px 12px; font-size:14px; }
+footer { display:none; }
+
+.wrap { flex:1 1 auto; min-height:0; position:relative; display:block; max-width:none; margin:0; padding:0; }
+.wrap > section { position:absolute; inset:0; display:none; border-radius:0; border:none; box-shadow:none; }
+body[data-tab="draw"] .stagecard, body[data-tab="code"] .panel, body[data-tab="ex"] .expanel { display:flex; }
+
+/* 🎨 drawing */
+.stagecard { flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:6px; background:#fff; position:absolute; top:0; }
+.stagecard .canvases { flex:0 0 auto; margin:0; min-width:0; border-radius:12px; }
+.side { flex:0 0 auto; width:100%; height:112px; }
+.side .tools { justify-content:space-between; gap:4px; }
+.side .tools .spacer { display:none; }
+.side .btn { min-width:42px; padding:6px 8px; font-size:19px; }
+.side .speed input { width:76px; }
+.side .speed .ic.tiponly:last-of-type { display:none; }
+.side .info { font-size:14px; }
+.side .stepchip-row { flex-wrap:wrap; }
+.side .stepchip { flex:1 1 100%; white-space:normal; font-size:15px; padding:6px 10px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.side .stepbtns { flex:1 1 100%; } .side .stepbtns .btn { flex:1 1 auto; }
+.side .stepbtns #stepNext { flex:2 1 auto; }
+.side .stephead { top:14px; inset-inline-start:14px; font-size:13px; }
+
+/* 🧩 code: the program takes the whole screen; the big ▶ at the bottom goes to the drawing and draws (4-A) */
+.panel { flex-direction:column; overflow-y:auto; overscroll-behavior:contain; padding:12px 12px 0; background:var(--paper); }
+#exOpen { display:none; }
+.panel .prog { flex:0 0 auto; }
+.runbar { display:flex; position:sticky; bottom:0; margin:auto -12px 0; padding:10px 12px calc(10px + env(safe-area-inset-bottom) * 0); background:linear-gradient(transparent, var(--paper) 30%); }
+.runbar .btn { flex:1; justify-content:center; font-size:19px; min-height:52px; }
+
+/* 📚 examples */
+.expanel { flex-direction:column; overflow-y:auto; padding:12px; background:var(--paper); }
+.expanel .exgrid { grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); }
+.expanel .excard small { display:none; }
+
+/* tabs */
+.tabbar { display:flex; flex:0 0 auto; background:#fff; border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+.tabbar button { flex:1; border:none; background:none; font:inherit; font-size:13px; font-weight:700; color:var(--muted); padding:6px 0 8px; cursor:pointer; }
+.tabbar button b { display:block; font-size:22px; line-height:1.2; }
+.tabbar button.on { color:var(--orange); }
+
+/* a phone held sideways: buttons beside the drawing, so the drawing keeps the full height */
+@media (max-height: 500px) {
+  .bar { padding-top:4px; padding-bottom:4px; }
+  .stagecard { flex-direction:row; align-items:flex-start; justify-content:center; }
+  .side { width:auto !important; height:auto; flex:0 0 230px; max-height:100%; overflow-y:auto; }
+  .side .tools { flex-wrap:wrap; justify-content:flex-start; }
+  .tabbar button { padding:3px 0 4px; font-size:12px; } .tabbar button b { font-size:18px; display:inline; margin-inline-end:6px; }
+}

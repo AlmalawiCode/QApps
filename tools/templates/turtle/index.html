@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     /turtle — «ماذا سترسم السلحفاة؟» : a Logo-style turtle playground.
+     Hand-tuned page (like the campaign pages). Pure static HTML + JS + canvas:
+     no backend, no cookies, no sign-up. The program lives in the URL (#p=...)
+     so a shared link redraws the same picture. Only the language choice is
+     kept in localStorage, under the site's own key "qapps-lang".
+     Linked from the end of the video «ماذا سترسم السلحفاة؟» (QR code).
+     ======================================================================= -->
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ماذا سترسم السلحفاة؟ | ارسم بالأوامر — Q Apps</title>
+  <meta name="description" content="اكتب أوامر بسيطة للسلحفاة: ارسم شكلًا، استدر، كرّر… ثم انظر ماذا سترسم. لعبة مجانية لتعلّم البرمجة بلغة «لوغو» من Q Apps.">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://qeuapps.com/turtle/">
+  <meta property="og:title" content="ماذا سترسم السلحفاة؟ — Q Apps">
+  <meta property="og:description" content="ارسم شكلًا، استدر، كرّر… وانتظر شكلًا لم تتوقّعه.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qeuapps.com/turtle/">
+  <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="desktop.css" media="(min-width: 901px) and (min-height: 501px)">
+  <link rel="stylesheet" href="phone.css" media="(max-width: 900px), (max-height: 500px)">
+</head>
+<body>
+<!-- one screen, like an app (owner, 17 Dec 2026). Computers: desktop.css; phones and tablets held upright: phone.css.
+     The turtle's brain (turtle.js) is shared by both. -->
+<header>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/img/brand/logo.svg" alt="">Q Apps</a>
+    <h1 class="ttl">🐢 <span data-ar>ماذا سترسم السلحفاة؟</span><span data-en>What will the turtle draw?</span></h1>
+    <span class="spacer"></span>
+    <a class="hb yt" data-ar href="https://youtu.be/aBvdmqzGauU" target="_blank" rel="noopener" title="شاهد شرح الاستخدام (دقيقتان)" aria-label="شاهد شرح الاستخدام">▶</a>
+    <a class="hb yt" data-en href="https://youtu.be/jWy0y_XPMSc" target="_blank" rel="noopener" title="Watch the how-to video (2 min)" aria-label="Watch the how-to video">▶</a>
+    <button class="hb" id="help" type="button" title="ماذا تعني الأزرار؟" aria-label="help">?</button>
+    <button class="lang" id="lang" type="button"><span data-ar>EN</span><span data-en>عربي</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card panel" aria-labelledby="progTitle">
+    <div class="proghead">
+      <h2 id="progTitle"><span data-ar>برنامجك</span><span data-en>Your program</span></h2>
+      <span class="spacer"></span>
+      <button class="small exbtn" id="exOpen" type="button">📚 <span data-ar>أمثلة جاهزة</span><span data-en>Ready examples</span></button>
+      <button class="small" id="blank" type="button"><span data-ar>ابدأ من الصفر</span><span data-en>Start from scratch</span></button>
+    </div>
+    <p class="from" id="from"></p>
+    <div class="prog" id="prog"></div>
+    <details id="codebox">
+      <summary><span data-ar>اعرض الكود</span><span data-en>Show the code</span></summary>
+      <div class="codehead">
+        <button type="button" data-code="logo" class="on">Logo</button>
+        <button type="button" data-code="py">Python turtle</button>
+      </div>
+      <pre id="code"></pre>
+    </details>
+    <div class="runbar"><button class="btn primary" id="codeRun" type="button">▶ <span data-ar>ارسم</span><span data-en>Draw</span></button></div>
+  </section>
+
+  <section class="expanel" id="exPanel" aria-label="examples"></section>
+
+  <section class="card stagecard" aria-label="drawing">
+    <div class="canvases" id="canvases">
+      <canvas id="ink" width="1000" height="1000"></canvas>
+      <canvas id="top" width="1000" height="1000"></canvas>
+    </div>
+    <div class="side">
+    <div class="stepbar" id="stepbar" hidden>
+      <div class="stephead"><span id="stepN"></span><span class="pen" id="stepPen"></span><span class="loops" id="stepLoops"></span></div>
+      <div class="stepchip-row">
+      <div class="stepchip" id="stepChip"></div>
+      <div class="stepbtns">
+        <button class="btn ghost" id="stepPrev" type="button"><span class="ic"><span data-ar>➡</span><span data-en>⬅</span></span><span class="lbl"><span data-ar>السابقة</span><span data-en>Back</span></span></button>
+        <button class="btn primary" id="stepNext" type="button"><span class="lbl"><span data-ar>الخطوة التالية</span><span data-en>Next step</span></span><span class="ic"><span data-ar>⬅</span><span data-en>➡</span></span></button>
+        <button class="btn ghost" id="stepRest" type="button"><span class="ic">⏩</span><span class="lbl"><span data-ar>ارسم الباقي</span><span data-en>Draw the rest</span></span></button>
+        <button class="btn ghost" id="stepExit" type="button" aria-label="close"><span class="ic">✕</span><span class="lbl tiponly"><span data-ar>أغلق خطوة بخطوة</span><span data-en>Close step by step</span></span></button>
+      </div>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="btn primary" id="run" type="button"></button>
+      <button class="btn ghost" id="step" type="button"><span class="ic">👣</span><span class="lbl"><span data-ar>خطوة بخطوة</span><span data-en>Step by step</span></span></button>
+      <label class="speed"><span class="ic tiponly">🐢</span><span class="lbl"><span data-ar>السرعة</span><span data-en>Speed</span></span>
+        <input type="range" id="speed" min="1" max="10" value="6"><span class="ic tiponly">🐇</span></label>
+      <span class="spacer"></span>
+      <button class="btn ghost" id="share" type="button"><span class="ic">🔗</span><span class="lbl"><span data-ar>شارك</span><span data-en>Share</span></span></button>
+      <button class="btn ghost" id="save" type="button"><span class="ic">⬇</span><span class="lbl"><span data-ar>صورة</span><span data-en>Image</span></span></button>
+      <button class="btn vote" id="vote" type="button"><span class="ic">📲</span><span class="lbl"><span data-ar>شارك للتصويت في واتساب</span><span data-en>Share to vote on WhatsApp</span></span></button>
+    </div>
+    <div class="info" id="info"></div>
+    <div class="tip"><span data-ar>💡 أوقف الرسم ثم اضغط على أي خط، لترى الأمر الذي رسمه.</span>
+      <span data-en>💡 Pause the drawing, then tap any line to see the command that drew it.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span data-ar>من <a href="/">Q Apps</a> · مجانية، بلا تسجيل، وبلا إعلانات</span>
+  <span data-en>By <a href="/">Q Apps</a> · free, no sign-up, no ads</span>
+</footer>
+<nav class="tabbar" id="tabbar">
+  <button type="button" data-tab="draw" class="on"><b>🎨</b><span data-ar>الرسم</span><span data-en>Drawing</span></button>
+  <button type="button" data-tab="code"><b>🧩</b><span data-ar>الكود</span><span data-en>Code</span></button>
+  <button type="button" data-tab="ex"><b>📚</b><span data-ar>أمثلة</span><span data-en>Examples</span></button>
+</nav>
+<dialog class="helpdlg" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="exhead"><h2 id="helpTitle"><span data-ar>ماذا تعني الأزرار؟</span><span data-en>What do the buttons do?</span></h2>
+    <button class="small" id="helpClose" type="button" aria-label="close">✕</button></div>
+  <ul class="helplist">
+    <li><span class="hi pri">▶</span><span data-ar>ارسم. وأثناء الرسم يصير ⏸ إيقاف، ثم ▶ أكمل.</span><span data-en>Draw. While drawing it becomes ⏸ Pause, then ▶ Resume.</span></li>
+    <li><span class="hi">👣</span><span data-ar>خطوة بخطوة: أمر واحد في كل ضغطة، وترى أي أمر يعمل الآن.</span><span data-en>Step by step: one command per press, and you see which command runs.</span></li>
+    <li><span class="hi">🐢🐇</span><span data-ar>السرعة: أبطأ أو أسرع.</span><span data-en>Speed: slower or faster.</span></li>
+    <li><span class="hi">🔗</span><span data-ar>شارك رابط رسمتك: من يفتحه يرى نفس البرنامج.</span><span data-en>Share a link: whoever opens it gets the same program.</span></li>
+    <li><span class="hi">⬇</span><span data-ar>احفظ الرسمة صورة.</span><span data-en>Save the drawing as a picture.</span></li>
+    <li><span class="hi vote">📲</span><span data-ar>شارك رسمتك للتصويت في جروب واتساب.</span><span data-en>Share your drawing for a vote in a WhatsApp group.</span></li>
+    <li><span class="hi">➡ ⬅ ⏩ ✕</span><span data-ar>في «خطوة بخطوة»: السابقة، التالية، ارسم الباقي، أغلق.</span><span data-en>In step by step: back, next, draw the rest, close.</span></li>
+    <li><span class="hi">💡</span><span data-ar>أوقف الرسم، ثم اضغط على أي خط لتعرف الأمر الذي رسمه.</span><span data-en>Pause, then tap any line to see the command that drew it.</span></li>
+  </ul>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- ready examples: hidden behind the «أمثلة جاهزة» button, so the workspace never moves (owner, 17 Dec 2026) -->
+<dialog class="exdlg" id="exDlg" aria-labelledby="exTitle">
+  <div class="exhead">
+    <h2 id="exTitle"><span data-ar>أمثلة جاهزة</span><span data-en>Ready examples</span></h2>
+    <button class="small" id="exClose" type="button" aria-label="close">✕</button>
+  </div>
+  <p class="lead"><span data-ar>اختر مثالًا لتراه يُرسم، ثم غيّر أرقامه في «برنامجك» وانظر ماذا يتغيّر.</span>
+    <span data-en>Pick an example to watch it drawn, then change its numbers in “Your program” and see what changes.</span></p>
+  <div class="exgrid" id="examples"></div>
+</dialog>
+<dialog class="vdlg" id="voteDlg">
+  <form method="dialog" id="voteForm">
+    <h3><span data-ar>شارك رسمتك للتصويت</span><span data-en>Share your drawing for a vote</span></h3>
+    <img class="prev" id="votePrev" alt="">
+    <div class="row">
+      <label><span data-ar>اسم الرسّام (اختياري)</span><span data-en>Artist's name (optional)</span>
+        <input id="voteName" maxlength="24" autocomplete="off"></label>
+      <label class="num"><span data-ar>رقم الرسمة</span><span data-en>Drawing no.</span>
+        <input id="voteNum" type="number" inputmode="numeric" min="1" max="99"></label>
+    </div>
+    <p class="hint"><span data-ar>تُصنع الصورة في جهازك، والاسم لا يُرسل إلى أي خادم.</span><span data-en>The picture is made on your device; the name is not sent to any server.</span></p>
+    <div class="acts">
+      <button class="btn vote" id="voteGo" type="button" style="margin:0">📲 <span data-ar>شارك</span><span data-en>Share</span></button>
+      <button class="btn ghost" id="voteCancel" type="button"><span data-ar>إلغاء</span><span data-en>Cancel</span></button>
+    </div>
+    <details>
+      <summary><span data-ar>كيف تعمل مسابقة في جروبك؟</span><span data-en>How does a contest work in your group?</span></summary>
+      <ol data-ar>
+        <li>كل مشارك يرسم، ويضغط «شارك للتصويت» برقم مختلف (1، 2، 3…).</li>
+        <li>يختار واتساب ثم الجروب، فتصل رسمته صورةً.</li>
+        <li>الجميع يصوّتون بتفاعل 👍 على الرسمة التي أعجبتهم، وواتساب يعرض العدد تحت كل صورة.</li>
+        <li>لمسابقة رسمية: في الجروب اضغط 📎 (أو ＋ في iPhone) ثم «تصويت»، واكتب الخيارات: رسمة 1، رسمة 2… (حتى 12 خيارًا).</li>
+      </ol>
+      <ol data-en>
+        <li>Each player draws and presses “Share to vote” with a different number (1, 2, 3…).</li>
+        <li>They pick WhatsApp, then the group: the drawing arrives as a picture.</li>
+        <li>Everyone votes with a 👍 reaction on the drawing they like; WhatsApp shows the count under each picture.</li>
+        <li>For an official contest: in the group tap 📎 (or ＋ on iPhone), then “Poll”, and add options: Drawing 1, Drawing 2… (up to 12).</li>
+      </ol>
+    </details>
+  </form>
+</dialog>
+
+<script src="turtle.js"></script>
+<script src="phone.js"></script>
+</body>
+</html>

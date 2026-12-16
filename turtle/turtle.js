@@ -1,369 +1,8 @@
-<!DOCTYPE html>
-<!-- ==========================================================================
-     /turtle — «ماذا سترسم السلحفاة؟» : a Logo-style turtle playground.
-     Hand-tuned page (like the campaign pages). Pure static HTML + JS + canvas:
-     no backend, no cookies, no sign-up. The program lives in the URL (#p=...)
-     so a shared link redraws the same picture. Only the language choice is
-     kept in localStorage, under the site's own key "qapps-lang".
-     Linked from the end of the video «ماذا سترسم السلحفاة؟» (QR code).
-     ======================================================================= -->
-<html lang="ar" dir="rtl" data-lang="ar">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ماذا سترسم السلحفاة؟ | ارسم بالأوامر — Q Apps</title>
-  <meta name="description" content="اكتب أوامر بسيطة للسلحفاة: ارسم شكلًا، استدر، كرّر… ثم انظر ماذا سترسم. لعبة مجانية لتعلّم البرمجة بلغة «لوغو» من Q Apps.">
-  <meta name="theme-color" content="#0F1B2D">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="canonical" href="https://qeuapps.com/turtle/">
-  <meta property="og:title" content="ماذا سترسم السلحفاة؟ — Q Apps">
-  <meta property="og:description" content="ارسم شكلًا، استدر، كرّر… وانتظر شكلًا لم تتوقّعه.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://qeuapps.com/turtle/">
-  <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <style>
-    :root {
-      --navy:#0F1B2D; --orange:#FF5B2E; --ink:#1f2328; --muted:#5b6577; --paper:#f7f3ea; --card:#ffffff;
-      --line:#e4e0d6; --shape:#4f7cf0; --move:#2e8b57; --rep:#e4572e; --col:#8b5cf6; --radius:18px;
-    }
-    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    body { margin:0; background:var(--paper); color:var(--ink);
-      font-family: "Tajawal", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
-    html[data-lang="ar"] [data-en], html[data-lang="en"] [data-ar] { display:none !important; }
-    a { color:inherit; }
-    /* header */
-    header { background:var(--navy); color:#fff; }
-    .bar { max-width:1240px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; gap:14px; }
-    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; font-size:20px; direction:ltr; }
-    .brand img { width:36px; height:36px; }
-    .spacer { flex:1; }
-    .lang { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.5); border-radius:999px; padding:6px 14px; font:inherit; font-weight:700; cursor:pointer; }
-    .hero { max-width:1240px; margin:0 auto; padding:22px 18px 6px; }
-    .hero h1 { margin:0; font-size:clamp(26px, 4vw, 40px); line-height:1.25; }
-    .hero p { margin:6px 0 0; color:var(--muted); font-size:18px; }
-    /* link to the how-to video (owner, 17 Dec 2026) */
-    .howto { display:inline-flex; align-items:center; gap:8px; margin-top:12px; padding:9px 16px; border-radius:999px; background:#fff;
-             border:1.5px solid var(--line); color:var(--navy); font-weight:800; font-size:16px; text-decoration:none; min-height:44px; box-sizing:border-box; }
-    .howto:hover, .howto:focus-visible { border-color:var(--navy); }
-    .howto .yt { display:inline-flex; width:30px; height:21px; border-radius:6px; background:#e62117; color:#fff; align-items:center; justify-content:center; font-size:11px; }
-    /* layout */
-    .wrap { max-width:1240px; margin:0 auto; padding:14px 18px 40px; display:grid; grid-template-columns: minmax(330px, 440px) 1fr; gap:18px; align-items:start; }
-    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .stagecard { order:-1; position:static; } }
-    .wrap > * { min-width:0; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 10px 30px -18px rgba(15,27,45,.35); }
-    .panel { padding:16px; }
-    .panel h2 { margin:0 0 10px; font-size:19px; }
-    /* ready examples: picture cards in a dialog, opened by «أمثلة جاهزة» in the program panel */
-    dialog.exdlg { border:none; border-radius:20px; padding:16px 18px 18px; width:min(94vw, 980px); max-height:88vh; overflow:auto; box-shadow:0 30px 80px -20px rgba(0,0,0,.5); color:var(--ink); background:var(--paper); }
-    dialog.exdlg::backdrop { background:rgba(15,27,45,.55); }
-    .exhead { display:flex; align-items:center; gap:10px; } .exhead h2 { margin:0; font-size:22px; flex:1; }
-    .exdlg .lead { margin:2px 0 12px; color:var(--muted); }
-    .small.exbtn { background:var(--navy); color:#fff; border-color:var(--navy); }
-    /* computers: a fixed screen, like an app (owner, 17 Dec 2026). The page never scrolls; the drawing stays still in the
-       middle; only «برنامجك» scrolls, with its own scroll bar. The drawing's size is set by fitStage() in the script. */
-    @media (min-width: 901px) {
-      html, body { height:100%; overflow:hidden; }
-      body { display:flex; flex-direction:column; }
-      .bar { padding:8px 18px; } .brand img { width:30px; height:30px; }
-      .hero { width:100%; display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px; padding:10px 18px 2px; }
-      .hero h1 { font-size:28px; } .hero p { margin:0; font-size:16px; flex:1 1 300px; } .howto { margin-top:0; min-height:38px; padding:6px 14px; font-size:15px; }
-      .wrap { flex:1 1 auto; min-height:0; width:100%; max-width:none; padding:10px 18px; grid-template-columns:minmax(330px, 420px) 1fr; grid-template-rows:minmax(0, 1fr); align-items:stretch; }
-      .hero { max-width:none; }
-      .panel { min-height:0; overflow-y:scroll; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-width:auto; scrollbar-color:#9aa3b2 #eef0f4; }
-      .panel::-webkit-scrollbar { width:14px; } .panel::-webkit-scrollbar-track { background:#eef0f4; border-radius:10px; }
-      .panel::-webkit-scrollbar-thumb { background:#9aa3b2; border-radius:10px; border:3px solid #eef0f4; } .panel::-webkit-scrollbar-thumb:hover { background:#6b7486; }
-      /* the drawing takes the full height, next to «برنامجك»; under it ONE thin strip of icon buttons (name on mouse-over).
-         Step by step uses the same strip, so the drawing never moves or resizes (owner, 17 Dec 2026) */
-      .stagecard { position:static; min-height:0; overflow:hidden; display:flex; flex-direction:column; align-items:flex-start; gap:8px; justify-self:start; width:max-content; max-width:100%; }
-      .stagecard .canvases { flex:0 0 auto; margin:0; }
-      .side { flex:0 0 auto; height:96px; display:flex; flex-direction:column; gap:4px; }
-      .side .lbl, .side .tip { display:none; } .side .ic.tiponly { display:inline; }
-      .side .tools { margin:0; flex-wrap:nowrap; gap:6px; align-items:center; }
-      .side .tools .spacer { flex:1; }
-      .side .btn { min-height:44px; min-width:44px; padding:6px 12px; justify-content:center; font-size:20px; gap:0; }
-      .side .btn.primary { min-width:64px; } .side .btn.vote { margin:0; width:auto; background:#1f9d55; color:#fff; }
-      .side .speed { gap:4px; font-size:18px; } .side .speed input { width:110px; }
-      .side .info { margin:0; min-height:0; font-size:14px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-      .side:has(.stepbar:not([hidden])) .tools, .side:has(.stepbar:not([hidden])) .info { display:none; }
-      .side .stepbar { margin:0; padding:0; border:none; background:none; gap:4px; }
-      .side .stephead { gap:4px 10px; font-size:14px; flex-wrap:nowrap; white-space:nowrap; overflow:hidden; }
-      .side .stephead .pen { padding:1px 8px 1px 6px; font-size:13px; }
-      .side .stepchip-row { display:flex; gap:6px; align-items:center; }
-      .side .stepbtns { display:flex; gap:6px; flex:0 0 auto; }
-      .side .stepchip { flex:1; min-width:0; padding:8px 12px; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .side .stepchip small { display:inline; margin-inline-start:8px; font-size:13px; }
-      .side [data-tip] { position:relative; }
-      .side [data-tip]:hover::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
-        background:var(--navy); color:#fff; padding:5px 11px; border-radius:8px; font-size:14px; font-weight:700; white-space:nowrap; z-index:30; pointer-events:none; }
-      footer { padding:2px 18px 6px; font-size:13px; }
-    }
-    .exgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; }
-    .excard { background:#fff; border:2px solid var(--line); border-radius:16px; padding:8px; cursor:pointer; font:inherit; text-align:center; display:flex; flex-direction:column; gap:4px; transition:border-color .15s, transform .15s; }
-    .excard:hover { border-color:var(--navy); transform:translateY(-2px); }
-    .excard.on { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,91,46,.25); }
-    .excard canvas { width:100%; aspect-ratio:1/1; background:#fff; border-radius:10px; }
-    .excard b { font-size:16px; }
-    .excard small { color:var(--muted); font-size:13px; line-height:1.4; }
-    .proghead { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
-    .proghead h2 { margin:0; }
-    .proghead .spacer { flex:1; }
-    .small { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:5px 12px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
-    .from { color:var(--muted); font-size:15px; margin:0 0 6px; min-height:22px; }
-    /* examples */
-    .examples { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; scrollbar-width:thin; }
-    .ex { flex:0 0 auto; border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font:inherit; font-weight:700; font-size:15px; cursor:pointer; }
-    .ex:hover, .ex:focus-visible { border-color:var(--navy); }
-    /* blocks */
-    .prog { min-height:60px; }
-    .blk { border-radius:14px; color:#fff; padding:8px 10px; margin:7px 0; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-weight:700; font-size:16px; position:relative; transition:box-shadow .15s; }
-    .blk.shape { background:var(--shape); } .blk.fd { background:var(--move); } .blk.turn { background:#23966f; }
-    .blk.color { background:var(--col); } .blk.repeat { background:var(--rep); }
-    /* every loop level has its own colour, so a nested loop is easy to see (owner, 16 Dec 2026) */
-    .blk.repeat.lv1 { background:#b0297a; } .blk.repeat.lv2 { background:#8a5a12; }
-    .blk.repeat.lv1 > .body { border-inline-start-color:#ffd1ea; }
-    .lvl { font-size:12px; font-weight:800; background:rgba(255,255,255,.95); color:var(--rep); border-radius:999px; padding:2px 8px; }
-    .blk.repeat.lv1 .lvl { color:#b0297a; }
-    /* «إذا… وإلا»: a condition on the lap number (owner chose 1-A 2-A 3-A, 16 Dec 2026) */
-    .blk.cond { background:#0b8ba1; }
-    .blk.cond .branch { width:100%; }
-    .blk.cond .blab { display:inline-block; font-size:13px; font-weight:800; background:rgba(255,255,255,.95); color:#0b8ba1; border-radius:999px; padding:1px 9px; margin-top:4px; }
-    .blk.cond .branch.no .blab { color:#9a3b12; }
-    .blk.bk { background:#1f6f46; }
-    /* step by step (owner, 16 Dec 2026): one command per press, like a debugger */
-    .stepbar { margin-top:12px; border:2px solid var(--navy); border-radius:16px; padding:10px 12px; background:#fff; display:flex; flex-direction:column; gap:8px; }
-    .stepbar[hidden] { display:none; }
-    .stephead { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-weight:800; color:var(--navy); }
-    .stephead .pen { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:800; color:var(--ink); background:#f3efe6; border-radius:999px; padding:3px 10px 3px 8px; }
-    .stephead .pen i { width:18px; height:18px; border-radius:5px; border:1.5px solid rgba(0,0,0,.25); display:inline-block; }
-    .stephead .pen.changed { animation:penflash 1s ease-out; }
-    @keyframes penflash { 0% { box-shadow:0 0 0 0 rgba(255,200,40,.95); transform:scale(1.12); } 100% { box-shadow:0 0 0 12px rgba(255,200,40,0); transform:scale(1); } }
-    .stepchip small { display:block; font-weight:700; font-size:14px; opacity:.95; margin-top:2px; }
-    .stephead .loops { font-weight:700; font-size:14px; color:var(--muted); }
-    .stepchip { border-radius:12px; color:#fff; padding:8px 12px; font-weight:800; font-size:17px; background:var(--navy); }
-    .stepchip.shape { background:var(--shape); } .stepchip.fd { background:var(--move); } .stepchip.bk { background:#1f6f46; }
-    .stepchip.turn { background:#23966f; } .stepchip.color { background:var(--col); } .stepchip.lap { background:var(--rep); } .stepchip.if { background:#0b8ba1; }
-    .stepbtns { display:flex; flex-wrap:wrap; gap:8px; }
-    .stepbtns .btn { flex:1 1 auto; justify-content:center; min-height:46px; }
-    .stepbtns #stepExit { flex:0 0 auto; }
-    .blk.hl { box-shadow:0 0 0 4px #ffd54a, 0 0 0 7px var(--navy); }
-    .blk select, .blk input { font:inherit; font-weight:800; font-size:15px; border:none; border-radius:8px; padding:3px 6px; background:rgba(255,255,255,.92); color:var(--ink); }
-    .blk input[type=number] { width:58px; text-align:center; direction:ltr; -moz-appearance:textfield; appearance:textfield; }
-    .blk input[type=number]::-webkit-inner-spin-button, .blk input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
-    /* − number ＋ : phones hide the browser's arrows, so every number has its own buttons (owner, 16 Dec 2026) */
-    .num { display:inline-flex; align-items:center; gap:3px; direction:ltr; }
-    .num button { width:30px; height:30px; border:none; border-radius:8px; background:rgba(255,255,255,.28); color:#fff; font:inherit; font-weight:900; font-size:18px; line-height:1; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
-    .num button:hover { background:rgba(255,255,255,.42); } .num button:active { background:rgba(255,255,255,.6); }
-    .blk .ctl { margin-inline-start:auto; display:flex; gap:2px; }
-    .blk .ctl button { background:rgba(0,0,0,.16); color:#fff; border:none; border-radius:7px; width:28px; height:28px; font-size:14px; cursor:pointer; }
-    .blk .ctl button:hover { background:rgba(0,0,0,.3); }
-    .body { width:100%; margin:2px 0 0; padding:4px 8px 6px; border-inline-start:4px solid rgba(255,255,255,.6); background:rgba(255,255,255,.14); border-radius:10px; }
-    .body .blk { margin:6px 0; }
-    .add { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
-    .add button { border:1.5px dashed rgba(0,0,0,.25); background:#fff; color:var(--ink); border-radius:10px; padding:5px 10px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
-    .body .add button { border-color:rgba(255,255,255,.7); background:rgba(255,255,255,.18); color:#fff; }
-    .add .plus { font-weight:900; }
-    .empty { color:var(--muted); font-size:15px; padding:8px 2px; }
-    /* stage */
-    .stagecard { padding:12px; position:sticky; top:12px; }
-    .canvases { position:relative; width:min(100%, calc(100vh - 230px)); min-width:min(100%, 300px); margin:0 auto; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:#fff; border:1.5px solid var(--line);   /* white drawing paper (owner, 17 Dec 2026) */ cursor:crosshair; touch-action:manipulation; }
-    .canvases canvas { position:absolute; inset:0; width:100%; height:100%; }
-    .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
-    .btn { border:none; border-radius:12px; padding:11px 18px; font:inherit; font-weight:800; font-size:17px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
-    .btn.primary { background:var(--navy); color:#fff; min-width:150px; justify-content:center; }
-    .btn.primary:hover { background:#1b2c47; }
-    .btn.ghost { background:#fff; border:1.5px solid var(--line); color:var(--ink); }
-    /* «شارك للتصويت»: its own button and window (owner, 17 Dec 2026) */
-    .btn.vote { width:100%; justify-content:center; margin-top:12px; background:#1f9d55; color:#fff; font-size:18px; min-height:52px; }
-    .btn.vote:hover { background:#188a4a; }
-    .btn[disabled] { opacity:.75; cursor:progress; }
-    dialog.vdlg { border:none; border-radius:20px; padding:0; width:min(94vw, 460px); max-height:92vh; box-shadow:0 30px 80px -20px rgba(0,0,0,.5); color:var(--ink); }
-    dialog.vdlg::backdrop { background:rgba(15,27,45,.55); }
-    .vdlg form { padding:18px 18px 16px; display:flex; flex-direction:column; gap:12px; }
-    .vdlg h3 { margin:0; font-size:21px; }
-    .vdlg .prev { width:100%; aspect-ratio:1080/1350; max-height:42vh; object-fit:contain; background:#f7f3ea; border-radius:12px; border:1px solid var(--line); }
-    .vdlg .row { display:flex; gap:10px; }
-    .vdlg label { display:flex; flex-direction:column; gap:4px; font-weight:700; font-size:15px; flex:1; }
-    .vdlg label.num { flex:0 0 96px; }
-    .vdlg input { font:inherit; font-size:16px; border:1.5px solid var(--line); border-radius:10px; padding:9px 10px; min-height:44px; box-sizing:border-box; width:100%; }
-    .vdlg .acts { display:flex; gap:10px; }
-    .vdlg .acts .btn { flex:1; justify-content:center; min-height:48px; }
-    .vdlg details { font-size:15px; color:var(--muted); } .vdlg details summary { color:var(--navy); }
-    .vdlg ol { margin:6px 0 0; padding-inline-start:20px; } .vdlg .hint { font-size:14px; color:var(--muted); margin:0; }
-    .btn[disabled] { opacity:.6; cursor:wait; }
-    .tiponly { display:none; }                       /* names used only for the mouse-over hint on computers */
-    .spin { width:18px; height:18px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; }
-    @keyframes sp { to { transform:rotate(360deg); } }
-    .speed { display:flex; align-items:center; gap:8px; font-weight:700; color:var(--muted); }
-    .speed input { width:120px; accent-color:var(--orange); }
-    .info { min-height:30px; margin-top:10px; font-weight:700; font-size:16px; color:var(--navy); }
-    .info.warn { color:#b3261e; }
-    .tip { color:var(--muted); font-size:15px; margin-top:4px; }
-    /* phones and tablets: examples become one row you swipe, bigger touch targets, 16px fields (no iOS zoom) */
-    @media (max-width: 900px) {
-      .exgrid { grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); }
-      .excard small { display:none; }
-      .stagecard { position:static; }          /* no sticky panel on phones/tablets: it would cover the program */
-      .side { display:contents; }
-      .hero p { font-size:16px; }
-    }
-    @media (pointer: coarse) {
-      .blk .ctl button { width:38px; height:38px; font-size:15px; }
-      .blk select, .blk input { font-size:16px; min-height:38px; }
-      .blk input[type=number] { width:60px; }
-      .num button { width:40px; height:40px; font-size:22px; }
-      .add button, .small, .codehead button { min-height:40px; }
-      .btn { min-height:48px; }
-      .speed input { width:140px; height:32px; }
-    }
-    /* floating Draw button on phones when the drawing is out of view (editing the program below) */
-    .fab { position:fixed; inset-inline-start:50%; transform:translateX(50%); bottom:calc(16px + env(safe-area-inset-bottom)); z-index:5;
-      background:var(--orange); color:#fff; border:none; border-radius:999px; padding:14px 26px; font:inherit; font-weight:800; font-size:18px;
-      box-shadow:0 10px 30px -8px rgba(15,27,45,.5); display:none; cursor:pointer; }
-    html[dir="ltr"] .fab { transform:translateX(-50%); }
-    .fab.show { display:block; }
-    /* code view */
-    details { margin-top:12px; }
-    summary { cursor:pointer; font-weight:800; }
-    pre { direction:ltr; text-align:left; background:#0F1B2D; color:#e8ecf3; border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.55; overflow:auto; max-height:260px; }
-    .codehead { display:flex; gap:6px; margin:8px 0 0; }
-    .codehead button { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font:inherit; font-weight:700; cursor:pointer; }
-    .codehead button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
-    /* toast + footer */
-    .toast { position:fixed; inset-inline:0; bottom:22px; margin:auto; width:max-content; max-width:90vw; background:var(--navy); color:#fff; padding:10px 18px; border-radius:999px; font-weight:700; opacity:0; transform:translateY(10px); transition:.25s; pointer-events:none; }
-    .toast.show { opacity:1; transform:none; }
-    footer { text-align:center; color:var(--muted); padding:10px 18px 30px; font-size:15px; }
-    footer a { font-weight:700; color:var(--navy); }
-  </style>
-</head>
-<body>
-<header>
-  <div class="bar">
-    <a class="brand" href="/"><img src="/assets/img/brand/logo.svg" alt="">Q Apps</a>
-    <span class="spacer"></span>
-    <button class="lang" id="lang" type="button"><span data-ar>English</span><span data-en>العربية</span></button>
-  </div>
-</header>
-
-<section class="hero">
-  <h1><span data-ar>ماذا سترسم السلحفاة؟</span><span data-en>What will the turtle draw?</span></h1>
-  <p><span data-ar>ركّب أوامرك: ارسم شكلًا، استدر، كرّر… ثم اضغط «ارسم» وانتظر شكلًا لم تتوقّعه.</span>
-     <span data-en>Build your commands: draw a shape, turn, repeat… then press “Draw” and wait for a shape you did not expect.</span></p>
-  <a class="howto" data-ar href="https://youtu.be/aBvdmqzGauU" target="_blank" rel="noopener"><span class="yt">▶</span>شاهد شرح الاستخدام (دقيقتان)</a>
-  <a class="howto" data-en href="https://youtu.be/jWy0y_XPMSc" target="_blank" rel="noopener"><span class="yt">▶</span>Watch the how-to video (2 min)</a>
-</section>
-
-
-<main class="wrap">
-  <section class="card panel" aria-labelledby="progTitle">
-    <div class="proghead">
-      <h2 id="progTitle"><span data-ar>برنامجك</span><span data-en>Your program</span></h2>
-      <span class="spacer"></span>
-      <button class="small exbtn" id="exOpen" type="button">📚 <span data-ar>أمثلة جاهزة</span><span data-en>Ready examples</span></button>
-      <button class="small" id="blank" type="button"><span data-ar>ابدأ من الصفر</span><span data-en>Start from scratch</span></button>
-    </div>
-    <p class="from" id="from"></p>
-    <div class="prog" id="prog"></div>
-    <details id="codebox">
-      <summary><span data-ar>اعرض الكود</span><span data-en>Show the code</span></summary>
-      <div class="codehead">
-        <button type="button" data-code="logo" class="on">Logo</button>
-        <button type="button" data-code="py">Python turtle</button>
-      </div>
-      <pre id="code"></pre>
-    </details>
-  </section>
-
-  <section class="card stagecard" aria-label="drawing">
-    <div class="canvases" id="canvases">
-      <canvas id="ink" width="1000" height="1000"></canvas>
-      <canvas id="top" width="1000" height="1000"></canvas>
-    </div>
-    <div class="side">
-    <div class="stepbar" id="stepbar" hidden>
-      <div class="stephead"><span id="stepN"></span><span class="pen" id="stepPen"></span><span class="loops" id="stepLoops"></span></div>
-      <div class="stepchip-row">
-      <div class="stepchip" id="stepChip"></div>
-      <div class="stepbtns">
-        <button class="btn ghost" id="stepPrev" type="button"><span class="ic"><span data-ar>➡</span><span data-en>⬅</span></span><span class="lbl"><span data-ar>السابقة</span><span data-en>Back</span></span></button>
-        <button class="btn primary" id="stepNext" type="button"><span class="lbl"><span data-ar>الخطوة التالية</span><span data-en>Next step</span></span><span class="ic"><span data-ar>⬅</span><span data-en>➡</span></span></button>
-        <button class="btn ghost" id="stepRest" type="button"><span class="ic">⏩</span><span class="lbl"><span data-ar>ارسم الباقي</span><span data-en>Draw the rest</span></span></button>
-        <button class="btn ghost" id="stepExit" type="button" aria-label="close"><span class="ic">✕</span><span class="lbl tiponly"><span data-ar>أغلق خطوة بخطوة</span><span data-en>Close step by step</span></span></button>
-      </div>
-      </div>
-    </div>
-    <div class="tools">
-      <button class="btn primary" id="run" type="button"></button>
-      <button class="btn ghost" id="step" type="button"><span class="ic">👣</span><span class="lbl"><span data-ar>خطوة بخطوة</span><span data-en>Step by step</span></span></button>
-      <label class="speed"><span class="ic tiponly">🐢</span><span class="lbl"><span data-ar>السرعة</span><span data-en>Speed</span></span>
-        <input type="range" id="speed" min="1" max="10" value="6"><span class="ic tiponly">🐇</span></label>
-      <span class="spacer"></span>
-      <button class="btn ghost" id="share" type="button"><span class="ic">🔗</span><span class="lbl"><span data-ar>شارك</span><span data-en>Share</span></span></button>
-      <button class="btn ghost" id="save" type="button"><span class="ic">⬇</span><span class="lbl"><span data-ar>صورة</span><span data-en>Image</span></span></button>
-      <button class="btn vote" id="vote" type="button"><span class="ic">📲</span><span class="lbl"><span data-ar>شارك للتصويت في واتساب</span><span data-en>Share to vote on WhatsApp</span></span></button>
-    </div>
-    <div class="info" id="info"></div>
-    <div class="tip"><span data-ar>💡 أوقف الرسم ثم اضغط على أي خط، لترى الأمر الذي رسمه.</span>
-      <span data-en>💡 Pause the drawing, then tap any line to see the command that drew it.</span></div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <span data-ar>من <a href="/">Q Apps</a> · مجانية، بلا تسجيل، وبلا إعلانات</span>
-  <span data-en>By <a href="/">Q Apps</a> · free, no sign-up, no ads</span>
-</footer>
-<button class="fab" id="fab" type="button">▶ <span data-ar>ارسم وشاهد</span><span data-en>Draw &amp; watch</span></button>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<!-- ready examples: hidden behind the «أمثلة جاهزة» button, so the workspace never moves (owner, 17 Dec 2026) -->
-<dialog class="exdlg" id="exDlg" aria-labelledby="exTitle">
-  <div class="exhead">
-    <h2 id="exTitle"><span data-ar>أمثلة جاهزة</span><span data-en>Ready examples</span></h2>
-    <button class="small" id="exClose" type="button" aria-label="close">✕</button>
-  </div>
-  <p class="lead"><span data-ar>اختر مثالًا لتراه يُرسم، ثم غيّر أرقامه في «برنامجك» وانظر ماذا يتغيّر.</span>
-    <span data-en>Pick an example to watch it drawn, then change its numbers in “Your program” and see what changes.</span></p>
-  <div class="exgrid" id="examples"></div>
-</dialog>
-<dialog class="vdlg" id="voteDlg">
-  <form method="dialog" id="voteForm">
-    <h3><span data-ar>شارك رسمتك للتصويت</span><span data-en>Share your drawing for a vote</span></h3>
-    <img class="prev" id="votePrev" alt="">
-    <div class="row">
-      <label><span data-ar>اسم الرسّام (اختياري)</span><span data-en>Artist's name (optional)</span>
-        <input id="voteName" maxlength="24" autocomplete="off"></label>
-      <label class="num"><span data-ar>رقم الرسمة</span><span data-en>Drawing no.</span>
-        <input id="voteNum" type="number" inputmode="numeric" min="1" max="99"></label>
-    </div>
-    <p class="hint"><span data-ar>تُصنع الصورة في جهازك، والاسم لا يُرسل إلى أي خادم.</span><span data-en>The picture is made on your device; the name is not sent to any server.</span></p>
-    <div class="acts">
-      <button class="btn vote" id="voteGo" type="button" style="margin:0">📲 <span data-ar>شارك</span><span data-en>Share</span></button>
-      <button class="btn ghost" id="voteCancel" type="button"><span data-ar>إلغاء</span><span data-en>Cancel</span></button>
-    </div>
-    <details>
-      <summary><span data-ar>كيف تعمل مسابقة في جروبك؟</span><span data-en>How does a contest work in your group?</span></summary>
-      <ol data-ar>
-        <li>كل مشارك يرسم، ويضغط «شارك للتصويت» برقم مختلف (1، 2، 3…).</li>
-        <li>يختار واتساب ثم الجروب، فتصل رسمته صورةً.</li>
-        <li>الجميع يصوّتون بتفاعل 👍 على الرسمة التي أعجبتهم، وواتساب يعرض العدد تحت كل صورة.</li>
-        <li>لمسابقة رسمية: في الجروب اضغط 📎 (أو ＋ في iPhone) ثم «تصويت»، واكتب الخيارات: رسمة 1، رسمة 2… (حتى 12 خيارًا).</li>
-      </ol>
-      <ol data-en>
-        <li>Each player draws and presses “Share to vote” with a different number (1, 2, 3…).</li>
-        <li>They pick WhatsApp, then the group: the drawing arrives as a picture.</li>
-        <li>Everyone votes with a 👍 reaction on the drawing they like; WhatsApp shows the count under each picture.</li>
-        <li>For an official contest: in the group tap 📎 (or ＋ on iPhone), then “Poll”, and add options: Drawing 1, Drawing 2… (up to 12).</li>
-      </ol>
-    </details>
-  </form>
-</dialog>
-
-<script>
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
+// the same rule as the <link media> of phone.css / desktop.css: phones, tablets held upright, phones held sideways
+const PHONE = matchMedia("(max-width: 900px), (max-height: 500px)");
 const html = document.documentElement;
 // language: ?lang=en|ar in the link, else the visitor's saved choice, else the phone/browser language
 // (English video viewers land on English, Arabic phones on Arabic)
@@ -632,7 +271,7 @@ function stepShow() {
   $("stepPrev").disabled = step.i === 0;
   unhighlight();
   const el = document.querySelector(`#prog [data-path="${e.path}"]`);
-  if (el) { el.classList.add("hl"); if (matchMedia("(min-width: 901px)").matches) el.scrollIntoView({ block: "nearest" }); }
+  if (el) { el.classList.add("hl"); if (!PHONE.matches) el.scrollIntoView({ block: "nearest" }); }
 }
 $("step").onclick = () => {
   const b = $("step"); if (b.disabled || runState === "busy") return;
@@ -646,7 +285,6 @@ $("step").onclick = () => {
       job = { segs: c.segs, over: c.over, end: c.end, fit: fitOf(c.segs), done: 0, paused: true, seed, key }; clearInk();
       step = { trace, i: 0 }; $("stepbar").hidden = false; setRun("resume"); stepShow();
       // keep the drawing and the step bar in view together (phone: drawing on top, bar right under it)
-      if (matchMedia("(max-width: 900px)").matches) $("canvases").scrollIntoView({ block: "start", behavior: "smooth" });
     } finally { b.disabled = false; b.innerHTML = html0; }
   }, 30);
 };
@@ -930,9 +568,10 @@ $("examples").addEventListener("click", e => {
   const b = e.target.closest("[data-ex]"); if (!b) return;
   chosen = +b.dataset.ex; prog = JSON.parse(JSON.stringify(EXAMPLES[chosen].p));
   document.querySelectorAll(".excard").forEach(x => x.classList.toggle("on", x === b));
-  render(); renderFrom(); saveHash(); $("exDlg").close(); start();
-  if (innerWidth <= 900) $("canvases").scrollIntoView({ behavior: "smooth", block: "start" });   // phone: watch it drawn
-  else document.querySelector(".panel").scrollTo({ top: 0, behavior: "smooth" });                // computer: only the program column moves
+  render(); renderFrom(); saveHash(); if ($("exDlg").open) $("exDlg").close();
+  document.dispatchEvent(new CustomEvent("turtle:drawing"));                                     // phone: go to the 🎨 tab (phone.js)
+  document.querySelector(".panel").scrollTo({ top: 0 });
+  start();
 });
 $("exOpen").onclick = () => $("exDlg").showModal();
 $("exClose").onclick = () => $("exDlg").close();
@@ -1094,25 +733,32 @@ $("lang").onclick = () => { L = L === "ar" ? "en" : "ar"; try { localStorage.set
 function showInfo(s, warn) { $("info").textContent = s; $("info").classList.toggle("warn", !!warn); }
 let tt; function toast(s) { const el = $("toast"); el.textContent = s; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
 
-// phones/tablets: when the drawing is scrolled away, a floating button brings it back and draws
-if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
-  $("fab").classList.toggle("show", !e.isIntersecting && innerWidth <= 900);
-}).observe($("canvases"));
-$("fab").onclick = () => { if (runState === "busy") return; $("canvases").scrollIntoView({ behavior: "smooth", block: "center" }); start(); };
-// computers: the biggest drawing that fits, with the strip of buttons under it (so nothing moves)
+// «?»: what the buttons mean (computers and phones)
+$("help").onclick = () => $("helpDlg").showModal();
+$("helpClose").onclick = () => $("helpDlg").close();
+$("helpDlg").addEventListener("click", e => { const r = $("helpDlg").getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("helpDlg").close(); });
+
+// the biggest drawing the screen allows (owner, 17 Dec 2026), with the strip of buttons under it — or beside it on a
+// phone held sideways. Sizes are fixed while you work, so nothing moves.
 function fitStage() {
   const c = $("canvases"), st = c.closest(".stagecard"), side = st.querySelector(".side");
-  if (innerWidth <= 900) { c.style.width = side.style.width = ""; return; }
-  const col = st.parentNode.getBoundingClientRect().width - st.previousElementSibling.getBoundingClientRect().width - 18;   // the grid column
-  const size = Math.max(260, Math.min(col - 26, st.clientHeight - 24 - side.offsetHeight - 8));
-  c.style.width = side.style.width = size + "px";
+  if (!st.offsetParent) return;                                  // phone, another tab is open: fit when it comes back
+  const row = getComputedStyle(st).flexDirection.startsWith("row"), cs = getComputedStyle(st);
+  const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4, padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 4;
+  let w = PHONE.matches ? st.clientWidth                                                     // phone: the whole screen width
+    : st.parentNode.getBoundingClientRect().width - st.previousElementSibling.getBoundingClientRect().width - 32;   // computer: the grid column
+  let h = st.clientHeight;
+  if (row) w -= side.offsetWidth + 10; else h -= side.offsetHeight + 8;
+  const size = Math.floor(Math.max(200, Math.min(w - padX, h - padY)));
+  c.style.width = size + "px";
+  side.style.width = row ? "" : size + "px";
 }
 addEventListener("resize", fitStage);
+PHONE.addEventListener("change", fitStage);
+window.Turtle = { start, fit: fitStage, busy: () => runState === "busy" };   // used by phone.js
 if (!loadHash()) chosen = 0;
 applyLang();
 fitStage();
 start();
 })();
-</script>
-</body>
-</html>

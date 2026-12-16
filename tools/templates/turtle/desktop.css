@@ -1,0 +1,27 @@
+/* /turtle on a computer (and a tablet held sideways): one fixed screen, like an app (owner, 17 Dec 2026).
+   The page never scrolls. «برنامجك» scrolls by itself; next to it the biggest drawing that fits (fitStage() in turtle.js),
+   and under the drawing one row of icon buttons (name on mouse-over). Step by step uses the same row: nothing moves. */
+html, body { height:100%; overflow:hidden; }
+body { display:flex; flex-direction:column; }
+.bar { max-width:none; padding:6px 18px; gap:12px; }
+.brand { font-size:18px; } .brand img { width:28px; height:28px; }
+.ttl { font-size:19px; margin-inline-start:6px; }
+footer { display:none; }
+
+.wrap { flex:1 1 auto; min-height:0; width:100%; max-width:none; margin:0; padding:10px 14px; display:grid; gap:14px;
+  grid-template-columns:minmax(330px, 420px) 1fr; grid-template-rows:minmax(0, 1fr); align-items:stretch; }
+.wrap > * { min-width:0; }
+
+.panel { min-height:0; overflow-y:scroll; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-width:auto; scrollbar-color:#9aa3b2 #eef0f4; }
+.panel::-webkit-scrollbar { width:14px; } .panel::-webkit-scrollbar-track { background:#eef0f4; border-radius:10px; }
+.panel::-webkit-scrollbar-thumb { background:#9aa3b2; border-radius:10px; border:3px solid #eef0f4; } .panel::-webkit-scrollbar-thumb:hover { background:#6b7486; }
+
+.stagecard { position:relative; top:auto; min-height:0; overflow:hidden; display:flex; flex-direction:column; align-items:flex-start; gap:8px;
+  justify-self:start; width:max-content; max-width:100%; padding:10px; }
+.stagecard .canvases { flex:0 0 auto; margin:0; }
+/* one row: buttons, then the message (two lines at most) */
+.side { flex:0 0 auto; height:48px; flex-direction:row; align-items:center; gap:12px; }
+.side .tools { flex:0 0 auto; }
+.side .info { flex:1; }
+.side .stepbar { flex:1; min-width:0; }
+.stagecard .side .stephead { top:20px; inset-inline-start:20px; }
