@@ -56,10 +56,33 @@
     .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 10px 30px -18px rgba(15,27,45,.35); }
     .panel { padding:16px; }
     .panel h2 { margin:0 0 10px; font-size:19px; }
-    /* ready examples: a gallery of picture cards, separate from "your program" */
-    .gallery { max-width:1240px; margin:0 auto; padding:10px 18px 0; }
-    .gallery h2 { margin:0; font-size:22px; }
-    .gallery .lead { margin:2px 0 10px; color:var(--muted); }
+    /* ready examples: picture cards in a dialog, opened by «أمثلة جاهزة» in the program panel */
+    dialog.exdlg { border:none; border-radius:20px; padding:16px 18px 18px; width:min(94vw, 980px); max-height:88vh; overflow:auto; box-shadow:0 30px 80px -20px rgba(0,0,0,.5); color:var(--ink); background:var(--paper); }
+    dialog.exdlg::backdrop { background:rgba(15,27,45,.55); }
+    .exhead { display:flex; align-items:center; gap:10px; } .exhead h2 { margin:0; font-size:22px; flex:1; }
+    .exdlg .lead { margin:2px 0 12px; color:var(--muted); }
+    .small.exbtn { background:var(--navy); color:#fff; border-color:var(--navy); }
+    /* computers: a fixed screen, like an app (owner, 17 Dec 2026). The page never scrolls; the drawing stays still in the
+       middle; only «برنامجك» scrolls, with its own scroll bar. The drawing's size is set by fitStage() in the script. */
+    @media (min-width: 901px) {
+      html, body { height:100%; overflow:hidden; }
+      body { display:flex; flex-direction:column; }
+      .bar { padding:8px 18px; } .brand img { width:30px; height:30px; }
+      .hero { width:100%; display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px; padding:10px 18px 2px; }
+      .hero h1 { font-size:28px; } .hero p { margin:0; font-size:16px; flex:1 1 300px; } .howto { margin-top:0; min-height:38px; padding:6px 14px; font-size:15px; }
+      .wrap { flex:1 1 auto; min-height:0; width:100%; padding:10px 18px; grid-template-rows:minmax(0, 1fr); align-items:stretch; }
+      .panel { min-height:0; overflow-y:scroll; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-width:auto; scrollbar-color:#9aa3b2 #eef0f4; }
+      .panel::-webkit-scrollbar { width:14px; } .panel::-webkit-scrollbar-track { background:#eef0f4; border-radius:10px; }
+      .panel::-webkit-scrollbar-thumb { background:#9aa3b2; border-radius:10px; border:3px solid #eef0f4; } .panel::-webkit-scrollbar-thumb:hover { background:#6b7486; }
+      .stagecard { position:static; min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-start; }
+      .stagecard .canvases { flex:0 0 auto; }
+      .stagecard .tools { flex-wrap:wrap; gap:6px; order:1; } .stagecard .stepbar { order:2; } .stagecard .info { order:3; } .stagecard .tools .btn { padding:8px 12px; font-size:15px; min-height:40px; white-space:nowrap; }
+      .stagecard .tools .btn.primary { min-width:120px; } .speed input { width:90px; }
+      .tools .btn.vote { width:auto; margin:0; background:#1f9d55; color:#fff; }
+      .stagecard .tip { display:none; } .stagecard .info { min-height:24px; margin-top:6px; font-size:15px; }
+      .stepbar { gap:6px; padding:8px 10px; margin-top:10px; } .stepchip { padding:6px 10px; font-size:16px; } .stepbtns .btn { min-height:40px; padding:6px 12px; font-size:15px; }
+      footer { padding:2px 18px 6px; font-size:13px; }
+    }
     .exgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; }
     .excard { background:#fff; border:2px solid var(--line); border-radius:16px; padding:8px; cursor:pointer; font:inherit; text-align:center; display:flex; flex-direction:column; gap:4px; transition:border-color .15s, transform .15s; }
     .excard:hover { border-color:var(--navy); transform:translateY(-2px); }
@@ -162,8 +185,7 @@
     .tip { color:var(--muted); font-size:15px; margin-top:4px; }
     /* phones and tablets: examples become one row you swipe, bigger touch targets, 16px fields (no iOS zoom) */
     @media (max-width: 900px) {
-      .exgrid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
-      .excard { flex:0 0 132px; scroll-snap-align:start; }
+      .exgrid { grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); }
       .excard small { display:none; }
       .stagecard { position:static; }          /* no sticky panel on phones/tablets: it would cover the program */
       .hero p { font-size:16px; }
@@ -214,18 +236,13 @@
   <a class="howto" data-en href="https://youtu.be/jWy0y_XPMSc" target="_blank" rel="noopener"><span class="yt">▶</span>Watch the how-to video (2 min)</a>
 </section>
 
-<section class="gallery" aria-labelledby="exTitle">
-  <h2 id="exTitle"><span data-ar>أمثلة جاهزة</span><span data-en>Ready examples</span></h2>
-  <p class="lead"><span data-ar>اختر مثالًا لتراه يُرسم، ثم غيّر أرقامه في «برنامجك» وانظر ماذا يتغيّر.</span>
-    <span data-en>Pick an example to watch it drawn, then change its numbers in “Your program” and see what changes.</span></p>
-  <div class="exgrid" id="examples"></div>
-</section>
 
 <main class="wrap">
   <section class="card panel" aria-labelledby="progTitle">
     <div class="proghead">
       <h2 id="progTitle"><span data-ar>برنامجك</span><span data-en>Your program</span></h2>
       <span class="spacer"></span>
+      <button class="small exbtn" id="exOpen" type="button">📚 <span data-ar>أمثلة جاهزة</span><span data-en>Ready examples</span></button>
       <button class="small" id="blank" type="button"><span data-ar>ابدأ من الصفر</span><span data-en>Start from scratch</span></button>
     </div>
     <p class="from" id="from"></p>
@@ -277,6 +294,16 @@
 </footer>
 <button class="fab" id="fab" type="button">▶ <span data-ar>ارسم وشاهد</span><span data-en>Draw &amp; watch</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- ready examples: hidden behind the «أمثلة جاهزة» button, so the workspace never moves (owner, 17 Dec 2026) -->
+<dialog class="exdlg" id="exDlg" aria-labelledby="exTitle">
+  <div class="exhead">
+    <h2 id="exTitle"><span data-ar>أمثلة جاهزة</span><span data-en>Ready examples</span></h2>
+    <button class="small" id="exClose" type="button" aria-label="close">✕</button>
+  </div>
+  <p class="lead"><span data-ar>اختر مثالًا لتراه يُرسم، ثم غيّر أرقامه في «برنامجك» وانظر ماذا يتغيّر.</span>
+    <span data-en>Pick an example to watch it drawn, then change its numbers in “Your program” and see what changes.</span></p>
+  <div class="exgrid" id="examples"></div>
+</dialog>
 <dialog class="vdlg" id="voteDlg">
   <form method="dialog" id="voteForm">
     <h3><span data-ar>شارك رسمتك للتصويت</span><span data-en>Share your drawing for a vote</span></h3>
@@ -597,7 +624,6 @@ $("step").onclick = () => {
       step = { trace, i: 0 }; $("stepbar").hidden = false; setRun("resume"); stepShow();
       // keep the drawing and the step bar in view together (phone: drawing on top, bar right under it)
       if (matchMedia("(max-width: 900px)").matches) $("canvases").scrollIntoView({ block: "start", behavior: "smooth" });
-      else $("stepbar").scrollIntoView({ block: "nearest" });
     } finally { b.disabled = false; b.innerHTML = html0; }
   }, 30);
 };
@@ -881,9 +907,14 @@ $("examples").addEventListener("click", e => {
   const b = e.target.closest("[data-ex]"); if (!b) return;
   chosen = +b.dataset.ex; prog = JSON.parse(JSON.stringify(EXAMPLES[chosen].p));
   document.querySelectorAll(".excard").forEach(x => x.classList.toggle("on", x === b));
-  render(); renderFrom(); saveHash(); start();
-  $("progTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+  render(); renderFrom(); saveHash(); $("exDlg").close(); start();
+  if (innerWidth <= 900) $("canvases").scrollIntoView({ behavior: "smooth", block: "start" });   // phone: watch it drawn
+  else document.querySelector(".panel").scrollTo({ top: 0, behavior: "smooth" });                // computer: only the program column moves
 });
+$("exOpen").onclick = () => $("exDlg").showModal();
+$("exClose").onclick = () => $("exDlg").close();
+$("exDlg").addEventListener("click", e => { const r = $("exDlg").getBoundingClientRect();         // tap outside = close
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("exDlg").close(); });
 $("blank").onclick = () => {
   chosen = null; prog = []; document.querySelectorAll(".excard.on").forEach(x => x.classList.remove("on"));
   render(); renderFrom(); saveHash(); stale(); clearInk(); job = null; showInfo(T("ابدأ بإضافة أمر: «ارسم شكلًا» مثلًا.", "Start by adding a command, e.g. “Draw a shape”."));
@@ -1038,8 +1069,22 @@ if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
   $("fab").classList.toggle("show", !e.isIntersecting && innerWidth <= 900);
 }).observe($("canvases"));
 $("fab").onclick = () => { if (runState === "busy") return; $("canvases").scrollIntoView({ behavior: "smooth", block: "center" }); start(); };
+// computers: the biggest drawing that fits beside the program, with room kept for the step-by-step bar (so nothing moves)
+function fitStage() {
+  const c = $("canvases"), st = c.closest(".stagecard"), tools = st.querySelector(".tools");
+  if (innerWidth <= 900) { c.style.width = ""; if ($("vote").parentNode === tools) tools.after($("vote")); return; }
+  if ($("vote").parentNode !== tools) tools.appendChild($("vote"));          // one row of buttons on a computer
+  let used = 0; for (const el of st.children) if (el !== c && el !== $("stepbar") && !el.hidden) used += el.offsetHeight;
+  const sb = $("stepbar"), was = sb.hidden; sb.style.visibility = "hidden"; sb.hidden = false;
+  const keep = Math.max(sb.offsetHeight, 185) + 10;                // the step-by-step bar opens into this room: the drawing never resizes
+  sb.hidden = was; sb.style.visibility = "";
+  const size = Math.max(220, Math.min(st.clientWidth - 24, st.clientHeight - 24 - used - keep - 20));
+  c.style.width = size + "px";
+}
+addEventListener("resize", fitStage);
 if (!loadHash()) chosen = 0;
 applyLang();
+fitStage();
 start();
 })();
 </script>
