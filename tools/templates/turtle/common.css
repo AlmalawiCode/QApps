@@ -67,7 +67,7 @@
     .blk.cond .branch { width:100%; }
     .blk.cond .blab { display:inline-block; font-size:13px; font-weight:800; background:rgba(255,255,255,.95); color:var(--if); border-radius:999px; padding:1px 9px; margin-top:4px; }
     .blk.cond .branch.no .blab { color:var(--else); }
-    .blk.bk { background:var(--bk); }
+    .blk.bk { background:var(--bk); } .blk.pen { background:#5b6b80; } .stepchip.pen { background:#5b6b80; }
     /* step by step (owner, 16 Dec 2026): one command per press, like a debugger */
     .stepbar { margin-top:12px; border:2px solid var(--strong); border-radius:16px; padding:10px 12px; background:var(--surface); display:flex; flex-direction:column; gap:8px; }
     .stepbar[hidden] { display:none; }
