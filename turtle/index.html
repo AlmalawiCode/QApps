@@ -76,6 +76,11 @@
     .blk { border-radius:14px; color:#fff; padding:8px 10px; margin:7px 0; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-weight:700; font-size:16px; position:relative; transition:box-shadow .15s; }
     .blk.shape { background:var(--shape); } .blk.fd { background:var(--move); } .blk.turn { background:#23966f; }
     .blk.color { background:var(--col); } .blk.repeat { background:var(--rep); }
+    /* every loop level has its own colour, so a nested loop is easy to see (owner, 16 Dec 2026) */
+    .blk.repeat.lv1 { background:#b0297a; } .blk.repeat.lv2 { background:#8a5a12; }
+    .blk.repeat.lv1 > .body { border-inline-start-color:#ffd1ea; }
+    .lvl { font-size:12px; font-weight:800; background:rgba(255,255,255,.95); color:var(--rep); border-radius:999px; padding:2px 8px; }
+    .blk.repeat.lv1 .lvl { color:#b0297a; }
     .blk.hl { box-shadow:0 0 0 4px #ffd54a, 0 0 0 7px var(--navy); }
     .blk select, .blk input { font:inherit; font-weight:800; font-size:15px; border:none; border-radius:8px; padding:3px 6px; background:rgba(255,255,255,.92); color:var(--ink); }
     .blk input[type=number] { width:58px; text-align:center; direction:ltr; -moz-appearance:textfield; appearance:textfield; }
@@ -449,8 +454,8 @@ function blockHTML(b, path, depth) {
   else if (b.t === "fd") inner = `${T("تقدّم", "Forward")} ${numIn("n", b.n, -LIMITS.fd, LIMITS.fd, 10)}`;
   else if (b.t === "turn") inner = `${T("استدر", "Turn")} <select data-k="dir"><option value="r"${b.dir === "r" ? " selected" : ""}>${T("يمينًا", "right")}</option><option value="l"${b.dir === "l" ? " selected" : ""}>${T("يسارًا", "left")}</option></select> ${numIn("deg", b.deg, 0, 360)} ${T("درجة", "°")}`;
   else if (b.t === "color") inner = `${T("اللون", "Colour")} <select data-k="c">${opts(COLORS, b.c)}</select>`;
-  else if (b.t === "repeat") inner = `${T("كرّر", "Repeat")} ${numIn("n", b.n, 1, LIMITS.repeat)} ${T("مرة", "times")}${ctl}<div class="body">${listHTML(b.body, path + ".", depth + 1)}</div>`;
-  return `<div class="blk ${b.t}" data-path="${path}">${inner}${b.t === "repeat" ? "" : ctl}</div>`;
+  else if (b.t === "repeat") inner = `${b.body.some(x => x.t === "repeat") || depth ? `<span class="lvl">${depth ? T("حلقة داخلية", "inner loop") : T("حلقة خارجية", "outer loop")}</span>` : ""}${T("كرّر", "Repeat")} ${numIn("n", b.n, 1, LIMITS.repeat)} ${T("مرة", "times")}${ctl}<div class="body">${listHTML(b.body, path + ".", depth + 1)}</div>`;
+  return `<div class="blk ${b.t}${b.t === "repeat" ? " lv" + depth : ""}" data-path="${path}">${inner}${b.t === "repeat" ? "" : ctl}</div>`;
 }
 function listHTML(list, prefix, depth) {
   const items = list.map((b, i) => blockHTML(b, prefix + i, depth)).join("");
