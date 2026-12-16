@@ -733,6 +733,33 @@ $("lang").onclick = () => { L = L === "ar" ? "en" : "ar"; try { localStorage.set
 function showInfo(s, warn) { $("info").textContent = s; $("info").classList.toggle("warn", !!warn); }
 let tt; function toast(s) { const el = $("toast"); el.textContent = s; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
 
+// 🎨 themes (owner, 17 Dec 2026): the visitor picks the colours they like; kept on this device only
+const THEMES = [
+  { k: "classic", ar: "كلاسيكي", en: "Classic", bar: "#0F1B2D", bg: "#f7f3ea" },
+  { k: "night",   ar: "ليلي",    en: "Night",   bar: "#0b1220", bg: "#111827" },
+  { k: "sky",     ar: "سماء",    en: "Sky",     bar: "#1e4e8c", bg: "#e8f3ff" },
+  { k: "candy",   ar: "حلوى",    en: "Candy",   bar: "#7c3aed", bg: "#fff0f7" },
+  { k: "forest",  ar: "غابة",    en: "Forest",  bar: "#1f5135", bg: "#eef6ee" },
+];
+function setTheme(k) {
+  const t = THEMES.find(x => x.k === k) || THEMES[0];
+  if (t.k === "classic") delete html.dataset.theme; else html.dataset.theme = t.k;
+  try { localStorage.setItem("qapps-turtle-theme", t.k); } catch (e) {}
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t.bar;
+  renderThemes();
+}
+function renderThemes() {
+  const cur = html.dataset.theme || "classic";
+  $("themes").innerHTML = THEMES.map(t => `<button type="button" class="theme${t.k === cur ? " on" : ""}" data-theme="${t.k}">
+    <i style="background:${t.bg};--tb:${t.bar}"></i>${L === "ar" ? t.ar : t.en}</button>`).join("");
+}
+$("themeBtn").onclick = () => { renderThemes(); $("themeDlg").showModal(); };
+$("themeClose").onclick = () => $("themeDlg").close();
+$("themes").addEventListener("click", e => { const b = e.target.closest("[data-theme]"); if (b) setTheme(b.dataset.theme); });
+$("themeDlg").addEventListener("click", e => { const r = $("themeDlg").getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("themeDlg").close(); });
+{ const t = THEMES.find(x => x.k === (html.dataset.theme || "classic")); const m = document.querySelector('meta[name="theme-color"]'); if (t && m) m.content = t.bar; }
+
 // «?»: what the buttons mean (computers and phones)
 $("help").onclick = () => $("helpDlg").showModal();
 $("helpClose").onclick = () => $("helpDlg").close();

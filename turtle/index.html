@@ -3,8 +3,8 @@
      /turtle — «ماذا سترسم السلحفاة؟» : a Logo-style turtle playground.
      Hand-tuned page (like the campaign pages). Pure static HTML + JS + canvas:
      no backend, no cookies, no sign-up. The program lives in the URL (#p=...)
-     so a shared link redraws the same picture. Only the language choice is
-     kept in localStorage, under the site's own key "qapps-lang".
+     so a shared link redraws the same picture. Only the language and colour choices are
+     kept in localStorage, under the site's own keys "qapps-lang" and "qapps-turtle-theme" (colours).
      Linked from the end of the video «ماذا سترسم السلحفاة؟» (QR code).
      ======================================================================= -->
 <html lang="ar" dir="rtl" data-lang="ar">
@@ -24,9 +24,10 @@
   <meta property="og:url" content="https://qeuapps.com/turtle/">
   <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="common.css?v=e660592272">
-  <link rel="stylesheet" href="desktop.css?v=e01890c54a" media="(min-width: 901px) and (min-height: 501px)">
-  <link rel="stylesheet" href="phone.css?v=af98724471" media="(max-width: 900px), (max-height: 500px)">
+  <script>try { var th = localStorage.getItem("qapps-turtle-theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}</script>
+  <link rel="stylesheet" href="common.css?v=e60f6b3d1f">
+  <link rel="stylesheet" href="desktop.css?v=6b291bbc5b" media="(min-width: 901px) and (min-height: 501px)">
+  <link rel="stylesheet" href="phone.css?v=cee3ca8aa0" media="(max-width: 900px), (max-height: 500px)">
 </head>
 <body>
 <!-- one screen, like an app (owner, 17 Dec 2026). Computers: desktop.css; phones and tablets held upright: phone.css.
@@ -38,6 +39,7 @@
     <span class="spacer"></span>
     <a class="hb yt" data-ar href="https://youtu.be/aBvdmqzGauU" target="_blank" rel="noopener" title="شاهد شرح الاستخدام (دقيقتان)" aria-label="شاهد شرح الاستخدام">▶</a>
     <a class="hb yt" data-en href="https://youtu.be/jWy0y_XPMSc" target="_blank" rel="noopener" title="Watch the how-to video (2 min)" aria-label="Watch the how-to video">▶</a>
+    <button class="hb" id="themeBtn" type="button" title="اختر الألوان" aria-label="theme">🎨</button>
     <button class="hb" id="help" type="button" title="ماذا تعني الأزرار؟" aria-label="help">?</button>
     <button class="lang" id="lang" type="button"><span data-ar>EN</span><span data-en>عربي</span></button>
   </div>
@@ -110,6 +112,11 @@
   <button type="button" data-tab="code"><b>🧩</b><span data-ar>الكود</span><span data-en>Code</span></button>
   <button type="button" data-tab="ex"><b>📚</b><span data-ar>أمثلة</span><span data-en>Examples</span></button>
 </nav>
+<dialog class="themedlg" id="themeDlg" aria-labelledby="themeTitle">
+  <div class="exhead"><h2 id="themeTitle"><span data-ar>اختر الألوان</span><span data-en>Pick the colours</span></h2>
+    <button class="small" id="themeClose" type="button" aria-label="close">✕</button></div>
+  <div class="themes" id="themes"></div>
+</dialog>
 <dialog class="helpdlg" id="helpDlg" aria-labelledby="helpTitle">
   <div class="exhead"><h2 id="helpTitle"><span data-ar>ماذا تعني الأزرار؟</span><span data-en>What do the buttons do?</span></h2>
     <button class="small" id="helpClose" type="button" aria-label="close">✕</button></div>
@@ -168,7 +175,7 @@
   </form>
 </dialog>
 
-<script src="turtle.js?v=e4ee4af56a"></script>
+<script src="turtle.js?v=9a3e77babc"></script>
 <script src="phone.js?v=f192a8a1c5"></script>
 </body>
 </html>
