@@ -78,7 +78,8 @@
       /* the drawing takes the full height; buttons and the step-by-step bar sit in a column beside it (owner, 17 Dec 2026) */
       .stagecard { position:static; min-height:0; overflow:hidden; display:flex; gap:14px; align-items:flex-start; justify-content:center; }
       .stagecard .canvases { flex:0 0 auto; margin:0; }
-      .side { flex:0 0 224px; width:224px; max-height:100%; overflow-y:auto; display:flex; flex-direction:column; gap:8px; scrollbar-width:thin; }
+      .side { order:-1; flex:0 0 244px; width:244px;   /* the buttons sit next to «برنامجك»: edit, then draw */
+         max-height:100%; overflow-y:auto; display:flex; flex-direction:column; gap:8px; scrollbar-width:thin; }
       .side .tools { order:1; flex-direction:column; align-items:stretch; gap:6px; margin:0; }
       .side .tools .spacer { display:none; }
       .side .tools .btn { justify-content:center; padding:9px 12px; font-size:16px; min-height:44px; }
@@ -87,7 +88,7 @@
       .side .stepbar { order:3; margin:0; padding:8px; gap:6px; }
       .side .stephead { flex-direction:column; align-items:flex-start; gap:4px; font-size:15px; }
       .side .stepchip { padding:6px 10px; font-size:16px; }
-      .side .stepbtns { display:grid; grid-template-columns:1fr 1fr 36px; gap:5px; } .side #stepExit { padding:0; justify-content:center; } .side .stepbtns .btn { min-height:42px; padding:6px 6px; font-size:14px; white-space:nowrap; gap:4px; }
+      .side .stepbtns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px; gap:5px; } .side .stepbtns .btn { min-width:0; overflow:hidden; } .side #stepExit { padding:0; justify-content:center; } .side .stepbtns .btn { min-height:42px; padding:6px 4px; font-size:13px; white-space:nowrap; gap:3px; }
       .side .stepbtns #stepNext { grid-column:1 / -1; order:-1; }
       .side .info { order:4; margin:0; font-size:15px; min-height:0; } .side .tip { order:5; font-size:14px; margin:0; }
       footer { padding:2px 18px 6px; font-size:13px; }
@@ -96,7 +97,7 @@
     .excard { background:#fff; border:2px solid var(--line); border-radius:16px; padding:8px; cursor:pointer; font:inherit; text-align:center; display:flex; flex-direction:column; gap:4px; transition:border-color .15s, transform .15s; }
     .excard:hover { border-color:var(--navy); transform:translateY(-2px); }
     .excard.on { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,91,46,.25); }
-    .excard canvas { width:100%; aspect-ratio:1/1; background:var(--paper); border-radius:10px; }
+    .excard canvas { width:100%; aspect-ratio:1/1; background:#fff; border-radius:10px; }
     .excard b { font-size:16px; }
     .excard small { color:var(--muted); font-size:13px; line-height:1.4; }
     .proghead { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
@@ -160,7 +161,7 @@
     .empty { color:var(--muted); font-size:15px; padding:8px 2px; }
     /* stage */
     .stagecard { padding:12px; position:sticky; top:12px; }
-    .canvases { position:relative; width:min(100%, calc(100vh - 230px)); min-width:min(100%, 300px); margin:0 auto; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:var(--paper); border:1px solid var(--line); cursor:crosshair; touch-action:manipulation; }
+    .canvases { position:relative; width:min(100%, calc(100vh - 230px)); min-width:min(100%, 300px); margin:0 auto; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:#fff; border:1.5px solid var(--line);   /* white drawing paper (owner, 17 Dec 2026) */ cursor:crosshair; touch-action:manipulation; }
     .canvases canvas { position:absolute; inset:0; width:100%; height:100%; }
     .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
     .btn { border:none; border-radius:12px; padding:11px 18px; font:inherit; font-weight:800; font-size:17px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
@@ -954,7 +955,7 @@ $("save").onclick = () => {
   if (!job || !job.done) { toast(T("ارسم أولًا", "Draw first")); return; }
   const b = $("save"); if (b.disabled) return; b.disabled = true;
   const c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d");
-  g.fillStyle = "#f7f3ea"; g.fillRect(0, 0, N, N); g.drawImage($("ink"), 0, 0);
+  g.fillStyle = "#fff"; g.fillRect(0, 0, N, N); g.drawImage($("ink"), 0, 0);
   g.font = "700 26px Tajawal, Arial, sans-serif"; g.fillStyle = "rgba(15,27,45,.55)"; g.textAlign = "left"; g.fillText("qeuapps.com/turtle", 24, N - 26);
   c.toBlob(blob => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "turtle-qeuapps.png"; a.click();
