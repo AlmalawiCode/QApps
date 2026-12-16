@@ -78,7 +78,12 @@
     .blk.color { background:var(--col); } .blk.repeat { background:var(--rep); }
     .blk.hl { box-shadow:0 0 0 4px #ffd54a, 0 0 0 7px var(--navy); }
     .blk select, .blk input { font:inherit; font-weight:800; font-size:15px; border:none; border-radius:8px; padding:3px 6px; background:rgba(255,255,255,.92); color:var(--ink); }
-    .blk input[type=number] { width:68px; text-align:center; direction:ltr; }
+    .blk input[type=number] { width:58px; text-align:center; direction:ltr; -moz-appearance:textfield; appearance:textfield; }
+    .blk input[type=number]::-webkit-inner-spin-button, .blk input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+    /* − number ＋ : phones hide the browser's arrows, so every number has its own buttons (owner, 16 Dec 2026) */
+    .num { display:inline-flex; align-items:center; gap:3px; direction:ltr; }
+    .num button { width:30px; height:30px; border:none; border-radius:8px; background:rgba(255,255,255,.28); color:#fff; font:inherit; font-weight:900; font-size:18px; line-height:1; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+    .num button:hover { background:rgba(255,255,255,.42); } .num button:active { background:rgba(255,255,255,.6); }
     .blk .ctl { margin-inline-start:auto; display:flex; gap:2px; }
     .blk .ctl button { background:rgba(0,0,0,.16); color:#fff; border:none; border-radius:7px; width:28px; height:28px; font-size:14px; cursor:pointer; }
     .blk .ctl button:hover { background:rgba(0,0,0,.3); }
@@ -117,7 +122,8 @@
     @media (pointer: coarse) {
       .blk .ctl button { width:38px; height:38px; font-size:15px; }
       .blk select, .blk input { font-size:16px; min-height:38px; }
-      .blk input[type=number] { width:74px; }
+      .blk input[type=number] { width:60px; }
+      .num button { width:40px; height:40px; font-size:22px; }
       .add button, .small, .codehead button { min-height:40px; }
       .btn { min-height:48px; }
       .speed input { width:140px; height:32px; }
@@ -425,13 +431,19 @@ const KIND = {
   color: { ar: "لون", en: "Colour", make: () => COL("red") },
 };
 function opts(map, cur) { return Object.entries(map).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${L === "ar" ? v.ar : v.en}</option>`).join(""); }
-function numIn(key, v, lo, hi) { return `<input type="number" inputmode="numeric" data-k="${key}" value="${v}" min="${lo}" max="${hi}">`; }
+const STEP = { size: 10, n: 1, deg: 1 };            // forward moves by 10, repeat and turn by 1
+function numIn(key, v, lo, hi, step) {
+  step = step || STEP[key] || 1;
+  return `<span class="num"><button type="button" data-step="${-step}" aria-label="${T("أنقص", "Less")}">−</button>` +
+    `<input type="number" inputmode="numeric" data-k="${key}" value="${v}" min="${lo}" max="${hi}">` +
+    `<button type="button" data-step="${step}" aria-label="${T("زِد", "More")}">＋</button></span>`;
+}
 
 function blockHTML(b, path, depth) {
   const ctl = `<span class="ctl"><button type="button" data-act="up" title="${T("أعلى", "Up")}">▲</button><button type="button" data-act="down" title="${T("أسفل", "Down")}">▼</button><button type="button" data-act="del" title="${T("احذف", "Delete")}">✕</button></span>`;
   let inner = "";
   if (b.t === "shape") inner = `${T("ارسم", "Draw")} <select data-k="shape">${opts(SHAPES, b.shape)}</select> ${T("بطول", "size")} ${numIn("size", b.size, 5, LIMITS.size)}`;
-  else if (b.t === "fd") inner = `${T("تقدّم", "Forward")} ${numIn("n", b.n, -LIMITS.fd, LIMITS.fd)}`;
+  else if (b.t === "fd") inner = `${T("تقدّم", "Forward")} ${numIn("n", b.n, -LIMITS.fd, LIMITS.fd, 10)}`;
   else if (b.t === "turn") inner = `${T("استدر", "Turn")} <select data-k="dir"><option value="r"${b.dir === "r" ? " selected" : ""}>${T("يمينًا", "right")}</option><option value="l"${b.dir === "l" ? " selected" : ""}>${T("يسارًا", "left")}</option></select> ${numIn("deg", b.deg, 0, 360)} ${T("درجة", "°")}`;
   else if (b.t === "color") inner = `${T("اللون", "Colour")} <select data-k="c">${opts(COLORS, b.c)}</select>`;
   else if (b.t === "repeat") inner = `${T("كرّر", "Repeat")} ${numIn("n", b.n, 1, LIMITS.repeat)} ${T("مرة", "times")}${ctl}<div class="body">${listHTML(b.body, path + ".", depth + 1)}</div>`;
@@ -469,6 +481,30 @@ $("prog").addEventListener("click", e => {
     render(); stale(); saveHash();
   }
 });
+/* − / ＋ : tap = one step; hold = keeps stepping, faster after a moment */
+function bump(btn) {
+  const inp = btn.parentNode.querySelector("input"), lo = +inp.min, hi = +inp.max;
+  const v = Math.min(hi, Math.max(lo, (Math.round(+inp.value) || 0) + +btn.dataset.step));
+  if (String(v) === inp.value) return false;
+  inp.value = v; inp.dispatchEvent(new Event("change", { bubbles: true })); return true;
+}
+let holdT = null, held = false;
+function stopHold() { clearTimeout(holdT); holdT = null; }
+$("prog").addEventListener("pointerdown", e => {
+  const btn = e.target.closest("[data-step]"); if (!btn) return;
+  held = false; stopHold();
+  let delay = 450, n = 0;
+  const tick = () => { held = true; if (!bump(btn)) return stopHold(); n++; holdT = setTimeout(tick, n > 8 ? 40 : 110); };
+  holdT = setTimeout(tick, delay);
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("prog").addEventListener(ev, stopHold));
+$("prog").addEventListener("click", e => {
+  const btn = e.target.closest("[data-step]"); if (!btn) return;
+  e.stopPropagation();
+  if (held) { held = false; return; }               // the hold already stepped
+  bump(btn);
+}, true);
+$("prog").addEventListener("contextmenu", e => { if (e.target.closest("[data-step]")) e.preventDefault(); });
 function countBlocks(list) { return list.reduce((n, b) => n + 1 + (b.body ? countBlocks(b.body) : 0), 0); }
 
 /* ---------------- code view ---------------- */
