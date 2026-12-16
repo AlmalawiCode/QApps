@@ -22,6 +22,7 @@ import json
 import hashlib
 
 import site_layout
+import learn_pages  # «تعلّم / Learn» section (16 Dec 2026)
 import site_i18n  # icon grid, app section bar, help cards (redesign 2026-11-02)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -371,6 +372,7 @@ LANG_META = {
 # page; the old /tutorials/ URLs keep working, they are just not in the menu.
 NAV = [
     ("apps", "Apps", "التطبيقات", "/apps/"),
+    ("learn", "Learn", "تعلّم", "/learn/"),
     ("suggest", "Suggest", "اقترح", "/suggest/"),
     ("support", "Support", "الدعم", "/support/"),
     ("about", "About", "من نحن", "/about/"),
@@ -1864,6 +1866,8 @@ def main():
     page_vaultnew()  # v2 campaign frontend (staging), not in sitemap
     page_countdown_campaign()  # /countdown/ campaign page, not in sitemap
     urls.append(page_turtle())  # /turtle/ playground (from the educational video), in sitemap
+    # «تعلّم / Learn» section (tools/learn_pages.py): Arabic + English only, in sitemap
+    urls.extend(learn_pages.build(render, crumbs, esc))
     page_404()  # not in sitemap
     # The other 16 languages: /<lang>/… copies of the pages above
     # (tools/site_i18n.py, texts in content/site/<lang>.json).

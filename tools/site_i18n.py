@@ -172,7 +172,8 @@ def translatable(url):
     """URLs (as rendered by build.py) that get a /<lang>/ copy."""
     if url.startswith(("/privacy/",)) and url != "/privacy/":
         return False            # per-app policies already exist in every language
-    return not url.startswith(("/vault", "/admin", "/api"))
+    # /turtle/ and /learn/ are Arabic + English only (owner, 16 Dec 2026: education section choice 3-A)
+    return not url.startswith(("/vault", "/admin", "/api", "/turtle", "/learn"))
 
 
 def privacy_langs(slug):

@@ -1,0 +1,502 @@
+"""learn_pages.py — the «تعلّم / Learn» section (owner's choices 1-A 2-A 3-A 4-A 5-A 6-A, 16 Dec 2026).
+
+/learn/                        the section: four tracks
+/learn/<track>/                a track: its units and lessons (or the labs)
+/learn/<track>/<lesson>/       a lesson: video, «you will learn», chapters, summary, quiz, done ✓
+
+Facts only from the owner's own material:
+- videos, titles, lengths, chapters: the YouTube channel (API, 16 Dec 2026) and the video descriptions;
+- hash-table summaries and questions: the lecture scripts
+  /mnt/Research/02_Teaching/CPCS204_DataStructures/videos/hashTable/script/p1.js p2.js p3.js
+  (the «ملخص» / «خريطة الموضوع» cards and the quiz scenes; questions that need a table shown in the
+  video are left out).
+Arabic and English only (3-A): these pages are not copied into the other 16 languages (site_i18n).
+No sign-up (4-A): «done ✓» lives in the visitor's browser (localStorage), nothing is sent anywhere.
+Videos: the thumbnail is served from this site; the player loads only when pressed. While embedding is
+off on the channel (EMBED = False) the button opens the video on YouTube instead.
+"""
+import json
+import os
+
+EMBED = False          # turn on after the owner allows embedding on the channel's education videos
+SITE_URL = "https://qeuapps.com"
+
+
+def _t(en, ar):
+    return f'<span data-en>{en}</span><span data-ar>{ar}</span>'
+
+
+def secs(ts):
+    parts = [int(x) for x in ts.split(":")]
+    s = 0
+    for x in parts:
+        s = s * 60 + x
+    return s
+
+
+# ----------------------------------------------------------------------------------------------
+# content
+# ----------------------------------------------------------------------------------------------
+HT_CH = {
+    1: ["0:00 البداية", "0:12 مشكلة عمر", "0:36 الفكرة 1: Array وبحث خطي", "1:18 الفكرة 2: Array مرتبة و Binary Search",
+        "2:19 أين وصلنا؟", "2:53 الفكرة 3: Direct Addressing", "3:46 الحل: Hash Function", "4:12 أشهر دالة: باقي القسمة",
+        "4:48 مثال: جدول حجمه 10", "5:54 ماذا لو كان المفتاح اسمًا؟", "6:21 الحاسب يعطي كل حرف رقمًا", "7:12 أكثر من طريقة",
+        "8:07 كيف صار فهد 21320؟", "9:50 ما الطريقة الجيدة؟", "10:28 جدول الأسماء", "11:36 المشكلة: Collision",
+        "12:26 كيف نعالج التصادم؟", "13:00 سؤال سريع", "13:32 سؤال 2", "13:51 سؤال 3", "14:14 سؤال 4", "14:36 ملخص الجزء الأول"],
+    2: ["0:00 البداية", "0:17 Open Addressing", "0:38 Linear Probing", "2:46 البحث في Linear Probing",
+        "3:45 مشكلة Primary Clustering", "4:33 Quadratic Probing", "6:37 عيوب Quadratic Probing", "7:45 مقارنة",
+        "8:16 سؤال سريع", "9:04 سؤال 2", "9:39 سؤال 3", "9:57 سؤال 4", "10:45 ملخص الجزء الثاني"],
+    3: ["0:00 البداية", "0:19 فكرة Double Hashing", "1:00 الدالتان في مقررنا", "1:27 مثال: جدول حجمه 11",
+        "3:58 شرطان بسيطان", "4:33 مقارنة الطرق الثلاث", "5:19 فكرة مختلفة: Buckets", "5:50 Bucket بـ Array",
+        "7:18 Bucket بـ Linked List: Separate Chaining", "9:00 Load Factor", "9:39 نصائح للاختبار",
+        "10:19 سؤال 1", "11:00 سؤال 2", "11:31 سؤال 3", "11:56 خريطة الموضوع"],
+}
+AR_ONLY = ("Video in Arabic, with Arabic captions.", "الفيديو بالعربية، مع ترجمة عربية مكتوبة.")
+
+LESSONS = {
+    # ---------------- data structures: Hash Tables (3 parts) ----------------
+    "hash-tables-1": dict(
+        track="data-structures", unit="hash", n=1,
+        title=("Hash Tables, part 1: why do we need a hash table?", "جداول التجزئة، الجزء 1: لماذا نحتاج Hash Table؟"),
+        short=("Why we need it", "لماذا نحتاجه؟"),
+        desc=("How do we find one student among 50,000 in a blink? From linear and binary search to hash functions, names as keys, and collisions.",
+              "كيف نجد طالبًا بين 50,000 طالب في لمح البصر؟ من البحث الخطي والثنائي إلى دالة التجزئة، والأسماء كمفاتيح، والتصادم."),
+        video={"ar": "6i752O04nyQ"}, minutes=15, level=("Beginner", "مبتدئ"), note=AR_ONLY,
+        learn=[("Array and linear search O(n), then binary search O(log n)", "Array والبحث الخطي O(n)، ثم Binary Search O(log n)"),
+               ("Direct addressing, and why it wastes memory", "Direct Addressing ولماذا يهدر الذاكرة"),
+               ("Hash functions and h(k) = k mod m", "Hash Function والدالة h(k) = k mod m"),
+               ("Turning names (Arabic or English) into numbers: Unicode, letter order and binary", "تحويل الأسماء (بالعربي أو بالإنجليزي) إلى أرقام: Unicode وترتيب الحروف و binary"),
+               ("Collisions, and the ways to handle them", "Collision (التصادم) وطرق علاجه")],
+        summary=[("Unsorted array: searching is slow, O(n)", "Array غير مرتبة: البحث بطيء O(n)"),
+                 ("Sorted array: searching is O(log n), but inserting is O(n)", "Array مرتبة: البحث O(log n) لكن الإضافة O(n)"),
+                 ("Direct addressing: O(1), but it wastes memory", "Direct Addressing: O(1) لكنه يهدر الذاكرة"),
+                 ("Hash table: a function turns the key into an index, h(k) = k mod m", "Hash Table: دالة تحوّل المفتاح إلى index، h(k) = k mod m"),
+                 ("A name in any language as the key? Turn it into a number by a method we choose, then mod m", "المفتاح اسم بأي لغة؟ نحوّله إلى رقم بطريقة نختارها، ثم mod m"),
+                 ("Collision: two keys in the same slot. It cannot be avoided, so it must be handled", "Collision: مفتاحان في الخانة نفسها، لا مفرّ منه، ويجب علاجه")],
+        quiz=[(("A table of size 7 with h(k) = k mod 7: which two keys collide?", "جدول حجمه 7 والدالة h(k) = k mod 7: أي مفتاحين يتصادمان؟"),
+               [("10 and 20", "10 و 20"), ("15 and 22", "15 و 22"), ("8 and 16", "8 و 16")], 1),
+              (("What is the search time in a hash table, on average?", "ما زمن البحث في Hash Table في المتوسط؟"),
+               [("O(n)", "O(n)"), ("O(log n)", "O(log n)"), ("O(1)", "O(1)")], 2),
+              (("A table of size 10 with h(k) = k mod 10: where does key 47 go?", "جدول حجمه 10 والدالة h(k) = k mod 10: أين يوضع المفتاح 47؟"),
+               [("Slot 4", "الخانة 4"), ("Slot 7", "الخانة 7"), ("Slot 47", "الخانة 47")], 1),
+              (("Which method turns a name into a number and keeps the order of its letters?", "أي طريقة تحوّل الاسم إلى رقم وتحفظ ترتيب الحروف؟"),
+               [("The sum of the letters' positions in the alphabet", "مجموع ترتيب الحروف في الأبجدية"), ("The sum of the Unicode codes", "مجموع رموز Unicode"),
+                ("Binary codes placed one after another", "رموز binary متتالية")], 2)],
+        chapters={"ar": HT_CH[1]},
+    ),
+    "hash-tables-2": dict(
+        track="data-structures", unit="hash", n=2,
+        title=("Hash Tables, part 2: linear and quadratic probing", "جداول التجزئة، الجزء 2: Linear Probing و Quadratic Probing"),
+        short=("Linear and quadratic probing", "Linear و Quadratic Probing"),
+        desc=("How do we handle a collision inside the table itself (open addressing)? Linear probing, primary clustering and quadratic probing.",
+              "كيف نعالج الـ Collision داخل الجدول نفسه (Open Addressing)؟ Linear Probing و Primary Clustering و Quadratic Probing."),
+        video={"ar": "RN5cMDq_XsA"}, minutes=12, level=("Intermediate", "متوسط"), note=AR_ONLY,
+        learn=[("Probing, and how to count the probes", "Probing و probe، وكيف نعدّ المحاولات"),
+               ("Linear probing: inserting and searching, and wrapping to the start with mod m", "Linear Probing: الإدخال والبحث، والرجوع إلى أول الجدول بـ mod m"),
+               ("Primary clustering: why the blocks grow", "Primary Clustering: لماذا تكبر الكتل"),
+               ("Quadratic probing: jumps of 0, 1, 4, 9 from the original slot", "Quadratic Probing: القفزات 0, 1, 4, 9 من المكان الأصلي"),
+               ("Secondary clustering, and why some slots may never be visited", "Secondary Clustering، ولماذا قد لا نزور كل الخانات")],
+        summary=[("Probing: checking slots one after another; each slot checked is one probe", "Probing: فحص الخانات واحدة بعد أخرى، وكل خانة = probe"),
+                 ("Linear: (h(k) + i) mod m. Simple; its weakness is primary clustering", "Linear: (h(k) + i) mod m، بسيط، وعيبه Primary Clustering"),
+                 ("Quadratic: (h(k) + i²) mod m. The jump is from the original slot", "Quadratic: (h(k) + i²) mod m، القفزة من المكان الأصلي"),
+                 ("mod m takes us back to the start of the table when we pass its end", "mod m يُرجعنا إلى أول الجدول إذا تجاوزنا آخره"),
+                 ("A search stops at the key, or at an empty slot", "البحث يتوقف عند: المفتاح، أو خانة فارغة")],
+        quiz=[(("Which method suffers from primary clustering?", "أي طريقة تعاني من Primary Clustering؟"),
+               [("Linear probing", "Linear Probing"), ("Quadratic probing", "Quadratic Probing"), ("Double hashing", "Double Hashing")], 0)],
+        quiz_note=("The other questions in the video use the table shown on screen: watch them from minute 8:16.",
+                   "باقي أسئلة الفيديو تعتمد على الجدول الظاهر في الشاشة: شاهدها من الدقيقة 8:16."),
+        chapters={"ar": HT_CH[2]},
+    ),
+    "hash-tables-3": dict(
+        track="data-structures", unit="hash", n=3,
+        title=("Hash Tables, part 3: double hashing and buckets", "جداول التجزئة، الجزء 3: Double Hashing و Buckets"),
+        short=("Double hashing and buckets", "Double Hashing و Buckets"),
+        desc=("Double hashing with two functions, buckets with an array or a linked list (separate chaining), and the load factor.",
+              "Double Hashing بدالتين، و Buckets باستخدام Array أو Linked List (Separate Chaining)، و Load Factor."),
+        video={"ar": "ywHEFtvgCQ0"}, minutes=12, level=("Intermediate", "متوسط"), note=AR_ONLY,
+        learn=[("Double hashing: two functions h1 and h2, and each key gets its own step", "Double Hashing: دالتان h1 و h2، ولكل مفتاح طول خطوة خاص به"),
+               ("Two simple conditions: h2 is never zero, and the table size is a prime", "شرطان بسيطان: h2 لا تساوي صفرًا، وحجم الجدول عدد أولي"),
+               ("Comparing linear, quadratic and double hashing", "مقارنة Linear و Quadratic و Double Hashing"),
+               ("Buckets with an array and an overflow area", "Buckets باستخدام Array ومنطقة Overflow"),
+               ("Separate chaining with a linked list, the load factor, and exam tips", "Separate Chaining باستخدام Linked List، و Load Factor، ونصائح للاختبار")],
+        summary=[("Open addressing, inside the table: linear + i, quadratic + i², double hashing + i × h2(k)",
+                  "Open Addressing، داخل الجدول: Linear + i، و Quadratic + i²، و Double Hashing + i × h2(k)"),
+                 ("Buckets, a slot that holds more: with an array + overflow, or a linked list (separate chaining)",
+                  "Buckets، خانة تتسع لأكثر: بـ Array + Overflow، أو بـ Linked List (Separate Chaining)"),
+                 ("Load factor: α = n / m", "Load Factor: α = n / m"),
+                 ("Hash table: insert and search in O(1) on average", "Hash Table: إضافة وبحث في O(1) في المتوسط")],
+        quiz=[(("Separate chaining, table of size 5. We insert 7, then 12, then 17. How many comparisons to search for 17?",
+                "Separate Chaining، جدول حجمه 5. أدخلنا 7 ثم 12 ثم 17. كم مقارنة نحتاج للبحث عن 17؟"),
+               [("1", "1"), ("2", "2"), ("3", "3")], 2),
+              (("Separate chaining: 12 keys in a table of size 8. What is the load factor?", "Separate Chaining: 12 مفتاحًا في جدول حجمه 8. كم الـ Load Factor؟"),
+               [("0.67", "0.67"), ("1.5", "1.5"), ("8", "8")], 1)],
+        quiz_note=("The first question in the video uses the table shown on screen: watch it from minute 10:19.",
+                   "السؤال الأول في الفيديو يعتمد على الجدول الظاهر في الشاشة: شاهده من الدقيقة 10:19."),
+        chapters={"ar": HT_CH[3]},
+    ),
+    # ---------------- teach me ----------------
+    "turtle-black-box": dict(
+        track="teach-me", n=1,
+        title=("What will the turtle draw? The black box of AI", "ماذا سترسم السلحفاة؟ حكاية الصندوق الأسود في الذكاء الاصطناعي"),
+        short=("The black box of AI", "الصندوق الأسود في الذكاء الاصطناعي"),
+        desc=("A triangle, a two-degree turn, a repeat loop… and a circle that nobody asked for. Why even the people who build AI worry about it.",
+              "مثلث، ثم استدارة درجتين، ثم حلقة تكرار… فتظهر دائرة لم يطلبها أحد! لماذا يقلق من الذكاء الاصطناعي حتى من يصنعونه؟"),
+        video={"ar": "IbEtC7qDHV0", "en": "qKwOhYYPBaM"}, minutes=7, level=("Everyone", "للجميع"),
+        learn=[("Why even the people who build artificial intelligence worry about it", "لماذا يقلق من الذكاء الاصطناعي حتى من يصنعونه؟"),
+               ("What a “black box” means", "ما معنى «صندوق أسود»؟"),
+               ("Why you can know every line of a program and still not predict what it does", "كيف تفهم كل سطر في برنامج، ومع ذلك لا تستطيع أن تتوقّع ما يفعله"),
+               ("When the surprise is a dangerous answer, or a robot's unexpected action", "ماذا لو كانت المفاجأة إجابةً خطيرة، أو تصرّفًا غير متوقّع من روبوت؟")],
+        source=("Source of the statement shown in the video: Center for AI Safety, “Statement on AI Risk”, 30 May 2023.",
+                "مصدر البيان الظاهر في الفيديو: Center for AI Safety، «Statement on AI Risk»، 30 مايو 2023.",
+                "https://safe.ai/work/statement-on-ai-risk"),
+        try_it=True,
+        chapters={"ar": ["0:00 العنوان", "0:07 لماذا يقلق منه حتى من يصنعونه؟", "1:12 ذكرى: سلحفاة «لوغو»", "1:53 الدائرة التي لم يطلبها أحد",
+                         "2:23 هل تستطيع أن تتوقّع الرسم؟", "3:04 أمام الطلاب", "3:45 من «لوغو» إلى الذكاء الاصطناعي: مليارات الأوزان",
+                         "4:07 ما معنى «صندوق أسود»؟", "4:32 فرق مهم", "5:07 إجابة خاطئة… وإجابة خطيرة", "5:30 تخيّل روبوتًا",
+                         "6:07 السؤال الأهم", "6:47 جرّب السلحفاة بنفسك"],
+                  "en": ["0:00 Title", "0:07 Why do even AI's makers worry?", "1:05 A memory: the Logo turtle", "1:39 The circle nobody asked for",
+                         "2:05 Could you predict the drawing?", "2:45 In front of the students", "3:20 From Logo to AI: billions of weights",
+                         "3:40 What is a “black box”?", "4:02 An important difference", "4:32 Wrong answers and dangerous ones",
+                         "4:51 Imagine a robot", "5:22 The question that matters", "5:55 Try the turtle yourself"]},
+    ),
+    "claude-usage-limits": dict(
+        track="teach-me", n=2,
+        title=("Claude's “five hours” are not five hours: usage limits explained", "«الخمس ساعات» في Claude ليست خمس ساعات: شرح حدود الاستخدام"),
+        short=("Claude's usage limits", "حدود الاستخدام في Claude"),
+        desc=("Explained with a mobile-data example: the session limit (every five hours) and the weekly limit, what uses up your allowance fast, and six tips.",
+              "نشرح بمثال باقة الإنترنت الفرق بين حد الجلسة (كل خمس ساعات) والحد الأسبوعي، وما الذي يستهلك رصيدك بسرعة، وست نصائح."),
+        video={"ar": "WMNYRcl4Oo0"}, minutes=6, level=("Everyone", "للجميع"), note=AR_ONLY,
+        learn=[("The difference between the session limit (every five hours) and the weekly limit", "الفرق بين حد الجلسة (كل خمس ساعات) والحد الأسبوعي"),
+               ("What tokens are", "ما هي التوكنز؟"),
+               ("What uses up your allowance quickly", "ما الذي يستهلك رصيدك بسرعة"),
+               ("Six tips that make it last longer", "ست نصائح تجعله يدوم أطول")],
+        source=("Sources: Claude's official help centre (read 4 Dec 2026). The data-plan numbers in the example are for illustration only, and the limits may change.",
+                "المصادر: مركز مساعدة Claude الرسمي (قُرئ في 4 ديسمبر 2026). أرقام الباقة في المثال للتوضيح فقط، وقد تتغير الحدود من وقت لآخر.",
+                "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"),
+        chapters={"ar": ["0:00 Q Apps", "0:06 المشكلة", "0:33 لماذا نخلط؟", "1:01 ما هي التوكنز؟", "1:25 مثال باقة الإنترنت",
+                         "2:28 أحمد وخالد", "3:20 الحد الأسبوعي", "4:01 الترجمة إلى Claude", "4:40 أي الخطط؟",
+                         "4:59 ست نصائح لتوفير رصيدك", "5:43 الخلاصة", "6:04 Q Apps"]},
+    ),
+}
+
+TRACKS = [
+    dict(slug="programming", icon="💻", name=("Programming", "البرمجة"),
+         blurb=("From your first line of Python to conditions and loops.", "من أول سطر Python إلى الشروط والحلقات."),
+         units=[], soon=True),
+    dict(slug="data-structures", icon="🧱", name=("Data structures", "هياكل البيانات"),
+         blurb=("How data is stored so a program can reach it fast.", "كيف تُخزَّن البيانات ليصل إليها البرنامج بسرعة."),
+         units=[dict(key="hash", name=("Hash tables", "جداول التجزئة"),
+                     lessons=["hash-tables-1", "hash-tables-2", "hash-tables-3"])],
+         more=("More units are coming: stacks, queues, linked lists, trees…", "وحدات قادمة: المكدّس، الطابور، القوائم المترابطة، الأشجار…")),
+    dict(slug="teach-me", icon="💡", name=("Teach me", "ثقّفني"),
+         blurb=("Big ideas in short stories: artificial intelligence and more.", "أفكار كبيرة بحكايات قصيرة: الذكاء الاصطناعي وغيره."),
+         units=[dict(key="tm", name=None, lessons=["turtle-black-box", "claude-usage-limits"])]),
+    dict(slug="labs", icon="🧪", name=("Interactive labs", "المختبرات التفاعلية"),
+         blurb=("Try it with your own hands: draw with commands and watch the program run.", "جرّب بيدك: ارسم بالأوامر وشاهد البرنامج يعمل."),
+         units=[], labs=True),
+]
+TRACK = {t["slug"]: t for t in TRACKS}
+
+LEARN_CSS = """<style>
+.ln-hero{background:linear-gradient(135deg,var(--night),#23395b);color:var(--on-night);border-radius:var(--radius);padding:clamp(22px,4vw,40px)}
+.ln-hero h1{color:#fff;margin:0 0 8px}.ln-hero p{color:var(--on-night-muted);margin:0;font-size:clamp(16px,1.6vw,19px);max-width:42em}
+.ln-tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+.ln-track{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.ln-track:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);color:var(--ink)}
+.ln-track .ic{font-size:32px;line-height:1}.ln-track b{font-size:20px}.ln-track small{color:var(--muted);font-size:15px;line-height:1.6}
+.ln-track .cnt{margin-top:auto;padding-top:8px;font-weight:800;font-size:14px;color:var(--accent)}
+.ln-track .cnt.soon{color:var(--muted)}
+.ln-unit{margin-top:26px}.ln-unit h2{font-size:22px;margin:0 0 10px}
+.ln-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ln-item{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px;box-shadow:var(--shadow-sm)}
+.ln-item:hover{color:var(--ink);border-color:var(--accent)}
+.ln-item img{width:148px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none}
+.ln-item .tx{display:flex;flex-direction:column;gap:2px;min-width:0}.ln-item .tx b{font-size:17px}
+.ln-item .tx small{color:var(--muted);font-size:14px}
+.ln-item .done{margin-inline-start:auto;font-size:13px;font-weight:800;color:var(--mint);background:var(--mint-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ln-item .done[hidden]{display:none}
+@media (max-width:560px){.ln-item img{width:104px}.ln-item .tx b{font-size:16px}}
+.ln-progress{font-weight:800;color:var(--mint);margin:6px 0 0}
+.ln-soon{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:16px 18px;color:var(--muted)}
+.ln-lesson{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.ln-lesson{grid-template-columns:1fr}}
+.ln-video{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;background:#000;box-shadow:var(--shadow-md)}
+.ln-video img{width:100%;height:100%;object-fit:cover;display:block}
+.ln-video .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding-inline-start:6px}
+html[dir="rtl"] .ln-video .play{padding-inline-start:0;padding-inline-end:6px;transform:none}
+.ln-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ln-video .spin{position:absolute;inset:0;margin:auto;width:46px;height:46px;border:4px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:lnspin .8s linear infinite}
+@keyframes lnspin{to{transform:rotate(360deg)}}
+.ln-vnote{font-size:14px;color:var(--muted);margin:8px 0 0}
+.ln-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ln-chips span{background:var(--soft);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.ln-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px;margin-top:18px;box-shadow:var(--shadow-sm)}
+.ln-box h2{font-size:20px;margin:0 0 8px}.ln-box ul,.ln-box ol{margin:0;padding-inline-start:22px}.ln-box li{margin:5px 0;line-height:1.7}
+.ln-side{position:sticky;top:90px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:900px){.ln-side{position:static}}
+.ln-side .ln-box{margin:0}
+.ln-side ol{padding-inline-start:20px}.ln-side li.cur{font-weight:800;color:var(--accent)}
+.ln-side li a{text-decoration:none}
+.ln-ch{list-style:none;padding:0!important;max-height:340px;overflow:auto}
+.ln-ch li{margin:0!important}.ln-ch a{display:flex;gap:10px;padding:5px 4px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+.ln-ch a:hover{background:var(--soft)}.ln-ch a b{font-family:var(--f-mono);font-size:13px;color:var(--accent);min-width:42px;direction:ltr;text-align:start}
+.ln-q{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.ln-q:first-of-type{border-top:0;margin-top:4px;padding-top:4px}
+.ln-q p{margin:0 0 8px;font-weight:700}
+.ln-opts{display:flex;flex-wrap:wrap;gap:8px}
+.ln-opts button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.ln-opts button:hover{border-color:var(--ink)}
+.ln-opts button.right{border-color:var(--mint);background:var(--mint-soft);color:#0b6b4c}
+.ln-opts button.wrong{border-color:#d6336c;background:#fde8ef;color:#a51d4f}
+.ln-fb{min-height:24px;margin:6px 0 0;font-weight:700;font-size:15px}
+.ln-qnote{color:var(--muted);font-size:14px;margin:10px 0 0}
+.ln-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ln-acts .btn{min-height:48px}
+.btn.ln-done{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn.ln-done.on{background:var(--mint);color:#fff;border-color:var(--mint)}
+.ln-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.ln-nav a{font-weight:700;text-decoration:none}
+.ln-src{font-size:14px;color:var(--muted);margin-top:16px}
+.ln-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:820px){.ln-lab{grid-template-columns:1fr}}
+.ln-lab img{width:100%;border-radius:var(--radius-sm);box-shadow:var(--shadow-md)}
+</style>"""
+
+# progress on this device only: localStorage "qapps-learn-done" = ["data-structures/hash-tables-1", …]
+LEARN_JS = """<script>(function(){
+var K='qapps-learn-done';function get(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}
+function put(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+var done=get();
+document.querySelectorAll('[data-done-key]').forEach(function(el){el.hidden=done.indexOf(el.getAttribute('data-done-key'))<0});
+document.querySelectorAll('[data-progress]').forEach(function(el){
+  var keys=el.getAttribute('data-progress').split(' '),n=keys.filter(function(k){return done.indexOf(k)>=0}).length;
+  if(n){el.hidden=false;el.querySelector('.n').textContent=n;el.querySelectorAll('.of').forEach(function(o){o.textContent=keys.length})}});
+var b=document.querySelector('[data-mark]');
+if(b){var key=b.getAttribute('data-mark');
+  var show=function(){var on=get().indexOf(key)>=0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')};
+  show();b.addEventListener('click',function(){var a=get(),i=a.indexOf(key);if(i<0)a.push(key);else a.splice(i,1);put(a);show()});}
+document.querySelectorAll('.ln-q').forEach(function(q){var ans=+q.getAttribute('data-ans'),fb=q.querySelector('.ln-fb');
+  q.querySelectorAll('.ln-opts button').forEach(function(o,i){o.addEventListener('click',function(){
+    q.querySelectorAll('.ln-opts button').forEach(function(x){x.classList.remove('right','wrong')});
+    var ok=i===ans;o.classList.add(ok?'right':'wrong');
+    var ar=document.documentElement.getAttribute('data-lang')==='ar';
+    fb.textContent=ok?(ar?'✓ صحيح!':'✓ Correct!'):(ar?'ليس هذا. جرّب مرة أخرى.':'Not this one. Try again.');
+    fb.style.color=ok?'var(--mint)':'#a51d4f'})})});
+document.querySelectorAll('.ln-video[data-embed]').forEach(function(v){v.addEventListener('click',function(e){
+  e.preventDefault();if(v.querySelector('iframe'))return;
+  v.insertAdjacentHTML('beforeend','<span class="spin"></span>');v.querySelector('.play').remove();
+  var f=document.createElement('iframe');f.title=v.getAttribute('aria-label')||'video';
+  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;
+  f.src='https://www.youtube-nocookie.com/embed/'+v.getAttribute('data-embed')+'?autoplay=1&rel=0';
+  f.addEventListener('load',function(){var s=v.querySelector('.spin');if(s)s.remove()});v.appendChild(f)})});
+})();</script>"""
+
+
+# ----------------------------------------------------------------------------------------------
+# pieces
+# ----------------------------------------------------------------------------------------------
+def lesson_url(slug):
+    return f"/learn/{LESSONS[slug]['track']}/{slug}/"
+
+
+def lesson_key(slug):
+    return f"{LESSONS[slug]['track']}/{slug}"
+
+
+def track_lessons(t):
+    return [s for u in t["units"] for s in u["lessons"]]
+
+
+def video_block(vid, title, esc):
+    label = esc(title)
+    yt = f"https://www.youtube.com/watch?v={vid}"
+    emb = f' data-embed="{vid}"' if EMBED else ""
+    return (f'<a class="ln-video" href="{yt}" target="_blank" rel="noopener"{emb} aria-label="{label}">'
+            f'<img src="/assets/img/learn/{vid}.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true">▶</span></a>')
+
+
+def videos_html(L, esc):
+    v = L["video"]
+    if "en" in v and "ar" in v:
+        return (f'<div data-ar>{video_block(v["ar"], L["title"][1], esc)}</div>'
+                f'<div data-en>{video_block(v["en"], L["title"][0], esc)}</div>')
+    return video_block(v.get("ar") or v.get("en"), L["title"][1], esc)
+
+
+def chapters_html(L, esc):
+    def one(lang, vid):
+        items = []
+        for line in L["chapters"][lang]:
+            ts, label = line.split(" ", 1)
+            items.append(f'<li><a href="https://www.youtube.com/watch?v={vid}&amp;t={secs(ts)}s" target="_blank" rel="noopener"><b>{ts}</b><span>{esc(label)}</span></a></li>')
+        return f'<ol class="ln-ch">{"".join(items)}</ol>'
+    v, ch = L["video"], L["chapters"]
+    if "en" in ch:
+        return f'<div data-ar>{one("ar", v["ar"])}</div><div data-en>{one("en", v["en"])}</div>'
+    return one("ar", v["ar"])
+
+
+def quiz_html(L, esc):
+    if not L.get("quiz"):
+        return ""
+    qs = []
+    for (qen, qar), opts, ans in L["quiz"]:
+        bt = "".join(f'<button type="button">{_t(esc(oe), esc(oa))}</button>' for oe, oa in opts)
+        qs.append(f'<div class="ln-q" data-ans="{ans}"><p>{_t(esc(qen), esc(qar))}</p><div class="ln-opts">{bt}</div><p class="ln-fb" aria-live="polite"></p></div>')
+    note = f'<p class="ln-qnote">{_t(esc(L["quiz_note"][0]), esc(L["quiz_note"][1]))}</p>' if L.get("quiz_note") else ""
+    return f'<div class="ln-box"><h2>{_t("Check your understanding", "تأكّد من فهمك")}</h2>{"".join(qs)}{note}</div>'
+
+
+def jsonld(obj):
+    return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+
+
+# ----------------------------------------------------------------------------------------------
+# pages
+# ----------------------------------------------------------------------------------------------
+def build(render, crumbs, esc):
+    urls = [page_hub(render, crumbs, esc)]
+    for t in TRACKS:
+        urls.append(page_track(t, render, crumbs, esc))
+    for slug in LESSONS:
+        urls.append(page_lesson(slug, render, crumbs, esc))
+    return urls
+
+
+def track_count(t):
+    if t.get("labs"):
+        return _t("1 lab", "مختبر واحد")
+    n = len(track_lessons(t))
+    if not n:
+        return _t("Coming soon", "قريبًا")
+    return _t(f"{n} lesson{'s' if n > 1 else ''}", {1: "درس واحد", 2: "درسان"}.get(n, f"{n} دروس"))
+
+
+def page_hub(render, crumbs, esc):
+    cards = []
+    for t in TRACKS:
+        soon = not t.get("labs") and not track_lessons(t)
+        cards.append(f'''<a class="ln-track" href="/learn/{t["slug"]}/"><span class="ic" aria-hidden="true">{t["icon"]}</span>
+  <b>{_t(*t["name"])}</b><small>{_t(*t["blurb"])}</small><span class="cnt{' soon' if soon else ''}">{track_count(t)}</span></a>''')
+    body = f'''{crumbs([("Home", "الرئيسية", "/"), ("Learn", "تعلّم", None)])}
+<section class="section"><div class="container">
+  <div class="ln-hero"><h1>{_t("Learn for free, step by step", "تعلّم مجانًا، خطوة بخطوة")}</h1>
+  <p>{_t("Short video lessons and hands-on labs that work on your phone. No sign-up, no ads.",
+         "دروس قصيرة بالفيديو، وتجارب تفاعلية تعمل في الجوال. بلا تسجيل، وبلا إعلانات.")}</p></div>
+  <div class="ln-tracks">{"".join(cards)}</div>
+</div></section>{LEARN_JS}'''
+    return render("/learn/", "Learn — Q Apps", "تعلّم — كيو آبز",
+                  "Free lessons from Q Apps: programming, data structures, short explainers and interactive labs. In Arabic and English, no sign-up.",
+                  "دروس مجانية من كيو آبز: البرمجة، وهياكل البيانات، وشروحات تثقيفية، ومختبرات تفاعلية. بالعربي والإنجليزي، بلا تسجيل.",
+                  body, active="learn", head_extra=LEARN_CSS)
+
+
+def lesson_row(slug, esc):
+    L = LESSONS[slug]
+    vid = L["video"].get("ar") or L["video"].get("en")
+    num = f'{L["n"]}. ' if L.get("unit") else ""
+    return f'''<li><a class="ln-item" href="{lesson_url(slug)}"><img src="/assets/img/learn/{vid}.jpg" alt="" width="960" height="540" loading="lazy">
+  <span class="tx"><b>{num}{_t(esc(L["short"][0]), esc(L["short"][1]))}</b><small>⏱ {L["minutes"]} {_t("min", "دقيقة")} · {_t(*L["level"])}</small></span>
+  <span class="done" data-done-key="{lesson_key(slug)}" hidden>✓ {_t("Done", "أنهيته")}</span></a></li>'''
+
+
+def page_track(t, render, crumbs, esc):
+    name_en, name_ar = t["name"]
+    if t.get("labs"):
+        inner = f'''<div class="ln-box ln-lab">
+  <a href="/turtle/"><img src="/assets/img/learn/aBvdmqzGauU.jpg" alt="" width="960" height="540" loading="lazy"></a>
+  <div><h2>{_t("Turtle lab 🐢", "مختبر السلحفاة 🐢")}</h2>
+  <p>{_t("Give the turtle commands (draw a shape, forward, back, turn, repeat, if, colour) and watch your program draw. Step through it one command at a time, then see the same program in Python and Logo.",
+         "أعطِ السلحفاة أوامر (ارسم شكلًا، تقدّم، ارجع، استدر، كرّر، إذا، لون) وشاهد برنامجك يرسم. نفّذه خطوة بخطوة، ثم شاهد البرنامج نفسه بلغة Python و Logo.")}</p>
+  <div class="ln-acts"><a class="btn btn-accent" href="/turtle/">{_t("Open the lab", "افتح المختبر")}</a>
+  <a class="btn ln-done" href="https://www.youtube.com/watch?v=aBvdmqzGauU" target="_blank" rel="noopener" data-ar>▶ شرح الاستخدام (دقيقتان)</a>
+  <a class="btn ln-done" href="https://www.youtube.com/watch?v=jWy0y_XPMSc" target="_blank" rel="noopener" data-en>▶ How to use it (2 min)</a></div></div>
+</div>
+<p class="ln-soon" style="margin-top:16px">{_t("More labs are coming, such as an interactive hash table.", "مختبرات قادمة، مثل جدول تجزئة تفاعلي.")}</p>'''
+    elif not track_lessons(t):
+        inner = f'''<div class="ln-soon">{_t("The first lessons of this track are being prepared.", "الدروس الأولى في هذا المسار قيد الإعداد.")}
+  {_t('Meanwhile, start with the <a href="/turtle/">turtle lab</a>: it teaches commands, loops and conditions by drawing.',
+      'وإلى أن تجهز، ابدأ بـ<a href="/turtle/">مختبر السلحفاة</a>: يعلّمك الأوامر والحلقات والشروط بالرسم.')}</div>'''
+    else:
+        keys = " ".join(lesson_key(s) for s in track_lessons(t))
+        units = []
+        for u in t["units"]:
+            head = f'<h2>{_t("Unit", "الوحدة")}: {_t(*u["name"])}</h2>' if u["name"] else ""
+            units.append(f'<div class="ln-unit">{head}<ol class="ln-list">{"".join(lesson_row(s, esc) for s in u["lessons"])}</ol></div>')
+        more = f'<p class="ln-soon" style="margin-top:18px">{_t(*t["more"])}</p>' if t.get("more") else ""
+        inner = (f'<p class="ln-progress" data-progress="{keys}" hidden>✓ <span class="n"></span> '
+                 f'{_t("of", "من")} <span class="of"></span> {_t("lessons done on this device", "دروس أنهيتها في هذا الجهاز")}</p>'
+                 + "".join(units) + more)
+    body = f'''{crumbs([("Home", "الرئيسية", "/"), ("Learn", "تعلّم", "/learn/"), (name_en, name_ar, None)])}
+<section class="section"><div class="container" style="max-width:900px">
+  <h1><span aria-hidden="true">{t["icon"]}</span> {_t(name_en, name_ar)}</h1>
+  <p class="lead">{_t(*t["blurb"])}</p>
+  {inner}
+</div></section>{LEARN_JS}'''
+    return render(f"/learn/{t['slug']}/", f"{name_en} — Learn — Q Apps", f"{name_ar} — تعلّم — كيو آبز",
+                  f"{name_en}: free lessons from Q Apps. {t['blurb'][0]}", f"{name_ar}: دروس مجانية من كيو آبز. {t['blurb'][1]}",
+                  body, active="learn", head_extra=LEARN_CSS)
+
+
+def page_lesson(slug, render, crumbs, esc):
+    L = LESSONS[slug]
+    t = TRACK[L["track"]]
+    seq = track_lessons(t)
+    i = seq.index(slug)
+    unit = next((u for u in t["units"] if slug in u["lessons"]), None)
+    ten, tar = L["title"]
+    trail = [("Home", "الرئيسية", "/"), ("Learn", "تعلّم", "/learn/"), (t["name"][0], t["name"][1], f"/learn/{t['slug']}/")]
+    if unit and unit["name"]:
+        trail.append((unit["name"][0], unit["name"][1], None))
+    learn = "".join(f"<li>{_t(esc(e), esc(a))}</li>" for e, a in L["learn"])
+    summary = ""
+    if L.get("summary"):
+        items = "".join(f"<li>{_t(esc(e), esc(a))}</li>" for e, a in L["summary"])
+        summary = f'<div class="ln-box"><h2>{_t("Summary", "الملخص")}</h2><ul>{items}</ul></div>'
+    note = f'<p class="ln-vnote">{_t(*L["note"])}</p>' if L.get("note") else ""
+    vnote = (f'<p class="ln-vnote">▶ {_t("Opens on YouTube.", "يُفتح على YouTube.")}</p>' if not EMBED else "")
+    try_it = ""
+    if L.get("try_it"):
+        try_it = f'<a class="btn btn-accent" href="/turtle/">🐢 {_t("Try the turtle yourself", "جرّب السلحفاة بنفسك")}</a>'
+    src = ""
+    if L.get("source"):
+        se, sa, su = L["source"]
+        src = f'<p class="ln-src">{_t(esc(se), esc(sa))} <a href="{su}" target="_blank" rel="noopener">{_t("Link", "الرابط")}</a></p>'
+    unit_box = ""
+    if unit and len(unit["lessons"]) > 1:
+        lis = []
+        for s in unit["lessons"]:
+            cur = ' class="cur"' if s == slug else ""
+            S = LESSONS[s]
+            inner = _t(esc(S["short"][0]), esc(S["short"][1]))
+            link = inner if s == slug else f'<a href="{lesson_url(s)}">{inner}</a>'
+            lis.append(f'<li{cur}>{link} <span class="done" data-done-key="{lesson_key(s)}" hidden style="color:var(--mint);font-weight:800">✓</span></li>')
+        title = _t("Unit", "الوحدة") + ": " + _t(*unit["name"]) if unit["name"] else _t(*t["name"])
+        unit_box = f'<div class="ln-box"><h2>{title}</h2><ol>{"".join(lis)}</ol></div>'
+    prev_l = f'<a href="{lesson_url(seq[i - 1])}">{_t("← Previous", "→ السابق")}: {_t(esc(LESSONS[seq[i - 1]]["short"][0]), esc(LESSONS[seq[i - 1]]["short"][1]))}</a>' if i > 0 else "<span></span>"
+    next_l = f'<a href="{lesson_url(seq[i + 1])}">{_t("Next", "التالي")}: {_t(esc(LESSONS[seq[i + 1]]["short"][0]), esc(LESSONS[seq[i + 1]]["short"][1]))} {_t("→", "←")}</a>' if i + 1 < len(seq) else "<span></span>"
+    ld = jsonld({"@context": "https://schema.org", "@type": "LearningResource", "name": tar, "alternateName": ten,
+                 "description": L["desc"][1], "url": SITE_URL + lesson_url(slug), "inLanguage": list(L["video"].keys()),
+                 "educationalLevel": L["level"][0], "learningResourceType": "video lesson", "isAccessibleForFree": True,
+                 "timeRequired": f"PT{L['minutes']}M",
+                 "provider": {"@type": "Organization", "name": "Q Apps", "url": SITE_URL},
+                 "isPartOf": {"@type": "Course", "name": t["name"][0], "url": f"{SITE_URL}/learn/{t['slug']}/"}})
+    body = f'''{crumbs(trail)}
+<section class="section"><div class="container">
+  <div class="ln-lesson"><div>
+    {videos_html(L, esc)}
+    {note}{vnote}
+    <h1 style="margin-top:18px;font-size:clamp(24px,3vw,34px)">{_t(esc(ten), esc(tar))}</h1>
+    <div class="ln-chips"><span>⏱ {L["minutes"]} {_t("min", "دقيقة")}</span><span>{_t("Level", "المستوى")}: {_t(*L["level"])}</span><span>{_t("Free", "مجاني")}</span></div>
+    <p class="lead">{_t(esc(L["desc"][0]), esc(L["desc"][1]))}</p>
+    <div class="ln-box"><h2>{_t("You will learn", "ستتعلم")}</h2><ul>{learn}</ul></div>
+    {summary}
+    {quiz_html(L, esc)}
+    <div class="ln-acts"><button type="button" class="btn ln-done" data-mark="{lesson_key(slug)}" aria-pressed="false">✓ {_t("I finished this lesson", "أنهيت هذا الدرس")}</button>{try_it}</div>
+    {src}
+    <nav class="ln-nav" aria-label="lessons">{prev_l}{next_l}</nav>
+  </div>
+  <aside class="ln-side">{unit_box}<div class="ln-box"><h2>{_t("Chapters", "الفصول")}</h2>{chapters_html(L, esc)}</div></aside>
+  </div>
+</div></section>{ld}{LEARN_JS}'''
+    return render(lesson_url(slug), f"{ten} — Q Apps", f"{tar} — كيو آبز", L["desc"][0], L["desc"][1],
+                  body, active="learn", head_extra=LEARN_CSS,
+                  og_image=f"/assets/img/learn/{L['video'].get('ar') or L['video'].get('en')}.jpg")
