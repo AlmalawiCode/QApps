@@ -18,7 +18,7 @@ off on the channel (EMBED = False) the button opens the video on YouTube instead
 import json
 import os
 
-EMBED = False          # turn on after the owner allows embedding on the channel's education videos
+EMBED = True           # turn on after the owner allows embedding on the channel's education videos
 SITE_URL = "https://qeuapps.com"
 
 
