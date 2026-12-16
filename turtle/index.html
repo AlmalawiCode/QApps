@@ -113,6 +113,23 @@
     .btn.primary { background:var(--navy); color:#fff; min-width:150px; justify-content:center; }
     .btn.primary:hover { background:#1b2c47; }
     .btn.ghost { background:#fff; border:1.5px solid var(--line); color:var(--ink); }
+    /* «شارك للتصويت»: its own button and window (owner, 17 Dec 2026) */
+    .btn.vote { width:100%; justify-content:center; margin-top:12px; background:#1f9d55; color:#fff; font-size:18px; min-height:52px; }
+    .btn.vote:hover { background:#188a4a; }
+    .btn[disabled] { opacity:.75; cursor:progress; }
+    dialog.vdlg { border:none; border-radius:20px; padding:0; width:min(94vw, 460px); max-height:92vh; box-shadow:0 30px 80px -20px rgba(0,0,0,.5); color:var(--ink); }
+    dialog.vdlg::backdrop { background:rgba(15,27,45,.55); }
+    .vdlg form { padding:18px 18px 16px; display:flex; flex-direction:column; gap:12px; }
+    .vdlg h3 { margin:0; font-size:21px; }
+    .vdlg .prev { width:100%; aspect-ratio:1080/1350; max-height:42vh; object-fit:contain; background:#f7f3ea; border-radius:12px; border:1px solid var(--line); }
+    .vdlg .row { display:flex; gap:10px; }
+    .vdlg label { display:flex; flex-direction:column; gap:4px; font-weight:700; font-size:15px; flex:1; }
+    .vdlg label.num { flex:0 0 96px; }
+    .vdlg input { font:inherit; font-size:16px; border:1.5px solid var(--line); border-radius:10px; padding:9px 10px; min-height:44px; box-sizing:border-box; width:100%; }
+    .vdlg .acts { display:flex; gap:10px; }
+    .vdlg .acts .btn { flex:1; justify-content:center; min-height:48px; }
+    .vdlg details { font-size:15px; color:var(--muted); } .vdlg details summary { color:var(--navy); }
+    .vdlg ol { margin:6px 0 0; padding-inline-start:20px; } .vdlg .hint { font-size:14px; color:var(--muted); margin:0; }
     .btn[disabled] { opacity:.6; cursor:wait; }
     .spin { width:18px; height:18px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; }
     @keyframes sp { to { transform:rotate(360deg); } }
@@ -214,6 +231,7 @@
       <button class="btn ghost" id="share" type="button">🔗 <span data-ar>شارك</span><span data-en>Share</span></button>
       <button class="btn ghost" id="save" type="button">⬇ <span data-ar>صورة</span><span data-en>Image</span></button>
     </div>
+    <button class="btn vote" id="vote" type="button">📲 <span data-ar>شارك للتصويت في واتساب</span><span data-en>Share to vote on WhatsApp</span></button>
     <div class="info" id="info"></div>
     <div class="tip"><span data-ar>💡 أوقف الرسم ثم اضغط على أي خط، لترى الأمر الذي رسمه.</span>
       <span data-en>💡 Pause the drawing, then tap any line to see the command that drew it.</span></div>
@@ -226,6 +244,38 @@
 </footer>
 <button class="fab" id="fab" type="button">▶ <span data-ar>ارسم وشاهد</span><span data-en>Draw &amp; watch</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="vdlg" id="voteDlg">
+  <form method="dialog" id="voteForm">
+    <h3><span data-ar>شارك رسمتك للتصويت</span><span data-en>Share your drawing for a vote</span></h3>
+    <img class="prev" id="votePrev" alt="">
+    <div class="row">
+      <label><span data-ar>اسم الرسّام (اختياري)</span><span data-en>Artist's name (optional)</span>
+        <input id="voteName" maxlength="24" autocomplete="off"></label>
+      <label class="num"><span data-ar>رقم الرسمة</span><span data-en>Drawing no.</span>
+        <input id="voteNum" type="number" inputmode="numeric" min="1" max="99"></label>
+    </div>
+    <p class="hint"><span data-ar>تُصنع الصورة في جهازك، والاسم لا يُرسل إلى أي خادم.</span><span data-en>The picture is made on your device; the name is not sent to any server.</span></p>
+    <div class="acts">
+      <button class="btn vote" id="voteGo" type="button" style="margin:0">📲 <span data-ar>شارك</span><span data-en>Share</span></button>
+      <button class="btn ghost" id="voteCancel" type="button"><span data-ar>إلغاء</span><span data-en>Cancel</span></button>
+    </div>
+    <details>
+      <summary><span data-ar>كيف تعمل مسابقة في جروبك؟</span><span data-en>How does a contest work in your group?</span></summary>
+      <ol data-ar>
+        <li>كل مشارك يرسم، ويضغط «شارك للتصويت» برقم مختلف (1، 2، 3…).</li>
+        <li>يختار واتساب ثم الجروب، فتصل رسمته صورةً.</li>
+        <li>الجميع يصوّتون بتفاعل 👍 على الرسمة التي أعجبتهم، وواتساب يعرض العدد تحت كل صورة.</li>
+        <li>لمسابقة رسمية: في الجروب اضغط 📎 (أو ＋ في iPhone) ثم «تصويت»، واكتب الخيارات: رسمة 1، رسمة 2… (حتى 12 خيارًا).</li>
+      </ol>
+      <ol data-en>
+        <li>Each player draws and presses “Share to vote” with a different number (1, 2, 3…).</li>
+        <li>They pick WhatsApp, then the group: the drawing arrives as a picture.</li>
+        <li>Everyone votes with a 👍 reaction on the drawing they like; WhatsApp shows the count under each picture.</li>
+        <li>For an official contest: in the group tap 📎 (or ＋ on iPhone), then “Poll”, and add options: Drawing 1, Drawing 2… (up to 12).</li>
+      </ol>
+    </details>
+  </form>
+</dialog>
 
 <script>
 (() => {
@@ -634,6 +684,109 @@ $("save").onclick = () => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "turtle-qeuapps.png"; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000); b.disabled = false;
   }, "image/png");
+};
+
+/* ---------------- share to vote: a picture card for a WhatsApp group ---------------- */
+// WhatsApp cannot be told to create a poll by a website, so the card carries the way to vote (a 👍 reaction).
+// The picture is made here, on the device, and shared alone (iPhone may drop a picture sent together with text).
+const VKEY = "qapps-turtle-vote";
+let cardFont = null;
+function loadCardFont() {
+  if (!cardFont) cardFont = Promise.all([["800", "Tajawal-ExtraBold"], ["700", "Tajawal-Bold"]].map(([w, f]) =>
+    new FontFace("TajawalCard", `url(/assets/fonts/tajawal/${f}.ttf)`, { weight: w }).load().then(ff => document.fonts.add(ff)))).catch(() => {});
+  return cardFont;
+}
+let cardLogo = null;
+function loadLogo() {
+  if (!cardLogo) cardLogo = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = "/assets/img/brand/logo.svg"; });
+  return cardLogo;
+}
+function fitText(g, s, maxW) { if (g.measureText(s).width <= maxW) return s; while (s.length > 1 && g.measureText(s + "…").width > maxW) s = s.slice(0, -1); return s + "…"; }
+async function makeCard(name, num) {
+  await loadCardFont(); const logo = await loadLogo();
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  const F = (w, px) => `${w} ${px}px TajawalCard, Tajawal, "Noto Sans Arabic", Arial, sans-serif`, rtl = L === "ar";
+  g.fillStyle = "#f7f3ea"; g.fillRect(0, 0, W, H); g.direction = rtl ? "rtl" : "ltr"; g.textBaseline = "middle";
+  // number pill and name
+  g.font = F(800, 54); const pill = T(`رقم ${num}`, `No. ${num}`), pw = g.measureText(pill).width + 64;
+  const px = rtl ? 60 : W - 60 - pw;
+  g.fillStyle = "#e4572e"; g.beginPath(); g.roundRect(px, 46, pw, 88, 44); g.fill();
+  g.fillStyle = "#fff"; g.textAlign = "center"; g.fillText(pill, px + pw / 2, 92);
+  g.fillStyle = "#1f2328"; g.font = F(800, 46); g.textAlign = rtl ? "right" : "left";
+  const who = name ? T(`رسمة: ${name}`, `Drawing by ${name}`) : T("رسمتي", "My drawing");
+  g.fillText(fitText(g, who, W - 120 - pw - 30), rtl ? W - 60 : 60, 92);
+  // the drawing on a white panel (same segments and colours as on screen)
+  const P = 900, x0 = 90, y0 = 170;
+  g.save(); g.shadowColor = "rgba(31,35,40,.25)"; g.shadowBlur = 40; g.shadowOffsetY = 16; g.fillStyle = "#fff";
+  g.beginPath(); g.roundRect(x0, y0, P, P, 36); g.fill(); g.restore();
+  const segs = job && job.segs.length ? job.segs : compile(prog).segs;
+  let a = Infinity, b = Infinity, cc = -Infinity, d = -Infinity;
+  for (const s of segs) { a = Math.min(a, s[0], s[2]); b = Math.min(b, s[1], s[3]); cc = Math.max(cc, s[0], s[2]); d = Math.max(d, s[1], s[3]); }
+  const k = Math.min(3 * P / N, (P - 90) / Math.max(cc - a, d - b, 1)), ox = x0 + P / 2 - k * (a + cc) / 2, oy = y0 + P / 2 - k * (b + d) / 2;
+  g.lineCap = "round"; g.lineWidth = segs.length > 20000 ? 1.2 : 2.2; g.globalAlpha = segs.length > 20000 ? .75 : .92;
+  for (const s of segs) { g.strokeStyle = s[4]; g.beginPath(); g.moveTo(ox + k * s[0], oy + k * s[1]); g.lineTo(ox + k * s[2], oy + k * s[3]); g.stroke(); }
+  g.globalAlpha = 1;
+  // program, way to vote, brand
+  g.textAlign = "center"; g.fillStyle = "#5b6470"; g.font = F(700, 34); g.fillText(fitText(g, summary(prog), W - 140), W / 2, 1122);
+  g.fillStyle = "#0F1B2D"; g.font = F(800, 50); g.fillText(T("أعجبتك؟ صوّت بتفاعل 👍", "Like it? Vote with a 👍 reaction"), W / 2, 1200);
+  g.font = F(800, 32); g.direction = "ltr";
+  g.fillStyle = "#4f46e5"; g.textAlign = "right"; g.fillText("qeuapps.com/turtle 🐢", W - 60, 1296);
+  g.fillStyle = "#1f2328"; g.textAlign = "left";
+  if (logo) g.drawImage(logo, 60, 1274, 44, 44);
+  g.fillText("Q Apps", logo ? 116 : 60, 1296);
+  return new Promise(ok => c.toBlob(ok, "image/png"));
+}
+let voteBusy = false, prevUrl = null, prevT = null;
+function setBusy(btn, on, label) {
+  btn.disabled = on;
+  if (on) { btn.dataset.html = btn.innerHTML; btn.innerHTML = `<span class="spin"></span>${label}`; }
+  else if (btn.dataset.html) btn.innerHTML = btn.dataset.html;
+}
+function readVote() {
+  const n = Math.min(99, Math.max(1, Math.round(+$("voteNum").value) || 1));
+  return { name: $("voteName").value.trim().slice(0, 24), num: n };
+}
+async function refreshPreview() {
+  const { name, num } = readVote(), blob = await makeCard(name, num);
+  if (prevUrl) URL.revokeObjectURL(prevUrl); prevUrl = URL.createObjectURL(blob); $("votePrev").src = prevUrl;
+  return blob;
+}
+$("vote").onclick = async () => {
+  const b = $("vote"); if (voteBusy) return;
+  if (!(job && job.segs.length) && !compile(prog).segs.length) { toast(T("ارسم شيئًا أولًا", "Draw something first")); return; }
+  voteBusy = true; setBusy(b, true, T("يجهّز الصورة…", "Preparing the picture…"));
+  try {
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(VKEY) || "{}"); } catch (e) {}
+    $("voteName").value = saved.name || ""; $("voteNum").value = saved.next || 1;
+    await refreshPreview();
+    $("voteDlg").showModal();
+  } finally { voteBusy = false; setBusy(b, false); }
+};
+["input", "change"].forEach(ev => $("voteForm").addEventListener(ev, e => {
+  if (e.target.id !== "voteName" && e.target.id !== "voteNum") return;
+  clearTimeout(prevT); prevT = setTimeout(refreshPreview, 250);
+}));
+$("voteCancel").onclick = () => $("voteDlg").close();
+$("voteGo").onclick = async () => {
+  const b = $("voteGo"); if (b.disabled) return;
+  setBusy(b, true, T("يجهّز…", "Preparing…"));
+  const { name, num } = readVote();
+  try {
+    const blob = await makeCard(name, num);
+    const file = new File([blob], `turtle-${num}.png`, { type: "image/png" });
+    let shared = false;
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); shared = true; }
+      catch (e) { if (e && e.name === "AbortError") { setBusy(b, false); return; } }
+    }
+    if (!shared) {                                   // no picture sharing here (e.g. Firefox, Linux): save it instead
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast(T("حُفظت الصورة: أرسلها إلى الجروب من واتساب", "Picture saved: send it to the group from WhatsApp"));
+    }
+    try { localStorage.setItem(VKEY, JSON.stringify({ name, next: Math.min(99, num + 1) })); } catch (e) {}
+    $("voteDlg").close();
+  } finally { setBusy(b, false); }
 };
 
 /* ---------------- language ---------------- */
