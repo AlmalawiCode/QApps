@@ -156,7 +156,7 @@ function fitOf(segs) {
 }
 const X = (f, v) => f.ox + f.k * v, Y = (f, v) => f.oy + f.k * v;
 
-function clearInk() { ink.clearRect(0, 0, N, N); top.clearRect(0, 0, N, N); }
+function clearInk() { ink.clearRect(0, 0, N, N); top.clearRect(0, 0, N, N); drawTurtle(N / 2, N / 2, -90); }   // an empty paper still shows the turtle, in the middle, facing up (18 Dec 2026)
 function drawSegs(from, to) {
   const { segs, fit } = job;
   ink.lineWidth = segs.length > 20000 ? 1 : 1.6; ink.lineCap = "round"; ink.globalAlpha = segs.length > 20000 ? .7 : .9;
