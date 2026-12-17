@@ -184,9 +184,9 @@ function drawTop() {
   }
   if (job.pose) {                                  // step by step: the turtle where this command left it
     if (job.cur && job.cur[1] > job.cur[0]) {
-      top.lineCap = "round"; top.strokeStyle = "rgba(255,200,40,.6)"; top.lineWidth = 12; top.beginPath();   // a yellow glow…
+      top.lineCap = "round"; top.strokeStyle = "rgba(15,27,45,.16)"; top.lineWidth = 12; top.beginPath();   // a soft grey halo (not yellow: yellow made red look orange, 18 Dec 2026)…
       for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (!s[4]) continue; top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, s[2]), Y(fit, s[3])); }
-      top.stroke(); top.lineWidth = 3.5;                                                                     // …and the line in its own colour
+      top.stroke(); top.lineWidth = 5;                                                                       // …and the line in its own colour, thick
       for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (!s[4]) continue; top.strokeStyle = s[4]; top.beginPath(); top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, s[2]), Y(fit, s[3])); top.stroke(); }
     }
     drawTurtle(X(fit, job.pose.x), Y(fit, job.pose.y), job.pose.h); return;
