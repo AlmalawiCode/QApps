@@ -23,7 +23,7 @@ const SHAPES = {
 const COLORS = {
   ink: { ar: "أسود", en: "black", v: "#1f2328" }, red: { ar: "أحمر", en: "red", v: "#d62828" }   /* a true red (owner 18 Dec 2026: #e4572e looked orange) */,
   blue: { ar: "أزرق", en: "blue", v: "#2f6fde" }, green: { ar: "أخضر", en: "green", v: "#2e8b57" },
-  purple: { ar: "بنفسجي", en: "purple", v: "#7c3aed" }, random: { ar: "ألوان عشوائية 🎨", en: "random colours 🎨", v: null },
+  purple: { ar: "بنفسجي", en: "purple", v: "#7c3aed" }, random: { ar: "لون عشوائي 🎲", en: "a random colour 🎲", v: null },
 };
 // colours for "random": clearly different from each other; two shapes in a row never share one
 const PALETTE = ["#d62828", "#2f6fde", "#2e8b57", "#7c3aed", "#f2a900", "#d6336c", "#0f9fb5", "#8d5524", "#1f2328", "#ff7f11", "#5c7cfa", "#37b24d"];
@@ -50,7 +50,7 @@ const VARS = ["i", "j", "k"];                         // loop counters in the co
 const EXAMPLES = [
   { ar: "وردة المثلثات", en: "Triangle rose", p: [R(180, S("tri", 160), TURN(2))] },
   { ar: "مثلث ودائرة", en: "Triangle & circle", p: [R(60, S("tri", 130), S("circ", 90), FD(12), TURN(6))] },
-  { ar: "زهرة المربعات", en: "Square flower", p: [COL("random"), R(36, S("sq", 150), TURN(10))] },
+  { ar: "زهرة المربعات", en: "Square flower", p: [R(36, COL("random"), S("sq", 150), TURN(10))] },
   { ar: "دوائر متداخلة", en: "Circle ring", p: [COL("blue"), R(36, S("circ", 170), TURN(10))] },
   { ar: "نجوم دوّارة", en: "Spinning stars", p: [COL("purple"), R(24, S("star", 220), TURN(15))] },
   { ar: "سداسيات", en: "Hexagons", p: [COL("green"), R(18, S("hex", 90), TURN(20))] },
@@ -92,11 +92,11 @@ function seeded(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math
 const newSeed = () => Math.floor(Math.random() * 4294967296);
 function compile(p, trace, seed) {
   const rand = seed == null ? Math.random : seeded(seed);
-  const segs = []; let x = 0, y = 0, h = -90, color = COLORS.ink.v, random = false, over = false, penUp = false;
+  const segs = []; let x = 0, y = 0, h = -90, color = COLORS.ink.v, over = false, penUp = false;
   const note = (b, kind, path, it, ns, s0, extra) => {
     if (!trace) return;
     if (trace.length >= MAXTRACE) { trace.cut = true; return; }
-    trace.push(Object.assign({ b, kind, path, it, ns, s0, s1: segs.length, x, y, h, pen: color, rnd: random, up: penUp }, extra));
+    trace.push(Object.assign({ b, kind, path, it, ns, s0, s1: segs.length, x, y, h, pen: color, up: penUp }, extra));
   };
   const walk = (n, path, it) => {
     const r = h * Math.PI / 180, nx = x + n * Math.cos(r), ny = y + n * Math.sin(r);
@@ -108,7 +108,6 @@ function compile(p, trace, seed) {
       if (over) return;
       const path = prefix + i, s0 = segs.length;
       if (b.t === "shape") {
-        if (random) { const pool = PALETTE.filter(c => c !== color); color = pool[Math.floor(rand() * pool.length)]; }
         const s = SHAPES[b.shape];
         if (s.circle) { const k = 36, side = Math.PI * b.size / k; for (let j = 0; j < k; j++) { walk(side, path, it); h += 360 / k; } }
         else if (s.star) { for (let j = 0; j < 5; j++) { walk(b.size, path, it); h += 144; } }
@@ -117,7 +116,10 @@ function compile(p, trace, seed) {
       } else if (b.t === "fd") { walk(b.n, path, it); note(b, "fd", path, it, ns, s0); }
       else if (b.t === "bk") { walk(-b.n, path, it); note(b, "bk", path, it, ns, s0); }
       else if (b.t === "turn") { h += b.dir === "l" ? -b.deg : b.deg; note(b, "turn", path, it, ns, s0); }
-      else if (b.t === "color") { random = b.c === "random"; if (!random) color = COLORS[b.c].v; note(b, "color", path, it, ns, s0); }
+      else if (b.t === "color") {   // a random colour is picked ONCE, when this block runs (owner 18 Dec 2026: outside «كرّر» it gives one colour;
+        // inside «كرّر» it runs every lap, so every lap gets a new colour)
+        if (b.c === "random") { const pool = PALETTE.filter(c => c !== color); color = pool[Math.floor(rand() * pool.length)]; } else color = COLORS[b.c].v;
+        note(b, "color", path, it, ns, s0); }
       else if (b.t === "pen") { penUp = b.p === "up"; note(b, "pen", path, it, ns, s0); }
       else if (b.t === "repeat") for (let k = 0; k < b.n && !over; k++) {
         note(b, "lap", path, it.concat(k + 1), ns.concat(b.n), segs.length);
@@ -271,7 +273,7 @@ function stepText(e) {
     ? T("ارفع القلم<small>السلحفاة تمشي بعده بلا رسم، حتى «أنزل القلم».</small>", "Pen up<small>The turtle moves without drawing until «pen down».</small>")
     : T("أنزل القلم<small>السلحفاة ترسم من جديد وهي تمشي.</small>", "Pen down<small>The turtle draws again as it moves.</small>");
   if (e.kind === "color") return b.c === "random"
-    ? T(`غيّر اللون: ${COLORS[b.c].ar}<small>كل شكل يُرسم بعده يأخذ لونًا جديدًا، وما رُسم قبله لا يتغيّر.</small>`, `Change colour: ${COLORS[b.c].en}<small>Every shape drawn after it gets a new colour; what was drawn before stays as it is.</small>`)
+    ? T(`غيّر اللون: ${COLORS[b.c].ar}<small>الكمبيوتر يختار لونًا واحدًا الآن. داخل «كرّر» يختار لونًا جديدًا في كل لفة.</small>`, `Change colour: ${COLORS[b.c].en}<small>The computer picks one colour now. Inside «repeat» it picks a new one every lap.</small>`)
     : T(`غيّر اللون: ${COLORS[b.c].ar}<small>يظهر في ما يُرسم بعده، لا في ما رُسم قبله.</small>`, `Change colour: ${COLORS[b.c].en}<small>It shows on what is drawn next, not on what was drawn before.</small>`);
   return blockText(b);
 }
@@ -285,8 +287,8 @@ function stepShow() {
   $("stepChip").className = "stepchip " + e.kind; $("stepChip").innerHTML = stepText(e);   // texts are ours (names, numbers)
   // «لون القلم الآن»: the pen after this step (it changes before anything is drawn with it)
   const named = Object.values(COLORS).find(c => c.v === e.pen), pen = $("stepPen");
-  pen.innerHTML = `${T("لون القلم الآن:", "Pen colour now:")} <i style="background:${e.rnd ? "conic-gradient(#d62828,#f2a900,#2e8b57,#2f6fde,#7c3aed,#e4572e)" : e.pen}"></i>` +
-    (e.rnd ? T("عشوائي 🎨", "random 🎨") : named ? T(named.ar, named.en) : "") + (e.up ? T(" · ✋ القلم مرفوع", " · ✋ pen up") : "");
+  pen.innerHTML = `${T("لون القلم الآن:", "Pen colour now:")} <i style="background:${e.pen}"></i>` +
+    (named ? T(named.ar, named.en) : T("اختاره الكمبيوتر 🎲", "picked at random 🎲")) + (e.up ? T(" · ✋ القلم مرفوع", " · ✋ pen up") : "");
   pen.classList.remove("changed");
   if (e.kind === "color") { void pen.offsetWidth; pen.classList.add("changed"); }
   $("stepPrev").disabled = step.i === 0;
@@ -502,10 +504,9 @@ function lapUsed(list, up) {
 let codeKind = "logo";
 function logoCode(list, ind, depth = 0) {
   return list.map(b => {
-    if (b.t === "shape" && logoRnd) return " ".repeat(ind) + "MAKE \"c 1 + REMAINDER (:c + RANDOM 14) 15 SETPENCOLOR :c\n" + logoShape(b, ind);
     if (b.t === "shape") return logoShape(b, ind);
     const p = " ".repeat(ind);
-    if (b.t === "color") { logoRnd = b.c === "random"; if (logoRnd) return `${p}; ${T("لون عشوائي لكل شكل، لا يتكرر مع الشكل الذي قبله", "a random colour for each shape, never the same as the one before")}\n${p}MAKE "c 1`; }
+    if (b.t === "color" && b.c === "random") return `${p}SETPENCOLOR 1 + RANDOM 15   ; ${T("لون عشوائي واحد", "one random colour")}`;
     if (b.t === "fd") return `${p}FD ${b.n}`;
     if (b.t === "bk") return `${p}BK ${b.n}`;
     if (b.t === "pen") return `${p}${b.p === "up" ? "PU" : "PD"}`;
@@ -519,7 +520,6 @@ function logoCode(list, ind, depth = 0) {
     }
   }).join("\n");
 }
-let logoRnd = false;
 function logoShape(b, ind) {
   const p = " ".repeat(ind), s = SHAPES[b.shape];
   if (s.circle) return `${p}REPEAT 36 [FD ${(Math.PI * b.size / 36).toFixed(2)} RT 10]`;
@@ -537,7 +537,7 @@ function pyCode(list, ind, depth = 0) {
     if (b.t === "bk") return `${p}t.backward(${b.n})`;
     if (b.t === "pen") return `${p}t.${b.p === "up" ? "penup" : "pendown"}()`;
     if (b.t === "turn") return `${p}t.${b.dir === "l" ? "left" : "right"}(${b.deg})`;
-    if (b.t === "color") return b.c === "random" ? `${p}random_colors = True` : `${p}random_colors = False\n${p}t.pencolor("${COLORS[b.c].en}")`;
+    if (b.t === "color") return b.c === "random" ? `${p}t.pencolor(random.choice(COLORS))   # ${T("لون عشوائي واحد", "one random colour")}` : `${p}t.pencolor("${COLORS[b.c].en}")`;
     if (b.t === "repeat") {                         // laps count from 1, as on the page
       const head = lapUsed(b.body, 0) ? `${p}for ${VARS[depth]} in range(1, ${b.n + 1}):` : `${p}for _ in range(${b.n}):`;
       return `${head}\n${b.body.length ? pyCode(b.body, ind + 4, depth + 1) : p + "    pass"}`;
@@ -550,9 +550,9 @@ function pyCode(list, ind, depth = 0) {
   }).join("\n");
 }
 function renderCode() {
-  logoRnd = false;
+
   $("code").textContent = codeKind === "logo" ? (logoCode(prog, 0) || "; " + T("فارغ", "empty"))
-    : `import random\nimport turtle\nt = turtle.Turtle()\nt.speed(0)\n\nCOLORS = ${JSON.stringify(PALETTE).replace(/,/g, ", ")}\nrandom_colors = False\nlast = None\n\ndef next_color():\n    # a new colour, never the same as the shape before\n    global last\n    if random_colors:\n        last = random.choice([c for c in COLORS if c != last])\n        t.pencolor(last)\n\ndef polygon(n, size):\n    next_color()\n    for _ in range(n):\n        t.forward(size)\n        t.right(360 / n)\n\ndef star(size):\n    next_color()\n    for _ in range(5):\n        t.forward(size)\n        t.right(144)\n\ndef circle_shape(d):\n    next_color()\n    for _ in range(36):\n        t.forward(3.14159 * d / 36)\n        t.right(10)\n\n${pyCode(prog, 0)}\n\nturtle.done()`;
+    : `import random\nimport turtle\nt = turtle.Turtle()\nt.speed(0)\n\nCOLORS = ${JSON.stringify(PALETTE).replace(/,/g, ", ")}\n\ndef polygon(n, size):\n    for _ in range(n):\n        t.forward(size)\n        t.right(360 / n)\n\ndef star(size):\n    for _ in range(5):\n        t.forward(size)\n        t.right(144)\n\ndef circle_shape(d):\n    for _ in range(36):\n        t.forward(3.14159 * d / 36)\n        t.right(10)\n\n${pyCode(prog, 0)}\n\nturtle.done()`;
 }
 document.querySelectorAll("[data-code]").forEach(b => b.onclick = () => {
   codeKind = b.dataset.code; document.querySelectorAll("[data-code]").forEach(x => x.classList.toggle("on", x === b)); renderCode();
