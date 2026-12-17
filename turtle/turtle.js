@@ -44,8 +44,18 @@ const TURN = (deg, dir = "r") => ({ t: "turn", dir, deg });
 const FD = n => ({ t: "fd", n });
 const BK = n => ({ t: "bk", n });
 const COL = c => ({ t: "color", c });
-const PEN = p => ({ t: "pen", p });                  // «ارفع القلم / أنزل القلم»: move without drawing (owner, 17 Dec 2026)
-const PENS = { up: { ar: "ارفعه ✋ (تمشي بلا رسم)", en: "up ✋ (move, no line)" }, down: { ar: "أنزله ✏️ (ترسم)", en: "down ✏️ (draw)" } };
+const PEN = (p, w = 1, s = "solid") => ({ t: "pen", p, w, s });   // «ارفع القلم / أنزل القلم»: move without drawing (owner, 17 Dec 2026)
+const PENS = { up: { ar: "مرفوع ✋", en: "up ✋" }, down: { ar: "منزل ✏️", en: "down ✏️" } };   // short: the block stays small (owner, 18 Dec 2026)
+// the pen's thickness and line type are pen settings, like its colour (owner chose 1-A 2-A, 18 Dec 2026)
+const STYLES = { solid: { ar: "━━ متصل", en: "━━ solid", word: ["متصل", "solid"] }, dash: { ar: "╍╍ متقطّع", en: "╍╍ dashed", word: ["متقطّع", "dashed"], py: "(8, 5)" },
+  dot: { ar: "┈┈ منقّط", en: "┈┈ dotted", word: ["منقّط", "dotted"], py: "(1, 6)" } };
+const BASEW = 1.6;                                  // screen pixels of a size-1 line
+function lineStyle(g, s, lw, k) {                   // thickness + dashes for one segment; the dash pattern continues along the path
+  g.lineWidth = lw * (s[7] || 1);
+  if (s[8] === "dash") { const w = g.lineWidth; g.setLineDash([Math.max(7, 4 * w), Math.max(5, 2.6 * w)]); g.lineDashOffset = -s[9] * k; }
+  else if (s[8] === "dot") { const w = g.lineWidth; g.setLineDash([0.01, Math.max(5, 2.8 * w)]); g.lineDashOffset = -s[9] * k; }
+  else g.setLineDash([]);
+}
 const IF = (k, n, then, alt = [], lv = 0) => ({ t: "if", k, n, lv, body: then, alt });
 const TESTS = {                                      // questions about the lap number (laps count from 1)
   even: { ar: "زوجية", en: "even", py: v => `${v} % 2 == 0`, logo: v => `(REMAINDER ${v} 2) = 0`, ok: (x) => x % 2 === 0 },
@@ -66,7 +76,8 @@ const EXAMPLES = [
   { ar: "دائرة المربعات", en: "Ring of squares", p: [COL("red"), R(120, S("sq", 60), FD(5), TURN(3))] },
   { ar: "زهرة بلونين (إذا)", en: "Two-colour flower (if)", p: [R(36, IF("even", 2, [COL("red")], [COL("blue")]), S("sq", 150), TURN(10))] },
   { ar: "نجمة كل ثالثة (إذا)", en: "Star every third (if)", p: [COL("purple"), R(24, IF("mult", 3, [S("star", 220)], [S("tri", 90)]), TURN(15))] },
-  { ar: "دائرة تتغيّر (إذا)", en: "Ring that changes (if)", p: [R(120, IF("gt", 60, [COL("red")], [COL("blue")]), S("sq", 60), FD(5), TURN(3))] }   // ONE full turn (120 × 3° = 360°): blue half, then red half — they never draw over each other (owner 18 Dec 2026: 9° made 3 loops, red then blue on top),
+  { ar: "دائرة تتغيّر (إذا)", en: "Ring that changes (if)", p: [R(120, IF("gt", 60, [COL("red")], [COL("blue")]), S("sq", 60), FD(5), TURN(3))] },   // ONE full turn (120 × 3° = 360°): blue half, then red half — they never draw over each other (owner 18 Dec 2026: 9° made 3 loops, red then blue on top),
+  { ar: "مربع متقطّع (بالتكرار)", en: "Dashed square (with repeat)", p: [COL("blue"), R(4, R(10, PEN("down"), FD(12), PEN("up"), FD(8)), TURN(90))] },   // the pen goes down and up inside «كرّر» (owner chose 2-A, 18 Dec 2026)
 ];
 
 /* ---------------- program state ---------------- */
@@ -83,7 +94,7 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
     else if (b.t === "bk") out.push(BK(num(b.n, 0, LIMITS.fd, 50)));
     else if (b.t === "turn") out.push(TURN(num(b.deg, 0, 360, 10), b.dir === "l" ? "l" : "r"));
     else if (b.t === "color" && (COLORS[b.c] || b.c === "rainbow" || isHex(b.c))) out.push(COL(b.c === "rainbow" ? "random" : isHex(b.c) ? b.c.toLowerCase() : b.c));
-    else if (b.t === "pen") out.push(PEN(b.p === "down" ? "down" : "up"));
+    else if (b.t === "pen") out.push(PEN(b.p === "down" ? "down" : "up", num(b.w, 1, 10, 1), STYLES[b.s] ? b.s : "solid"));
     else if (b.t === "repeat") out.push(R(num(b.n, 1, LIMITS.repeat, 10), ...sanitize(b.body, depth + 1, nest + 1)));
     else if (b.t === "if" && TESTS[b.k] && depth > 0)          // «if» lives inside a repeat only
       out.push(IF(b.k, num(b.n, 1, LIMITS.repeat, 2), sanitize(b.body, depth, nest + 1), sanitize(b.alt, depth, nest + 1), num(b.lv, 0, depth - 1, 0)));
@@ -100,7 +111,7 @@ function seeded(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math
 const newSeed = () => Math.floor(Math.random() * 4294967296);
 function compile(p, trace, seed) {
   const rand = seed == null ? Math.random : seeded(seed);
-  const segs = []; let x = 0, y = 0, h = -90, color = COLORS.ink.v, over = false, penUp = false, penRnd = false;
+  const segs = []; let x = 0, y = 0, h = -90, color = COLORS.ink.v, over = false, penUp = false, penRnd = false, penW = 1, penS = null, dist = 0;
   const note = (b, kind, path, it, ns, s0, extra) => {
     if (!trace) return;
     if (trace.length >= MAXTRACE) { trace.cut = true; return; }
@@ -109,7 +120,7 @@ function compile(p, trace, seed) {
   const walk = (n, path, it) => {
     const r = h * Math.PI / 180, nx = x + n * Math.cos(r), ny = y + n * Math.sin(r);
     if (segs.length >= LIMITS.segments) { over = true; return; }
-    segs.push([x, y, nx, ny, penUp ? null : color, path, it]); x = nx; y = ny;
+    segs.push([x, y, nx, ny, penUp ? null : color, path, it, penW, penS, dist]); dist += Math.abs(n); x = nx; y = ny;
   };
   const run = (list, prefix, it, ns = []) => {
     list.forEach((b, i) => {
@@ -128,7 +139,7 @@ function compile(p, trace, seed) {
         // inside «كرّر» it runs every lap, so every lap gets a new colour)
         if (b.c === "random") { const pool = PALETTE.filter(c => c !== color && !lookAlike(c, color)); color = pool[Math.floor(rand() * pool.length)]; penRnd = true; } else { color = colVal(b.c); penRnd = false; }
         note(b, "color", path, it, ns, s0); }
-      else if (b.t === "pen") { penUp = b.p === "up"; note(b, "pen", path, it, ns, s0); }
+      else if (b.t === "pen") { penUp = b.p === "up"; penW = b.w || 1; penS = b.s && b.s !== "solid" ? b.s : null; note(b, "pen", path, it, ns, s0); }
       else if (b.t === "repeat") for (let k = 0; k < b.n && !over; k++) {
         note(b, "lap", path, it.concat(k + 1), ns.concat(b.n), segs.length);
         run(b.body, path + ".", it.concat(k + 1), ns.concat(b.n));
@@ -178,12 +189,12 @@ function lookAlike(a, b) {                         // a new random colour must l
 function clearInk() { ink.clearRect(0, 0, N, N); top.clearRect(0, 0, N, N); drawTurtle(N / 2, N / 2, -90); }   // an empty paper still shows the turtle, in the middle, facing up (18 Dec 2026)
 function drawSegs(from, to) {
   const { segs, fit } = job;
-  ink.lineWidth = segs.length > 20000 ? 1 : 1.6; ink.lineCap = "round"; ink.globalAlpha = segs.length > 20000 ? .7 : .9;
+  const lw = segs.length > 20000 ? 1 : BASEW; ink.lineCap = "round"; ink.globalAlpha = segs.length > 20000 ? .7 : .9;
   for (let i = from; i < to; i++) {
-    const s = segs[i]; if (!s[4]) continue; ink.strokeStyle = s[4];
+    const s = segs[i]; if (!s[4]) continue; ink.strokeStyle = s[4]; lineStyle(ink, s, lw, fit.k);
     ink.beginPath(); ink.moveTo(X(fit, s[0]), Y(fit, s[1])); ink.lineTo(X(fit, s[2]), Y(fit, s[3])); ink.stroke();
   }
-  ink.globalAlpha = 1;
+  ink.globalAlpha = 1; ink.setLineDash([]);
 }
 function drawTurtle(x, y, headDeg) {
   top.save(); top.translate(x, y); top.rotate((headDeg + 90) * Math.PI / 180);
@@ -206,13 +217,14 @@ function drawTop() {
       top.lineCap = "round"; top.strokeStyle = "rgba(15,27,45,.16)"; top.lineWidth = 12; top.beginPath();   // a soft grey halo (not yellow: yellow made red look orange, 18 Dec 2026)…
       for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (!s[4]) continue; top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, s[2]), Y(fit, s[3])); }
       top.stroke(); top.lineWidth = 5;                                                                       // …and the line in its own colour, thick
-      for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (!s[4]) continue; top.strokeStyle = s[4]; top.beginPath(); top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, s[2]), Y(fit, s[3])); top.stroke(); }
+      for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (!s[4]) continue; top.strokeStyle = s[4]; lineStyle(top, s, BASEW, fit.k); top.lineWidth = Math.max(5, top.lineWidth); top.beginPath(); top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, s[2]), Y(fit, s[3])); top.stroke(); }
+      top.setLineDash([]);
     }
     drawTurtle(X(fit, job.pose.x), Y(fit, job.pose.y), job.pose.h); return;
   }
   if (job.frac && job.done < segs.length) {        // half way along a line (slow speeds)
     const s = segs[job.done], f = job.frac, px = s[0] + (s[2] - s[0]) * f, py = s[1] + (s[3] - s[1]) * f;
-    if (s[4]) { top.strokeStyle = s[4]; top.lineWidth = 1.6; top.lineCap = "round"; top.beginPath(); top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, px), Y(fit, py)); top.stroke(); }
+    if (s[4]) { top.strokeStyle = s[4]; lineStyle(top, s, BASEW, fit.k); top.lineCap = "round"; top.beginPath(); top.moveTo(X(fit, s[0]), Y(fit, s[1])); top.lineTo(X(fit, px), Y(fit, py)); top.stroke(); top.setLineDash([]); }
     drawTurtle(X(fit, px), Y(fit, py), Math.atan2(s[3] - s[1], s[2] - s[0]) * 180 / Math.PI); return;
   }
   if (job.done < segs.length) {
@@ -291,8 +303,8 @@ function stepText(e) {
     return T(`إذا: هل اللفة ${lap} ${t.ar}${n}؟ ${e.yes ? "نعم ← نفّذ" : "لا ← وإلا"}`, `If: is lap ${lap} ${t.en}${n}? ${e.yes ? "Yes → then" : "No → else"}`); }
   if (e.kind === "turn") return T(`استدر ${b.dir === "l" ? "يسارًا" : "يمينًا"} ${b.deg} درجة`, `Turn ${b.dir === "l" ? "left" : "right"} ${b.deg}°`);
   if (e.kind === "pen") return b.p === "up"
-    ? T("ارفع القلم<small>السلحفاة تمشي بعده بلا رسم، حتى «أنزل القلم».</small>", "Pen up<small>The turtle moves without drawing until «pen down».</small>")
-    : T("أنزل القلم<small>السلحفاة ترسم من جديد وهي تمشي.</small>", "Pen down<small>The turtle draws again as it moves.</small>");
+    ? T(`ارفع القلم${penExtra(b)}<small>السلحفاة تمشي بعده بلا رسم، حتى «أنزل القلم».</small>`, `Pen up${penExtra(b)}<small>The turtle moves without drawing until «pen down».</small>`)
+    : T(`أنزل القلم${penExtra(b)}<small>السلحفاة ترسم من جديد وهي تمشي.</small>`, `Pen down${penExtra(b)}<small>The turtle draws again as it moves.</small>`);
   if (e.kind === "color") return b.c === "random"
     ? T(`غيّر اللون: ${COLORS[b.c].ar}<small>الكمبيوتر يختار لونًا واحدًا الآن. داخل «كرّر» يختار لونًا جديدًا في كل لفة.</small>`, `Change colour: ${COLORS[b.c].en}<small>The computer picks one colour now. Inside «repeat» it picks a new one every lap.</small>`)
     : T(`غيّر اللون: ${colName(b.c)}<small>يظهر في ما يُرسم بعده، لا في ما رُسم قبله.</small>`, `Change colour: ${colName(b.c)}<small>It shows on what is drawn next, not on what was drawn before.</small>`);
@@ -403,12 +415,13 @@ function whyText(path, it) {                      // why each «if» on the way 
     return T(`قبله «إذا»: اللفة ${lapOf(o, it)} ${condText(o, yes)} ← ${yes ? "نفّذ" : "وإلا"}`, `the «if» before it: lap ${lapOf(o, it)} ${condText(o, yes)} → ${yes ? "then" : "else"}`); });
   return (out.length ? T(" — لأن ", " — because ") + out.join(T(" و", " and ")) : "") + prev.map(s => " — " + s).join("");
 }
+const penExtra = b => (b.w || 1) !== 1 || (b.s && b.s !== "solid") ? T(` · سُمك ${b.w || 1} · ${STYLES[b.s || "solid"].word[0]}`, ` · size ${b.w || 1} · ${STYLES[b.s || "solid"].word[1]}`) : "";
 function blockText(b) {
   if (!b) return "";
   if (b.t === "shape") return T(`ارسم ${SHAPES[b.shape].ar} بطول ${b.size}`, `draw ${SHAPES[b.shape].en} size ${b.size}`);
   if (b.t === "fd") return T(`تقدّم ${b.n}`, `forward ${b.n}`);
   if (b.t === "bk") return T(`ارجع ${b.n}`, `back ${b.n}`);
-  if (b.t === "pen") return b.p === "up" ? T("ارفع القلم", "pen up") : T("أنزل القلم", "pen down");
+  if (b.t === "pen") return (b.p === "up" ? T("ارفع القلم", "pen up") : T("أنزل القلم", "pen down")) + penExtra(b);
   return "";
 }
 
@@ -450,7 +463,7 @@ function blockHTML(b, path, depth) {
       `<span class="swatches" role="menu" hidden>${sw}<button type="button" class="sw rnd${b.c === "random" ? " on" : ""}" data-c="random" title="${T("لون عشوائي", "a random colour")}" aria-label="${T("لون عشوائي", "a random colour")}">🎲</button>` +
       `<label class="sw pick${isHex(b.c) ? " on" : ""}" title="${T("اختر أي لون", "Pick any colour")}"${isHex(b.c) ? ` style="background:${b.c}"` : ""}><input type="color" data-k="c" value="${colVal(b.c)}" aria-label="${T("اختر أي لون", "Pick any colour")}"></label></span></span>`;
   }
-  else if (b.t === "pen") inner = `${T("القلم", "Pen")} <select data-k="p">${opts(PENS, b.p)}</select>`;
+  else if (b.t === "pen") inner = `${T("القلم", "Pen")} <select data-k="p">${opts(PENS, b.p)}</select> ${T("السُمك", "size")} ${numIn("w", b.w || 1, 1, 10, 1)} ${T("النوع", "line")} <select data-k="s">${opts(STYLES, b.s || "solid")}</select>`;
   else if (b.t === "if") {
     const t = TESTS[b.k], lvl = depth > 1                // more than one loop around: which loop's lap?
       ? `${T("لفّة الحلقة", "the lap of the")} <select data-k="lv">${Array.from({ length: depth }, (_, v) => {
@@ -555,7 +568,8 @@ function logoCode(list, ind, depth = 0) {
     if (b.t === "color" && b.c === "random") return `${p}SETPENCOLOR 1 + RANDOM 15   ; ${T("لون عشوائي واحد", "one random colour")}`;
     if (b.t === "fd") return `${p}FD ${b.n}`;
     if (b.t === "bk") return `${p}BK ${b.n}`;
-    if (b.t === "pen") return `${p}${b.p === "up" ? "PU" : "PD"}`;
+    if (b.t === "pen") return `${p}${b.p === "up" ? "PU" : "PD"}` + ((b.w || 1) !== 1 || (b.s && b.s !== "solid") ? `\n${p}SETPENSIZE ${b.w || 1}` : "") +
+      (b.s && b.s !== "solid" ? `   ; ${T(`${STYLES[b.s].word[0]}: لا يوجد أمر له في Logo، يظهر في الصفحة فقط`, `${STYLES[b.s].word[1]}: Logo has no command for it; shown on the page only`)}` : "");
     if (b.t === "turn") return `${p}${b.dir === "l" ? "LT" : "RT"} ${b.deg}`;
     if (b.t === "color") return `${p}SETPENCOLOR ${COLORS[b.c] ? (COLORS[b.c].logo || '"' + COLORS[b.c].en) : rgbList(colVal(b.c))}`;
     if (b.t === "repeat") return `${p}REPEAT ${b.n} [\n${lapUsed(b.body, 0) ? `${p}  MAKE "${VARS[depth]} REPCOUNT\n` : ""}${logoCode(b.body, ind + 2, depth + 1)}\n${p}]`;
@@ -581,7 +595,8 @@ function pyCode(list, ind, depth = 0) {
       return `${p}polygon(${s.n}, ${b.size})`; }
     if (b.t === "fd") return `${p}t.forward(${b.n})`;
     if (b.t === "bk") return `${p}t.backward(${b.n})`;
-    if (b.t === "pen") return `${p}t.${b.p === "up" ? "penup" : "pendown"}()`;
+    if (b.t === "pen") return `${p}t.${b.p === "up" ? "penup" : "pendown"}()` + ((b.w || 1) !== 1 || (b.s && b.s !== "solid") ? `\n${p}t.pensize(${b.w || 1})` : "") +
+      (penStyled ? `\n${p}dash = ${b.s && b.s !== "solid" ? STYLES[b.s].py : "None"}` : "");
     if (b.t === "turn") return `${p}t.${b.dir === "l" ? "left" : "right"}(${b.deg})`;
     if (b.t === "color") return b.c === "random" ? `${p}t.pencolor(random.choice(COLORS))   # ${T("لون عشوائي واحد", "one random colour")}` : `${p}t.pencolor("${COLORS[b.c] ? (COLORS[b.c].py || COLORS[b.c].en) : colVal(b.c)}")`;
     if (b.t === "repeat") {                         // laps count from 1, as on the page
@@ -600,13 +615,37 @@ function renderCode() {
   $("code").textContent = codeKind === "logo" ? (logoCode(prog, 0) || "; " + T("فارغ", "empty"))
     : pyProgram();
 }
+let penStyled = false;                              // the program uses dashed or dotted lines: Python gets a small helper for them
+const anyStyle = list => list.some(b => (b.t === "pen" && b.s && b.s !== "solid") || (b.body && anyStyle(b.body)) || (b.alt && anyStyle(b.alt)));
 function pyProgram() {                            // only the helpers this program uses (18 Dec 2026)
-  const body = pyCode(prog, 0), use = w => body.includes(w + "(");
+  penStyled = anyStyle(prog);
+  let body = pyCode(prog, 0); const use = w => body.includes(w + "(");
   const head = [(body.includes("random.") ? "import random\n" : "") + "import turtle\nt = turtle.Turtle()\nt.speed(0)"];
   if (body.includes("COLORS")) head.push(`COLORS = ${JSON.stringify(PALETTE).replace(/,/g, ", ")}`);
   if (use("polygon")) head.push("def polygon(n, size):\n    for _ in range(n):\n        t.forward(size)\n        t.right(360 / n)");
   if (use("star")) head.push("def star(size):\n    for _ in range(5):\n        t.forward(size)\n        t.right(144)");
   if (use("circle_shape")) head.push("def circle_shape(d):\n    for _ in range(36):\n        t.forward(3.14159 * d / 36)\n        t.right(10)");
+  if (penStyled) {                                 // Python turtle has no dashed lines: forward() draws them piece by piece
+    head.splice(1, 0, `dash = None   # ${T("None = خط متصل، و(رسم، فراغ) = متقطّع أو منقّط. لا يوجد أمر للتقطيع في Python turtle، فهذه الدالة ترسمه قطعة قطعة", "None = a solid line; (draw, gap) = dashed or dotted. Python turtle has no dashed lines, so this function draws them piece by piece")}
+def forward(n):
+    if dash is None or not t.isdown():
+        t.forward(n)
+        return
+    done = 0
+    while done < n:
+        step = min(dash[0], n - done)
+        t.forward(step)
+        done += step
+        if done < n:
+            step = min(dash[1], n - done)
+            t.penup()
+            t.forward(step)
+            t.pendown()
+            done += step`);
+    const fix = x => x.replace(/t\.forward\(/g, "forward(").replace(/^def forward\(n\)/m, "def forward(n)");
+    for (let i = 2; i < head.length; i++) head[i] = fix(head[i]);
+    body = fix(body);
+  }
   return head.join("\n\n") + "\n\n" + body + "\n\nturtle.done()";
 }
 document.querySelectorAll("[data-code]").forEach(b => b.onclick = () => {
@@ -620,7 +659,7 @@ function summary(list) {                          // one short line, e.g. «كر
     if (b.t === "shape") return `${T(SHAPES[b.shape].ar, SHAPES[b.shape].en)} ${b.size}`;
     if (b.t === "fd") return `${T("تقدّم", "forward")} ${b.n}`;
     if (b.t === "bk") return `${T("ارجع", "back")} ${b.n}`;
-    if (b.t === "pen") return b.p === "up" ? T("ارفع القلم", "pen up") : T("أنزل القلم", "pen down");
+    if (b.t === "pen") return (b.p === "up" ? T("ارفع القلم", "pen up") : T("أنزل القلم", "pen down")) + penExtra(b);
     if (b.t === "turn") return T(`استدر ${b.deg}`, `turn ${b.deg}°`);
     if (b.t === "color") return `${T("لون", "colour")}: ${b.c === "random" ? T(COLORS.random.ar, COLORS.random.en) : colName(b.c)}`;
     if (b.t === "repeat") return `${T("كرّر", "repeat")} ${b.n}: ${summary(b.body)}`;
@@ -633,8 +672,8 @@ function thumb(cv, p) {
   let a = Infinity, b = Infinity, cc = -Infinity, d = -Infinity;
   for (const s of segs) { a = Math.min(a, s[0], s[2]); b = Math.min(b, s[1], s[3]); cc = Math.max(cc, s[0], s[2]); d = Math.max(d, s[1], s[3]); }
   const k = (n - 16) / Math.max(cc - a, d - b, 1), ox = n / 2 - k * (a + cc) / 2, oy = n / 2 - k * (b + d) / 2;
-  g.clearRect(0, 0, n, n); g.lineWidth = segs.length > 5000 ? .5 : .8; g.globalAlpha = .85;
-  for (const s of segs) { if (!s[4]) continue; g.strokeStyle = s[4]; g.beginPath(); g.moveTo(ox + k * s[0], oy + k * s[1]); g.lineTo(ox + k * s[2], oy + k * s[3]); g.stroke(); }
+  g.clearRect(0, 0, n, n); const lw = segs.length > 5000 ? .5 : .8; g.globalAlpha = .85;
+  for (const s of segs) { if (!s[4]) continue; g.strokeStyle = s[4]; lineStyle(g, s, lw, k); g.beginPath(); g.moveTo(ox + k * s[0], oy + k * s[1]); g.lineTo(ox + k * s[2], oy + k * s[3]); g.stroke(); }
 }
 function renderExamples() {
   $("examples").innerHTML = EXAMPLES.map((x, i) => `<button type="button" class="excard${i === chosen ? " on" : ""}" data-ex="${i}">
@@ -731,8 +770,8 @@ async function makeCard(name, num) {
   let a = Infinity, b = Infinity, cc = -Infinity, d = -Infinity;
   for (const s of segs) { a = Math.min(a, s[0], s[2]); b = Math.min(b, s[1], s[3]); cc = Math.max(cc, s[0], s[2]); d = Math.max(d, s[1], s[3]); }
   const k = Math.min(3 * P / N, (P - 90) / Math.max(cc - a, d - b, 1)), ox = x0 + P / 2 - k * (a + cc) / 2, oy = y0 + P / 2 - k * (b + d) / 2;
-  g.lineCap = "round"; g.lineWidth = segs.length > 20000 ? 1.2 : 2.2; g.globalAlpha = segs.length > 20000 ? .75 : .92;
-  for (const s of segs) { if (!s[4]) continue; g.strokeStyle = s[4]; g.beginPath(); g.moveTo(ox + k * s[0], oy + k * s[1]); g.lineTo(ox + k * s[2], oy + k * s[3]); g.stroke(); }
+  g.lineCap = "round"; const lw = segs.length > 20000 ? 1.2 : 2.2; g.globalAlpha = segs.length > 20000 ? .75 : .92;
+  for (const s of segs) { if (!s[4]) continue; g.strokeStyle = s[4]; lineStyle(g, s, lw, k); g.beginPath(); g.moveTo(ox + k * s[0], oy + k * s[1]); g.lineTo(ox + k * s[2], oy + k * s[3]); g.stroke(); }
   g.globalAlpha = 1;
   // program, way to vote, brand
   g.textAlign = "center"; g.fillStyle = "#5b6470"; g.font = F(700, 34); g.fillText(fitText(g, summary(prog), W - 140), W / 2, 1122);
