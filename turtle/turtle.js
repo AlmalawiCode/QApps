@@ -552,7 +552,16 @@ function pyCode(list, ind, depth = 0) {
 function renderCode() {
 
   $("code").textContent = codeKind === "logo" ? (logoCode(prog, 0) || "; " + T("فارغ", "empty"))
-    : `import random\nimport turtle\nt = turtle.Turtle()\nt.speed(0)\n\nCOLORS = ${JSON.stringify(PALETTE).replace(/,/g, ", ")}\n\ndef polygon(n, size):\n    for _ in range(n):\n        t.forward(size)\n        t.right(360 / n)\n\ndef star(size):\n    for _ in range(5):\n        t.forward(size)\n        t.right(144)\n\ndef circle_shape(d):\n    for _ in range(36):\n        t.forward(3.14159 * d / 36)\n        t.right(10)\n\n${pyCode(prog, 0)}\n\nturtle.done()`;
+    : pyProgram();
+}
+function pyProgram() {                            // only the helpers this program uses (18 Dec 2026)
+  const body = pyCode(prog, 0), use = w => body.includes(w + "(");
+  const head = [(body.includes("random.") ? "import random\n" : "") + "import turtle\nt = turtle.Turtle()\nt.speed(0)"];
+  if (body.includes("COLORS")) head.push(`COLORS = ${JSON.stringify(PALETTE).replace(/,/g, ", ")}`);
+  if (use("polygon")) head.push("def polygon(n, size):\n    for _ in range(n):\n        t.forward(size)\n        t.right(360 / n)");
+  if (use("star")) head.push("def star(size):\n    for _ in range(5):\n        t.forward(size)\n        t.right(144)");
+  if (use("circle_shape")) head.push("def circle_shape(d):\n    for _ in range(36):\n        t.forward(3.14159 * d / 36)\n        t.right(10)");
+  return head.join("\n\n") + "\n\n" + body + "\n\nturtle.done()";
 }
 document.querySelectorAll("[data-code]").forEach(b => b.onclick = () => {
   codeKind = b.dataset.code; document.querySelectorAll("[data-code]").forEach(x => x.classList.toggle("on", x === b)); renderCode();
