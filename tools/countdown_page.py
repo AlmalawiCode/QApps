@@ -10,7 +10,8 @@ marketing.yaml) and its code (2026-11-01): never mention birthdays or
 celebrations (examples are graduation, first job, marriage, home, travel,
 last installment, retirement); free tier = 5 events (FreeTierLimits.maxEvents);
 the full version is a one-time Lifetime Access. 9 card styles (three were
-removed from EventCardLayout), 8 sort orders, 6 counter units, 5 date tools.
+removed from EventCardLayout), 8 sort orders, 6 counter units, 6 date tools (2026-12-18: + Meeting Planner, Schedule,
+location, ⏰ alarm, Share events, themes — guides at /tutorials/countdown-keeper/).
 Live on the App Store and on Google Play (since 2026-11-10).
 """
 
@@ -45,11 +46,42 @@ FEATURES = [
         ("At the time, a day before or a week before", "في وقته، أو قبله بيوم، أو قبله بأسبوع"),
         ("Repeat after 5 or 10 minutes", "تكرار بعد 5 أو 10 دقائق"),
         ("“Remind me again” from the reminder log", "«ذكّرني مجددًا» من سجلّ التذكيرات"),
+        ("⏰ Alarm that rings at the event moment, with Snooze", "⏰ منبّه يرنّ لحظة الموعد، مع الغفوة"),
+        ("Choose the alarm sound", "اختر صوت المنبّه"),
+    ]),
+    ("🤝", "Meeting Planner", "تنسيق الاجتماعات", [
+        ("Find a time that suits everyone", "اعثر على وقت يناسب الجميع"),
+        ("Propose a few times and let people vote", "اقترح أوقاتًا قليلة ودع الناس يصوّتون"),
+        ("Or let everyone colour the hours that suit them", "أو دع كل شخص يلوّن الساعات التي تناسبه"),
+        ("The best times where most people are free", "أفضل الأوقات التي يجتمع فيها أكثر الناس"),
+        ("Invite by link or code, on WhatsApp or anywhere", "ادعُ برابط أو رمز، عبر واتساب أو أي وسيلة"),
+        ("People answer from the browser — no app needed", "يردّ الناس من المتصفح — دون الحاجة إلى التطبيق"),
+        ("Chat with everyone or with one person", "محادثة مع الجميع أو مع شخص واحد"),
+        ("Approve the time and everyone is told", "اعتمد الوقت فيُبلَّغ الجميع"),
+        ("Add it to your counters with a reminder", "أضفه إلى عدّاداتك مع تذكير"),
+    ]),
+    ("🗓️", "Schedule", "جدول مواعيد", [
+        ("Many dates under one card", "مواعيد كثيرة تحت بطاقة واحدة"),
+        ("Home counts to the next one", "الرئيسية تعدّ إلى الموعد التالي"),
+        ("A date, or a start and a length", "تاريخ، أو بداية ومدة"),
+        ("Import the dates from Excel or CSV", "استورد المواعيد من Excel أو CSV"),
+        ("Each date in Hijri or Gregorian", "كل موعد بالهجري أو الميلادي"),
+    ]),
+    ("📍", "Event location", "موقع الحدث", [
+        ("Paste a maps link, even a whole WhatsApp message", "الصق رابط الخريطة، ولو رسالة واتساب كاملة"),
+        ("Or use your current location", "أو استخدم موقعك الحالي"),
+        ("Open the map with one tap, or share the place", "افتح الخريطة بلمسة، أو شارك المكان"),
+    ]),
+    ("📤", "Share events", "مشاركة الأحداث", [
+        ("Send your dates as one file", "أرسل تواريخك في ملف واحد"),
+        ("With their pictures, if you like", "مع صورها إن أردت"),
+        ("The other phone adds them with a tap", "يضيفها الجوال الآخر بلمسة"),
     ]),
     ("🎨", "Make it yours", "على ذوقك", [
         ("An emoji or your own photo for each date", "أيقونة تعبيرية أو صورتك الخاصة لكل تاريخ"),
         ("A colour for each card", "لون لكل بطاقة"),
         ("Pin your most important dates", "ثبّت أهم تواريخك"),
+        ("10 colour themes for the whole app", "10 ألوان للتطبيق كله"),
     ]),
     ("🃏", "9 card styles", "9 أشكال للبطاقة", [
         ("Classic", "كلاسيك"), ("One line", "سطر واحد"), ("Large counters", "عدّادات كبيرة"),
@@ -69,12 +101,13 @@ FEATURES = [
         ("Your nearest dates first", "أقرب أحداثك أولًا"),
         ("Open the app and see your counters at once", "افتح التطبيق فترى عدّاداتك مباشرة"),
     ]),
-    ("🧮", "5 date tools", "5 أدوات للتاريخ", [
+    ("🧮", "6 date tools", "6 أدوات للتاريخ", [
         ("Hijri ⇄ Gregorian converter", "محوّل هجري ⇄ ميلادي"),
         ("Age calculator", "حاسبة العمر"),
         ("Difference between two dates", "الفرق بين تاريخين"),
         ("Add or subtract days", "جمع الأيام وطرحها"),
         ("Retirement estimator", "مقدّر التقاعد"),
+        ("School entry: is the child old enough?", "دخول المدرسة: هل بلغ الطفل السن المطلوبة؟"),
     ]),
     ("♻️", "Trash", "المحذوفات", [
         ("Deleted dates kept for 30 days", "التواريخ المحذوفة تبقى 30 يومًا"),
@@ -87,7 +120,7 @@ FEATURES = [
         ("Export and import your dates as a JSON file", "صدّر تواريخك واستوردها كملف JSON"),
     ]),
     ("🔒", "Private and locked", "خاص ومقفل", [
-        ("No account, no sign-in", "بلا حساب وبلا تسجيل دخول"),
+        ("No account, no sign-in for your dates", "تواريخك بلا حساب وبلا تسجيل دخول"),
         ("Works offline; your data stays on your phone", "يعمل دون إنترنت، وبياناتك على جوالك"),
         ("Optional fingerprint or face lock", "قفل اختياري بالبصمة أو الوجه"),
     ]),
@@ -254,9 +287,9 @@ def build_page(render, h, p, crumbs, app, store_button, promo=None):
               ("Deleted dates kept 30 days in the trash", "المحذوفات تبقى 30 يومًا")],
              [("list", "Sorting your dates", "ترتيب تواريخك")], flip=True),
         spot(("Date tools", "أدوات التاريخ"),
-             ("Five date tools, built in.", "خمس أدوات للتاريخ، مدمجة."),
-             ("Convert Hijri and Gregorian, calculate an exact age, the difference between two dates, add or subtract days, and estimate your retirement date.",
-              "حوّل بين الهجري والميلادي، واحسب العمر بدقة، والفرق بين تاريخين، واجمع الأيام أو اطرحها، وقدّر تاريخ تقاعدك."),
+             ("Six date tools, built in.", "ست أدوات للتاريخ، مدمجة."),
+             ("Convert Hijri and Gregorian, calculate an exact age, the difference between two dates, add or subtract days, estimate your retirement date, and check a child's school entry.",
+              "حوّل بين الهجري والميلادي، واحسب العمر بدقة، والفرق بين تاريخين، واجمع الأيام أو اطرحها، وقدّر تاريخ تقاعدك، وتحقّق من سنّ دخول المدرسة."),
              [("Encrypted backup and restore", "نسخ احتياطي مشفّر واستعادة"),
               ("Optional fingerprint or face lock", "قفل اختياري بالبصمة أو الوجه"),
               ("18 languages", "18 لغة")],
@@ -291,7 +324,7 @@ def build_page(render, h, p, crumbs, app, store_button, promo=None):
   <ul class="dm-ticks dm-ticks-big">
     <li data-en>Free: up to 5 dates</li><li data-ar>مجانًا: حتى 5 أحداث</li>
     <li data-en>Lifetime Access: pay once</li><li data-ar>الوصول مدى الحياة: ادفع مرة واحدة</li>
-    <li data-en>No account, works offline</li><li data-ar>بلا حساب، ويعمل دون إنترنت</li>
+    <li data-en>No account for your dates, works offline</li><li data-ar>تواريخك بلا حساب، وتعمل دون إنترنت</li>
     <li data-en>Your data stays on your phone</li><li data-ar>بياناتك تبقى على جوالك</li>
     <li data-en>18 languages</li><li data-ar>18 لغة</li>
   </ul>
@@ -317,8 +350,14 @@ def build_page(render, h, p, crumbs, app, store_button, promo=None):
          "Yes — Hijri (Umm al-Qura) and Gregorian, chosen for each date on its own.",
          "نعم — الهجري (أم القرى) والميلادي، تختار لكل تاريخ على حدة."),
         ("Do I need an account or the internet?", "هل أحتاج إلى حساب أو إنترنت؟",
-         "Neither. It works offline and your data stays on your phone.",
-         "لا هذا ولا ذاك. يعمل دون إنترنت، وتبقى بياناتك على جوالك."),
+         "Not for your dates: they work offline and stay on your phone. Only the Meeting Planner uses the internet, and only the organizer signs in.",
+         "ليس لتواريخك: تعمل دون إنترنت وتبقى على جوالك. وحده «تنسيق الاجتماعات» يستخدم الإنترنت، ولا يسجّل الدخول إلا منظّم الاجتماع."),
+        ("How does the Meeting Planner work?", "كيف يعمل «تنسيق الاجتماعات»؟",
+         'You create a meeting, send its link, and people answer — from the app or their browser. Then you approve the time and everyone is told. Step by step: <a href="/tutorials/countdown-keeper/#meeting-planner">the Meeting Planner guide</a>.',
+         'تُنشئ اجتماعًا وترسل رابطه، فيردّ الناس — من التطبيق أو من المتصفح. ثم تعتمد الوقت فيُبلَّغ الجميع. خطوة بخطوة: <a href="/tutorials/countdown-keeper/#meeting-planner">شرح تنسيق الاجتماعات</a>.'),
+        ("Does the Meeting Planner cost anything?", "هل لتنسيق الاجتماعات تكلفة؟",
+         "The organizer uses points bought in small packs inside the app. The people who answer never pay.",
+         "يستهلك المنظّم نقاطًا يشتريها في باقات صغيرة داخل التطبيق. أما من يردّون فلا يدفعون شيئًا."),
         ("Is it on Google Play?", "هل هو على Google Play؟",
          "Yes. It is on Google Play and on the App Store.",
          "نعم. هو متاح على Google Play وعلى App Store."),
