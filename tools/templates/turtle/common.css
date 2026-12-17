@@ -66,8 +66,16 @@
     .blk.cond .blab { display:inline-block; font-size:13px; font-weight:800; background:rgba(255,255,255,.95); color:var(--if); border-radius:999px; padding:1px 9px; margin-top:4px; }
     .blk.cond .branch.no .blab { color:var(--else); }
     /* colour block: squares to tap, 🎲, and a picker for any colour (owner, 18 Dec 2026) */
-    .blk .cname { background:rgba(255,255,255,.93); color:#1f2328; border-radius:8px; padding:2px 8px; font-size:15px; }
-    .swatches { display:flex; flex-wrap:wrap; gap:5px; width:100%; }
+    .cpick { position:relative; }
+    .cbtn { display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.93); color:#1f2328; border:none; border-radius:8px; padding:3px 8px; font:inherit; font-weight:800; font-size:15px; cursor:pointer; }
+    .cbtn .dot { width:18px; height:18px; border-radius:5px; border:1.5px solid rgba(0,0,0,.25); display:inline-flex; align-items:center; justify-content:center; font-style:normal; font-size:13px; }
+    .cbtn .dot.rnd { border:none; }
+    .cbtn .caret { font-size:12px; opacity:.7; }
+    .swatches { position:absolute; z-index:30; inset-inline-start:0; top:calc(100% + 6px); background:var(--surface); border:1.5px solid var(--line); border-radius:12px;
+      box-shadow:0 10px 30px -10px rgba(15,27,45,.45); padding:8px; display:grid; grid-template-columns:repeat(4, 32px); gap:6px; }
+    .swatches[hidden] { display:none; }
+    .swatches .sw { border-color:rgba(0,0,0,.12); }
+    .swatches .sw.rnd { background:var(--chip); }
     .sw { width:30px; height:30px; border-radius:8px; border:2px solid rgba(255,255,255,.85); padding:0; cursor:pointer; position:relative; display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
     .sw.on { outline:3px solid #ffd54a; outline-offset:1px; }
     .sw.on::after { content:"✓"; color:#fff; font-weight:900; font-size:15px; text-shadow:0 0 3px rgba(0,0,0,.6); position:absolute; }

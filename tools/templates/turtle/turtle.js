@@ -444,9 +444,11 @@ function blockHTML(b, path, depth) {
   else if (b.t === "color") {                       // colour squares, 🎲, and a picker for any colour
     const sw = Object.entries(COLORS).filter(([k]) => k !== "random").map(([k, v]) =>
       `<button type="button" class="sw${b.c === k ? " on" : ""}" data-c="${k}" style="background:${v.v}" title="${T(v.ar, v.en)}" aria-label="${T(v.ar, v.en)}"></button>`).join("");
-    inner = `${T("اللون", "Colour")} <span class="cname">${b.c === "random" ? T("عشوائي 🎲", "random 🎲") : colName(b.c)}</span>` +
-      `<span class="swatches">${sw}<button type="button" class="sw rnd${b.c === "random" ? " on" : ""}" data-c="random" title="${T("لون عشوائي", "a random colour")}" aria-label="${T("لون عشوائي", "a random colour")}">🎲</button>` +
-      `<label class="sw pick${isHex(b.c) ? " on" : ""}" title="${T("اختر أي لون", "Pick any colour")}"${isHex(b.c) ? ` style="background:${b.c}"` : ""}><input type="color" data-k="c" value="${colVal(b.c)}" aria-label="${T("اختر أي لون", "Pick any colour")}"></label></span>`;
+    // closed: one small button with the chosen colour; the squares open only when it is pressed (owner, 18 Dec 2026)
+    const cur = b.c === "random" ? `<i class="dot rnd">🎲</i>${T("عشوائي", "random")}` : `<i class="dot" style="background:${colVal(b.c)}"></i>${colName(b.c)}`;
+    inner = `${T("اللون", "Colour")} <span class="cpick"><button type="button" class="cbtn" data-copen aria-haspopup="true" aria-expanded="false">${cur}<span class="caret">▾</span></button>` +
+      `<span class="swatches" role="menu" hidden>${sw}<button type="button" class="sw rnd${b.c === "random" ? " on" : ""}" data-c="random" title="${T("لون عشوائي", "a random colour")}" aria-label="${T("لون عشوائي", "a random colour")}">🎲</button>` +
+      `<label class="sw pick${isHex(b.c) ? " on" : ""}" title="${T("اختر أي لون", "Pick any colour")}"${isHex(b.c) ? ` style="background:${b.c}"` : ""}><input type="color" data-k="c" value="${colVal(b.c)}" aria-label="${T("اختر أي لون", "Pick any colour")}"></label></span></span>`;
   }
   else if (b.t === "pen") inner = `${T("القلم", "Pen")} <select data-k="p">${opts(PENS, b.p)}</select>`;
   else if (b.t === "if") {
@@ -487,12 +489,12 @@ $("prog").addEventListener("change", e => {
   renderCode(); stale(); saveHash();
 });
 function closeMenus(except) {
-  document.querySelectorAll(".addmenu:not([hidden])").forEach(m => { if (m !== except) { m.hidden = true; m.previousElementSibling.setAttribute("aria-expanded", "false"); } });
+  document.querySelectorAll(".addmenu:not([hidden]), .swatches:not([hidden])").forEach(m => { if (m !== except) { m.hidden = true; m.previousElementSibling.setAttribute("aria-expanded", "false"); } });
 }
-document.addEventListener("click", e => { if (!e.target.closest(".add")) closeMenus(); });
+document.addEventListener("click", e => { if (!e.target.closest(".add, .cpick")) closeMenus(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenus(); });
 $("prog").addEventListener("click", e => {
-  const open = e.target.closest("[data-open]");
+  const open = e.target.closest("[data-open], [data-copen]");
   if (open) {
     const m = open.nextElementSibling; closeMenus(m); m.hidden = !m.hidden; open.setAttribute("aria-expanded", String(!m.hidden));
     if (!m.hidden) { m.querySelector("button").focus({ preventScroll: true }); m.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
