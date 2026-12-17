@@ -249,6 +249,8 @@ function stale() {                               // the program changed: offer a
   if (step) { stepEnd(); job = null; clearInk(); }
   if (job && !job.paused && job.done < job.segs.length) job.paused = true;
   if (runState !== "busy") setRun("draw");
+  if (prog.length && $("info").textContent === T("ابدأ بإضافة أمر: «ارسم شكلًا» مثلًا.", "Start by adding a command, e.g. “Draw a shape”."))
+    showInfo(T("اضغط «ارسم» لترى ما يرسمه برنامجك.", "Press “Draw” to see what your program draws."));   // the start hint is out of date now (18 Dec 2026)
 }
 
 /* ---------------- step by step ---------------- */
