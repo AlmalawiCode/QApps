@@ -325,7 +325,7 @@ function stepGo(d) {
   step.i = i; stepShow(); return true;
 }
 $("stepPrev").onclick = () => stepGo(-1);
-$("stepExit").onclick = () => { stepEnd(); showInfo(T("الرسم متوقّف. اضغط «أكمل» أو على خط لتعرف من رسمه.", "Paused. Press “Resume”, or tap a line to see what drew it.")); };
+$("stepExit").onclick = () => { stepEnd(); showInfo(T(runState === "resume" ? "الرسم متوقّف. اضغط ▶ لتكمله، أو اضغط على خط لتعرف من رسمه." : "اضغط على خط لتعرف من رسمه.", runState === "resume" ? "Paused. Press ▶ to finish it, or tap a line to see what drew it." : "Tap a line to see what drew it.")); }   // name the icon the button really shows (18 Dec 2026);
 $("stepRest").onclick = () => { stepEnd(); if (!job) return; job.paused = false; setRun("pause"); requestAnimationFrame(tick); };
 // «الخطوة التالية»: tap = one step; hold = keeps stepping
 let stepHold = null, stepHeld = false;
