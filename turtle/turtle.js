@@ -26,7 +26,7 @@ const COLORS = {
   purple: { ar: "بنفسجي", en: "purple", v: "#7c3aed" }, random: { ar: "لون عشوائي 🎲", en: "a random colour 🎲", v: null },
 };
 // colours for "random": clearly different from each other; two shapes in a row never share one
-const PALETTE = ["#d62828", "#2f6fde", "#2e8b57", "#7c3aed", "#f2a900", "#d6336c", "#0f9fb5", "#8d5524", "#1f2328", "#ff7f11", "#5c7cfa", "#37b24d"];
+const PALETTE = ["#d62828", "#2f6fde", "#2e8b57", "#7c3aed", "#f2a900", "#d6336c", "#0f9fb5", "#8d5524", "#1f2328", "#ff7f11"];
 const LIMITS = { repeat: 360, size: 400, fd: 400, depth: 3, blocks: 40, segments: 250000 };
 
 /* ---------------- examples (all original) ---------------- */
