@@ -55,10 +55,10 @@ const EXAMPLES = [
   { ar: "نجوم دوّارة", en: "Spinning stars", p: [COL("purple"), R(24, S("star", 220), TURN(15))] },
   { ar: "سداسيات", en: "Hexagons", p: [COL("green"), R(18, S("hex", 90), TURN(20))] },
   { ar: "شبكة خماسية", en: "Pentagon web", p: [R(8, COL("random"), R(12, S("pent", 50), TURN(30)), FD(130), TURN(45))] },
-  { ar: "حلزون", en: "Spiral", p: [COL("red"), R(120, S("sq", 60), FD(6), TURN(9))] },
+  { ar: "دائرة المربعات", en: "Ring of squares", p: [COL("red"), R(120, S("sq", 60), FD(5), TURN(3))] },
   { ar: "زهرة بلونين (إذا)", en: "Two-colour flower (if)", p: [R(36, IF("even", 2, [COL("red")], [COL("blue")]), S("sq", 150), TURN(10))] },
   { ar: "نجمة كل ثالثة (إذا)", en: "Star every third (if)", p: [COL("purple"), R(24, IF("mult", 3, [S("star", 220)], [S("tri", 90)]), TURN(15))] },
-  { ar: "حلزون يتغيّر (إذا)", en: "Spiral that changes (if)", p: [R(120, IF("gt", 60, [COL("red")], [COL("blue")]), S("sq", 60), FD(6), TURN(9))] },
+  { ar: "دائرة تتغيّر (إذا)", en: "Ring that changes (if)", p: [R(120, IF("gt", 60, [COL("red")], [COL("blue")]), S("sq", 60), FD(5), TURN(3))] }   // ONE full turn (120 × 3° = 360°): blue half, then red half — they never draw over each other (owner 18 Dec 2026: 9° made 3 loops, red then blue on top),
 ];
 
 /* ---------------- program state ---------------- */
