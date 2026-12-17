@@ -58,8 +58,6 @@
     .blk.shape { background:var(--shape); } .blk.fd { background:var(--move); } .blk.turn { background:var(--turn); }
     .blk.color { background:var(--col); } .blk.repeat { background:var(--rep); }
     /* every loop level has its own colour, so a nested loop is easy to see (owner, 16 Dec 2026) */
-    .blk.repeat.lv1 { background:var(--lv1); } .blk.repeat.lv2 { background:var(--lv2); }
-    .blk.repeat.lv1 > .body { border-inline-start-color:var(--lv1-line); }
     .lvl { font-size:12px; font-weight:800; background:rgba(255,255,255,.95); color:var(--rep); border-radius:999px; padding:2px 8px; }
     .blk.repeat.lv1 .lvl { color:var(--lv1); }
     /* «إذا… وإلا»: a condition on the lap number (owner chose 1-A 2-A 3-A, 16 Dec 2026) */
@@ -99,7 +97,22 @@
     .body .blk { margin:6px 0; }
     .add { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
     .add button { border:1.5px dashed rgba(0,0,0,.25); background:var(--surface); color:var(--ink); border-radius:10px; padding:5px 10px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
-    .body .add button { border-color:rgba(255,255,255,.7); background:rgba(255,255,255,.18); color:#fff; }
+    /* «كرّر» and «إذا» are OPEN boxes (C shape): top bar, side bar, bottom bar; the open side is left in Arabic and
+       right in English, by logical properties (owner, 18 Dec 2026: "make the student familiar with the block") */
+    .blk.repeat, .blk.cond { --k:var(--rep); background:none; padding:0; display:block; color:#fff; }
+    .blk.repeat.lv1 { --k:var(--lv1); } .blk.repeat.lv2 { --k:var(--lv2); } .blk.cond { --k:var(--if); }
+    .blk > .hd, .blk > .branch > .bar, .blk > .ft { background:var(--k); }
+    .blk > .hd { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 10px; border-radius:14px; border-end-start-radius:0; }
+    .blk.cond > .hd { border-end-end-radius:0; padding-bottom:2px; }
+    .blk > .branch > .bar { padding:3px 10px 6px; border-end-end-radius:12px; }
+    .blk > .branch.no > .bar { border-start-end-radius:12px; padding-top:6px; }
+    .blk.cond .blab { margin-top:0; }
+    .blk.repeat > .body, .blk > .branch > .body { color:var(--ink); background:none; border-radius:0; margin:0; min-height:44px;
+      border-inline-start:22px solid var(--k); padding:3px 0; padding-inline-start:8px; }
+    .blk > .ft { width:min(160px, 45%); height:22px; border-radius:0 0 12px 12px; border-start-end-radius:12px; font-size:14px; line-height:22px; padding-inline-start:9px; color:rgba(255,255,255,.9); user-select:none; }
+    .blk.repeat.hl, .blk.cond.hl { box-shadow:none; }
+    .blk.hl > .hd, .blk.hl > .ft, .blk.hl > .branch > .bar { box-shadow:0 0 0 4px #ffd54a; }
+    .body .add button { border-color:color-mix(in srgb, var(--k) 60%, transparent); background:var(--surface); color:var(--ink); }
     .add .plus { font-weight:900; }
     .empty { color:var(--muted); font-size:15px; padding:8px 2px; }
     /* stage */

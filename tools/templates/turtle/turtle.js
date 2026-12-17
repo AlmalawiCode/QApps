@@ -440,11 +440,11 @@ function blockHTML(b, path, depth) {
           const d = depth - 1 - v, nm = d === 0 ? T("الخارجية", "outer") : v === 0 ? T("الداخلية", "inner") : T("الوسطى", "middle");
           return `<option value="${v}"${v === (b.lv || 0) ? " selected" : ""}>${nm}</option>`; }).join("")}</select>${T("", " loop")}`
       : T("اللفة", "the lap");
-    inner = `${T("إذا كانت", "If")} ${lvl} ${T("", "is")} <select data-k="k">${opts(TESTS, b.k)}</select> ${t.num ? numIn("n", b.n, 1, LIMITS.repeat) : ""}${ctl}` +
-      `<div class="branch yes"><span class="blab">✔ ${T("نفّذ", "then do")}</span><div class="body">${listHTML(b.body, path + ".", depth, T("أضف ما يُنفَّذ إذا تحقّق الشرط", "Add what to do when it is true"))}</div></div>` +
-      `<div class="branch no"><span class="blab">✘ ${T("وإلا", "else")}</span><div class="body">${listHTML(b.alt, path + ".e.", depth, T("اختياري: ما يُنفَّذ إذا لم يتحقّق", "Optional: what to do otherwise"))}</div></div>`;
+    inner = `<div class="hd">${T("إذا كانت", "If")} ${lvl} ${T("", "is")} <select data-k="k">${opts(TESTS, b.k)}</select> ${t.num ? numIn("n", b.n, 1, LIMITS.repeat) : ""}${ctl}</div>` +
+      `<div class="branch yes"><div class="bar"><span class="blab">✔ ${T("نفّذ", "then do")}</span></div><div class="body">${listHTML(b.body, path + ".", depth, T("أضف ما يُنفَّذ إذا تحقّق الشرط", "Add what to do when it is true"))}</div></div>` +
+      `<div class="branch no"><div class="bar"><span class="blab">✘ ${T("وإلا", "else")}</span></div><div class="body">${listHTML(b.alt, path + ".e.", depth, T("اختياري: ما يُنفَّذ إذا لم يتحقّق", "Optional: what to do otherwise"))}</div></div><div class="ft" aria-hidden="true"></div>`;
   }
-  else if (b.t === "repeat") inner = `${hasLoop(b.body) || depth ? `<span class="lvl">${depth ? T("حلقة داخلية", "inner loop") : T("حلقة خارجية", "outer loop")}</span>` : ""}${T("كرّر", "Repeat")} ${numIn("n", b.n, 1, LIMITS.repeat)} ${T("مرة", "times")}${ctl}<div class="body">${listHTML(b.body, path + ".", depth + 1)}</div>`;
+  else if (b.t === "repeat") inner = `<div class="hd">${hasLoop(b.body) || depth ? `<span class="lvl">${depth ? T("حلقة داخلية", "inner loop") : T("حلقة خارجية", "outer loop")}</span>` : ""}${T("كرّر", "Repeat")} ${numIn("n", b.n, 1, LIMITS.repeat)} ${T("مرة", "times")}${ctl}</div><div class="body">${listHTML(b.body, path + ".", depth + 1)}</div><div class="ft" aria-hidden="true">↻</div>`;
   return `<div class="blk ${b.t === "if" ? "cond" : b.t}${b.t === "repeat" ? " lv" + depth : ""}" data-path="${path}">${inner}${b.t === "repeat" || b.t === "if" ? "" : ctl}</div>`;
 }
 function listHTML(list, prefix, depth, emptyText) {

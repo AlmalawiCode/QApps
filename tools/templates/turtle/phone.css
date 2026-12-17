@@ -55,3 +55,5 @@ body[data-tab="draw"] .stagecard, body[data-tab="code"] .panel, body[data-tab="e
   .side .tools { flex-wrap:wrap; justify-content:flex-start; }
   .tabbar button { padding:3px 0 4px; font-size:12px; } .tabbar button b { font-size:18px; display:inline; margin-inline-end:6px; }
 }
+/* open boxes on a phone: a thinner side bar, so nested loops still fit (owner, 18 Dec 2026) */
+.blk.repeat > .body, .blk > .branch > .body { border-inline-start-width:14px; padding-inline-start:5px; }
