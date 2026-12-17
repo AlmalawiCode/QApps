@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Countdown Keeper 教程</title>
-<meta name="description" content="如何使用 Countdown Keeper：添加事件、设置按伊斯兰历/公历重复的日期、提醒，以及使用内置的日期工具。">
+<meta name="description" content="如何使用 Countdown Keeper：事件、伊斯兰历/公历日期、提醒和闹钟、会议安排、日程表、地点、分享以及日期工具。">
 <link rel="canonical" href="https://qeuapps.com/zh/tutorials/countdown-keeper/">
 <meta name="theme-color" content="#0F1B2D">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Q Apps">
 <meta property="og:title" content="Countdown Keeper 教程">
-<meta property="og:description" content="如何使用 Countdown Keeper：添加事件、设置按伊斯兰历/公历重复的日期、提醒，以及使用内置的日期工具。">
+<meta property="og:description" content="如何使用 Countdown Keeper：事件、伊斯兰历/公历日期、提醒和闹钟、会议安排、日程表、地点、分享以及日期工具。">
 <meta property="og:url" content="https://qeuapps.com/zh/tutorials/countdown-keeper/">
 <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
 <meta property="og:locale" content="zh_CN">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Countdown Keeper 教程">
-<meta name="twitter:description" content="如何使用 Countdown Keeper：添加事件、设置按伊斯兰历/公历重复的日期、提醒，以及使用内置的日期工具。">
+<meta name="twitter:description" content="如何使用 Countdown Keeper：事件、伊斯兰历/公历日期、提醒和闹钟、会议安排、日程表、地点、分享以及日期工具。">
 <meta name="twitter:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
 
 <link rel="alternate" hreflang="en" href="https://qeuapps.com/tutorials/countdown-keeper/">
@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500..700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Manrope:wght@400..800&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css?v=27122cec70">
+<link rel="stylesheet" href="/assets/css/styles.css?v=c1bcd13ee0">
 <style>
 .qa-grid-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
 .qa-grid-head h1,.qa-grid-head h2{margin:0;font-size:clamp(26px,3vw,36px)}
@@ -123,7 +123,7 @@
 <div class="container"><nav class="crumbs" aria-label="面包屑导航"><a href="/zh/"><span>首页</span></a><span aria-hidden="true">/</span><a href="/zh/tutorials/"><span>教程</span></a><span aria-hidden="true">/</span><span>Countdown Keeper</span></nav></div>
 <section class="section"><div class="container prose">
   <h1>Countdown Keeper 教程</h1>
-  <p class="lead">了解如何添加事件、使用提醒、重复日期和内置的日期工具。</p>
+  <p class="lead">了解如何添加事件、使用提醒和闹钟、与他人安排会议、管理日期日程表，以及使用内置的日期工具。</p>
   <div class="tl-box">
   <h2>观看视频教程</h2>
   <p>选择你的语言，即可在 YouTube 打开播放列表。</p>
@@ -152,10 +152,11 @@ var q=new URLSearchParams(location.search).get('lang');if(q)l=q.slice(0,2);
 var e=document.querySelector('.tl-ready[data-tl="'+l+'"]')||document.querySelector('.tl-ready[data-tl="en"]');
 if(e){e.classList.add('tl-mine');}}catch(e){}})();</script>
   <h2>入门</h2>
-  <ol class="steps"><li><h4>添加您的第一个事件</h4><p>点按 + 按钮，输入标题，然后选择日期（如有需要，也可选择时间）。</p></li><li><h4>选择历法</h4><p>选择公历或伊斯兰历，决定日期的计算和显示方式。</p></li><li><h4>让它一眼可辨</h4><p>为事件设置颜色和表情符号，或附上您自己的照片，并添加备注。</p></li><li><h4>开启提醒</h4><p>可选择在准点、提前一天或提前一周时发送通知。</p></li><li><h4>置顶重要事项</h4><p>将重要事件置顶，让它们始终显示在列表顶部。</p></li></ol>
-  <h2>小贴士</h2><ul><li>在事件编辑器中将事件设为每月重复，即可自动跟踪周期性日期。</li><li>使用“工具”标签页中的年龄计算器、日期差和退休日期估算。</li><li>将您的事件导出为 JSON 文件，作为完全由您掌控的个人备份。</li></ul>
+  <ol class="steps"><li><h4>添加您的第一个事件</h4><p>点按 + 按钮，输入标题，然后选择日期（如有需要，也可选择时间）。</p></li><li><h4>选择历法</h4><p>在日期选择器中，☀️ 是公历，🌙 是伊斯兰历（乌姆古拉历）。事件按你选择的历法计数。</p></li><li><h4>让它一眼可辨</h4><p>点按名称旁边的方框可选择图标或你自己的照片，点按颜色圆点可为卡片设置颜色。</p></li><li><h4>开启提醒或闹钟</h4><p>选择何时提醒：准时、提前一天或提前一周——或选择 ⏰ 闹钟，让它在事件时刻响起。</p></li><li><h4>置顶重要事项</h4><p>将重要事件置顶，让它们始终显示在列表顶部。</p></li></ol>
+  <h2>按功能分类的指南</h2><ul class="guide-toc"><li><a href="#meeting-planner">🤝 <span>会议安排</span></a></li><li><a href="#schedule">🗓️ <span>日程表</span></a></li><li><a href="#alarm">⏰ <span>闹钟</span></a></li><li><a href="#location">📍 <span>活动地点</span></a></li><li><a href="#share">📤 <span>分享事件</span></a></li></ul><section class="guide" id="meeting-planner"><h2>🤝 会议安排</h2><p>无需冗长的群聊，就能找到人人都合适的时间。你在应用中创建会议；其他人通过应用或直接在浏览器中回复——他们无需安装任何东西。从 工具 → 会议安排 打开。</p><ol class="steps"><li><h4>创建会议</h4><p>点按「新会议」，填写标题，如有需要再填写地点。然后选择大家的回复方式：「🗳️ 我来提议时间」——你选几个时间，大家投票；或「🖐️ 每人标出空闲时间」——每个人涂出自己合适的时段。</p></li><li><h4>选择日期和时间</h4><p>先选择日期，然后选择要投票的时间；或在每人标出自己时间时，选择一天中的时段以及每个方格的时长。</p></li><li><h4>发送链接</h4><p>应用会给你一个链接和一个短代码。通过 WhatsApp 或任何方式发送。打开链接的人在浏览器中回复；有应用的人可以输入代码。</p></li><li><h4>查看陆续到来的回复</h4><p>查看谁已加入、谁已回复。在「每人标出空闲时间」模式中，结果会显示大多数人有空的最佳时段，以及每个小时的分布图；点按 👥 可查看某个方格中谁有空。</p></li><li><h4>在会议中交流</h4><p>使用 💬 聊天给所有人或某一个人发消息——例如提醒还没回复的人。</p></li><li><h4>确定时间</h4><p>满意后，确定时间，每个人都会收到通知。然后点按「添加到我的事件」开始倒数，并在前一天收到提醒。</p></li></ol></section><section class="guide" id="schedule"><h2>🗓️ 日程表</h2><p>把多个日期放在一张卡片里——学期校历、考试、课程、项目的各个阶段。主页显示一张倒数到下一个日期的卡片。从 工具 → 日程表 打开。</p><ol class="steps"><li><h4>为日程表命名</h4><p>为它设置名称、图标或图片，以及颜色。</p></li><li><h4>添加日期</h4><p>为每个日期填写名称并选择日期，或选择开始日期和时长（年、月、日），然后点按添加。</p></li><li><h4>或从文件导入</h4><p>日期在 Excel 里？点按「添加日期」旁边的 📥，选择一个包含名称列和日期列的 .xlsx 或 .csv 文件。伊斯兰历和公历日期都能识别；保存前你可以逐行检查。</p></li><li><h4>打开日程表</h4><p>在主页点按它的卡片，即可查看每个日期及其各自的计数：先显示即将到来的，再显示已经过去的。</p></li></ol></section><section class="guide" id="alarm"><h2>⏰ 闹钟</h2><p>对于绝不能错过的时刻，请选择 ⏰ 闹钟，而不是普通提醒。</p><ol class="steps"><li><h4>选择 ⏰ 闹钟</h4><p>在事件的提醒一栏中，点按 ⏰ 闹钟。它会在事件时刻响起（没有具体时间的事件在上午 9:00 响起）。</p></li><li><h4>选择铃声</h4><p>设置 → 通知 → 闹钟铃声。</p></li><li><h4>停止或稍后提醒</h4><p>响铃时，点按停止，或点按稍后提醒，10 分钟后再次响起。在 Android 上它会像时钟闹钟一样全屏显示；应用询问时请允许。在装有 iOS 26 的 iPhone 上，允许后即使在静音模式下也能响铃。</p></li></ol></section><section class="guide" id="location"><h2>📍 活动地点</h2><p>保存事件的举办地点，当天一点即可打开地图。</p><ol class="steps"><li><h4>在事件表单中点按 📍</h4><p>它位于时间一行的末尾。</p></li><li><h4>粘贴链接或使用你所在的位置</h4><p>粘贴地图链接——甚至包含链接的整条 WhatsApp 消息——或点按「我的当前位置」。你也可以只输入地点名称。</p></li><li><h4>前往或分享</h4><p>打开事件：「前往」会打开地图，「分享地点」会把它发送给他人。</p></li></ol></section><section class="guide" id="share"><h2>📤 分享事件</h2><p>把你的日期发送给家人或同事，让他们的手机上也有同样的计数。</p><ol class="steps"><li><h4>选择事件</h4><p>工具 → 分享事件，勾选事件，并选择是否包含它们的图片。</p></li><li><h4>发送文件</h4><p>通过 WhatsApp、电子邮件或任何应用发送。</p></li><li><h4>在另一部手机上打开</h4><p>点按文件会打开 Countdown Keeper，并显示要添加的事件。它们的提醒也会一起带过来。</p></li></ol></section>
+  <h2>小贴士</h2><ul><li>在事件编辑器中将事件设为每月重复，即可自动跟踪发薪日、房租或分期付款日期。</li><li>使用工具标签页中的日期转换、年龄计算、日期间隔、日期加减、退休估算和入学年龄检查。</li><li>在 设置 → 主题 → 应用颜色 中更改应用的颜色——十种颜色，全部免费。</li><li>在设置中为你的全部数据创建加密备份，并妥善保管密码——密码丢失后无法找回。</li></ul>
   <h2>常见问题</h2>
-  <div class="faq"><details><summary><span>我需要联网吗？</span></summary><p>不需要。Countdown Keeper 完全可以离线使用；您的事件保存在您的设备上。</p></details><details><summary><span>如何恢复已删除的事件？</span></summary><p>打开回收站，在它被永久清除之前将其恢复。</p></details><details><summary><span>可以用伊斯兰历显示日期吗？</span></summary><p>可以。您可以用伊斯兰历（Umm al-Qura 历）或公历查看日期，甚至可以按伊斯兰历日期重复事件。</p></details></div>
+  <div class="faq"><details><summary><span>我需要联网吗？</span></summary><p>你的事件不需要：它们保存在你的设备上，可离线使用。只有会议安排会使用互联网，因为你邀请的人要通过它回复。</p></details><details><summary><span>我邀请参加会议的人需要安装应用吗？</span></summary><p>不需要。他们打开你发送的链接，在浏览器中回复即可。如果他们有应用，也可以在应用中回复。</p></details><details><summary><span>会议安排收费吗？</span></summary><p>创建会议会使用组织者在应用内以小额套餐购买的点数（使用 Apple 或 Google 登录）。回复的人永远无需付费。</p></details><details><summary><span>如何恢复已删除的事件？</span></summary><p>打开回收站，在 30 天内恢复即可。</p></details><details><summary><span>可以用伊斯兰历显示日期吗？</span></summary><p>可以。在设置中开启「伊斯兰历日期」；之后每个事件都可以按伊斯兰历（乌姆古拉历）或公历计数，甚至可以在伊斯兰历的某一天每月重复。</p></details></div>
   <div class="callout" style="margin-top:28px">
     <p>需要更多帮助？请访问 <a href="/zh/support/countdown-keeper/">Countdown Keeper 支持</a>或给我们发送电子邮件。</p>
   </div>

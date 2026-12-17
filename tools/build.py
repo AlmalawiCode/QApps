@@ -850,8 +850,23 @@ var e=document.querySelector('.tl-ready[data-tl="'+l+'"]')||document.querySelect
 if(e){{e.classList.add('tl-mine');}}}}catch(e){{}}}})();</script>'''
 
 
+def guide_sections(guides):
+    """Feature guides on a tutorial page: a small contents list, then one
+    section per feature, each with its own numbered steps.
+    guides = [(id, icon, title_en, title_ar, intro_en, intro_ar, steps_list)]"""
+    if not guides:
+        return ""
+    toc = "".join(f'<li><a href="#{gid}">{icon} {t(te, ta)}</a></li>'
+                  for gid, icon, te, ta, *_ in guides)
+    out = [f'{h(2, "Guides by feature", "شروحات حسب الميزة")}<ul class="guide-toc">{toc}</ul>']
+    for gid, icon, te, ta, ie, ia, st in guides:
+        out.append(f'<section class="guide" id="{gid}">{h(2, icon + " " + te, icon + " " + ta)}'
+                   f'{p(ie, ia)}{steps(st)}</section>')
+    return "".join(out)
+
+
 def tutorial_page(slug, title_en, title_ar, desc_en, desc_ar, intro_en, intro_ar,
-                  steps_list, tips, faqs, video_embed=False):
+                  steps_list, tips, faqs, video_embed=False, guides=None):
     a = APPS[slug]
     video = ""
     if a.get("playlists"):
@@ -872,6 +887,7 @@ def tutorial_page(slug, title_en, title_ar, desc_en, desc_ar, intro_en, intro_ar
   {video}
   {h(2, "Getting started", "البداية")}
   {steps(steps_list)}
+  {guide_sections(guides)}
   {tips_html}
   {h(2, "Frequently asked questions", "أسئلة شائعة")}
   {faq(faqs)}
@@ -886,39 +902,131 @@ def tutorial_page(slug, title_en, title_ar, desc_en, desc_ar, intro_en, intro_ar
 def page_tutorial_countdown():
     steps_list = [
         ("Add your first event", "أضِف مناسبتك الأولى", "Tap the + button, type a title, and pick the date (and time, if it matters).", "اضغط زر +، واكتب عنوانًا، واختر التاريخ (والوقت إن كان مهمًّا)."),
-        ("Choose a calendar", "اختر التقويم", "Pick Gregorian or Hijri for how the date is calculated and shown.", "اختر التقويم الميلادي أو الهجري لطريقة حساب التاريخ وعرضه."),
-        ("Make it recognizable", "اجعلها مميّزة", "Give the event a colour and an emoji, or attach your own photo, and add notes.", "امنح المناسبة لونًا ورمزًا تعبيريًا، أو أرفق صورتك الخاصة، وأضِف ملاحظات."),
-        ("Turn on a reminder", "فعّل التذكير", "Optionally enable a notification for the time, a day, or a week before.", "فعّل — إن شئت — إشعارًا عند الموعد أو قبله بيوم أو بأسبوع."),
+        ("Choose a calendar", "اختر التقويم", "In the date picker, ☀️ is Gregorian and 🌙 is Hijri (Umm al-Qura). The event counts in the calendar you choose.", "في منتقي التاريخ: ☀️ للميلادي و🌙 للهجري (أم القرى). وتُحسب المدة بالتقويم الذي تختاره."),
+        ("Make it recognizable", "اجعلها مميّزة", "Tap the box beside the name to choose an icon or your own photo, and the colour dot to give the card a colour.", "اضغط المربع بجانب الاسم لتختار أيقونة أو صورتك الخاصة، واضغط نقطة اللون لتلوّن البطاقة."),
+        ("Turn on a reminder or an alarm", "فعّل تذكيرًا أو منبّهًا", "Pick when to be reminded: at the time, a day before or a week before — or ⏰ Alarm to make it ring at the event moment.", "اختر متى تُذكَّر: في وقته، أو قبله بيوم، أو قبله بأسبوع — أو ⏰ منبّه ليرنّ لحظة الموعد."),
         ("Pin what matters", "ثبّت المهمّ", "Pin important events to keep them at the top of your list.", "ثبّت المناسبات المهمّة لتبقى أعلى قائمتك."),
     ]
+    guides = [
+        ("meeting-planner", "🤝", "Meeting Planner", "تنسيق الاجتماعات",
+         "Find a time that suits everyone, without long group chats. You create the meeting in the app; the others reply from the app or straight from their browser — they don't need to install anything. Open it from Tools → Meeting Planner.",
+         "اعثر على وقت يناسب الجميع دون رسائل طويلة في المجموعات. تُنشئ الاجتماع في التطبيق، ويردّ الآخرون من التطبيق أو من المتصفح مباشرة — دون أن يثبّتوا شيئًا. افتحه من الأدوات ← تنسيق الاجتماعات.",
+         [
+            ("Create a meeting", "أنشئ اجتماعًا",
+             "Tap «New meeting», write a title and, if you like, the place. Then choose how people answer: 🗳️ I propose times — you pick a few times and people vote; or 🖐️ Everyone marks their time — each person colours the hours that suit them.",
+             "اضغط «اجتماع جديد»، واكتب العنوان والمكان إن أردت. ثم اختر طريقة الرد: 🗳️ أقترح أوقاتًا — تختار أوقاتًا قليلة ويصوّت عليها الناس؛ أو 🖐️ كلٌّ يحدد وقته — يلوّن كل شخص الساعات التي تناسبه."),
+            ("Pick the days and times", "اختر الأيام والأوقات",
+             "Choose the days, then the times to vote on, or the hours of the day and the length of each square when everyone marks their own time.",
+             "اختر الأيام، ثم الأوقات التي يُصوَّت عليها، أو ساعات اليوم وطول كل مربع إذا كان كلٌّ يحدد وقته."),
+            ("Send the link", "أرسل الرابط",
+             "The app gives you a link and a short code. Send them on WhatsApp or anywhere. Whoever opens the link replies in the browser; whoever has the app can type the code.",
+             "يعطيك التطبيق رابطًا ورمزًا قصيرًا. أرسلهما عبر واتساب أو أي وسيلة. من يفتح الرابط يردّ من المتصفح، ومن لديه التطبيق يكتب الرمز."),
+            ("Watch the answers arrive", "تابع الردود",
+             "See who joined and who has answered. In «Everyone marks their time», the result shows the best windows where most people are free, and a map of every hour; tap 👥 to see who is free in a square.",
+             "ترى من انضم ومن ردّ. وفي «كلٌّ يحدد وقته» تعرض النتيجة أفضل الأوقات التي يجتمع فيها أكثر الناس، وخريطة لكل ساعة؛ اضغط 👥 لترى من يناسبه المربع."),
+            ("Talk inside the meeting", "تحدّث داخل الاجتماع",
+             "Use 💬 Chats to message everyone or one person — for example to remind someone who hasn't answered yet.",
+             "استخدم 💬 المحادثات لترسل رسالة للجميع أو لشخص واحد — مثلًا لتذكير من لم يردّ بعد."),
+            ("Approve the time", "اعتمد الوقت",
+             "When you are happy, approve the time and everyone is told. Then tap «Add to my counters» to count down to it, with a reminder a day before.",
+             "عندما تطمئن، اعتمد الوقت فيُبلَّغ الجميع. ثم اضغط «أضفه لعدّاداتي» لتعدّ تنازليًا إليه مع تذكير قبله بيوم."),
+         ]),
+        ("schedule", "🗓️", "Schedule", "جدول مواعيد",
+         "Keep many dates under one card — a semester calendar, exams, a course, the steps of a project. Home shows one card counting to the next date. Open it from Tools → Schedule.",
+         "اجمع مواعيد كثيرة تحت بطاقة واحدة — تقويم فصل دراسي، أو اختبارات، أو دورة، أو مراحل مشروع. تعرض الرئيسية بطاقة واحدة تعدّ إلى الموعد التالي. افتحه من الأدوات ← جدول مواعيد.",
+         [
+            ("Name the schedule", "سمِّ الجدول",
+             "Give it a name, an icon or picture, and a colour.",
+             "اكتب اسمه، واختر أيقونة أو صورة، ولونًا."),
+            ("Add the dates", "أضف المواعيد",
+             "For each date write its name and pick the day, or a start and a length (years, months, days), then tap Add.",
+             "لكل موعد اكتب اسمه واختر يومه، أو بدايةً ومدة (سنوات وأشهر وأيام)، ثم اضغط إضافة."),
+            ("Or import them from a file", "أو استوردها من ملف",
+             "Have the dates in Excel? Tap 📥 beside «Add a date» and choose an .xlsx or .csv file with a name column and a date column. Hijri and Gregorian dates are recognised; you review every line before saving.",
+             "عندك المواعيد في Excel؟ اضغط 📥 بجانب «إضافة موعد» واختر ملف ‎.xlsx أو ‎.csv فيه عمود للاسم وعمود للتاريخ. يتعرّف التطبيق على التواريخ الهجرية والميلادية، وتراجع كل سطر قبل الحفظ."),
+            ("Open the schedule", "افتح الجدول",
+             "Tap its card on Home to see every date with its own counter: upcoming first, then the ones that passed.",
+             "اضغط بطاقته في الرئيسية لترى كل موعد بعدّاده: القادمة أولًا، ثم المنقضية."),
+         ]),
+        ("alarm", "⏰", "Alarm", "المنبّه",
+         "For a moment you must not miss, choose ⏰ Alarm instead of a plain reminder.",
+         "للموعد الذي لا يصح أن يفوتك، اختر ⏰ منبّه بدل التذكير العادي.",
+         [
+            ("Choose ⏰ Alarm", "اختر ⏰ منبّه",
+             "In the event's reminders row, tap ⏰ Alarm. It rings at the event moment (9:00 AM for an event without a time).",
+             "في سطر التذكيرات داخل الحدث اضغط ⏰ منبّه. يرنّ لحظة الموعد (الساعة 9 صباحًا للحدث بلا وقت)."),
+            ("Pick the sound", "اختر الصوت",
+             "Settings → Notifications → Alarm sound.",
+             "الإعدادات ← الإشعارات ← صوت المنبّه."),
+            ("Stop or snooze", "أوقفه أو أجّله",
+             "When it rings, tap Stop, or Snooze to ring again in 10 minutes. On Android it shows on the full screen, like a clock alarm; allow it when the app asks. On iPhone with iOS 26 it can ring even in silent mode once you allow it.",
+             "عندما يرنّ اضغط إيقاف، أو غفوة ليرنّ بعد 10 دقائق. على أندرويد يظهر على الشاشة كاملة مثل منبّه الساعة، فاسمح له عندما يطلب التطبيق. وعلى آيفون مع iOS 26 يرنّ حتى في الوضع الصامت بعد أن تسمح له."),
+         ]),
+        ("location", "📍", "Event location", "موقع الحدث",
+         "Save where an event takes place, so you can open the map with one tap on the day.",
+         "احفظ مكان الحدث لتفتح الخريطة بلمسة واحدة يوم الموعد.",
+         [
+            ("Tap 📍 in the event form", "اضغط 📍 في نموذج الحدث",
+             "It sits at the end of the time row.",
+             "تجده في آخر سطر الوقت."),
+            ("Paste a link or use where you are", "الصق رابطًا أو استخدم موقعك",
+             "Paste a maps link — even the whole WhatsApp message that holds it — or tap «My current location». You can also just type the place's name.",
+             "الصق رابط الخريطة — ولو الرسالة كاملة من واتساب — أو اضغط «موقعي الحالي». ويمكنك أيضًا كتابة اسم المكان فقط."),
+            ("Go or share", "اذهب أو شارك",
+             "Open the event: «Go» opens the map, and «Share location» sends it to others.",
+             "افتح الحدث: «اذهب» يفتح الخريطة، و«مشاركة الموقع» ترسله للآخرين."),
+         ]),
+        ("share", "📤", "Share events", "مشاركة الأحداث",
+         "Send your dates to family or colleagues, so they have the same counters on their phones.",
+         "أرسل تواريخك لأهلك أو زملائك ليكون عندهم العدّادات نفسها على جوالاتهم.",
+         [
+            ("Pick the events", "اختر الأحداث",
+             "Tools → Share events, tick the events, and choose whether to include their pictures.",
+             "الأدوات ← مشاركة الأحداث، حدّد الأحداث، واختر هل ترسل صورها معها."),
+            ("Send the file", "أرسل الملف",
+             "Send it on WhatsApp, email or any app.",
+             "أرسله عبر واتساب أو البريد أو أي تطبيق."),
+            ("Open it on the other phone", "افتحه في الجوال الآخر",
+             "Tapping the file opens Countdown Keeper, which shows the events to add. Their reminders come with them.",
+             "الضغط على الملف يفتح «كم مضى وكم بقي» ويعرض الأحداث لإضافتها، ومعها تذكيراتها."),
+         ]),
+    ]
     tips = [
-        ("Repeat an event monthly from the event editor to track recurring dates automatically.",
-         "كرِّر المناسبة شهريًا من محرّر المناسبة لتتبّع التواريخ المتكرّرة تلقائيًا."),
-        ("Use the Tools tab for the age calculator, date difference, and the retirement estimator.",
-         "استخدم تبويب الأدوات لحاسبة العمر وفرق التاريخين ومقدّر التقاعد."),
-        ("Export your events to a JSON file as a personal backup you fully control.",
-         "صدّر مناسباتك إلى ملف JSON كنسخة احتياطية شخصية تتحكّم بها تمامًا."),
+        ("Repeat an event monthly from the event editor to track salary, rent or installment dates automatically.",
+         "كرِّر المناسبة شهريًا من محرّر المناسبة لتتبّع مواعيد الراتب أو الإيجار أو الأقساط تلقائيًا."),
+        ("Use the Tools tab for the date converter, age calculator, date difference, add or subtract, retirement estimator and school entry check.",
+         "استخدم تبويب الأدوات لمحوّل التاريخ، وحاسبة العمر، والفرق بين تاريخين، والجمع والطرح، ومقدّر التقاعد، وحساب دخول المدرسة."),
+        ("Change the app's colour from Settings → Theme → App color — ten colours, all free.",
+         "غيّر لون التطبيق من الإعدادات ← المظهر ← لون التطبيق — عشرة ألوان، كلها مجانية."),
+        ("Make an encrypted backup of all your data from Settings, and keep its password safe — it cannot be recovered.",
+         "اصنع نسخة احتياطية مشفّرة لكل بياناتك من الإعدادات، واحفظ كلمة مرورها — فلا يمكن استرجاعها."),
     ]
     faqs = [
         ("Do I need an internet connection?", "هل أحتاج إلى اتصال بالإنترنت؟",
-         "No. Countdown Keeper works fully offline; your events stay on your device.",
-         "لا. يعمل تطبيق «كم مضى وكم بقي» دون اتصال تمامًا، وتبقى مناسباتك على جهازك."),
+         "No for your events: they stay on your device and work offline. Only the Meeting Planner uses the internet, because the people you invite answer through it.",
+         "لا لمناسباتك: تبقى على جهازك وتعمل دون إنترنت. وحده «تنسيق الاجتماعات» يستخدم الإنترنت، لأن من تدعوهم يردّون من خلاله."),
+        ("Do the people I invite to a meeting need the app?", "هل يحتاج من أدعوهم إلى الاجتماع إلى التطبيق؟",
+         "No. They open the link you send and answer in their browser. If they have the app, they can answer there too.",
+         "لا. يفتحون الرابط الذي ترسله ويردّون من المتصفح. وإن كان التطبيق عندهم فيمكنهم الرد منه أيضًا."),
+        ("Does the Meeting Planner cost anything?", "هل لتنسيق الاجتماعات تكلفة؟",
+         "Creating a meeting uses points that the organizer buys in small packs inside the app (signing in with Apple or Google). The people who answer never pay.",
+         "إنشاء الاجتماع يستهلك نقاطًا يشتريها المنظّم في باقات صغيرة داخل التطبيق (بالدخول عبر Apple أو Google). أما من يردّون فلا يدفعون شيئًا."),
         ("How do I recover a deleted event?", "كيف أستعيد مناسبة محذوفة؟",
-         "Open the Recycle bin and restore it before it is permanently purged.",
-         "افتح سلة المحذوفات واستعد المناسبة قبل إزالتها نهائيًا."),
+         "Open Trash and restore it within 30 days.",
+         "افتح «المحذوفات» واستعد المناسبة خلال 30 يومًا."),
         ("Can I show dates in the Hijri calendar?", "هل يمكن عرض التواريخ بالتقويم الهجري؟",
-         "Yes. You can view dates in the Hijri (Umm al-Qura) or Gregorian calendar, and even repeat events on Hijri dates.",
-         "نعم. يمكنك عرض التواريخ بالتقويم الهجري (أم القرى) أو الميلادي، بل وتكرار المناسبات على تواريخ هجرية."),
+         "Yes. Turn on «Hijri date» in Settings; then each event can count in Hijri (Umm al-Qura) or Gregorian, and even repeat monthly on a Hijri day.",
+         "نعم. فعّل «التاريخ الهجري» من الإعدادات، فيحسب كل حدث بالهجري (أم القرى) أو بالميلادي، بل ويتكرّر شهريًا على يوم هجري."),
     ]
     return tutorial_page("countdown-keeper",
                          "Countdown Keeper Tutorials",
                          "شروحات تطبيق «كم مضى وكم بقي»",
-                         "How to use Countdown Keeper: add events, set recurring Hijri/Gregorian dates, reminders, and use the built-in date tools.",
-                         "كيفية استخدام تطبيق «كم مضى وكم بقي»: إضافة المناسبات، وضبط التواريخ المتكرّرة الهجرية/الميلادية، والتذكيرات، واستخدام أدوات التاريخ.",
-                         "Learn how to add events, use reminders, recurring dates and the built-in date tools.",
-                         "تعلّم كيف تضيف المناسبات، وتستخدم التذكيرات والتواريخ المتكرّرة وأدوات التاريخ المدمجة.",
+                         "How to use Countdown Keeper: events, Hijri/Gregorian dates, reminders and alarms, the Meeting Planner, schedules, locations, sharing and the date tools.",
+                         "كيفية استخدام تطبيق «كم مضى وكم بقي»: المناسبات، والتواريخ الهجرية والميلادية، والتذكيرات والمنبّه، وتنسيق الاجتماعات، وجدول المواعيد، والموقع، والمشاركة، وأدوات التاريخ.",
+                         "Learn how to add events, use reminders and alarms, plan a meeting with others, keep a schedule of dates, and use the built-in date tools.",
+                         "تعلّم كيف تضيف المناسبات، وتستخدم التذكيرات والمنبّه، وتنسّق اجتماعًا مع الآخرين، وتجمع مواعيدك في جدول، وتستخدم أدوات التاريخ المدمجة.",
                          steps_list, tips, faqs,
-                         video_embed=True)
+                         video_embed=True, guides=guides)
 
 
 def page_tutorial_vault():
@@ -1238,6 +1346,9 @@ def page_support_countdown():
         ("Will my data sync between devices?", "هل تتزامن بياناتي بين الأجهزة؟",
          "No. Data is stored on each device. Use the JSON export/import to move events between devices.",
          "لا. تُخزَّن البيانات على كل جهاز. استخدم تصدير/استيراد JSON لنقل المناسبات بين الأجهزة."),
+        ("Do the people I invite to a meeting need the app?", "هل يحتاج من أدعوهم إلى الاجتماع إلى التطبيق؟",
+         "No. They open the link you send and answer in their browser. Only the organizer needs the app.",
+         "لا. يفتحون الرابط الذي ترسله ويردّون من المتصفح. ولا يحتاج التطبيقَ إلا المنظّم."),
         ("How do I turn on reminders?", "كيف أفعّل التذكيرات؟",
          "Enable a reminder when adding or editing an event, then allow notifications when prompted.",
          "فعّل التذكير عند إضافة مناسبة أو تعديلها، ثم اسمح بالإشعارات عند الطلب."),
@@ -1247,13 +1358,17 @@ def page_support_countdown():
          "لا تظهر التذكيرات؟ تأكّد من السماح بالإشعارات للتطبيق في إعدادات جهازك، وأن وقت التذكير في المستقبل."),
         ("A date looks off by a day? Check whether the event uses the Hijri or Gregorian calendar in its settings.",
          "يبدو التاريخ مزاحًا بيوم؟ تحقّق مما إذا كانت المناسبة تستخدم التقويم الهجري أو الميلادي في إعداداتها."),
+        ("The ⏰ alarm doesn't show on the full screen on Android? Allow full-screen notifications for the app when it asks, or from Settings → Notifications in the app.",
+         "لا يظهر ⏰ المنبّه على الشاشة كاملة في أندرويد؟ اسمح للتطبيق بالإشعارات على الشاشة الكاملة عندما يطلب، أو من الإعدادات ← الإشعارات داخل التطبيق."),
+        ("A meeting link won't open? Check your internet connection, and make sure the organizer hasn't stopped or closed the meeting.",
+         "لا يفتح رابط الاجتماع؟ تأكّد من اتصالك بالإنترنت، ومن أن المنظّم لم يوقف الاجتماع أو يغلقه."),
         ("Restoring events on a new phone? Use Import and select your exported JSON file.",
          "تستعيد المناسبات على هاتف جديد؟ استخدم «استيراد» واختر ملف JSON الذي صدّرته."),
     ]
     return support_page("countdown-keeper",
                         "Countdown Keeper Support — Q Apps",
                         "دعم تطبيق «كم مضى وكم بقي» — كيو آبز",
-                        "Support for Countdown Keeper: common questions, troubleshooting reminders and calendars, and how to contact us.",
+                        "Support for Countdown Keeper: common questions, troubleshooting reminders, alarms, calendars and meetings, and how to contact us.",
                         "دعم تطبيق «كم مضى وكم بقي»: أسئلة شائعة، وحلول لمشكلات التذكيرات والتقويم، وطريقة التواصل معنا.",
                         faqs, trouble)
 

@@ -647,3 +647,9 @@ html[dir="rtl"] .inspire p{font-family:var(--f-display-ar);font-weight:500}
 .tl-soon{flex-direction:column;gap:2px;opacity:.5;cursor:default}
 .tl-soon small{color:var(--muted);font-size:12px;font-weight:600}
 .tl-mine.tl-ready{border:2px solid var(--brand,#4f46e5);box-shadow:var(--shadow-md)}
+
+/* Tutorial pages: guides by feature (2026-12-18) */
+.guide-toc{list-style:none;padding:0;margin:16px 0 8px;display:flex;flex-wrap:wrap;gap:10px}
+.guide-toc a{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line, #e3e3ea);text-decoration:none;font-weight:600}
+.guide{scroll-margin-top:90px;margin-top:8px}
+.guide-toc a{border-color:var(--line)}
