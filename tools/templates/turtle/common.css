@@ -95,8 +95,20 @@
     .blk .ctl button:hover { background:rgba(0,0,0,.3); }
     .body { width:100%; margin:2px 0 0; padding:4px 8px 6px; border-inline-start:4px solid rgba(255,255,255,.6); background:rgba(255,255,255,.14); border-radius:10px; }
     .body .blk { margin:6px 0; }
-    .add { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
-    .add button { border:1.5px dashed rgba(0,0,0,.25); background:var(--surface); color:var(--ink); border-radius:10px; padding:5px 10px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
+    /* add: one ＋ mark that opens a list of commands (owner, 18 Dec 2026) */
+    .add { position:relative; margin-top:6px; }
+    .addbtn { --k2:var(--k, var(--strong)); display:inline-flex; align-items:center; gap:6px; border:2px dashed color-mix(in srgb, var(--k2) 55%, transparent); background:var(--surface); color:var(--k2);
+      border-radius:999px; min-width:34px; height:34px; padding:0 8px; justify-content:center; font:inherit; font-weight:800; font-size:15px; cursor:pointer; }
+    .addbtn .plus { font-size:18px; font-weight:900; line-height:1; }
+    .addbtn:hover, .addbtn[aria-expanded="true"] { border-style:solid; background:color-mix(in srgb, var(--k2) 10%, var(--surface)); }
+    .addmenu { position:absolute; z-index:30; inset-inline-start:0; top:40px; background:var(--surface); border:1.5px solid var(--line); border-radius:14px;
+      box-shadow:0 10px 30px -10px rgba(15,27,45,.45); padding:8px; display:grid; grid-template-columns:repeat(2, max-content); gap:6px; }
+    .addmenu[hidden] { display:none; }
+    .addmenu .mi { display:flex; align-items:center; gap:8px; border:none; border-radius:10px; color:#fff; font:inherit; font-weight:800; font-size:15px; padding:7px 12px; cursor:pointer; text-align:start; min-width:118px; }
+    .addmenu .mi:hover, .addmenu .mi:focus-visible { filter:brightness(1.1); outline:3px solid #ffd54a; outline-offset:1px; }
+    .addmenu .ico { width:22px; text-align:center; }
+    .mi.shape { background:var(--shape); } .mi.fd { background:var(--move); } .mi.bk { background:var(--bk); } .mi.turn { background:var(--turn); }
+    .mi.repeat { background:var(--rep); } .mi.color { background:var(--col); } .mi.pen { background:#5b6b80; } .mi.if { background:var(--if); }
     /* «كرّر» and «إذا» are OPEN boxes (C shape): top bar, side bar, bottom bar; the open side is left in Arabic and
        right in English, by logical properties (owner, 18 Dec 2026: "make the student familiar with the block") */
     .blk.repeat, .blk.cond { --k:var(--rep); background:none; padding:0; display:block; color:#fff; }
@@ -112,7 +124,6 @@
     .blk > .ft { width:min(160px, 45%); height:22px; border-radius:0 0 12px 12px; border-start-end-radius:12px; font-size:14px; line-height:22px; padding-inline-start:9px; color:rgba(255,255,255,.9); user-select:none; }
     .blk.repeat.hl, .blk.cond.hl { box-shadow:none; }
     .blk.hl > .hd, .blk.hl > .ft, .blk.hl > .branch > .bar { box-shadow:0 0 0 4px #ffd54a; }
-    .body .add button { border-color:color-mix(in srgb, var(--k) 60%, transparent); background:var(--surface); color:var(--ink); }
     .add .plus { font-weight:900; }
     .empty { color:var(--muted); font-size:15px; padding:8px 2px; }
     /* stage */

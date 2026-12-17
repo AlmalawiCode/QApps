@@ -415,6 +415,7 @@ const KIND = {
   pen: { ar: "القلم", en: "Pen", make: () => PEN("up") },
   if: { ar: "إذا", en: "If", make: () => IF("even", 2, [], []) },
 };
+const KICON = { shape: "⬟", fd: "⬆", bk: "⬇", turn: "↪", repeat: "🔁", color: "🎨", pen: "✏️", if: "❓" };
 const hasLoop = list => list.some(x => x.t === "repeat" || (x.t === "if" && (hasLoop(x.body) || hasLoop(x.alt))));
 function opts(map, cur) { return Object.entries(map).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${L === "ar" ? v.ar : v.en}</option>`).join(""); }
 const STEP = { size: 10, n: 1, deg: 1 };            // forward moves by 10, repeat and turn by 1
@@ -450,7 +451,9 @@ function blockHTML(b, path, depth) {
 function listHTML(list, prefix, depth, emptyText) {
   const items = list.map((b, i) => blockHTML(b, prefix + i, depth)).join("");
   const kinds = Object.entries(KIND).filter(([k]) => (k !== "repeat" || depth < LIMITS.depth - 1) && (k !== "if" || depth > 0));
-  const add = `<div class="add" data-list="${prefix}">${kinds.map(([k, v]) => `<button type="button" data-add="${k}"><span class="plus">＋</span> ${L === "ar" ? v.ar : v.en}</button>`).join("")}</div>`;
+  // one ＋ mark; it opens a short list of the commands as small coloured blocks (owner, 18 Dec 2026: "a list to choose")
+  const add = `<div class="add" data-list="${prefix}"><button type="button" class="addbtn" data-open aria-haspopup="true" aria-expanded="false" title="${T("أضف أمرًا", "Add a command")}"><span class="plus">＋</span>${depth ? "" : `<span class="addlab">${T("أضف أمرًا", "Add a command")}</span>`}</button>` +
+    `<div class="addmenu" role="menu" hidden>${kinds.map(([k, v]) => `<button type="button" role="menuitem" class="mi ${k}" data-add="${k}"><span class="ico">${KICON[k]}</span>${L === "ar" ? v.ar : v.en}</button>`).join("")}</div></div>`;
   const empty = !list.length ? `<div class="empty">${emptyText ? emptyText : depth ? T("فارغ: أضف أمرًا داخل التكرار", "Empty: add a command inside the repeat") : T("أضف أول أمر:", "Add your first command:")}</div>` : "";
   return empty + items + add;
 }
@@ -468,7 +471,18 @@ $("prog").addEventListener("change", e => {
   else { const lo = +el.min, hi = +el.max; let v = Math.round(+el.value); if (!Number.isFinite(v)) v = lo; b[k] = Math.min(hi, Math.max(lo, v)); el.value = b[k]; }
   renderCode(); stale(); saveHash();
 });
+function closeMenus(except) {
+  document.querySelectorAll(".addmenu:not([hidden])").forEach(m => { if (m !== except) { m.hidden = true; m.previousElementSibling.setAttribute("aria-expanded", "false"); } });
+}
+document.addEventListener("click", e => { if (!e.target.closest(".add")) closeMenus(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenus(); });
 $("prog").addEventListener("click", e => {
+  const open = e.target.closest("[data-open]");
+  if (open) {
+    const m = open.nextElementSibling; closeMenus(m); m.hidden = !m.hidden; open.setAttribute("aria-expanded", String(!m.hidden));
+    if (!m.hidden) { m.querySelector("button").focus({ preventScroll: true }); m.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    return;
+  }
   const add = e.target.closest("[data-add]"), act = e.target.closest("[data-act]");
   if (add) {
     const list = listAt(add.closest(".add").dataset.list);
