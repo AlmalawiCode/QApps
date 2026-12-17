@@ -21,12 +21,12 @@ const SHAPES = {
   circ: { circle: true, ar: "دائرة", en: "circle" },
 };
 const COLORS = {
-  ink: { ar: "أسود", en: "black", v: "#1f2328" }, red: { ar: "أحمر", en: "red", v: "#e4572e" },
+  ink: { ar: "أسود", en: "black", v: "#1f2328" }, red: { ar: "أحمر", en: "red", v: "#d62828" }   /* a true red (owner 18 Dec 2026: #e4572e looked orange) */,
   blue: { ar: "أزرق", en: "blue", v: "#2f6fde" }, green: { ar: "أخضر", en: "green", v: "#2e8b57" },
   purple: { ar: "بنفسجي", en: "purple", v: "#7c3aed" }, random: { ar: "ألوان عشوائية 🎨", en: "random colours 🎨", v: null },
 };
 // colours for "random": clearly different from each other; two shapes in a row never share one
-const PALETTE = ["#e4572e", "#2f6fde", "#2e8b57", "#7c3aed", "#f2a900", "#d6336c", "#0f9fb5", "#8d5524", "#1f2328", "#ff7f11", "#5c7cfa", "#37b24d"];
+const PALETTE = ["#d62828", "#2f6fde", "#2e8b57", "#7c3aed", "#f2a900", "#d6336c", "#0f9fb5", "#8d5524", "#1f2328", "#ff7f11", "#5c7cfa", "#37b24d"];
 const LIMITS = { repeat: 360, size: 400, fd: 400, depth: 3, blocks: 40, segments: 250000 };
 
 /* ---------------- examples (all original) ---------------- */
@@ -285,7 +285,7 @@ function stepShow() {
   $("stepChip").className = "stepchip " + e.kind; $("stepChip").innerHTML = stepText(e);   // texts are ours (names, numbers)
   // «لون القلم الآن»: the pen after this step (it changes before anything is drawn with it)
   const named = Object.values(COLORS).find(c => c.v === e.pen), pen = $("stepPen");
-  pen.innerHTML = `${T("لون القلم الآن:", "Pen colour now:")} <i style="background:${e.rnd ? "conic-gradient(#e4572e,#f2a900,#2e8b57,#2f6fde,#7c3aed,#e4572e)" : e.pen}"></i>` +
+  pen.innerHTML = `${T("لون القلم الآن:", "Pen colour now:")} <i style="background:${e.rnd ? "conic-gradient(#d62828,#f2a900,#2e8b57,#2f6fde,#7c3aed,#e4572e)" : e.pen}"></i>` +
     (e.rnd ? T("عشوائي 🎨", "random 🎨") : named ? T(named.ar, named.en) : "") + (e.up ? T(" · ✋ القلم مرفوع", " · ✋ pen up") : "");
   pen.classList.remove("changed");
   if (e.kind === "color") { void pen.offsetWidth; pen.classList.add("changed"); }
