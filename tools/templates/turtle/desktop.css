@@ -30,4 +30,7 @@ footer { display:none; }
 .side .info.warn { color:#b3261e; }
 .side .info:empty { display:none; }
 .side .stepbar { flex:1; min-width:0; }
+/* the step text on two lines (sentence, then its short note), never cut off on small laptops (17 Dec 2026) */
+.side .stepchip { white-space:normal; line-height:1.25; padding:4px 12px; font-size:15px; max-height:48px; overflow:hidden; text-overflow:clip; }
+.side .stepchip small { display:block; margin:1px 0 0; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .stagecard .side .stephead { top:20px; inset-inline-start:20px; }
