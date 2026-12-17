@@ -34,3 +34,4 @@ footer { display:none; }
 .side .stepchip { white-space:normal; line-height:1.25; padding:5px 12px; font-size:15px; overflow:visible; text-overflow:clip; }
 .side .stepchip small { display:block; margin:2px 0 0; font-size:13px; white-space:normal; line-height:1.3; }   /* the whole note, never cut (18 Dec 2026) */
 .stagecard .side .stephead { top:20px; inset-inline-start:20px; }
+.stagecard:has(.varsbox:not([hidden])) .side .stephead { max-width:calc(58% - 20px); }   /* the other top corner is for «📦 المتغيّرات» */

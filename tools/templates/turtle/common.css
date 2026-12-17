@@ -1,6 +1,6 @@
     :root {
       --navy:#0F1B2D; --orange:#FF5B2E; --ink:#1f2328; --muted:#5b6577; --paper:#f7f3ea; --card:#ffffff;
-      --line:#e4e0d6; --bar:#0F1B2D; --strong:#0F1B2D; --surface:#ffffff; --chip:#f3efe6; --primary-hover:#1b2c47; --shape:#4f7cf0; --move:#2e8b57; --rep:#e4572e; --col:#8b5cf6; --turn:#23966f; --if:#0b8ba1; --bk:#1f6f46; --lv1:#b0297a; --lv1-line:#ffd1ea; --lv2:#8a5a12; --else:#9a3b12; --radius:18px;
+      --line:#e4e0d6; --bar:#0F1B2D; --strong:#0F1B2D; --surface:#ffffff; --chip:#f3efe6; --primary-hover:#1b2c47; --shape:#4f7cf0; --move:#2e8b57; --rep:#e4572e; --col:#8b5cf6; --turn:#23966f; --if:#0b8ba1; --bk:#1f6f46; --lv1:#b0297a; --lv1-line:#ffd1ea; --lv2:#8a5a12; --else:#9a3b12; --var:#d9822b; --radius:18px;
     }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
     body { margin:0; background:var(--paper); color:var(--ink);
@@ -42,7 +42,13 @@
     .excard.on { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,91,46,.25); }
     .excard canvas { width:100%; aspect-ratio:1/1; background:#fff; border-radius:10px; }
     .excard b { font-size:16px; }
-    .excard small { color:var(--muted); font-size:13px; line-height:1.4; }
+    .excard small { color:var(--muted); font-size:13px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }   /* long programs: two lines, the rest is in «برنامجك» */
+    /* the examples in sections, like lessons (19 Dec 2026): a small numbered heading over each group */
+    .exsec { display:flex; align-items:center; gap:8px; margin:16px 0 8px; font-size:16px; color:var(--navy); }
+    .exsec:first-child { margin-top:4px; }
+    .exsec span { flex:0 0 auto; width:24px; height:24px; border-radius:50%; background:var(--navy); color:#fff; font-size:13px; display:grid; place-items:center; }
+    .exsec::after { content:""; flex:1; height:1px; background:var(--line); }
+    .excard .teach { font-style:normal; color:var(--ink); font-size:12.5px; line-height:1.35; background:rgba(47,111,222,.08); border-radius:8px; padding:3px 6px; }
     .proghead { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
     .proghead h2 { margin:0; }
     .proghead .spacer { flex:1; }
@@ -249,16 +255,16 @@
     body { background:var(--paper); color:var(--ink); }
     html[data-theme="night"] { --bar:#0b1220; --navy:#3b82f6; --primary-hover:#2563eb; --orange:#f59e0b; --paper:#111827; --card:#1f2937; --surface:#273449;
       --line:#374151; --ink:#e5e7eb; --muted:#9ca3af; --strong:#e5e7eb; --chip:#374151; color-scheme:dark;
-      --rep:#c2410c; --shape:#2563eb; --move:#15803d; --turn:#0f766e; --col:#6d28d9; --if:#0e7490; --bk:#166534; --lv1:#9d174d; --lv1-line:#f9a8d4; --lv2:#854d0e; --else:#c2410c; }
+      --rep:#c2410c; --shape:#2563eb; --move:#15803d; --turn:#0f766e; --col:#6d28d9; --if:#0e7490; --bk:#166534; --lv1:#9d174d; --lv1-line:#f9a8d4; --lv2:#854d0e; --else:#c2410c;  --var:#b8641a;}
     html[data-theme="sky"] { --bar:#1e4e8c; --navy:#1e4e8c; --primary-hover:#163d6e; --orange:#ff8a00; --paper:#e8f3ff; --card:#ffffff; --surface:#ffffff;
       --line:#cfe0f5; --ink:#14213d; --muted:#4a6285; --strong:#1e4e8c; --chip:#e2eefc;
-      --rep:#1e40af; --shape:#0284c7; --move:#0d9488; --turn:#0f766e; --col:#6366f1; --if:#0891b2; --bk:#115e59; --lv1:#7c3aed; --lv1-line:#ddd6fe; --lv2:#a16207; --else:#b45309; }
+      --rep:#1e40af; --shape:#0284c7; --move:#0d9488; --turn:#0f766e; --col:#6366f1; --if:#0891b2; --bk:#115e59; --lv1:#7c3aed; --lv1-line:#ddd6fe; --lv2:#a16207; --else:#b45309;  --var:#d9822b;}
     html[data-theme="candy"] { --bar:#7c3aed; --navy:#7c3aed; --primary-hover:#6d28d9; --orange:#ec4899; --paper:#fff0f7; --card:#ffffff; --surface:#ffffff;
       --line:#f6d1e6; --ink:#3b0a45; --muted:#8a5a99; --strong:#7c3aed; --chip:#fbe3f1;
-      --rep:#db2777; --shape:#7c3aed; --move:#ea580c; --turn:#0d9488; --col:#0284c7; --if:#a21caf; --bk:#9a3412; --lv1:#be123c; --lv1-line:#fecdd3; --lv2:#6d28d9; --else:#be123c; }
+      --rep:#db2777; --shape:#7c3aed; --move:#ea580c; --turn:#0d9488; --col:#0284c7; --if:#a21caf; --bk:#9a3412; --lv1:#be123c; --lv1-line:#fecdd3; --lv2:#6d28d9; --else:#be123c;  --var:#d97706;}
     html[data-theme="forest"] { --bar:#1f5135; --navy:#1f5135; --primary-hover:#163d28; --orange:#e9a23b; --paper:#eef6ee; --card:#ffffff; --surface:#ffffff;
       --line:#d3e6d3; --ink:#1b2e22; --muted:#55705d; --strong:#1f5135; --chip:#e3f0e3;
-      --rep:#b45309; --shape:#2f855a; --move:#4d7c0f; --turn:#0f766e; --col:#9d174d; --if:#0e7490; --bk:#365314; --lv1:#92400e; --lv1-line:#fde68a; --lv2:#6b21a8; --else:#9a3412; }
+      --rep:#b45309; --shape:#2f855a; --move:#4d7c0f; --turn:#0f766e; --col:#9d174d; --if:#0e7490; --bk:#365314; --lv1:#92400e; --lv1-line:#fde68a; --lv2:#6b21a8; --else:#9a3412;  --var:#c26d1a;}
     /* theme window */
     dialog.themedlg { border:none; border-radius:20px; padding:16px 18px 18px; width:min(94vw, 520px); box-shadow:0 30px 80px -20px rgba(0,0,0,.5); color:var(--ink); background:var(--card); }
     dialog.themedlg::backdrop { background:rgba(15,27,45,.55); }
@@ -268,3 +274,73 @@
     .theme i { display:block; height:56px; border-radius:10px; position:relative; overflow:hidden; border:1px solid rgba(0,0,0,.08); }
     .theme i::before { content:""; position:absolute; inset:0 0 auto 0; height:14px; background:var(--tb); }
     .theme i::after { content:""; position:absolute; inset:20px 10px 8px 54%; border-radius:6px; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.08); }
+    /* variables (owner chose 1-A 2-A 3-A, 19 Dec 2026): the «العمر = العمر + 1» line, and a number box that holds a variable */
+    .blk.asg, .mi.asg, .stepchip.asg { background:var(--var); }
+    .stepchip.err { background:#b3261e; }
+    .blk.asg .eq { font-size:20px; font-weight:900; margin:0 2px; }
+    .blk .vsel, .blk .subj, .blk.cond select[data-k="k"], .blk .opsel { field-sizing:content; }   /* as wide as the chosen word (browsers that support it) */
+    /* «📦 المتغيّرات»: a small label on the drawing's top corner (opposite the step header); display only, taps go to the drawing */
+    .varsbox { position:absolute; top:8px; inset-inline-end:8px; z-index:2; max-width:40%; pointer-events:none; display:flex; flex-direction:column; gap:1px;
+      background:rgba(255,255,255,.93); border:1px solid var(--line); border-radius:10px; padding:3px 9px; font-size:13px; line-height:1.35; color:#1f2328; box-shadow:0 4px 12px -6px rgba(0,0,0,.3); }
+    .varsbox[hidden] { display:none; }
+    .varsbox .vt { font-size:12px; color:var(--var); }
+    .varsbox .vrow { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border-radius:999px; padding:0 4px; margin-inline-start:-4px; }
+    .varsbox .vrow i { font-style:normal; font-weight:700; }
+    .varsbox .vrow b { font-weight:900; }
+    .varsbox .vrow.now { background:var(--var); color:#fff; animation:vflash .5s; }
+    @keyframes vflash { from { transform:scale(1.12); } to { transform:none; } }
+    .nv { position:relative; display:inline-flex; align-items:center; gap:3px; }
+    .vbtn { width:22px; height:30px; border:none; border-radius:7px; background:rgba(255,255,255,.28); color:#fff; font:inherit; font-size:12px; line-height:1; padding:0; cursor:pointer; }
+    .vbtn:hover, .vbtn[aria-expanded="true"] { background:rgba(255,255,255,.45); }
+    .vpill { display:inline-flex; align-items:center; gap:5px; background:var(--var); color:#fff; border:2px solid rgba(255,255,255,.92); border-radius:999px; padding:1px 10px;
+      min-height:30px; font:inherit; font-weight:800; font-size:15px; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.2); }
+    .vpill .caret { font-size:11px; opacity:.85; }
+    .vmenu { position:absolute; z-index:30; inset-inline-start:0; top:calc(100% + 6px); background:var(--surface); border:1.5px solid var(--line); border-radius:12px;
+      box-shadow:0 10px 30px -10px rgba(15,27,45,.45); padding:6px; display:flex; flex-direction:column; gap:4px; min-width:110px; }
+    .vmenu[hidden] { display:none; }
+    .vmenu button { border:none; border-radius:8px; padding:6px 10px; font:inherit; font-weight:800; font-size:15px; text-align:start; cursor:pointer; background:var(--chip); color:var(--ink); white-space:nowrap; }
+    .vmenu button.v { background:var(--var); color:#fff; }
+    .vmenu button.on, .vmenu button:focus-visible { outline:3px solid #ffd54a; outline-offset:1px; }
+    /* «وإلا إذا»: a bar with its own question, between «نفّذ» and «وإلا» */
+    .blk > .branch.elif > .bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; border-start-end-radius:12px; padding:6px 10px; }
+    .blk.cond .branch.elif .blab { color:var(--if); }
+    .delf { margin-inline-start:auto; background:rgba(0,0,0,.16); color:#fff; border:none; border-radius:7px; width:28px; height:28px; font-size:14px; cursor:pointer; }
+    .delf:hover { background:rgba(0,0,0,.3); }
+    .addf { border-inline-start:22px solid var(--k); padding:0 0 6px; padding-inline-start:8px; }
+    .addf button { border:2px dashed color-mix(in srgb, var(--k) 55%, transparent); background:var(--surface); color:var(--k); border-radius:999px; height:28px; padding:0 10px;
+      font:inherit; font-weight:800; font-size:13px; cursor:pointer; }
+    .addf button:hover { border-style:solid; background:color-mix(in srgb, var(--k) 10%, var(--surface)); }
+    dialog.vardlg { width:min(94vw, 400px); }
+    .vardlg .code { font-family:ui-monospace, Menlo, Consolas, monospace; }
+    .vardlg .err { color:#b3261e; font-weight:700; font-size:14px; margin:0; min-height:1.2em; }
+    @media (pointer: coarse) {
+      .vbtn { width:28px; height:40px; } .vpill { min-height:38px; } .delf { width:38px; height:38px; }
+      .addf button { height:36px; } .vmenu button { padding:9px 12px; }
+    }
+    /* time and endless loops (owner chose 1-A 2-A 3-A 4-A, 18 Dec 2026): the new loops are the same open box as «كرّر»
+       (class "repeat loop <kind>"); «انتظر» and the real-time values share the time colour; «امسح الورقة» has its own */
+    :root { --time:#0f5f8c; --clr:#7a5c4f; }
+    .blk.wait, .mi.wait, .stepchip.wait, .stepchip.tick { background:var(--time); }
+    .blk.clear, .mi.clear, .stepchip.clear { background:var(--clr); }
+    .mi.forever, .mi.timer, .mi.while, .mi.do, .stepchip.while, .stepchip.dowhile { background:var(--rep); }
+    /* the loop's first word «كرّر ▾»: a small list that changes the kind of loop */
+    .lpick { position:relative; display:inline-flex; }
+    .lbtn { display:inline-flex; align-items:center; gap:4px; background:none; border:none; color:inherit; font:inherit; font-weight:800; font-size:16px;
+      padding:2px 5px; margin:-2px -5px; border-radius:8px; cursor:pointer; }
+    .lbtn .caret { font-size:11px; opacity:.75; }
+    .lbtn:hover, .lbtn[aria-expanded="true"] { background:rgba(255,255,255,.22); }
+    .lmenu { position:absolute; z-index:30; inset-inline-start:0; top:calc(100% + 6px); background:var(--surface); border:1.5px solid var(--line); border-radius:12px;
+      box-shadow:0 10px 30px -10px rgba(15,27,45,.45); padding:6px; display:flex; flex-direction:column; gap:4px; min-width:200px; }
+    .lmenu[hidden] { display:none; }
+    .lmenu button { display:flex; align-items:center; gap:6px; border:none; border-radius:8px; padding:6px 10px; font:inherit; font-weight:800; font-size:15px; text-align:start;
+      cursor:pointer; background:var(--rep); color:#fff; white-space:nowrap; }
+    .lmenu button.on, .lmenu button:focus-visible { outline:3px solid #ffd54a; outline-offset:1px; }
+    .lmenu .ico { width:22px; text-align:center; }
+    /* «نفّذ … ثم كرّر طالما»: the question sits in the foot bar, because it is asked after the body */
+    .blk > .ft.ask { width:auto; max-width:100%; height:auto; display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:6px 10px; line-height:normal;
+      font-size:16px; font-weight:800; color:#fff; user-select:auto; border-radius:0 0 14px 14px; border-start-end-radius:14px; }
+    /* real-time values «🕒 الثانية الآن»: ready-made values, in the time colour */
+    .vpill.clk, .vmenu button.clk { background:var(--time); color:#fff; }
+    .blk select option.clk { color:var(--time); font-weight:800; }
+    .varsbox .vrow.clk i { color:var(--time); }
+    @media (pointer: coarse) { .lbtn { min-height:36px; } .lmenu button { padding:9px 12px; } }

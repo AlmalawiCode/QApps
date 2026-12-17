@@ -1828,26 +1828,39 @@ def page_countdown_campaign():
 def page_turtle():
     """/turtle/ — «ماذا سترسم السلحفاة؟», the Logo-style turtle playground linked (QR code) from the
     educational video of the same name (~/Tathqifi/01_turtle_blackbox). Hand-tuned in tools/templates/turtle/:
-    index.html (markup), turtle.js (the turtle: shared by both screens), common.css, desktop.css (computers),
-    phone.css + phone.js (phones and upright tablets: tabs). Static, no backend, no cookies. In the sitemap.
-    Each css/js link gets ?v=<content hash>, so a phone never mixes an old script with a new page."""
+    index.html (markup), js/*.js (the turtle, shared by both screens; load order in index.html, map in README.md),
+    common.css, desktop.css (computers), phone.css + phone.js (phones and upright tablets: tabs). Static, no backend,
+    no cookies. In the sitemap. Only the .css/.js files (top level and subfolders such as js/) are published; tests/ and
+    README.md stay in the source. Each css/js link gets ?v=<content hash>, so a phone never mixes an old script with a
+    new page; every file must be linked in index.html (a forgotten file fails the build), and a published .css/.js that
+    is no longer in the source (e.g. the old turtle.js) is removed."""
     import hashlib
     src = os.path.join(HERE, "templates", "turtle")
     out_dir = os.path.join(ROOT, "turtle")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(src, "index.html"), encoding="utf-8") as f:
         html = f.read()
-    for name in sorted(os.listdir(src)):
-        if name == "index.html" or not name.endswith((".css", ".js")):
-            continue
-        with open(os.path.join(src, name), "rb") as f:
+    names = []                                   # "common.css", "js/core.js", ... (always with "/")
+    for d, subdirs, files in os.walk(src):
+        subdirs[:] = sorted(s for s in subdirs if s not in ("tests", "node_modules") and not s.startswith("."))
+        rel = os.path.relpath(d, src)
+        names += [n if rel == "." else f"{rel.replace(os.sep, '/')}/{n}" for n in sorted(files) if n.endswith((".css", ".js"))]
+    for name in names:
+        with open(os.path.join(src, *name.split("/")), "rb") as f:
             data = f.read()
-        with open(os.path.join(out_dir, name), "wb") as f:
+        dest = os.path.join(out_dir, *name.split("/"))
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, "wb") as f:
             f.write(data)
         ver = hashlib.sha256(data).hexdigest()[:10]
         attr = "href" if name.endswith(".css") else "src"
-        assert f'{attr}="{name}"' in html, name
+        assert html.count(f'{attr}="{name}"') == 1, f"turtle/{name} is not linked (once) in index.html"
         html = html.replace(f'{attr}="{name}"', f'{attr}="{name}?v={ver}"')
+    for d, _, files in os.walk(out_dir):         # remove published scripts/styles that left the source
+        for n in files:
+            rel = os.path.relpath(os.path.join(d, n), out_dir).replace(os.sep, "/")
+            if n.endswith((".css", ".js")) and rel not in names:
+                os.remove(os.path.join(d, n))
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
     return SITE_URL + "/turtle/"

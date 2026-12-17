@@ -1,0 +1,421 @@
+{
+ "res": [
+  {
+   "en": "Triangle rose",
+   "err": null,
+   "n": 540,
+   "ink": 540,
+   "h": "85bb9ce44bd9",
+   "ph": "da0c0e22a91e"
+  },
+  {
+   "en": "Triangle & circle",
+   "err": null,
+   "n": 2400,
+   "ink": 2400,
+   "h": "34acedebd38e",
+   "ph": "3c6ed5d74f49"
+  },
+  {
+   "en": "Square flower",
+   "err": null,
+   "n": 144,
+   "ink": 144,
+   "h": "b98a6aafe8c2",
+   "ph": "7e257b190080"
+  },
+  {
+   "en": "Circle ring",
+   "err": null,
+   "n": 1296,
+   "ink": 1296,
+   "h": "dd7ed03909d3",
+   "ph": "62edeaf84d65"
+  },
+  {
+   "en": "Spinning stars",
+   "err": null,
+   "n": 120,
+   "ink": 120,
+   "h": "5e3ff0a59cb2",
+   "ph": "158c7db627fa"
+  },
+  {
+   "en": "Hexagons",
+   "err": null,
+   "n": 108,
+   "ink": 108,
+   "h": "569425a18159",
+   "ph": "a0e5741b091d"
+  },
+  {
+   "en": "Pentagon web",
+   "err": null,
+   "n": 488,
+   "ink": 488,
+   "h": "f72d202d134f",
+   "ph": "414abbf7f40c"
+  },
+  {
+   "en": "Ring of squares",
+   "err": null,
+   "n": 600,
+   "ink": 600,
+   "h": "347f5f2d84cc",
+   "ph": "3cf1ecb0e0fd"
+  },
+  {
+   "en": "Two-colour flower (if)",
+   "err": null,
+   "n": 144,
+   "ink": 144,
+   "h": "ffbaa238ac56",
+   "ph": "de281914ff08"
+  },
+  {
+   "en": "Star every third (if)",
+   "err": null,
+   "n": 88,
+   "ink": 88,
+   "h": "b53cd781c48b",
+   "ph": "5c5699f7ea3e"
+  },
+  {
+   "en": "Ring that changes (if)",
+   "err": null,
+   "n": 600,
+   "ink": 600,
+   "h": "b0463f0c5cc7",
+   "ph": "71e4806f79d8"
+  },
+  {
+   "en": "Dashed square (with repeat)",
+   "err": null,
+   "n": 80,
+   "ink": 40,
+   "h": "1dc6fdb1f07f",
+   "ph": "11caf0723c79"
+  },
+  {
+   "en": "Spiral (variable)",
+   "err": null,
+   "n": 60,
+   "ink": 60,
+   "h": "1b1099a11b47",
+   "ph": "320c7e252635"
+  },
+  {
+   "en": "Age changes the colour (else-if)",
+   "err": null,
+   "n": 144,
+   "ink": 144,
+   "h": "b780fce96e08",
+   "ph": "5610f8912fa7"
+  },
+  {
+   "en": "Three-colour flower (else-if)",
+   "err": null,
+   "n": 144,
+   "ink": 144,
+   "h": "1ba1ef22e9ef",
+   "ph": "590b2fe12628"
+  },
+  {
+   "en": "Growing squares (variable)",
+   "err": null,
+   "n": 144,
+   "ink": 144,
+   "h": "5ac7454fece9",
+   "ph": "b84a2dd99107"
+  },
+  {
+   "en": "Circles turning faster (variable)",
+   "err": null,
+   "n": 1440,
+   "ink": 1440,
+   "h": "45ea6cbafd93",
+   "ph": "ac49bf1c9f25"
+  },
+  {
+   "en": "Square step by step",
+   "err": null,
+   "n": 4,
+   "ink": 4,
+   "h": "ba686bf26ec6",
+   "ph": "ed0596793ccb"
+  },
+  {
+   "en": "House",
+   "err": null,
+   "n": 13,
+   "ink": 11,
+   "h": "5e4c72a28bf6",
+   "ph": "64592f59dc90"
+  },
+  {
+   "en": "Sun of lines",
+   "err": null,
+   "n": 48,
+   "ink": 48,
+   "h": "c5ca2921d558",
+   "ph": "9b2ddf46d68c"
+  },
+  {
+   "en": "Castle",
+   "err": null,
+   "n": 23,
+   "ink": 23,
+   "h": "b2c1b9abdf1e",
+   "ph": "7020ceef27a6"
+  },
+  {
+   "en": "Turning squares",
+   "err": null,
+   "n": 40,
+   "ink": 40,
+   "h": "237f56ca32d3",
+   "ph": "234c37b4ae61"
+  },
+  {
+   "en": "Hexagon flowers",
+   "err": null,
+   "n": 222,
+   "ink": 222,
+   "h": "6834da02f598",
+   "ph": "f725a6dbbbb7"
+  },
+  {
+   "en": "One random colour",
+   "err": null,
+   "n": 144,
+   "ink": 144,
+   "h": "f24eb59e1c07",
+   "ph": "9fb66193c68e"
+  },
+  {
+   "en": "Sunset colours",
+   "err": null,
+   "n": 1296,
+   "ink": 1296,
+   "h": "05f6ea6a150f",
+   "ph": "e49439f9b853"
+  },
+  {
+   "en": "Thick dashed star",
+   "err": null,
+   "n": 5,
+   "ink": 5,
+   "h": "fd279a4024f2",
+   "ph": "dcac5226b620"
+  },
+  {
+   "en": "Dotted flower",
+   "err": null,
+   "n": 36,
+   "ink": 36,
+   "h": "8805a069082b",
+   "ph": "d151b8ed1c1c"
+  },
+  {
+   "en": "Eight separate circles",
+   "err": null,
+   "n": 304,
+   "ink": 288,
+   "h": "431cd03488f9",
+   "ph": "df56ff4c55b5"
+  },
+  {
+   "en": "Circles on odd laps (if)",
+   "err": null,
+   "n": 480,
+   "ink": 480,
+   "h": "0765e9b9dd08",
+   "ph": "32c0eee4a275"
+  },
+  {
+   "en": "Half green (if)",
+   "err": null,
+   "n": 180,
+   "ink": 180,
+   "h": "fe0cda86b084",
+   "ph": "9e0daaa66023"
+  },
+  {
+   "en": "A star on lap 12 (if)",
+   "err": null,
+   "n": 74,
+   "ink": 74,
+   "h": "46fe496e4dec",
+   "ph": "77db666bec98"
+  },
+  {
+   "en": "Clock (if without else)",
+   "err": null,
+   "n": 204,
+   "ink": 84,
+   "h": "b9eb4450b6a6",
+   "ph": "06d597a2aa0e"
+  },
+  {
+   "en": "Alternating squares (if)",
+   "err": null,
+   "n": 24,
+   "ink": 24,
+   "h": "663838afd68c",
+   "ph": "3ab636a7be42"
+  },
+  {
+   "en": "Five-colour wheel (else-if)",
+   "err": null,
+   "n": 1440,
+   "ink": 1440,
+   "h": "d8ca3559b26d",
+   "ph": "e817405f7770"
+  },
+  {
+   "en": "Inward spiral (variable)",
+   "err": null,
+   "n": 58,
+   "ink": 58,
+   "h": "73beaed61316",
+   "ph": "b36c13bfa408"
+  },
+  {
+   "en": "Staircase of squares (two variables)",
+   "err": null,
+   "n": 196,
+   "ink": 180,
+   "h": "25175c22530b",
+   "ph": "f4b9a410a224"
+  },
+  {
+   "en": "Lines getting thicker (variable)",
+   "err": null,
+   "n": 20,
+   "ink": 20,
+   "h": "cc72755b86b1",
+   "ph": "3edb9582a00d"
+  },
+  {
+   "en": "Your age picks the shape (if)",
+   "err": null,
+   "n": 5,
+   "ink": 5,
+   "h": "0458d333a583",
+   "ph": "4ec4ddf7b309"
+  },
+  {
+   "en": "Snail shell of squares (two variables)",
+   "err": null,
+   "n": 200,
+   "ink": 160,
+   "h": "ac6e013e7e7b",
+   "ph": "a26a18cd23e9"
+  },
+  {
+   "en": "Flower garden",
+   "err": null,
+   "n": 1455,
+   "ink": 1450,
+   "h": "1be41beb3f43",
+   "ph": "f8a662b517e3"
+  },
+  {
+   "en": "Archery target",
+   "err": null,
+   "n": 333,
+   "ink": 324,
+   "h": "b257a0e6c6a6",
+   "ph": "16a88b2150d1"
+  },
+  {
+   "en": "Any regular shape (÷)",
+   "err": null,
+   "n": 7,
+   "ink": 7,
+   "h": "11e13fb4411a",
+   "ph": "8d2cf8896dc4"
+  },
+  {
+   "en": "Doubling squares (×)",
+   "err": null,
+   "n": 20,
+   "ink": 20,
+   "h": "a08c9b8704db",
+   "ph": "b4c0e9ec0136"
+  },
+  {
+   "en": "Slow drawing (wait)",
+   "err": null,
+   "n": 48,
+   "ink": 48,
+   "h": "b9ec02f07de1",
+   "ph": "e66576e3cb96"
+  },
+  {
+   "en": "Never-ending flower (forever)",
+   "err": null,
+   "n": 36,
+   "ink": 36,
+   "h": "0985132f205d",
+   "ph": "b6fd5ae353a7"
+  },
+  {
+   "en": "Spinning square (timer)",
+   "err": null,
+   "n": 4,
+   "ink": 4,
+   "h": "b4de6c7f913c",
+   "ph": "3d9f10d1c09c"
+  },
+  {
+   "en": "Stopwatch (variable)",
+   "err": null,
+   "n": 37,
+   "ink": 13,
+   "h": "0b4ce026c5ed",
+   "ph": "8df693849299"
+  },
+  {
+   "en": "A working clock",
+   "err": null,
+   "n": 241,
+   "ink": 121,
+   "h": "e3de2fe1d4ed",
+   "ph": "051b4b00426c"
+  },
+  {
+   "en": "“While” spiral",
+   "err": null,
+   "n": 38,
+   "ink": 38,
+   "h": "fa527c1849e9",
+   "ph": "8427ab6794b7"
+  },
+  {
+   "en": "“While” asks first",
+   "err": null,
+   "n": 0,
+   "ink": 0,
+   "h": "97d170e1550e",
+   "ph": "97d170e1550e"
+  },
+  {
+   "en": "“Do”, then ask",
+   "err": null,
+   "n": 1,
+   "ink": 1,
+   "h": "61feded1019a",
+   "ph": "7ac90d4d30e2"
+  },
+  {
+   "en": "Full clock",
+   "err": null,
+   "n": 245,
+   "ink": 125,
+   "h": "eaf9c7cdf50b",
+   "ph": "1141283350ca"
+  }
+ ],
+ "errs": []
+}

@@ -25,9 +25,9 @@
   <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var th = localStorage.getItem("qapps-turtle-theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}</script>
-  <link rel="stylesheet" href="common.css?v=a3521a6de2">
-  <link rel="stylesheet" href="desktop.css?v=11c1ec877f" media="(min-width: 901px) and (min-height: 501px)">
-  <link rel="stylesheet" href="phone.css?v=e0152befb5" media="(max-width: 900px), (max-height: 500px)">
+  <link rel="stylesheet" href="common.css?v=0c93146510">
+  <link rel="stylesheet" href="desktop.css?v=03280167cf" media="(min-width: 901px) and (min-height: 501px)">
+  <link rel="stylesheet" href="phone.css?v=eca956e8a7" media="(max-width: 900px), (max-height: 500px)">
 </head>
 <body>
 <!-- one screen, like an app (owner, 17 Dec 2026). Computers: desktop.css; phones and tablets held upright: phone.css.
@@ -72,6 +72,7 @@
     <div class="canvases" id="canvases">
       <canvas id="ink" width="1000" height="1000"></canvas>
       <canvas id="top" width="1000" height="1000"></canvas>
+      <div class="varsbox" id="varsBox" aria-live="polite" hidden></div>
     </div>
     <div class="side">
     <div class="stepbar" id="stepbar" hidden>
@@ -122,6 +123,7 @@
     <button class="small" id="helpClose" type="button" aria-label="close">✕</button></div>
   <ul class="helplist">
     <li><span class="hi pri">▶</span><span data-ar>ارسم. وأثناء الرسم يصير ⏸ إيقاف، ثم ▶ أكمل.</span><span data-en>Draw. While drawing it becomes ⏸ Pause, then ▶ Resume.</span></li>
+    <li><span class="hi pri">⏹</span><span data-ar>أوقف: يظهر مكان «إيقاف» عندما يكون في البرنامج تكرار لا ينتهي (دائمًا أو المؤقّت).</span><span data-en>Stop: shown instead of Pause when the program has a loop that never ends (forever or the timer).</span></li>
     <li><span class="hi">👣</span><span data-ar>خطوة بخطوة: أمر واحد في كل ضغطة، وترى أي أمر يعمل الآن.</span><span data-en>Step by step: one command per press, and you see which command runs.</span></li>
     <li><span class="hi">🐢🐇</span><span data-ar>السرعة: أبطأ أو أسرع.</span><span data-en>Speed: slower or faster.</span></li>
     <li><span class="hi">🔗</span><span data-ar>شارك رابط رسمتك: من يفتحه يرى نفس البرنامج.</span><span data-en>Share a link: whoever opens it gets the same program.</span></li>
@@ -140,7 +142,23 @@
   </div>
   <p class="lead"><span data-ar>اختر مثالًا لتراه يُرسم، ثم غيّر أرقامه في «برنامجك» وانظر ماذا يتغيّر.</span>
     <span data-en>Pick an example to watch it drawn, then change its numbers in “Your program” and see what changes.</span></p>
-  <div class="exgrid" id="examples"></div>
+  <div class="exsecs" id="examples"></div>
+</dialog>
+<!-- a new variable: only its name; its value comes from a «=» line in the program (owner chose 1-A 2-A 3-A, 19 Dec 2026) -->
+<dialog class="vdlg vardlg" id="varDlg" aria-labelledby="varTitle">
+  <form method="dialog" id="varForm" novalidate>
+    <h3 id="varTitle">📦 <span data-ar>متغيّر جديد</span><span data-en>New variable</span></h3>
+    <p class="hint"><span data-ar>صندوق له اسم يحفظ رقمًا. تضع فيه قيمة بسطر «=» في برنامجك، مثل: العمر = 1</span><span data-en>A box with a name that holds a number. You put a value in it with a «=» line in your program, such as: age = 1</span></p>
+    <label><span data-ar>اسمه</span><span data-en>Its name</span>
+      <input id="varName" maxlength="16" autocomplete="off" placeholder="العمر / age"></label>
+    <label><span data-ar>اسمه في الكود (حروف إنجليزية)</span><span data-en>Its name in the code (English letters)</span>
+      <input id="varCode" class="code" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"></label>
+    <p class="err" id="varErr" role="alert"></p>
+    <div class="acts">
+      <button class="btn primary" id="varOk" type="submit"><span data-ar>أنشئ</span><span data-en>Create</span></button>
+      <button class="btn ghost" id="varCancel" type="button"><span data-ar>إلغاء</span><span data-en>Cancel</span></button>
+    </div>
+  </form>
 </dialog>
 <dialog class="vdlg" id="voteDlg">
   <form method="dialog" id="voteForm">
@@ -175,7 +193,24 @@
   </form>
 </dialog>
 
-<script src="turtle.js?v=9f59cbb235"></script>
+<!-- the turtle: plain scripts sharing one scope, loaded in this order (see README.md) -->
+<script src="js/core.js?v=1198ae8516"></script>
+<script src="js/blocks.js?v=0d41e5da87"></script>
+<script src="js/examples.js?v=edcbb3579b"></script>
+<script src="js/state.js?v=f489c34297"></script>
+<script src="js/engine.js?v=761e798f7e"></script>
+<script src="js/draw.js?v=8a96e559eb"></script>
+<script src="js/live.js?v=9be898f9f2"></script>
+<script src="js/run.js?v=8670ba9f78"></script>
+<script src="js/step.js?v=37a3e3dec0"></script>
+<script src="js/editor.js?v=91e26f390d"></script>
+<script src="js/vars.js?v=c91332f08d"></script>
+<script src="js/code.js?v=d281770806"></script>
+<script src="js/gallery.js?v=bc74bda939"></script>
+<script src="js/share.js?v=2cb412571b"></script>
+<script src="js/vote.js?v=1f855f4b3f"></script>
+<script src="js/page.js?v=e869470504"></script>
+<script src="js/main.js?v=0066769405"></script>
 <script src="phone.js?v=f192a8a1c5"></script>
 </body>
 </html>

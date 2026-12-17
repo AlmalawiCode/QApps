@@ -1,0 +1,75 @@
+/* page.js — the page around the program: language, themes, help, the size of the drawing.
+   Holds: applyLang() and the AR/EN button, tips() (button names on hover), THEMES + setTheme(), the «?» window,
+   fitStage() (the biggest drawing the screen allows).
+   Depends on: every file before it (applyLang re-renders everything). */
+"use strict";
+
+/* ---------------- language ---------------- */
+function applyLang() {
+  html.lang = L; html.dir = L === "ar" ? "rtl" : "ltr"; html.dataset.lang = L;
+  render(); renderExamples(); setRun(runState === "busy" ? "draw" : runState); tips();
+}
+// computers: the buttons under the drawing show only icons; the name appears when the mouse is over one
+function tips() {
+  document.querySelectorAll(".side .lbl").forEach(l => {
+    const own = l.querySelector(L === "ar" ? "[data-ar]" : "[data-en]"), host = l.closest("button, label");
+    if (host) host.dataset.tip = (own || l).textContent.trim();
+  });
+}
+$("lang").onclick = () => {
+  L = L === "ar" ? "en" : "ar"; try { localStorage.setItem("qapps-lang", L); } catch (e) {}
+  const ex = chosen !== null && EXAMPLES[chosen].v;   // an example's variables follow the language, unless the child renamed them
+  if (ex) vars.forEach(v => { const o = ex.find(x => x.id === v.id); if (o && v.name === (L === "ar" ? o.en : o.ar)) v.name = L === "ar" ? o.ar : o.en; });
+  applyLang();
+};
+
+// 🎨 themes (owner, 17 Dec 2026): the visitor picks the colours they like; kept on this device only
+const THEMES = [
+  { k: "classic", ar: "كلاسيكي", en: "Classic", bar: "#0F1B2D", bg: "#f7f3ea" },
+  { k: "night",   ar: "ليلي",    en: "Night",   bar: "#0b1220", bg: "#111827" },
+  { k: "sky",     ar: "سماء",    en: "Sky",     bar: "#1e4e8c", bg: "#e8f3ff" },
+  { k: "candy",   ar: "حلوى",    en: "Candy",   bar: "#7c3aed", bg: "#fff0f7" },
+  { k: "forest",  ar: "غابة",    en: "Forest",  bar: "#1f5135", bg: "#eef6ee" },
+];
+function setTheme(k) {
+  const t = THEMES.find(x => x.k === k) || THEMES[0];
+  if (t.k === "classic") delete html.dataset.theme; else html.dataset.theme = t.k;
+  try { localStorage.setItem("qapps-turtle-theme", t.k); } catch (e) {}
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t.bar;
+  renderThemes();
+}
+function renderThemes() {
+  const cur = html.dataset.theme || "classic";
+  $("themes").innerHTML = THEMES.map(t => `<button type="button" class="theme${t.k === cur ? " on" : ""}" data-theme="${t.k}">
+    <i style="background:${t.bg};--tb:${t.bar}"></i>${L === "ar" ? t.ar : t.en}</button>`).join("");
+}
+$("themeBtn").onclick = () => { renderThemes(); $("themeDlg").showModal(); };
+$("themeClose").onclick = () => $("themeDlg").close();
+$("themes").addEventListener("click", e => { const b = e.target.closest("[data-theme]"); if (b) setTheme(b.dataset.theme); });
+$("themeDlg").addEventListener("click", e => { const r = $("themeDlg").getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("themeDlg").close(); });
+{ const t = THEMES.find(x => x.k === (html.dataset.theme || "classic")); const m = document.querySelector('meta[name="theme-color"]'); if (t && m) m.content = t.bar; }
+
+// «?»: what the buttons mean (computers and phones)
+$("help").onclick = () => $("helpDlg").showModal();
+$("helpClose").onclick = () => $("helpDlg").close();
+$("helpDlg").addEventListener("click", e => { const r = $("helpDlg").getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("helpDlg").close(); });
+
+// the biggest drawing the screen allows (owner, 17 Dec 2026), with the strip of buttons under it — or beside it on a
+// phone held sideways. Sizes are fixed while you work, so nothing moves.
+function fitStage() {
+  const c = $("canvases"), st = c.closest(".stagecard"), side = st.querySelector(".side");
+  if (!st.offsetParent) return;                                  // phone, another tab is open: fit when it comes back
+  const row = getComputedStyle(st).flexDirection.startsWith("row"), cs = getComputedStyle(st);
+  const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4, padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 4;
+  let w = PHONE.matches ? st.clientWidth                                                     // phone: the whole screen width
+    : st.parentNode.getBoundingClientRect().width - st.previousElementSibling.getBoundingClientRect().width - 32;   // computer: the grid column
+  let h = st.clientHeight;
+  if (row) w -= side.offsetWidth + 10; else h -= side.offsetHeight + 8;
+  const size = Math.floor(Math.max(200, Math.min(w - padX, h - padY)));
+  c.style.width = size + "px";
+  side.style.width = row ? "" : size + "px";
+}
+addEventListener("resize", fitStage);
+PHONE.addEventListener("change", fitStage);
