@@ -23,5 +23,11 @@ footer { display:none; }
 .side { flex:0 0 auto; height:48px; flex-direction:row; align-items:center; gap:12px; }
 .side .tools { flex:0 0 auto; }
 .side .info { flex:1; }
+/* messages («ابدأ بإضافة أمر…», «هذا الخط رسمه…») float on the bottom of the paper, readable on every width (a
+   helper found them squeezed to 6 px at 1280×613, 17 Dec 2026); the drawing keeps its size */
+.side .info { position:absolute; inset-inline:22px; bottom:78px; z-index:3; margin:0; padding:6px 14px; border-radius:12px;
+  background:rgba(255,255,255,.94); box-shadow:0 4px 14px -6px rgba(15,27,45,.35); color:#0F1B2D; font-size:15px; text-align:center; }
+.side .info.warn { color:#b3261e; }
+.side .info:empty { display:none; }
 .side .stepbar { flex:1; min-width:0; }
 .stagecard .side .stephead { top:20px; inset-inline-start:20px; }
