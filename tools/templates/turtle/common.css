@@ -65,6 +65,16 @@
     .blk.cond .branch { width:100%; }
     .blk.cond .blab { display:inline-block; font-size:13px; font-weight:800; background:rgba(255,255,255,.95); color:var(--if); border-radius:999px; padding:1px 9px; margin-top:4px; }
     .blk.cond .branch.no .blab { color:var(--else); }
+    /* colour block: squares to tap, 🎲, and a picker for any colour (owner, 18 Dec 2026) */
+    .blk .cname { background:rgba(255,255,255,.93); color:#1f2328; border-radius:8px; padding:2px 8px; font-size:15px; }
+    .swatches { display:flex; flex-wrap:wrap; gap:5px; width:100%; }
+    .sw { width:30px; height:30px; border-radius:8px; border:2px solid rgba(255,255,255,.85); padding:0; cursor:pointer; position:relative; display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
+    .sw.on { outline:3px solid #ffd54a; outline-offset:1px; }
+    .sw.on::after { content:"✓"; color:#fff; font-weight:900; font-size:15px; text-shadow:0 0 3px rgba(0,0,0,.6); position:absolute; }
+    .sw.rnd { background:rgba(255,255,255,.93); }
+    .sw.rnd.on::after { content:""; }
+    .sw.pick { background:conic-gradient(#d62828, #f4c20d, #2e8b57, #0f9fb5, #2f6fde, #7c3aed, #d6336c, #d62828); overflow:hidden; }
+    .sw.pick input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; border:none; padding:0; }
     .blk.bk { background:var(--bk); } .blk.pen { background:#5b6b80; } .stepchip.pen { background:#5b6b80; }
     /* step by step (owner, 16 Dec 2026): one command per press, like a debugger */
     .stepbar { margin-top:12px; border:2px solid var(--strong); border-radius:16px; padding:10px 12px; background:var(--surface); display:flex; flex-direction:column; gap:8px; }

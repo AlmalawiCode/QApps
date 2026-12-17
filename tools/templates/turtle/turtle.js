@@ -23,10 +23,18 @@ const SHAPES = {
 const COLORS = {
   ink: { ar: "أسود", en: "black", v: "#1f2328" }, red: { ar: "أحمر", en: "red", v: "#d62828" }   /* a true red (owner 18 Dec 2026: #e4572e looked orange) */,
   blue: { ar: "أزرق", en: "blue", v: "#2f6fde" }, green: { ar: "أخضر", en: "green", v: "#2e8b57" },
-  purple: { ar: "بنفسجي", en: "purple", v: "#7c3aed" }, random: { ar: "لون عشوائي 🎲", en: "a random colour 🎲", v: null },
+  purple: { ar: "بنفسجي", en: "purple", v: "#7c3aed" }, orange: { ar: "برتقالي", en: "orange", v: "#ff7f11" },
+  yellow: { ar: "أصفر", en: "yellow", v: "#f4c20d" }, pink: { ar: "وردي", en: "pink", v: "#d6336c", py: "deep pink", logo: "[214 51 108]" },
+  brown: { ar: "بني", en: "brown", v: "#8d5524", logo: "[141 85 36]" },
+  random: { ar: "لون عشوائي 🎲", en: "a random colour 🎲", v: null },
 };
+// a colour block holds a name from COLORS, "random", or any colour the child picks ("#rrggbb"; owner 18 Dec 2026: colour squares + a colour picker)
+const isHex = c => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
+const colVal = c => COLORS[c] ? COLORS[c].v : isHex(c) ? c.toLowerCase() : COLORS.ink.v;
+const colName = c => COLORS[c] ? T(COLORS[c].ar, COLORS[c].en) : T("لون من اختيارك", "your own colour");
+const rgbList = h => "[" + [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(" ") + "]";
 // colours for "random": clearly different from each other; two shapes in a row never share one
-const PALETTE = ["#d62828", "#2f6fde", "#2e8b57", "#7c3aed", "#f2a900", "#d6336c", "#0f9fb5", "#8d5524", "#1f2328", "#ff7f11"];
+const PALETTE = ["#d62828", "#2f6fde", "#2e8b57", "#7c3aed", "#f4c20d", "#d6336c", "#0f9fb5", "#8d5524", "#1f2328", "#ff7f11"];
 const LIMITS = { repeat: 360, size: 400, fd: 400, depth: 3, blocks: 40, segments: 250000 };
 
 /* ---------------- examples (all original) ---------------- */
@@ -74,7 +82,7 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
     else if (b.t === "fd") out.push(FD(num(b.n, -LIMITS.fd, LIMITS.fd, 50)));
     else if (b.t === "bk") out.push(BK(num(b.n, 0, LIMITS.fd, 50)));
     else if (b.t === "turn") out.push(TURN(num(b.deg, 0, 360, 10), b.dir === "l" ? "l" : "r"));
-    else if (b.t === "color" && (COLORS[b.c] || b.c === "rainbow")) out.push(COL(b.c === "rainbow" ? "random" : b.c));
+    else if (b.t === "color" && (COLORS[b.c] || b.c === "rainbow" || isHex(b.c))) out.push(COL(b.c === "rainbow" ? "random" : isHex(b.c) ? b.c.toLowerCase() : b.c));
     else if (b.t === "pen") out.push(PEN(b.p === "down" ? "down" : "up"));
     else if (b.t === "repeat") out.push(R(num(b.n, 1, LIMITS.repeat, 10), ...sanitize(b.body, depth + 1, nest + 1)));
     else if (b.t === "if" && TESTS[b.k] && depth > 0)          // «if» lives inside a repeat only
@@ -92,11 +100,11 @@ function seeded(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math
 const newSeed = () => Math.floor(Math.random() * 4294967296);
 function compile(p, trace, seed) {
   const rand = seed == null ? Math.random : seeded(seed);
-  const segs = []; let x = 0, y = 0, h = -90, color = COLORS.ink.v, over = false, penUp = false;
+  const segs = []; let x = 0, y = 0, h = -90, color = COLORS.ink.v, over = false, penUp = false, penRnd = false;
   const note = (b, kind, path, it, ns, s0, extra) => {
     if (!trace) return;
     if (trace.length >= MAXTRACE) { trace.cut = true; return; }
-    trace.push(Object.assign({ b, kind, path, it, ns, s0, s1: segs.length, x, y, h, pen: color, up: penUp }, extra));
+    trace.push(Object.assign({ b, kind, path, it, ns, s0, s1: segs.length, x, y, h, pen: color, rnd: penRnd, up: penUp }, extra));
   };
   const walk = (n, path, it) => {
     const r = h * Math.PI / 180, nx = x + n * Math.cos(r), ny = y + n * Math.sin(r);
@@ -118,7 +126,7 @@ function compile(p, trace, seed) {
       else if (b.t === "turn") { h += b.dir === "l" ? -b.deg : b.deg; note(b, "turn", path, it, ns, s0); }
       else if (b.t === "color") {   // a random colour is picked ONCE, when this block runs (owner 18 Dec 2026: outside «كرّر» it gives one colour;
         // inside «كرّر» it runs every lap, so every lap gets a new colour)
-        if (b.c === "random") { const pool = PALETTE.filter(c => c !== color && !lookAlike(c, color)); color = pool[Math.floor(rand() * pool.length)]; } else color = COLORS[b.c].v;
+        if (b.c === "random") { const pool = PALETTE.filter(c => c !== color && !lookAlike(c, color)); color = pool[Math.floor(rand() * pool.length)]; penRnd = true; } else { color = colVal(b.c); penRnd = false; }
         note(b, "color", path, it, ns, s0); }
       else if (b.t === "pen") { penUp = b.p === "up"; note(b, "pen", path, it, ns, s0); }
       else if (b.t === "repeat") for (let k = 0; k < b.n && !over; k++) {
@@ -287,7 +295,7 @@ function stepText(e) {
     : T("أنزل القلم<small>السلحفاة ترسم من جديد وهي تمشي.</small>", "Pen down<small>The turtle draws again as it moves.</small>");
   if (e.kind === "color") return b.c === "random"
     ? T(`غيّر اللون: ${COLORS[b.c].ar}<small>الكمبيوتر يختار لونًا واحدًا الآن. داخل «كرّر» يختار لونًا جديدًا في كل لفة.</small>`, `Change colour: ${COLORS[b.c].en}<small>The computer picks one colour now. Inside «repeat» it picks a new one every lap.</small>`)
-    : T(`غيّر اللون: ${COLORS[b.c].ar}<small>يظهر في ما يُرسم بعده، لا في ما رُسم قبله.</small>`, `Change colour: ${COLORS[b.c].en}<small>It shows on what is drawn next, not on what was drawn before.</small>`);
+    : T(`غيّر اللون: ${colName(b.c)}<small>يظهر في ما يُرسم بعده، لا في ما رُسم قبله.</small>`, `Change colour: ${colName(b.c)}<small>It shows on what is drawn next, not on what was drawn before.</small>`);
   return blockText(b);
 }
 function stepShow() {
@@ -301,7 +309,7 @@ function stepShow() {
   // «لون القلم الآن»: the pen after this step (it changes before anything is drawn with it)
   const named = Object.values(COLORS).find(c => c.v === e.pen), pen = $("stepPen");
   pen.innerHTML = `${T("لون القلم الآن:", "Pen colour now:")} <i style="background:${e.pen}"></i>` +
-    (named ? T(named.ar, named.en) : T("اختاره الكمبيوتر 🎲", "picked at random 🎲")) + (e.up ? T(" · ✋ القلم مرفوع", " · ✋ pen up") : "");
+    (named ? T(named.ar, named.en) + (e.rnd ? T(" · اختاره الكمبيوتر 🎲", " · picked at random 🎲") : "") : e.rnd ? T("اختاره الكمبيوتر 🎲", "picked at random 🎲") : T("لون من اختيارك", "your own colour")) + (e.up ? T(" · ✋ القلم مرفوع", " · ✋ pen up") : "");
   pen.classList.remove("changed");
   if (e.kind === "color") { void pen.offsetWidth; pen.classList.add("changed"); }
   $("stepPrev").disabled = step.i === 0;
@@ -433,7 +441,13 @@ function blockHTML(b, path, depth) {
   else if (b.t === "fd") inner = `${T("تقدّم", "Forward")} ${numIn("n", b.n, -LIMITS.fd, LIMITS.fd, 10)}`;
   else if (b.t === "bk") inner = `${T("ارجع", "Back")} ${numIn("n", b.n, 0, LIMITS.fd, 10)}`;
   else if (b.t === "turn") inner = `${T("استدر", "Turn")} <select data-k="dir"><option value="r"${b.dir === "r" ? " selected" : ""}>${T("يمينًا", "right")}</option><option value="l"${b.dir === "l" ? " selected" : ""}>${T("يسارًا", "left")}</option></select> ${numIn("deg", b.deg, 0, 360)} ${T("درجة", "°")}`;
-  else if (b.t === "color") inner = `${T("اللون", "Colour")} <select data-k="c">${opts(COLORS, b.c)}</select>`;
+  else if (b.t === "color") {                       // colour squares, 🎲, and a picker for any colour
+    const sw = Object.entries(COLORS).filter(([k]) => k !== "random").map(([k, v]) =>
+      `<button type="button" class="sw${b.c === k ? " on" : ""}" data-c="${k}" style="background:${v.v}" title="${T(v.ar, v.en)}" aria-label="${T(v.ar, v.en)}"></button>`).join("");
+    inner = `${T("اللون", "Colour")} <span class="cname">${b.c === "random" ? T("عشوائي 🎲", "random 🎲") : colName(b.c)}</span>` +
+      `<span class="swatches">${sw}<button type="button" class="sw rnd${b.c === "random" ? " on" : ""}" data-c="random" title="${T("لون عشوائي", "a random colour")}" aria-label="${T("لون عشوائي", "a random colour")}">🎲</button>` +
+      `<label class="sw pick${isHex(b.c) ? " on" : ""}" title="${T("اختر أي لون", "Pick any colour")}"${isHex(b.c) ? ` style="background:${b.c}"` : ""}><input type="color" data-k="c" value="${colVal(b.c)}" aria-label="${T("اختر أي لون", "Pick any colour")}"></label></span>`;
+  }
   else if (b.t === "pen") inner = `${T("القلم", "Pen")} <select data-k="p">${opts(PENS, b.p)}</select>`;
   else if (b.t === "if") {
     const t = TESTS[b.k], lvl = depth > 1                // more than one loop around: which loop's lap?
@@ -467,6 +481,7 @@ function render() { $("prog").innerHTML = listHTML(prog, "", 0); renderCode(); }
 $("prog").addEventListener("change", e => {
   const el = e.target, k = el.dataset.k; if (!k) return;
   const b = blockAt(el.closest(".blk").dataset.path);
+  if (el.type === "color") { b.c = el.value.toLowerCase(); render(); stale(); saveHash(); return; }
   if (el.tagName === "SELECT") { b[k] = k === "lv" ? +el.value : el.value; if (b.t === "if") { render(); stale(); saveHash(); return; } }
   else { const lo = +el.min, hi = +el.max; let v = Math.round(+el.value); if (!Number.isFinite(v)) v = lo; b[k] = Math.min(hi, Math.max(lo, v)); el.value = b[k]; }
   renderCode(); stale(); saveHash();
@@ -483,6 +498,8 @@ $("prog").addEventListener("click", e => {
     if (!m.hidden) { m.querySelector("button").focus({ preventScroll: true }); m.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     return;
   }
+  const sw = e.target.closest("button[data-c]");
+  if (sw) { blockAt(sw.closest(".blk").dataset.path).c = sw.dataset.c; render(); stale(); saveHash(); return; }
   const add = e.target.closest("[data-add]"), act = e.target.closest("[data-act]");
   if (add) {
     const list = listAt(add.closest(".add").dataset.list);
@@ -538,7 +555,7 @@ function logoCode(list, ind, depth = 0) {
     if (b.t === "bk") return `${p}BK ${b.n}`;
     if (b.t === "pen") return `${p}${b.p === "up" ? "PU" : "PD"}`;
     if (b.t === "turn") return `${p}${b.dir === "l" ? "LT" : "RT"} ${b.deg}`;
-    if (b.t === "color") return `${p}SETPENCOLOR "${COLORS[b.c].en}`;
+    if (b.t === "color") return `${p}SETPENCOLOR ${COLORS[b.c] ? (COLORS[b.c].logo || '"' + COLORS[b.c].en) : rgbList(colVal(b.c))}`;
     if (b.t === "repeat") return `${p}REPEAT ${b.n} [\n${lapUsed(b.body, 0) ? `${p}  MAKE "${VARS[depth]} REPCOUNT\n` : ""}${logoCode(b.body, ind + 2, depth + 1)}\n${p}]`;
     if (b.t === "if") {
       const v = ":" + VARS[Math.max(0, depth - 1 - (b.lv || 0))], c = TESTS[b.k].logo(v, b.n);
@@ -564,7 +581,7 @@ function pyCode(list, ind, depth = 0) {
     if (b.t === "bk") return `${p}t.backward(${b.n})`;
     if (b.t === "pen") return `${p}t.${b.p === "up" ? "penup" : "pendown"}()`;
     if (b.t === "turn") return `${p}t.${b.dir === "l" ? "left" : "right"}(${b.deg})`;
-    if (b.t === "color") return b.c === "random" ? `${p}t.pencolor(random.choice(COLORS))   # ${T("لون عشوائي واحد", "one random colour")}` : `${p}t.pencolor("${COLORS[b.c].en}")`;
+    if (b.t === "color") return b.c === "random" ? `${p}t.pencolor(random.choice(COLORS))   # ${T("لون عشوائي واحد", "one random colour")}` : `${p}t.pencolor("${COLORS[b.c] ? (COLORS[b.c].py || COLORS[b.c].en) : colVal(b.c)}")`;
     if (b.t === "repeat") {                         // laps count from 1, as on the page
       const head = lapUsed(b.body, 0) ? `${p}for ${VARS[depth]} in range(1, ${b.n + 1}):` : `${p}for _ in range(${b.n}):`;
       return `${head}\n${b.body.length ? pyCode(b.body, ind + 4, depth + 1) : p + "    pass"}`;
@@ -603,7 +620,7 @@ function summary(list) {                          // one short line, e.g. «كر
     if (b.t === "bk") return `${T("ارجع", "back")} ${b.n}`;
     if (b.t === "pen") return b.p === "up" ? T("ارفع القلم", "pen up") : T("أنزل القلم", "pen down");
     if (b.t === "turn") return T(`استدر ${b.deg}`, `turn ${b.deg}°`);
-    if (b.t === "color") return `${T("لون", "colour")}: ${T(COLORS[b.c].ar, COLORS[b.c].en)}`;
+    if (b.t === "color") return `${T("لون", "colour")}: ${b.c === "random" ? T(COLORS.random.ar, COLORS.random.en) : colName(b.c)}`;
     if (b.t === "repeat") return `${T("كرّر", "repeat")} ${b.n}: ${summary(b.body)}`;
     if (b.t === "if") return T(`إذا اللفة ${condText(b)} (${summary(b.body)})`, `if the lap ${condText(b)} (${summary(b.body)})`) +
       (b.alt.length ? T(` وإلا (${summary(b.alt)})`, ` else (${summary(b.alt)})`) : "");
