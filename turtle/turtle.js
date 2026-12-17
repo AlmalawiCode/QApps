@@ -118,7 +118,7 @@ function compile(p, trace, seed) {
       else if (b.t === "turn") { h += b.dir === "l" ? -b.deg : b.deg; note(b, "turn", path, it, ns, s0); }
       else if (b.t === "color") {   // a random colour is picked ONCE, when this block runs (owner 18 Dec 2026: outside «كرّر» it gives one colour;
         // inside «كرّر» it runs every lap, so every lap gets a new colour)
-        if (b.c === "random") { const pool = PALETTE.filter(c => c !== color); color = pool[Math.floor(rand() * pool.length)]; } else color = COLORS[b.c].v;
+        if (b.c === "random") { const pool = PALETTE.filter(c => c !== color && !lookAlike(c, color)); color = pool[Math.floor(rand() * pool.length)]; } else color = COLORS[b.c].v;
         note(b, "color", path, it, ns, s0); }
       else if (b.t === "pen") { penUp = b.p === "up"; note(b, "pen", path, it, ns, s0); }
       else if (b.t === "repeat") for (let k = 0; k < b.n && !over; k++) {
@@ -156,6 +156,17 @@ function fitOf(segs) {
 }
 const X = (f, v) => f.ox + f.k * v, Y = (f, v) => f.oy + f.k * v;
 
+function hueOf(hex) {                             // hue in degrees, or null for black / grey / white
+  const n = parseInt(String(hex).slice(1), 16); if (isNaN(n)) return null;
+  const r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (d < .15) return null;
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return (h * 60 + 360) % 360;
+}
+function lookAlike(a, b) {                         // a new random colour must look clearly different from the one before (blue ≠ teal, red ≠ pink; 18 Dec 2026)
+  const x = hueOf(a), y = hueOf(b); if (x === null || y === null) return false;
+  const dd = Math.abs(x - y); return Math.min(dd, 360 - dd) < 35;
+}
 function clearInk() { ink.clearRect(0, 0, N, N); top.clearRect(0, 0, N, N); drawTurtle(N / 2, N / 2, -90); }   // an empty paper still shows the turtle, in the middle, facing up (18 Dec 2026)
 function drawSegs(from, to) {
   const { segs, fit } = job;
