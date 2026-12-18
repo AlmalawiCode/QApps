@@ -18,13 +18,14 @@ const exVars = x => (x.v || []).map(v => ({ id: v.id, name: L === "ar" ? v.ar : 
 // names that would break the code view (Python keywords, our own helpers, loop counters)
 const RESERVED = new Set(("False None True and as assert async await break class continue def del elif else except finally for from global if import in is " +
   "lambda nonlocal not or pass raise return try while with yield print range len int str list max min sum abs round type input " +
-  "t turtle random polygon star circle_shape forward dash COLORS i j k lap").split(" "));
+  "t turtle random polygon star circle_shape forward dash COLORS i j k lap write_turned written").split(" "));
 const codeOk = c => /^[A-Za-z_][A-Za-z0-9_]{0,19}$/.test(c) && !RESERVED.has(c);
 function refsIn(list, out = new Set()) {           // ids of the variables a list of blocks uses
   for (const b of list) {
     for (const k of ["n", "size", "deg", "w", "a", "sec"]) if (isRef(b[k])) out.add(b[k].slice(1));
     if (b.t === "asg" && b.op && isRef(b.b)) out.add(b.b.slice(1));   // the second value counts only when there is an operation
     if (b.v) out.add(b.v);
+    for (const i of itemsOf(b)) if (isRef(i.n)) out.add(i.n.slice(1));   // «اطبع» / «اكتب على الورقة»: a value item
     for (const c of [b, ...(b.elifs || [])]) { if ((b.t === "if" || isAsk(b)) && isRef(c.on)) out.add(c.on.slice(1)); if (b.t === "if" && isRef(c.n)) out.add(c.n.slice(1)); }
     kidsOf(b).forEach(l => refsIn(l, out));
   }

@@ -2,7 +2,7 @@
    Holds: EXAMPLES (each: names ar/en, section cat, what it teaches t, variables v, program p) and EXCATS (the sections, in order,
    each with the order of its cards: a path from easy to hard).
    Depends on: blocks.js (the block makers).
-   RULE: never reorder or remove examples 0-42: published videos and links open them by their index.
+   RULE: never reorder or remove examples 0-51 (and the ones after them): published videos and links open them by their index.
    New examples go at the END of EXAMPLES; the section (cat) decides where the card is shown. */
 "use strict";
 
@@ -131,6 +131,78 @@ const EXAMPLES = [
       COL("blue"), PEN("down", 6), TURN("$v1"), FD(70), BK(70), TURN("$v1", "l"),
       ASG("v1", "$@min", "*", 6), COL("green"), PEN("down", 4), TURN("$v1"), FD(110), BK(110), TURN("$v1", "l"),
       ASG("v1", "$@sec", "*", 6), COL("red"), PEN("down", 2), TURN("$v1"), FD(125))] },
+  // «🖨️ اطبع» and «✍️ اكتب على الورقة» (owner chose 1-A 2-A 3-A, 19 Dec 2026). A text item TX2(arabic, english) follows the page's language.
+  { ar: "مرحبًا يا عالم", en: "Hello, world", cat: "print", t: ["«اطبع» يكتب سطرًا في «🖥️ الشاشة»: أول برنامج في كل لغة برمجة", "Print writes a line on the “🖥️ Screen”: the first program in every language"],
+    p: [PRINT(TX2("مرحبًا يا عالم", "Hello, world"))] },
+  { ar: "الكلمة والمتغيّر", en: "The word and the variable", cat: "print", t: ["«العمر» في إطار نصٌّ يُطبع كما هو، والعمر بلا إطار متغيّر تُطبع قيمته 9", "“age” in a frame is a text, printed as it is; age with no frame is a variable: its value 9 is printed"],
+    v: [V("v1", "العمر", "age", "age")], p: [ASG("v1", 9), PRINT(TX2("العمر", "age")), PRINT(VL("$v1")), PRINT(TX2("عمري", "I am"), VL("$v1"), TX2("سنوات", "years old"))] },
+  { ar: "جدول الضرب", en: "Times table", cat: "print", t: ["برنامج لا يرسم: الكمبيوتر يحسب ويطبع. العدّاد من 1 إلى 10، والناتج = العدّاد × 7", "A program that draws nothing: the computer counts and prints. counter goes from 1 to 10, result = counter × 7"],
+    v: [V("v1", "العدّاد", "counter", "counter"), V("v2", "الناتج", "result", "result")],
+    p: [ASG("v1", 0), R(10, ASG("v1", "$v1", "+", 1), ASG("v2", "$v1", "*", 7), PRINT(VL("$v1"), TX2("مضروبًا في 7 يساوي", "times 7 is"), VL("$v2")))] },
+  { ar: "اطبع لتعرف ما يحدث", en: "Print to see what happens", cat: "print", t: ["المبرمجون يطبعون القيم ليروا ما يحدث داخل «كرّر»: سطر جديد في كل لفة", "Programmers print values to see what happens inside a loop: a new line every lap"],
+    v: [V("v1", "الطول", "size", "size")], p: [COL("blue"), ASG("v1", 10), R(16, FD("$v1"), TURN(90), ASG("v1", "$v1", "+", 10), PRINT(TX2("الطول الآن", "size now"), VL("$v1")))] },
+  { ar: "ساعة بالأرقام", en: "Clock with numbers", cat: "print", t: ["«اكتب على الورقة» «أفقي دائمًا» والقلم مرفوع: الرقم يُكتب في مكان السلحفاة", "Write on the paper, “always horizontal”, pen up: the number is written where the turtle is"],
+    v: [V("v1", "الرقم", "number", "number")],
+    p: [ASG("v1", 0), PEN("up"), R(12, ASG("v1", "$v1", "+", 1), TURN(30), FD(120), WRITE(VL("$v1"), 22, "flat"), BK(120)),
+      COL("red"), PEN("down", 3), FD(80), BK(80), TURN(90), COL("blue"), FD(55)] },
+  { ar: "كلمات تدور", en: "Turning words", cat: "print", t: ["«مع اتجاه السلحفاة»: الكلمة تدور معها. إذا اتّجهت إلى الأعلى تُقرأ من الأسفل إلى الأعلى", "“Along the turtle's heading”: the word turns with it. Facing up, it reads from bottom to top"],
+    p: [PEN("up"), R(12, IF("even", 2, [COL("purple")], [COL("orange")]), FD(110), WRITE(TX2("سلحفاة", "turtle"), 20, "head"), BK(110), TURN(30))] },
+  { ar: "مرحبًا بكل اللغات", en: "Hello in every language", cat: "print", t: ["الكتابة تعمل بكل لغات العالم: العربية من اليمين، والإنجليزية من اليسار، والصينية والهندية والروسية…", "Writing works in every language: Arabic right to left, English left to right, Chinese, Hindi, Russian…"],
+    p: [COL("purple"), PEN("up"), WRITE(TX("🌍"), 40, "flat"),
+      COL("green"), FD(130), WRITE(TX("مرحبًا"), 24, "flat"), BK(130), TURN(45), FD(130), WRITE(TX("Hello"), 24, "flat"), BK(130), TURN(45),
+      COL("blue"), FD(130), WRITE(TX("Bonjour"), 24, "flat"), BK(130), TURN(45), FD(130), WRITE(TX("你好"), 24, "flat"), BK(130), TURN(45),
+      COL("red"), FD(130), WRITE(TX("नमस्ते"), 24, "flat"), BK(130), TURN(45), FD(130), WRITE(TX("Привет"), 24, "flat"), BK(130), TURN(45),
+      COL("orange"), FD(130), WRITE(TX("こんにちは"), 24, "flat"), BK(130), TURN(45), FD(130), WRITE(TX("Hola"), 24, "flat"), BK(130)] },
+  // more examples of «اطبع» and «اكتب» with what the child already knows (owner, 19 Dec 2026: «make some examples regarding these features»). 59 onwards.
+  { ar: "زوجي أم فردي؟", en: "Even or odd?", cat: "print", t: ["«اطبع» داخل «إذا… وإلا»: الكمبيوتر يفحص كل عدد ويطبع جوابه", "Print inside “if … else”: the computer checks each number and prints the answer"],
+    v: [V("v1", "العدد", "number", "number")],
+    p: [ASG("v1", 0), R(10, ASG("v1", "$v1", "+", 1), IFX(Q("even", 2, "$v1"), [PRINT(VL("$v1"), TX2("زوجي", "is even"))], [], [PRINT(VL("$v1"), TX2("فردي", "is odd"))]))] },
+  { ar: "مجموع الأعداد", en: "Adding the numbers", cat: "print", t: ["«اطبع» بعد «كرّر» يُنفَّذ مرة واحدة: يطبع المجموع في النهاية فقط", "A print after the repeat runs once: it prints only the total, at the end"],
+    v: [V("v1", "العدّاد", "counter", "counter"), V("v2", "المجموع", "total", "total")],
+    p: [ASG("v2", 0), ASG("v1", 0), R(10, ASG("v1", "$v1", "+", 1), ASG("v2", "$v2", "+", "$v1")), PRINT(TX2("مجموع الأعداد من 1 إلى 10 هو", "The sum of the numbers from 1 to 10 is"), VL("$v2"))] },
+  { ar: "العدّ التنازلي", en: "Countdown", cat: "time", t: ["«كرّر طالما» العدد أكبر من 0، مع «امسح» و«انتظر 1»: رقم كبير كل ثانية، ثم «انطلق!»", "Repeat while the count is greater than 0, with clear and wait 1: a big number every second, then “Go!”"],
+    v: [V("v1", "العدد", "count", "count")],
+    p: [ASG("v1", 10), COL("blue"), PEN("up"), WHILE(Q("gt", 0, "$v1"), CLS(), PRINT(VL("$v1")), WRITE(VL("$v1"), 72, "flat"), BK(80), WAIT(1), ASG("v1", "$v1", "-", 1)),
+      CLS(), COL("red"), PRINT(TX2("انطلق! 🚀", "Go! 🚀")), WRITE(TX2("انطلق! 🚀", "Go! 🚀"), 40, "flat"), BK(80)] },
+  { ar: "أشكال لها أسماء", en: "Shapes with names", cat: "print", t: ["«اكتب على الورقة» «أفقي دائمًا» تحت كل شكل: اسم الشكل بلونه", "Write on the paper, always horizontal, under each shape: its name in its colour"],
+    p: [TURN(90, "l"),
+      COL("red"), S("tri", 100), PEN("up"), FD(50), TURN(90, "l"), FD(32), WRITE(TX2("مثلث", "triangle"), 22, "flat"), BK(32), TURN(90), FD(90), PEN("down"),
+      COL("blue"), S("sq", 100), PEN("up"), FD(50), TURN(90, "l"), FD(32), WRITE(TX2("مربع", "square"), 22, "flat"), BK(32), TURN(90), FD(120), PEN("down"),
+      COL("green"), S("hex", 60), PEN("up"), FD(30), TURN(90, "l"), FD(32), WRITE(TX2("سداسي", "hexagon"), 22, "flat"), BK(32)] },
+  { ar: "رسم بياني بالأعمدة", en: "Bar chart", cat: "print", t: ["«المال = المال + 30» كل أسبوع: «اكتب» القيمة فوق كل عمود ورقم الأسبوع تحته", "“money = money + 30” every week: write the value above each bar and the week under it"],
+    v: [V("v1", "الأسبوع", "week", "week"), V("v2", "المال", "money", "money")],
+    p: [ASG("v1", 0), ASG("v2", 0), R(5, ASG("v1", "$v1", "+", 1), ASG("v2", "$v2", "+", 30), COL("random"), PEN("down", 4), R(12, FD("$v2"), BK("$v2"), TURN(90), FD(2), TURN(90, "l")),
+      PEN("up"), TURN(90, "l"), FD(12), TURN(90), FD("$v2"), FD(20), WRITE(VL("$v2"), 18, "flat"), BK(20), BK("$v2"), BK(22), WRITE(VL("$v1"), 16, "flat"), FD(22), TURN(90), FD(48), TURN(90, "l")),
+      TURN(90, "l"), COL("ink"), PEN("down", 2), FD(310), PEN("up"), BK(150), TURN(90), FD(200), WRITE(TX2("حصّالتي كل أسبوع", "My piggy bank each week"), 22, "flat"), FD(40)] },
+  { ar: "مسطرة", en: "Ruler", cat: "print", t: ["متغيّر يزيد 5 كل لفّة، و«إذا» اللفة فردية: علامة طويلة ورقم تحتها، وإلا علامة قصيرة", "A variable that grows by 5 every lap; if the lap is odd: a long mark with its number, else a short mark"],
+    v: [V("v1", "الرقم", "number", "number")],
+    p: [TURN(90), PEN("up"), BK(12), COL("orange"), PEN("down", 3), R(2, FD(384), TURN(90), FD(60), TURN(90)), PEN("up"), FD(12), COL("ink"), ASG("v1", 0),
+      R(21, TURN(90), PEN("down", 2), IF("odd", 2, [FD(24), PEN("up"), FD(16), WRITE(VL("$v1"), 14, "flat"), BK(40)], [FD(12), BK(12)]), TURN(90, "l"), PEN("up"), FD(18), ASG("v1", "$v1", "+", 5))] },
+  { ar: "بوصلة", en: "Compass", cat: "print", t: ["«وإلا إذا» تختار الكلمة حسب اللفة: الجهات الأربع، ثم الجهات الفرعية بخط أصغر", "Else-if picks the word by the lap: the four directions, then the in-between ones in smaller letters"],
+    p: [COL("blue"), R(4, PEN("down", 3), FD(120), PEN("up"), FD(32), IFX(Q("eq", 1), [WRITE(TX2("شمال", "N"), 24, "flat")], [[Q("eq", 2), [WRITE(TX2("شرق", "E"), 24, "flat")]], [Q("eq", 3), [WRITE(TX2("جنوب", "S"), 24, "flat")]]], [WRITE(TX2("غرب", "W"), 24, "flat")]), BK(152), TURN(90)),
+      COL("green"), TURN(45), R(4, PEN("down", 1, "dash"), FD(70), PEN("up"), FD(45), IFX(Q("eq", 1), [WRITE(TX2("شمال شرق", "NE"), 15, "flat")], [[Q("eq", 2), [WRITE(TX2("جنوب شرق", "SE"), 15, "flat")]], [Q("eq", 3), [WRITE(TX2("جنوب غرب", "SW"), 15, "flat")]]], [WRITE(TX2("شمال غرب", "NW"), 15, "flat")]), BK(115), TURN(90))] },
+  { ar: "اسمك في نجمة", en: "Your name in a star", cat: "print", t: ["أمر «اكتب» واحد داخل «كرّر» يكتب الاسم خمس مرات مع اتجاه السلحفاة. غيّر «سارة» إلى اسمك فيتغيّر في الخمسة", "One write inside the repeat writes the name five times, along the turtle's heading. Change “Sara” to your name and all five change"],
+    p: [R(5, COL("random"), PEN("down", 3), FD(200), PEN("up"), FD(50), WRITE(TX2("سارة", "Sara"), 26, "head"), BK(50), TURN(144))] },
+  { ar: "ساعة بالأرقام والعقارب", en: "Clock with numbers and hands", cat: "proj", t: ["مشروع: كل ثانية تمسح الورقة وتكتب الأرقام 1 إلى 12، ثم ترسم العقارب الثلاثة من الوقت الحقيقي", "Project: every second it clears the paper, writes the numbers 1 to 12, then draws the three hands from the real time"],
+    v: [V("v1", "الزاوية", "angle", "angle"), V("v2", "الزيادة", "extra", "extra"), V("v3", "الرقم", "number", "number")],
+    p: [EVERY(1, CLS(), COL("ink"), PEN("up"), ASG("v3", 0), R(12, ASG("v3", "$v3", "+", 1), TURN(30), FD(115), WRITE(VL("$v3"), 20, "flat"), FD(25), PEN("down", 3), FD(10), PEN("up"), BK(150)),
+      ASG("v1", "$@hour", "*", 30), ASG("v2", "$@min", "/", 2), ASG("v1", "$v1", "+", "$v2"),
+      COL("blue"), PEN("down", 6), TURN("$v1"), FD(55), BK(55), TURN("$v1", "l"),
+      ASG("v1", "$@min", "*", 6), COL("green"), PEN("down", 4), TURN("$v1"), FD(85), BK(85), TURN("$v1", "l"),
+      ASG("v1", "$@sec", "*", 6), COL("red"), PEN("down", 2), TURN("$v1"), FD(95))] },
+  { ar: "ساعة إيقاف تكتب الوقت", en: "Stopwatch that writes the time", cat: "time", t: ["المؤقّت: كل ثانية تمسح الورقة وتكتب الثواني بخط كبير، وتطبعها في «🖥️ الشاشة» أيضًا", "The timer: every second it clears the paper and writes the seconds in big letters, and prints them on the “🖥️ Screen” too"],
+    v: [V("v1", "الثواني", "seconds", "seconds")],
+    p: [ASG("v1", 0), EVERY(1, CLS(), PEN("up"), COL("blue"), FD(75), WRITE(TX2("الثواني", "seconds"), 28, "flat"), BK(75), COL("ink"), WRITE(VL("$v1"), 72, "flat"), BK(70),
+      PRINT(TX2("الثواني:", "seconds:"), VL("$v1")), ASG("v1", "$v1", "+", 1))] },
+  { ar: "جدول الضرب الكامل", en: "The whole times table", cat: "print", t: ["تكرار داخل تكرار يكتب 25 ناتجًا: الصف × العمود. «إذا» الصف يساوي العمود فالناتج أحمر: 1، 4، 9، 16، 25", "A loop inside a loop writes 25 results: row × column. If the row equals the column the result is red: 1, 4, 9, 16, 25"],
+    v: [V("v1", "الصف", "row", "row"), V("v2", "العمود", "column", "column"), V("v3", "الناتج", "result", "result"), V("v4", "الفرق", "difference", "difference")],
+    p: [TURN(90), PEN("up"), ASG("v1", 0), R(5, ASG("v1", "$v1", "+", 1), ASG("v2", 0),
+      R(5, ASG("v2", "$v2", "+", 1), ASG("v3", "$v1", "*", "$v2"), ASG("v4", "$v1", "-", "$v2"), IFX(Q("eq", 0, "$v4"), [COL("red")], [], [COL("ink")]), WRITE(VL("$v3"), 22, "flat"), FD(50)),
+      BK(250), TURN(90), FD(45), TURN(90, "l"))] },
+  { ar: "الكمبيوتر يقرّر ويكتب", en: "The computer decides and prints", cat: "print", t: ["«إذا… وإلا إذا… وإلا» تختار جملة واحدة لتطبعها. غيّر العمر إلى 15 ثم إلى 30", "If … else if … else picks one sentence to print. Change the age to 15, then to 30"],
+    v: [V("v1", "العمر", "age", "age")],
+    p: [ASG("v1", 9), PRINT(TX2("عمرك", "Your age is"), VL("$v1")),
+      IFX(Q("lt", 13, "$v1"), [PRINT(TX2("أنت طفل", "You are a child"))], [[Q("lt", 20, "$v1"), [PRINT(TX2("أنت مراهق", "You are a teenager"))]]], [PRINT(TX2("أنت بالغ", "You are an adult"))])] },
 ];
 // the examples' sections, in the order a child learns them (owner, 19 Dec 2026). Display only: data-ex stays the index in EXAMPLES.
 // Each section lists its cards in the order of the course (18 Dec 2026): one new idea at a time, easy before hard.
@@ -142,6 +214,9 @@ const EXCATS = [
   ["if", "إذا… وإلا", "If … else", [8, 28, 9, 29, 10, 30, 31, 32]],                // even, odd, multiple, <, >, =, no else, outer lap
   ["elif", "وإلا إذا", "Else if", [14, 33]],
   ["var", "المتغيّرات", "Variables", [12, 34, 15, 16, 42, 41, 36, 35, 38, 37, 13]],   // + − × ÷, then a variable as a count, two variables, «إذا»
-  ["time", "الوقت والتكرار الذي لا ينتهي", "Time and endless loops", [43, 44, 45, 46, 47, 48, 49, 50]],   // wait, forever, timer, clock, while, do-while
-  ["proj", "مشاريع تجمع كل شيء", "Projects that combine everything", [39, 40, 51]],
+  // print: a text, the word vs the variable, compute, print once after a loop, debug, print + if, print + else-if;
+  // then write: flat numbers, labels, a ruler, a compass, a bar chart, a nested-loop table; then turned words, a name in a star, languages
+  ["print", "اطبع واكتب", "Print and write", [52, 53, 54, 60, 55, 59, 70, 56, 62, 64, 65, 63, 69, 57, 66, 58]],
+  ["time", "الوقت والتكرار الذي لا ينتهي", "Time and endless loops", [43, 44, 45, 46, 68, 47, 48, 49, 50, 61]],   // wait, forever, timer, stopwatch, clock, while, do-while, countdown
+  ["proj", "مشاريع تجمع كل شيء", "Projects that combine everything", [39, 40, 51, 67]],
 ];

@@ -1,6 +1,6 @@
 /* page.js — the page around the program: language, themes, help, the size of the drawing.
    Holds: applyLang() and the AR/EN button, tips() (button names on hover), THEMES + setTheme(), the «?» window,
-   fitStage() (the biggest drawing the screen allows).
+   fitStage() (the biggest drawing the screen allows, with «🖥️ الشاشة» under it when the program prints).
    Depends on: every file before it (applyLang re-renders everything). */
 "use strict";
 
@@ -20,6 +20,11 @@ $("lang").onclick = () => {
   L = L === "ar" ? "en" : "ar"; try { localStorage.setItem("qapps-lang", L); } catch (e) {}
   const ex = chosen !== null && EXAMPLES[chosen].v;   // an example's variables follow the language, unless the child renamed them
   if (ex) vars.forEach(v => { const o = ex.find(x => x.id === v.id); if (o && v.name === (L === "ar" ? o.en : o.ar)) v.name = L === "ar" ? o.ar : o.en; });
+  if (chosen !== null) {                            // …and so do its texts («اطبع» / «اكتب»), unless the child changed them
+    const tr = new Map(), k = L === "ar" ? 0 : 1, walk = (list, f) => list.forEach(b => { itemsOf(b).forEach(f); kidsOf(b).forEach(l => walk(l, f)); });
+    walk(EXAMPLES[chosen].p, i => { if (Array.isArray(i.s)) tr.set(i.s[1 - k], i.s[k]); });
+    walk(prog, i => { if (typeof i.s === "string" && tr.has(i.s)) i.s = tr.get(i.s); });
+  }
   applyLang();
 };
 
@@ -58,18 +63,23 @@ $("helpDlg").addEventListener("click", e => { const r = $("helpDlg").getBounding
 
 // the biggest drawing the screen allows (owner, 17 Dec 2026), with the strip of buttons under it — or beside it on a
 // phone held sideways. Sizes are fixed while you work, so nothing moves.
+// «🖥️ الشاشة» (screen.js), when the program prints: a strip under the drawing (the drawing is a little smaller), or, on a phone
+// held sideways, at the top of the button column (moved there here).
 function fitStage() {
-  const c = $("canvases"), st = c.closest(".stagecard"), side = st.querySelector(".side");
+  const c = $("canvases"), st = c.closest(".stagecard"), side = st.querySelector(".side"), out = $("outBox");
   if (!st.offsetParent) return;                                  // phone, another tab is open: fit when it comes back
   const row = getComputedStyle(st).flexDirection.startsWith("row"), cs = getComputedStyle(st);
+  if (row && out.parentNode !== side) side.insertBefore(out, side.firstChild);
+  else if (!row && out.parentNode !== st) st.insertBefore(out, side);
   const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4, padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 4;
   let w = PHONE.matches ? st.clientWidth                                                     // phone: the whole screen width
     : st.parentNode.getBoundingClientRect().width - st.previousElementSibling.getBoundingClientRect().width - 32;   // computer: the grid column
   let h = st.clientHeight;
-  if (row) w -= side.offsetWidth + 10; else h -= side.offsetHeight + 8;
+  if (row) w -= side.offsetWidth + 10; else h -= side.offsetHeight + 8 + (out.hidden ? 0 : out.offsetHeight + 8);
   const size = Math.floor(Math.max(200, Math.min(w - padX, h - padY)));
   c.style.width = size + "px";
   side.style.width = row ? "" : size + "px";
+  out.style.width = row ? "" : size + "px";
 }
 addEventListener("resize", fitStage);
 PHONE.addEventListener("change", fitStage);

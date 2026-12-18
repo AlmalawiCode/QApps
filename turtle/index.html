@@ -25,9 +25,9 @@
   <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var th = localStorage.getItem("qapps-turtle-theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}</script>
-  <link rel="stylesheet" href="common.css?v=0c93146510">
-  <link rel="stylesheet" href="desktop.css?v=03280167cf" media="(min-width: 901px) and (min-height: 501px)">
-  <link rel="stylesheet" href="phone.css?v=eca956e8a7" media="(max-width: 900px), (max-height: 500px)">
+  <link rel="stylesheet" href="common.css?v=4aea0b5969">
+  <link rel="stylesheet" href="desktop.css?v=1a8dd31515" media="(min-width: 901px) and (min-height: 501px)">
+  <link rel="stylesheet" href="phone.css?v=3f132a155e" media="(max-width: 900px), (max-height: 500px)">
 </head>
 <body>
 <!-- one screen, like an app (owner, 17 Dec 2026). Computers: desktop.css; phones and tablets held upright: phone.css.
@@ -73,6 +73,12 @@
       <canvas id="ink" width="1000" height="1000"></canvas>
       <canvas id="top" width="1000" height="1000"></canvas>
       <div class="varsbox" id="varsBox" aria-live="polite" hidden></div>
+    </div>
+    <!-- «🖥️ الشاشة»: the lines «🖨️ اطبع» prints (screen.js); shown only when the program has «اطبع» -->
+    <div class="outbox" id="outBox" hidden>
+      <div class="outhead"><b>🖥️ <span data-ar>الشاشة</span><span data-en>Screen</span></b><span class="outn" id="outN"></span>
+        <button class="outcopy" id="outCopy" type="button"><span data-ar>نسخ</span><span data-en>Copy</span></button></div>
+      <div class="outlines" id="outLines" role="log" aria-live="polite"></div>
     </div>
     <div class="side">
     <div class="stepbar" id="stepbar" hidden>
@@ -130,6 +136,7 @@
     <li><span class="hi">⬇</span><span data-ar>احفظ الرسمة صورة.</span><span data-en>Save the drawing as a picture.</span></li>
     <li><span class="hi vote">📲</span><span data-ar>شارك رسمتك للتصويت في جروب واتساب.</span><span data-en>Share your drawing for a vote in a WhatsApp group.</span></li>
     <li><span class="hi">➡ ⬅ ⏩ ✕</span><span data-ar>في «خطوة بخطوة»: السابقة، التالية، ارسم الباقي، أغلق.</span><span data-en>In step by step: back, next, draw the rest, close.</span></li>
+    <li><span class="hi">🖥️</span><span data-ar>الشاشة: تظهر تحت الرسمة عندما يكون في البرنامج «🖨️ اطبع»، وفيها ما طبعه. زر «نسخ» ينسخه.</span><span data-en>Screen: shown under the drawing when the program has “🖨️ Print”, with what it printed. “Copy” copies it.</span></li>
     <li><span class="hi">💡</span><span data-ar>أوقف الرسم، ثم اضغط على أي خط لتعرف الأمر الذي رسمه.</span><span data-en>Pause, then tap any line to see the command that drew it.</span></li>
   </ul>
 </dialog>
@@ -194,22 +201,23 @@
 </dialog>
 
 <!-- the turtle: plain scripts sharing one scope, loaded in this order (see README.md) -->
-<script src="js/core.js?v=1198ae8516"></script>
-<script src="js/blocks.js?v=0d41e5da87"></script>
-<script src="js/examples.js?v=edcbb3579b"></script>
-<script src="js/state.js?v=f489c34297"></script>
-<script src="js/engine.js?v=761e798f7e"></script>
-<script src="js/draw.js?v=8a96e559eb"></script>
-<script src="js/live.js?v=9be898f9f2"></script>
-<script src="js/run.js?v=8670ba9f78"></script>
-<script src="js/step.js?v=37a3e3dec0"></script>
-<script src="js/editor.js?v=91e26f390d"></script>
+<script src="js/core.js?v=13611cc444"></script>
+<script src="js/blocks.js?v=9075f0c16b"></script>
+<script src="js/examples.js?v=b0c1237b2f"></script>
+<script src="js/state.js?v=2150c459ec"></script>
+<script src="js/engine.js?v=052e88bc0e"></script>
+<script src="js/draw.js?v=d97b8ec4f1"></script>
+<script src="js/live.js?v=3b42279228"></script>
+<script src="js/run.js?v=584201881c"></script>
+<script src="js/step.js?v=f6baae1c65"></script>
+<script src="js/editor.js?v=ddf4b4e8e8"></script>
 <script src="js/vars.js?v=c91332f08d"></script>
-<script src="js/code.js?v=d281770806"></script>
-<script src="js/gallery.js?v=bc74bda939"></script>
-<script src="js/share.js?v=2cb412571b"></script>
-<script src="js/vote.js?v=1f855f4b3f"></script>
-<script src="js/page.js?v=e869470504"></script>
+<script src="js/screen.js?v=dd989e5606"></script>
+<script src="js/code.js?v=017354e938"></script>
+<script src="js/gallery.js?v=637916c4a3"></script>
+<script src="js/share.js?v=7dff326d0c"></script>
+<script src="js/vote.js?v=8c8ce5e145"></script>
+<script src="js/page.js?v=88783f8cc3"></script>
 <script src="js/main.js?v=0066769405"></script>
 <script src="phone.js?v=f192a8a1c5"></script>
 </body>

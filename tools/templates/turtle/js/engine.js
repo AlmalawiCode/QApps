@@ -3,12 +3,18 @@
    «إذا / وإلا إذا / وإلا», the «=» line, pen, colours, «انتظر», «امسح الورقة», errors, the 10,000-lap guard of «طالما»),
    compile() (runs the machine to the end at once: normal programs, thumbnails, step by step), clockNow() (the real-time
    values), the seeded random colours, the answers to questions (passes, branchOf), and the words for values (nf, dval, fmt, condText).
+   «🖨️ اطبع» adds a line to M.out (the lines of «🖥️ الشاشة», see screen.js); «✍️ اكتب على الورقة» adds a TEXT segment (below).
    Depends on: core.js, blocks.js, state.js.  The live runner (live.js) drives the same machine frame by frame.
    Change here: what a block DOES when it runs -> one() / loop() in machine(); a new question -> TESTS in blocks.js. */
 "use strict";
 
 /* ---------------- run the program -> line segments ---------------- */
 // each segment: [x1, y1, x2, y2, color, path, iters, width, style, dist, values]  (path = block id "0.1", iters = loop counters)
+//   a written text («اكتب على الورقة») is a segment of length 0 at the turtle with a 12th field:
+//   [x, y, x, y, color, path, iters, 1, null, dist, values, { s, size, a, h, w, hh, ex, ey }]
+//   (s = the text, size in steps, a = its angle in degrees (0 = horizontal), h = the turtle's heading, w/hh/ex/ey: textBox())
+// M.out (the lines «اطبع» printed): { lines: [{ s, i, k, e, path }], n }  i = the line's number (from 0), k = the segments drawn
+//   before it and e = the «امسح الورقة» count at that moment (a line shows when the drawing reaches it), n = lines printed in all
 // trace (step by step): one entry per command run: { b, kind, path, it, ns, s0, s1, c0, x, y, h, yes }
 //   (c0 = where the paper starts after the last «امسح الورقة»: step by step keeps the cleared lines, but does not show them)
 const MAXTRACE = 5000;
@@ -34,7 +40,8 @@ const Y_LAP = { t: "lap" }, Y_ENDLESS = { t: "lap", endless: true }, Y_CLEAR = {
    Y_LAP / Y_ENDLESS at the end of loop laps. Normal programs never yield (compile() runs them in one go). */
 function machine(p, o = {}) {
   const trace = o.trace || null, vs = o.vs, rand = o.seed == null ? Math.random : seeded(o.seed);
-  const M = { segs: [], over: false, err: null, env: {}, notes: 0, waits: 0, c0: 0, inked: 0, why: null, box: o.box ? [Infinity, Infinity, -Infinity, -Infinity] : null };
+  const M = { segs: [], over: false, err: null, env: {}, notes: 0, waits: 0, c0: 0, inked: 0, why: null, box: o.box ? [Infinity, Infinity, -Infinity, -Infinity] : null,
+    out: { lines: [], n: 0 }, clears: 0 };
   let x = 0, y = 0, h = -90, color = COLORS.ink.v, penUp = false, penRnd = false, penW = 1, penS = null, dist = 0;
   M.pose = () => ({ x, y, h });
   // variables: a variable has no value until a «=» line gives it one; a number box that holds a variable is read when its block runs
@@ -53,7 +60,7 @@ function machine(p, o = {}) {
     M.notes++;                                     // counted always: «ارسم الباقي» after step by step skips this many
     if (!trace) return;
     if (trace.length >= MAXTRACE) { trace.cut = true; return; }
-    trace.push(Object.assign({ b, kind, path, it, ns, s0, s1: M.segs.length, c0: M.c0, x, y, h, pen: color, rnd: penRnd, up: penUp, env: snap }, extra));
+    trace.push(Object.assign({ b, kind, path, it, ns, s0, s1: M.segs.length, c0: M.c0, x, y, h, pen: color, rnd: penRnd, up: penUp, env: snap, o: M.out.n }, extra));
   };
   const walk = (n, path, it) => {
     const r = h * Math.PI / 180, nx = x + n * Math.cos(r), ny = y + n * Math.sin(r);
@@ -62,6 +69,18 @@ function machine(p, o = {}) {
     if (!penUp) M.inked++;
     if (M.box) { const B = M.box; B[0] = Math.min(B[0], x, nx); B[1] = Math.min(B[1], y, ny); B[2] = Math.max(B[2], x, nx); B[3] = Math.max(B[3], y, ny); }
     x = nx; y = ny;
+  };
+  // «اطبع» / «اكتب»: an item as text. A value is read now (a variable with no value stops the program, as in Python)
+  const itemText = i => i.s != null ? String(txtOf(i)) : String(nf(val(i.n)));
+  const print = (s, path) => {
+    const O = M.out; O.lines.push({ s, i: O.n++, k: M.segs.length, e: M.clears, path });
+    if (O.lines.length > LIMITS.outKeep + 500) O.lines.splice(0, O.lines.length - LIMITS.outKeep);   // older lines are counted, not kept
+  };
+  const write = (s, size, rot, path, it) => {        // a text segment of length 0 (see the top of this file); the turtle does not move
+    if (M.segs.length >= LIMITS.segments) { M.over = true; return; }
+    const a = rot === "flat" ? 0 : h, tb = textBox(s, size, a);
+    M.segs.push([x, y, x, y, color, path, it, 1, null, dist, snap, Object.assign({ s, size, a, h }, tb)]); M.inked++;
+    if (M.box) { const B = M.box; B[0] = Math.min(B[0], x - tb.ex); B[1] = Math.min(B[1], y - tb.ey); B[2] = Math.max(B[2], x + tb.ex); B[3] = Math.max(B[3], y + tb.ey); }
   };
   function* run(list, prefix, it, ns = []) {
     for (let i = 0; i < list.length; i++) {
@@ -110,8 +129,15 @@ function machine(p, o = {}) {
       else if (b.t === "wait") {                    // «انتظر»: a real wait in the live runner; step by step only shows it
         const sec = secOf(val(b.sec)); note(b, "wait", path, it, ns, s0, { sec }); M.waits++; yield { t: "wait", sec };
       }
+      else if (b.t === "print") {                   // «🖨️ اطبع»: the items joined by ONE space, as Python's print(a, b, c)
+        const line = b.items.map(itemText).join(" "); print(line, path); note(b, "print", path, it, ns, s0, { line });
+      }
+      else if (b.t === "write") {                   // «✍️ اكتب على الورقة»: at the turtle, in the pen colour, pen up or down (as turtle.write)
+        const s = itemText(b.item); write(s, Math.round(clamp(val(b.size), LIMITS.wsMin, LIMITS.wsMax)), b.rot, path, it); note(b, "write", path, it, ns, s0, { line: s });
+      }
       else if (b.t === "clear") {                   // «امسح الورقة» (4-A): clean paper, the turtle in the middle facing up; colour, pen and variables stay
         yield Y_CLEAR;                              // the live runner first finishes drawing the lines before it
+        M.clears++;
         if (trace) M.c0 = M.segs.length; else M.segs = [];   // step by step keeps the lines (going back needs them); otherwise they leave memory
         x = 0; y = 0; h = -90; note(b, "clear", path, it, ns, M.segs.length);
       }
@@ -152,7 +178,7 @@ function machine(p, o = {}) {
 function compile(p, trace, seed, vs = vars) {
   const M = machine(p, { trace, seed, vs }), live = isLive(p);
   for (let r = M.gen.next(); !r.done; r = M.gen.next()) if (live && (trace ? trace.cut : r.value.endless)) break;
-  return { segs: M.segs, over: M.over, end: M.pose(), env: Object.assign({}, M.env), err: M.err, why: M.why };
+  return { segs: M.segs, over: M.over, end: M.pose(), env: Object.assign({}, M.env), err: M.err, why: M.why, out: M.out };
 }
 
 function lapOf(b, it) { return it[Math.max(0, it.length - 1 - (b.lv || 0))]; }   // lv 0 = the nearest loop

@@ -58,3 +58,8 @@ body[data-tab="draw"] .stagecard, body[data-tab="code"] .panel, body[data-tab="e
 /* open boxes on a phone: a thinner side bar, so nested loops still fit (owner, 18 Dec 2026) */
 .blk.repeat > .body, .blk > .branch > .body { border-inline-start-width:14px; padding-inline-start:5px; }
 .addf { border-inline-start-width:14px; padding-inline-start:5px; }
+/* «🖥 الشاشة» on a phone: a small strip under the drawing (3 lines); held sideways: on top of the button column */
+.outbox { height:76px; border-radius:10px; }
+.outhead { min-height:22px; font-size:12px; }
+.outlines { font-size:14px; line-height:1.35; }
+@media (max-height: 500px) { .outbox { width:100%; height:96px; flex:0 0 auto; } }

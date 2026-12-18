@@ -415,6 +415,167 @@
    "ink": 125,
    "h": "eaf9c7cdf50b",
    "ph": "1141283350ca"
+  },
+  {
+   "en": "Hello, world",
+   "err": null,
+   "n": 0,
+   "ink": 0,
+   "out": "مرحبًا يا عالم",
+   "h": "97d170e1550e",
+   "ph": "97d170e1550e"
+  },
+  {
+   "en": "The word and the variable",
+   "err": null,
+   "n": 0,
+   "ink": 0,
+   "out": "العمر\n9\nعمري 9 سنوات",
+   "h": "97d170e1550e",
+   "ph": "97d170e1550e"
+  },
+  {
+   "en": "Times table",
+   "err": null,
+   "n": 0,
+   "ink": 0,
+   "out": "1 مضروبًا في 7 يساوي 7\n2 مضروبًا في 7 يساوي 14\n3 مضروبًا في 7 يساوي 21\n4 مضروبًا في 7 يساوي 28\n5 مضروبًا في 7 يساوي 35\n6 مضروبًا في 7 يساوي 42\n7 مضروبًا في 7 يساوي 49\n8 مضروبًا في 7 يساوي 56\n9 مضروبًا في 7 يساوي 63\n10 مضروبًا في 7 يساوي 70",
+   "h": "97d170e1550e",
+   "ph": "97d170e1550e"
+  },
+  {
+   "en": "Print to see what happens",
+   "err": null,
+   "n": 16,
+   "ink": 16,
+   "out": "الطول الآن 20\nالطول الآن 30\nالطول الآن 40\nالطول الآن 50\nالطول الآن 60\nالطول الآن 70\nالطول الآن 80\nالطول الآن 90\nالطول الآن 100\nالطول الآن 110\nالطول الآن 120\nالطول الآن 130\nالطول الآن 140\nالطول الآن 150\nالطول الآن 160\nالطول الآن 170",
+   "h": "270f57299369",
+   "ph": "2aceda84a161"
+  },
+  {
+   "en": "Clock with numbers",
+   "err": null,
+   "n": 39,
+   "ink": 15,
+   "h": "56c654a6543c",
+   "ph": "93c36f838277"
+  },
+  {
+   "en": "Turning words",
+   "err": null,
+   "n": 36,
+   "ink": 12,
+   "h": "c09c55d3b353",
+   "ph": "7faf43146832"
+  },
+  {
+   "en": "Hello in every language",
+   "err": null,
+   "n": 25,
+   "ink": 9,
+   "h": "a7fa0ec9c033",
+   "ph": "dc20ed8fb9a6"
+  },
+  {
+   "en": "Even or odd?",
+   "err": null,
+   "n": 0,
+   "ink": 0,
+   "out": "1 فردي\n2 زوجي\n3 فردي\n4 زوجي\n5 فردي\n6 زوجي\n7 فردي\n8 زوجي\n9 فردي\n10 زوجي",
+   "h": "97d170e1550e",
+   "ph": "97d170e1550e"
+  },
+  {
+   "en": "Adding the numbers",
+   "err": null,
+   "n": 0,
+   "ink": 0,
+   "out": "مجموع الأعداد من 1 إلى 10 هو 55",
+   "h": "97d170e1550e",
+   "ph": "97d170e1550e"
+  },
+  {
+   "en": "Countdown",
+   "err": null,
+   "n": 2,
+   "ink": 1,
+   "out": "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nانطلق! 🚀",
+   "h": "6598ea69cdcf",
+   "ph": "7628ea149d08"
+  },
+  {
+   "en": "Shapes with names",
+   "err": null,
+   "n": 27,
+   "ink": 16,
+   "h": "69b0b543f40a",
+   "ph": "3eaa1676f437"
+  },
+  {
+   "en": "Bar chart",
+   "err": null,
+   "n": 235,
+   "ink": 192,
+   "h": "8f216000cad5",
+   "ph": "162b3e905d3f"
+  },
+  {
+   "en": "Ruler",
+   "err": null,
+   "n": 91,
+   "ink": 46,
+   "h": "a27aa1e93d1c",
+   "ph": "035f247b7506"
+  },
+  {
+   "en": "Compass",
+   "err": null,
+   "n": 32,
+   "ink": 16,
+   "h": "8805e625f73e",
+   "ph": "370778669366"
+  },
+  {
+   "en": "Your name in a star",
+   "err": null,
+   "n": 20,
+   "ink": 10,
+   "h": "a6fba8943aed",
+   "ph": "d907e12f661d"
+  },
+  {
+   "en": "Clock with numbers and hands",
+   "err": null,
+   "n": 65,
+   "ink": 29,
+   "h": "d63101911228",
+   "ph": "7b2243cdd45c"
+  },
+  {
+   "en": "Stopwatch that writes the time",
+   "err": null,
+   "n": 5,
+   "ink": 2,
+   "out": "الثواني: 0",
+   "h": "a9adfb36ae60",
+   "ph": "bca92b42a9b5"
+  },
+  {
+   "en": "The whole times table",
+   "err": null,
+   "n": 60,
+   "ink": 25,
+   "h": "8c0b70336198",
+   "ph": "e62403cf8bc1"
+  },
+  {
+   "en": "The computer decides and prints",
+   "err": null,
+   "n": 0,
+   "ink": 0,
+   "out": "عمرك 9\nأنت طفل",
+   "h": "97d170e1550e",
+   "ph": "97d170e1550e"
   }
  ],
  "errs": []

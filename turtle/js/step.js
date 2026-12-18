@@ -4,6 +4,7 @@
    A live program (live.js) steps through its first MAXTRACE commands; «انتظر» is a step that does not really wait, the laps of
    an endless loop are numbered, and ⏩ «ارسم الباقي» goes on live from the step reached.
    Depends on: core, blocks, state, engine, draw, run, live.
+   «🖨️ اطبع»: «🖥️ الشاشة» shows the lines printed up to this step (going back shows it as it was), the new line lit.
    Change here: the words shown for each kind of command -> stepText() (the new loops: loopStepText()). */
 "use strict";
 
@@ -11,7 +12,7 @@
 let step = null;                                   // { trace, i }
 function stepEnd() {
   if (!step) return;
-  if (job) job.stepAt = step.i + 1;               // ▶ after closing step by step: a live program goes on from here
+  if (job) { job.stepAt = step.i + 1; job.outAt = step.trace[step.i] ? step.trace[step.i].o : null; }   // ▶ after closing step by step: a live program goes on from here; «🖥️ الشاشة» stays as at this step
   step = null; $("stepbar").hidden = true; unhighlight();
   if (job) { job.pose = null; job.cur = null; drawTop(); }
 }
@@ -34,6 +35,9 @@ function stepText(e) {
     }).join(" ");
   }
   if (e.kind === "err") return "⚠ " + esc(e.msg);
+  // the child's own text: always through esc() (the step chip is HTML)
+  if (e.kind === "print") return T(`اطبع: <bdi>${esc(e.line)}</bdi><small>يظهر سطرًا في «🖥️ الشاشة».</small>`, `Print: <bdi>${esc(e.line)}</bdi><small>It shows as a line on the “🖥️ Screen”.</small>`);
+  if (e.kind === "write") return T(`اكتب على الورقة: <bdi>${esc(e.line)}</bdi><small>في مكان السلحفاة وبلون القلم. السلحفاة لا تتحرّك.</small>`, `Write on the paper: <bdi>${esc(e.line)}</bdi><small>At the turtle, in the pen colour. The turtle does not move.</small>`);
   if (e.kind === "asg") {                          // «العمر = العمر + 1 ← 5 + 1 ← العمر صار 6»: the right side, its numbers, the result
     const nmv = vname("$" + b.v), ar = T(" ← ", " → "), nums = b.op ? `${nf(e.av)} ${OPS[b.op].s} ${nf(e.bv)}` : nf(e.av);
     return esc(blockText(b)) + (b.op || isRef(b.a) ? ar + nums : "") + ar + esc(T(`${nmv} الآن ${nf(env[b.v])}`, `${nmv} is now ${nf(env[b.v])}`));   // «الآن», not «صار»: right for every name (owner, 18 Dec 2026)
@@ -81,6 +85,7 @@ function stepShow() {
   pen.classList.remove("changed");
   if (e.kind === "color") { void pen.offsetWidth; pen.classList.add("changed"); }
   showVars(e.env, e.kind === "asg" ? e.b.v : null);   // the variables now, in the «📦» panel
+  showOut();                                           // «🖥️ الشاشة» as it was at this step
   $("stepPrev").disabled = step.i === 0;
   unhighlight();
   const el = document.querySelector(`#prog [data-path="${e.path}"]`);
@@ -96,7 +101,7 @@ $("step").onclick = () => {
       const trace = [], c = compile(prog, trace, seed);
       if (!trace.length) { showInfo(T("البرنامج فارغ: أضف أمرًا أولًا.", "The program is empty: add a command first."), true); return; }
       const fit = isLive(prog) ? liveFit(prog, seed) : fitOf(c.segs);   // the same zoom as the live run
-      job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, why: c.why, fit, done: 0, paused: true, seed, key }; clearInk();
+      job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, why: c.why, fit, done: 0, paused: true, seed, key, out: c.out }; clearInk();
       step = { trace, i: 0 }; $("stepbar").hidden = false; setRun("resume"); stepShow();
       // keep the drawing and the step bar in view together (phone: drawing on top, bar right under it)
     } finally { b.disabled = false; b.innerHTML = html0; }
@@ -108,7 +113,7 @@ function stepGo(d) {
   if (i < 0) return false;
   if (i >= step.trace.length) {
     if (step.trace.cut) { toast(T("خطوات كثيرة: اضغط «ارسم الباقي»", "Too many steps: press “Draw the rest”")); return false; }
-    stepEnd(); drawSegs(job.done, job.segs.length); job.done = job.segs.length; job.frac = 0; drawTop(); setRun("again"); showVars(job.env);
+    stepEnd(); job.outAt = null; drawSegs(job.done, job.segs.length); job.done = job.segs.length; job.frac = 0; drawTop(); setRun("again"); showVars(job.env); showOut();
     if (job.err) showInfo(job.err, true); else showInfo(T("✓ انتهى البرنامج.", "✓ The program has finished.") + (job.why ? " " + job.why : "")); return false;
   }
   step.i = i; stepShow(); return true;
@@ -117,7 +122,7 @@ $("stepPrev").onclick = () => stepGo(-1);
 $("stepExit").onclick = () => { stepEnd(); showInfo(T(runState === "resume" ? "الرسم متوقّف. اضغط ▶ لتكمله، أو اضغط على خط لتعرف من رسمه." : "اضغط على خط لتعرف من رسمه.", runState === "resume" ? "Paused. Press ▶ to finish it, or tap a line to see what drew it." : "Tap a line to see what drew it.")); }   // name the icon the button really shows (18 Dec 2026);
 $("stepRest").onclick = () => {
   if (step && job && isLive(prog)) { resumeJob(); return; }   // a live program: the rest runs live, with real waits
-  stepEnd(); if (!job) return; job.paused = false; setRun("pause"); requestAnimationFrame(tick);
+  stepEnd(); if (!job) return; job.outAt = null; job.paused = false; setRun("pause"); requestAnimationFrame(tick);
 };
 // «الخطوة التالية»: tap = one step; hold = keeps stepping
 let stepHold = null, stepHeld = false;

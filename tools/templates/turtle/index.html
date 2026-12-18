@@ -74,6 +74,12 @@
       <canvas id="top" width="1000" height="1000"></canvas>
       <div class="varsbox" id="varsBox" aria-live="polite" hidden></div>
     </div>
+    <!-- «🖥️ الشاشة»: the lines «🖨️ اطبع» prints (screen.js); shown only when the program has «اطبع» -->
+    <div class="outbox" id="outBox" hidden>
+      <div class="outhead"><b>🖥️ <span data-ar>الشاشة</span><span data-en>Screen</span></b><span class="outn" id="outN"></span>
+        <button class="outcopy" id="outCopy" type="button"><span data-ar>نسخ</span><span data-en>Copy</span></button></div>
+      <div class="outlines" id="outLines" role="log" aria-live="polite"></div>
+    </div>
     <div class="side">
     <div class="stepbar" id="stepbar" hidden>
       <div class="stephead"><span id="stepN"></span><span class="pen" id="stepPen"></span><span class="loops" id="stepLoops"></span></div>
@@ -130,6 +136,7 @@
     <li><span class="hi">⬇</span><span data-ar>احفظ الرسمة صورة.</span><span data-en>Save the drawing as a picture.</span></li>
     <li><span class="hi vote">📲</span><span data-ar>شارك رسمتك للتصويت في جروب واتساب.</span><span data-en>Share your drawing for a vote in a WhatsApp group.</span></li>
     <li><span class="hi">➡ ⬅ ⏩ ✕</span><span data-ar>في «خطوة بخطوة»: السابقة، التالية، ارسم الباقي، أغلق.</span><span data-en>In step by step: back, next, draw the rest, close.</span></li>
+    <li><span class="hi">🖥️</span><span data-ar>الشاشة: تظهر تحت الرسمة عندما يكون في البرنامج «🖨️ اطبع»، وفيها ما طبعه. زر «نسخ» ينسخه.</span><span data-en>Screen: shown under the drawing when the program has “🖨️ Print”, with what it printed. “Copy” copies it.</span></li>
     <li><span class="hi">💡</span><span data-ar>أوقف الرسم، ثم اضغط على أي خط لتعرف الأمر الذي رسمه.</span><span data-en>Pause, then tap any line to see the command that drew it.</span></li>
   </ul>
 </dialog>
@@ -205,6 +212,7 @@
 <script src="js/step.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/vars.js"></script>
+<script src="js/screen.js"></script>
 <script src="js/code.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/share.js"></script>

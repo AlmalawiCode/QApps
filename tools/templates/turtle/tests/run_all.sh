@@ -22,6 +22,7 @@ rm -rf "$OUT/py"
 run asg_ui   "$NODE" "$HERE/asg_ui.js"      # the whole page, AR + EN + phone (saves the Python of every example)
 run ui_small "$NODE" "$HERE/ui_small.js"    # step highlight, colour menu, pen styles, ＋ menu
 run live_ui  "$NODE" "$HERE/live_ui.js"     # time and endless loops: clock, ⏹, timer timing, while/do-while, guards, step, share, phone
+run print_ui "$NODE" "$HERE/print_ui.js"    # «اطبع», «🖥 الشاشة», «اكتب على الورقة»: output, 200-line cap, step, copy, rotation, languages, links, Python
 run python   bash "$HERE/py_run.sh"         # every saved Python program runs with the stub turtle
 [ "$fail" -eq 0 ] && echo "ALL TESTS PASSED" || echo "SOME TESTS FAILED (logs in $OUT)"
 exit "$fail"

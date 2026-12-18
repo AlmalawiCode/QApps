@@ -344,3 +344,35 @@
     .blk select option.clk { color:var(--time); font-weight:800; }
     .varsbox .vrow.clk i { color:var(--time); }
     @media (pointer: coarse) { .lbtn { min-height:36px; } .lmenu button { padding:9px 12px; } }
+    /* «🖨 اطبع» and «✍ اكتب على الورقة» (owner chose 1-A 2-A 3-A, 19 Dec 2026): their colours, and the items. A TEXT item has a
+       dotted frame and «» marks, so it clearly differs from a variable (the orange pill): «العمر» the word vs العمر the variable */
+    :root { --print:#3d4f8f; --write:#9c3d6b; }
+    .blk.print, .mi.print, .stepchip.print { background:var(--print); }
+    .blk.write, .mi.write, .stepchip.write { background:var(--write); }
+    .pitems { display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px; }
+    .pit { display:inline-flex; align-items:center; gap:2px; }
+    .ptxt { display:inline-flex; align-items:center; gap:1px; border:2px dotted rgba(255,255,255,.95); border-radius:9px; padding:1px 4px; font-weight:900; background:rgba(255,255,255,.12); }
+    .ptxt input { font:inherit; font-weight:700; font-size:15px; color:var(--ink); background:var(--surface); border:none; border-radius:6px; padding:3px 5px; min-height:28px;
+      field-sizing:content; min-width:3ch; max-width:14em; unicode-bidi:plaintext; }
+    .pit .pdel, .padd { border:none; border-radius:7px; background:rgba(0,0,0,.18); color:#fff; font:inherit; font-size:13px; font-weight:800; width:24px; height:26px; padding:0; cursor:pointer; }
+    .padd { background:rgba(255,255,255,.25); font-size:16px; }
+    .pit .pdel:hover, .padd:hover { background:rgba(0,0,0,.32); }
+    .vmenu button.txt { background:var(--print); color:#fff; }
+    .blk .rotsel { field-sizing:content; }
+    @media (pointer: coarse) { .pit .pdel, .padd { width:34px; height:36px; } .ptxt input { min-height:36px; } }
+    /* «🖥 الشاشة»: a small dark screen under the drawing (screen.js). Each line takes its OWN direction from its first letter
+       (dir="auto" + unicode-bidi: plaintext): Arabic right to left, English left to right, "70 = 7 × 10" as written */
+    .outbox { flex:0 0 auto; display:flex; flex-direction:column; height:108px; border-radius:12px; background:#0f1b2d; color:#e8f0ff; overflow:hidden;
+      box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08); }
+    .outbox[hidden] { display:none; }
+    .outhead { display:flex; align-items:center; gap:10px; padding:2px 6px 2px 10px; font-size:13px; background:rgba(255,255,255,.07); min-height:26px; }
+    .outhead b { font-weight:800; }
+    .outhead .outn { color:#9fb3d1; font-weight:700; font-size:12px; }
+    .outcopy { margin-inline-start:auto; border:1px solid rgba(255,255,255,.3); background:transparent; color:#e8f0ff; border-radius:999px; font:inherit; font-size:12px; font-weight:800; padding:1px 10px; cursor:pointer; }
+    .outcopy:hover { background:rgba(255,255,255,.12); } .outcopy.busy { opacity:.5; }
+    .outlines { flex:1; min-height:0; overflow-y:auto; padding:3px 10px 5px; font-size:15px; line-height:1.45; font-weight:600; font-variant-numeric:tabular-nums;
+      scrollbar-width:thin; scrollbar-color:#46597a transparent; }
+    .outlines .ol { unicode-bidi:plaintext; text-align:start; white-space:pre-wrap; overflow-wrap:anywhere; border-radius:6px; padding:0 4px; margin:0 -4px; }
+    .outlines .ol.hi { background:#ffd54a; color:#0f1b2d; }
+    .outlines .omore, .outlines .oempty { color:#9fb3d1; font-size:13px; font-weight:600; }
+    .stepchip bdi { unicode-bidi:isolate; }

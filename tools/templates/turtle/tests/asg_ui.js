@@ -34,8 +34,8 @@ const R = []; const ok = (name, cond, info = '') => { R.push((cond ? 'PASS ' : '
     for (let i = 0; i < nEx; i++) {
       await pickEx(i); const done = await waitReady(); const ink = await inkCount(), inf = await info();
       await pg.evaluate(() => liveStop(true));
-      // «طالما تسأل أولًا» draws nothing on purpose, and its info line says why
-      if (!done || (ink < 50 && !/لم يدخل|never ran/.test(inf)) || /قيمة|value|صفر|zero|لفّة|laps/.test(inf)) bad.push(`${i}:${done}/${ink}/${inf}`);
+      // «طالما تسأل أولًا» draws nothing on purpose, and its info line says why; so do the examples that only print («🖥 الشاشة»)
+      if (!done || (ink < 50 && !/لم يدخل|never ran|الشاشة|Screen/.test(inf)) || /قيمة|value|صفر|zero|لفّة|laps/.test(inf)) bad.push(`${i}:${done}/${ink}/${inf}`);
       fs.writeFileSync(PY + `${lang}_ex${i}.py`, await code('py'));
       fs.writeFileSync(PY + `${lang}_ex${i}.logo`, await code('logo'));
       if (lang === 'ar' && i >= 41) await shotCanvas(`asg_ex${i}.png`);

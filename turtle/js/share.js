@@ -4,6 +4,8 @@
    Depends on: core, blocks, examples, state, editor (render), gallery.
    The new blocks (18 Dec 2026): loops { t: "loop", lp, sec | question, body }, «انتظر» { t: "wait", sec }, «امسح» { t: "clear" },
    and the real-time values "$@sec" "$@min" "$@hour" in any number box or question.
+   «🖨️ اطبع» { t: "print", items } and «✍️ اكتب على الورقة» { t: "write", item, size, rot } (19 Dec 2026): a text item is cleaned
+   by cleanText() (core.js): one line, at most LIMITS.text characters, no control or bidi-override characters (no spoofing).
    Change here: a new block kind must be accepted in sanitize(), or shared links drop it. */
 "use strict";
 
@@ -32,6 +34,8 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
     else if (depth === 0) return null;                // a question about the lap needs a loop around it
     return q;
   };
+  const item = i => !i || typeof i !== "object" ? null : typeof i.s === "string" || typeof i.s === "number" ? TX(cleanText(i.s))
+    : "n" in i ? VL(num(i.n, -VMAX, VMAX, 0)) : null;   // an item of «اطبع» / «اكتب»: a text, or a value
   const out = [];
   for (const b of list.slice(0, LIMITS.blocks)) {
     if (!b || typeof b !== "object") continue;
@@ -50,6 +54,8 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
     }
     else if (b.t === "wait") out.push(WAIT(sec(b.sec)));
     else if (b.t === "clear") out.push(CLS());
+    else if (b.t === "print") { const its = (Array.isArray(b.items) ? b.items.slice(0, LIMITS.items) : []).map(item).filter(Boolean); if (its.length) out.push(PRINT(...its)); }
+    else if (b.t === "write") { const it = item(b.item); if (it) out.push(WRITE(it, num(b.size, LIMITS.wsMin, LIMITS.wsMax, 18), b.rot === "flat" ? "flat" : "head")); }
     else if (b.t === "asg" && known.has(b.v)) out.push(ASG(b.v, num(b.a, -1000, 1000, 0), OPS[b.op] ? b.op : null, num(b.b, -1000, 1000, 1)));
     // old links (before 19 Dec 2026): «اجعل X = n» → «X = n»; «غيّر X بمقدار n» → «X = X + n» (or «X = X − n» for a negative n)
     else if (b.t === "set" && known.has(b.v)) out.push(ASG(b.v, num(b.n, -1000, 1000, 0)));

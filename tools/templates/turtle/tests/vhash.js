@@ -1,4 +1,5 @@
 // Hash of what compile() makes for every example (segments, with a fixed seed), straight from the page's globals.
+// Also the printed lines («🖨 اطبع»: out) for examples that print.
 // usage: node vhash.js <out.json> [compare-with.json]   (with a second file: exit 1 if any example differs)
 const { URL0, launch } = require('./lib');
 const fs = require('fs'), crypto = require('crypto');
@@ -12,9 +13,11 @@ const [out, ref] = process.argv.slice(2);
   const res = await pg.evaluate(() => EXAMPLES.map(x => {           // EXAMPLES and compile are globals of the page scripts
     const c = x.v !== undefined ? compile(x.p, null, 12345, x.v) : compile(x.p, null, 12345);
     const r3 = v => typeof v === "number" ? Math.round(v * 1000) / 1000 : v;
-    return { en: x.en, err: c.err || null, n: c.segs.length, ink: c.segs.filter(s => s[4]).length,
-      j: JSON.stringify(c.segs.map(s => [s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8]].map(r3))),
-      pj: JSON.stringify(c.segs.filter(s => s[4]).map(s => [s[0], s[1], s[2], s[3], s[4], s[7], s[8]].map(r3))) };
+    const extra = c.out && c.out.n ? { out: c.out.lines.map(l => l.s).join("\n") } : {};   // only examples that print (old entries stay the same)
+    return Object.assign({ en: x.en, err: c.err || null, n: c.segs.length, ink: c.segs.filter(s => s[4]).length,
+      // a written text («اكتب على الورقة») adds its text, size and angle (old examples have none, so their hashes stay)
+      j: JSON.stringify(c.segs.map(s => [s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8]].concat(s[11] ? [s[11].s, s[11].size, s[11].a] : []).map(r3))),
+      pj: JSON.stringify(c.segs.filter(s => s[4]).map(s => [s[0], s[1], s[2], s[3], s[4], s[7], s[8]].map(r3))) }, extra);
   }));
   for (const r of res) { r.h = crypto.createHash('sha1').update(r.j).digest('hex').slice(0, 12); r.ph = crypto.createHash('sha1').update(r.pj).digest('hex').slice(0, 12); delete r.j; delete r.pj; }
   fs.writeFileSync(out, JSON.stringify({ res, errs }, null, 1));

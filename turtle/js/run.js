@@ -1,8 +1,8 @@
 /* run.js — the «ارسم» button, pausing, and «tap a line to see its command».
    Holds: runState + setRun() (the button's busy / pause / resume / stop / again states), start() (compile + start drawing,
    or the live runner for a program that works with time), resumeJob() (▶ after a pause or after step by step),
-   stale() (the program changed), drawingNow(), the tap on the paper, blockAt() (a block from its path), whyText() / blockText()
-   (the sentences that explain a block). Depends on: core, blocks, state, engine, draw, live (liveStart, liveStop …).
+   stale() (the program changed), drawingNow(), the tap on the paper (a line, or a written text), blockAt() (a block from its path),
+   whyText() / blockText() / itemsText() (the sentences that explain a block), printOnly(). Depends on: core, blocks, state, engine, draw, live (liveStart, liveStop …).
    Change here: the button's states, or how a block is described in words -> blockText(). */
 "use strict";
 
@@ -23,8 +23,9 @@ function start() {
   setTimeout(() => {                               // let the spinner paint before the heavy work
     if (isLive(prog)) { liveStart(); return; }      // time, endless loops, «طالما»: computed while it draws (live.js)
     const seed = newSeed(), c = compile(prog, null, seed);
-    job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, fit: fitOf(c.segs), done: 0, paused: false, seed, key: JSON.stringify([prog, vars]) };
-    clearInk();
+    job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, fit: fitOf(c.segs), done: 0, paused: false, seed, key: JSON.stringify([prog, vars]), out: c.out };
+    clearInk(); showOut();
+    if (!c.segs.length && c.out.n && !c.err) { setRun("again"); showVars(c.env); showInfo(printOnly()); drawTop(); return; }   // it only prints («جدول الضرب»)
     if (!c.segs.length) { setRun("draw"); showVars(c.env); showInfo(c.err || T("البرنامج لا يرسم شيئًا بعد: أضف «ارسم شكلًا» أو «تقدّم».", "Nothing to draw yet: add “draw a shape” or “forward”."), true); drawTop(); return; }
     setRun("pause"); requestAnimationFrame(tick);
   }, 30);
@@ -43,7 +44,7 @@ function resumeJob() {
   stepEnd(); pick = null; unhighlight(); showInfo("");
   if (!job) { start(); return; }
   if (!job.live && isLive(prog)) { liveStart({ seed: job.seed, skip: at || 0 }); return; }
-  job.paused = false; setRun(job.live && job.endless ? "stop" : "pause");
+  job.paused = false; job.outAt = null; setRun(job.live && job.endless ? "stop" : "pause");
   if (job.live) liveResume(); else requestAnimationFrame(tick);
 }
 function stale() {                               // the program changed: offer a fresh drawing
@@ -66,7 +67,9 @@ $("canvases").addEventListener("click", e => {
   const r = $("canvases").getBoundingClientRect(), px = (e.clientX - r.left) * N / r.width, py = (e.clientY - r.top) * N / r.height;
   const { segs, fit } = job; let best = -1, bd = 14 * N / r.width;
   for (let i = job.done - 1; i >= (job.c0 || 0); i--) {   // (step by step after «امسح الورقة»: only the lines on the paper)
-    const s = segs[i]; if (!s[4]) continue; const ax = X(fit, s[0]), ay = Y(fit, s[1]), bx = X(fit, s[2]), by = Y(fit, s[3]);
+    const s = segs[i]; if (!s[4]) continue;
+    if (s[11]) { const d = textHit(s, fit, px, py); if (d < bd) { bd = d; best = i; } continue; }   // a written text: anywhere on it
+    const ax = X(fit, s[0]), ay = Y(fit, s[1]), bx = X(fit, s[2]), by = Y(fit, s[3]);
     const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L2));
     const d = Math.hypot(px - ax - u * dx, py - ay - u * dy); if (d < bd) { bd = d; best = i; }
   }
@@ -77,7 +80,8 @@ $("canvases").addEventListener("click", e => {
   if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
   const b = blockAt(s[5]);
   const loops = s[6].length ? T(" — في التكرار ", " — in repeat ") + s[6].join(" ← ") : "";
-  showInfo(`👉 ${T("هذا الخط رسمه:", "This line was drawn by:")} «${blockText(b, s[10])}»${loops}${whyText(s[5], s[6], s[10])}`);
+  const what = s[11] ? T("هذه الكتابة كتبها:", "This text was written by:") : T("هذا الخط رسمه:", "This line was drawn by:");
+  showInfo(`👉 ${what} «${blockText(b, s[10])}»${loops}${whyText(s[5], s[6], s[10])}`);
 });
 function unhighlight() { document.querySelectorAll(".blk.hl").forEach(x => x.classList.remove("hl")); }
 // a path is block indexes joined by "."; "e" steps into the «وإلا» (else) list of an «if»: "0.1.e.0",
@@ -124,8 +128,15 @@ function blockText(b, env) {
   if (b.t === "wait") return T(`انتظر ${fmt(b.sec, env)} ثانية`, `wait ${fmt(b.sec, env)} s`);
   if (b.t === "clear") return T("امسح الورقة", "clear the paper");
   if (b.t === "loop") return loopText(b, env);
+  if (b.t === "print") return T("اطبع ", "print ") + itemsText(b.items, env);
+  if (b.t === "write") return T(`اكتب على الورقة ${itemsText([b.item], env)} بحجم ${fmt(b.size, env)}`, `write on the paper ${itemsText([b.item], env)} size ${fmt(b.size, env)}`)
+    + (b.rot === "flat" ? T(" أفقيًّا", ", horizontal") : "");
   return "";
 }
+// the items of «اطبع» / «اكتب» in words: a text between «», a value by its name (and its value now): «عمري» العمر (9) «سنوات»
+const itemsText = (items, env) => items.map(i => i.s != null ? `«${txtOf(i)}»` : fmt(i.n, env)).join(" ");
+// the info line of a program that prints but draws nothing (e.g. «جدول الضرب»)
+const printOnly = () => T("هذا البرنامج لا يرسم: ما طبعه تجده في «🖥️ الشاشة».", "This program draws nothing: what it printed is on the “🖥️ Screen”.");
 
 // a loop of a new kind in words: «كرّر دائمًا» / «كل 1 ثانية، كرّر» / «كرّر طالما الطول أصغر من 200» / «نفّذ … ثم كرّر طالما …»
 function loopText(b, env) {

@@ -2,8 +2,10 @@
    Holds: blockHTML() (one block -> HTML, per kind), listHTML(), askHTML() (a question of «إذا» / «طالما»), numIn() / varSel()
    (number boxes and the variable menu, with the real-time values «🕒 الثانية الآن» when clocksOn), lpick() + switchLoop()
    (the «كرّر ▾» list that changes a loop's kind), addAsk() (a new «طالما» loop gets a question), listAt() / ownerOf(),
-   render(), changed(), the ＋ menu and colour menus, the − / ＋ buttons (tap or hold), countBlocks().
-   Depends on: core, blocks, state, engine, run (stale), vars.js (askVar), code.js (renderCode), share.js (saveHash).
+   render(), changed(), the ＋ menu and colour menus, the − / ＋ buttons (tap or hold), countBlocks(),
+   itemHTML() (an item of «🖨️ اطبع» / «✍️ اكتب على الورقة»: a text in a dotted frame «…», or a value with the value menu of «=»
+   plus «✎ نص»), and the item buttons: ＋ (add an item, up to LIMITS.items), ✕ (remove one), ▾ (text / number / variable / time).
+   Depends on: core, blocks, state, engine, run (stale), vars.js (askVar), screen.js (screenOn), code.js (renderCode), share.js (saveHash).
    Change here: how a block looks -> blockHTML(); what its fields change -> the "change" and "click" listeners. */
 "use strict";
 
@@ -12,20 +14,36 @@ const hasLoop = list => list.some(x => x.t === "repeat" || x.t === "loop" || (x.
 function opts(map, cur) { return Object.entries(map).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${L === "ar" ? v.ar : v.en}</option>`).join(""); }
 const STEP = { size: 10, n: 1, deg: 1, sec: 0.5 };  // forward moves by 10, repeat and turn by 1, seconds by 0.5
 const clockIds = () => clocksOn ? Object.keys(CLOCKS) : [];   // the real-time values offered in the menus
-function numIn(key, v, lo, hi, step) {
+// item: the box is a value item of «اطبع» / «اكتب»: its ▾ menu is always there and starts with «✎ نص» (make it a text)
+function numIn(key, v, lo, hi, step, item) {
   step = step || STEP[key] || 1;
   const dec = key === "sec";                        // seconds keep one decimal (0.1 … 60)
   const box = isRef(v) ? "" : `<span class="num"><button type="button" data-step="${-step}" aria-label="${T("أنقص", "Less")}">−</button>` +
     `<input type="number" inputmode="${dec ? "decimal" : "numeric"}" data-k="${key}" value="${v}" min="${lo}" max="${hi}"${dec ? ` step="0.1" data-dec="1"` : ""}>` +
     `<button type="button" data-step="${step}" aria-label="${T("زِد", "More")}">＋</button></span>`;
-  if (!vars.length && !clocksOn && !isRef(v)) return box;   // no variables yet: the plain number box, as before
+  if (!vars.length && !clocksOn && !isRef(v) && !item) return box;   // no variables yet: the plain number box, as before
   // a number box may hold a variable: a small ▾ (or the variable's pill) opens «رقم» + the variables (+ the real-time values)
   const open = isRef(v) ? `<button type="button" class="vpill${isClk(v) ? " clk" : ""}" data-vopen data-vk="${key}" aria-haspopup="true" aria-expanded="false">${esc(vname(v))}<span class="caret">▾</span></button>`
     : `<button type="button" class="vbtn" data-vopen aria-haspopup="true" aria-expanded="false" title="${T("رقم أو متغيّر", "A number or a variable")}">▾</button>`;
-  const menu = `<span class="vmenu" role="menu" hidden><button type="button" role="menuitem" class="${isRef(v) ? "" : "on"}" data-vset="" data-vk="${key}" data-lo="${lo}" data-hi="${hi}">${T("رقم", "a number")}</button>` +
+  const menu = valMenu(key, v, lo, hi, item);
+  return `<span class="nv">${box}${open}${menu}</span>`;
+}
+// the ▾ menu of a number box: «رقم», the variables, the real-time values (+ «✎ نص» first for an item; item = "text": it is a text now)
+function valMenu(key, v, lo, hi, item) {
+  return `<span class="vmenu" role="menu" hidden>${item ? textOpt(item === "text") : ""}<button type="button" role="menuitem" class="${isRef(v) || item === "text" ? "" : "on"}" data-vset="" data-vk="${key}" data-lo="${lo}" data-hi="${hi}">${T("رقم", "a number")}</button>` +
     vars.map(x => `<button type="button" role="menuitem" class="v${v === "$" + x.id ? " on" : ""}" data-vset="$${x.id}" data-vk="${key}">${esc(x.name)}</button>`).join("") +
     clockIds().map(id => `<button type="button" role="menuitem" class="clk${v === "$" + id ? " on" : ""}" data-vset="$${id}" data-vk="${key}">🕒 ${T(CLOCKS[id].ar, CLOCKS[id].en)}</button>`).join("") + `</span>`;
-  return `<span class="nv">${box}${open}${menu}</span>`;
+}
+const textOpt = on => `<button type="button" role="menuitem" class="txt${on ? " on" : ""}" data-tset="1">✎ ${T("نص", "text")}</button>`;
+// one item of «اطبع» / «اكتب على الورقة» (k = its place). A text: «[typed text]» in a dotted frame, so it clearly differs from a
+// variable (the lesson of «العمر» the word vs العمر the variable); a value: the number box / variable pill of «=». del: show ✕
+function itemHTML(it, k, del) {
+  const x = del ? `<button type="button" class="pdel" data-pdel="${k}" title="${T("احذف هذه الخانة", "Remove this item")}" aria-label="${T("احذف هذه الخانة", "Remove this item")}">✕</button>` : "";
+  if (it.s == null) return `<span class="pit" data-item="${k}">${numIn("n", it.n, -VMAX, VMAX, 1, true)}${x}</span>`;
+  // the ▾ of a text: the same menu as a value, with «✎ نص» chosen
+  const menu = valMenu("n", null, -VMAX, VMAX, "text");
+  return `<span class="pit txt" data-item="${k}"><span class="nv"><span class="ptxt" title="${T("نص يُكتب كما هو", "A text, printed as it is")}">«<input type="text" data-k="txt" maxlength="${LIMITS.text}" dir="auto" autocomplete="off" spellcheck="false" value="${esc(it.s)}" aria-label="${T("النص", "the text")}">»</span>` +
+    `<button type="button" class="vbtn" data-vopen aria-haspopup="true" aria-expanded="false" title="${T("نص أو رقم أو متغيّر", "A text, a number or a variable")}">▾</button>${menu}</span>${x}</span>`;
 }
 function varSel(b) {                                // «[العمر ▾] =»: the variables, and «＋ متغيّر جديد…»
   return `<select data-k="v" class="vsel">${vars.map(x => `<option value="${x.id}"${x.id === b.v ? " selected" : ""}>${esc(x.name)}</option>`).join("")}` +
@@ -86,6 +104,10 @@ function blockHTML(b, path, depth) {
   }
   else if (b.t === "wait") inner = `⏳ ${T("انتظر", "Wait")} ${numIn("sec", b.sec, LIMITS.secMin, LIMITS.secMax)} ${T("ثانية", "s")}`;
   else if (b.t === "clear") inner = `🧽 ${T("امسح الورقة", "Clear the paper")}`;
+  else if (b.t === "print") inner = `🖨️ ${T("اطبع", "Print")} <span class="pitems">${b.items.map((it, k) => itemHTML(it, k, b.items.length > 1)).join("")}` +
+    (b.items.length < LIMITS.items ? `<button type="button" class="padd" data-padd title="${T("أضف خانة: نص أو قيمة", "Add an item: a text or a value")}" aria-label="${T("أضف خانة", "Add an item")}">＋</button>` : "") + `</span>`;
+  else if (b.t === "write") inner = `✍️ ${T("اكتب على الورقة", "Write on the paper")} ${itemHTML(b.item, 0, false)} ${T("بحجم", "size")} ${numIn("size", b.size, LIMITS.wsMin, LIMITS.wsMax, 2)} ` +
+    `<select data-k="rot" class="rotsel" aria-label="${T("اتجاه الكتابة", "Direction of the text")}">${opts(ROTS, b.rot)}</select>`;
   else if (b.t === "repeat" || b.t === "loop") {   // every loop: the same open box; the first word («كرّر ▾») changes its kind
     const lvl = hasLoop(b.body) || depth ? `<span class="lvl">${depth ? T("حلقة داخلية", "inner loop") : T("حلقة خارجية", "outer loop")}</span>` : "";
     const head = b.t === "repeat" ? `${lpick(b, T("كرّر", "Repeat"))} ${numIn("n", b.n, 1, LIMITS.repeat)} ${T("مرة", "times")}`
@@ -117,17 +139,19 @@ function listAt(prefix) {                          // "" = the program; "0.1." =
   if (/^f\d+$/.test(last)) return blockAt(parts.slice(0, -1).join(".")).elifs[+last.slice(1)].body;
   return blockAt(parts.join(".")).body;
 }
-function render() { pruneVars(); clocksOn = isLive(prog) || usesClock(prog); $("prog").innerHTML = listHTML(prog, "", 0); renderCode(); showVars(null); }
+function render() { pruneVars(); clocksOn = isLive(prog) || usesClock(prog); $("prog").innerHTML = listHTML(prog, "", 0); renderCode(); showVars(null); screenOn(); }
 const changed = () => { render(); stale(); saveHash(); };
-// the block (or the «وإلا إذا» of an «if») that a field belongs to
+// the block (or the «وإلا إذا» of an «if», or an item of «اطبع» / «اكتب») that a field belongs to
 function ownerOf(el) {
-  const b = blockAt(el.closest(".blk").dataset.path), f = el.closest("[data-f]");
+  const b = blockAt(el.closest(".blk").dataset.path), f = el.closest("[data-f]"), it = el.closest("[data-item]");
+  if (it && it.closest(".blk") === el.closest(".blk")) return itemsOf(b)[+it.dataset.item];
   return f && f.closest(".blk") === el.closest(".blk") && b.elifs ? b.elifs[+f.dataset.f] : b;
 }
 
 $("prog").addEventListener("change", e => {
   const el = e.target, k = el.dataset.k; if (!k) return;
   const b = ownerOf(el);
+  if (k === "txt") { b.s = cleanText(el.value); el.value = b.s; renderCode(); stale(); saveHash(); return; }   // a text item: one safe line
   if (el.type === "color") { b.c = el.value.toLowerCase(); changed(); return; }
   if (k === "op") {                                 // «بدون عملية» hides the second value
     b.op = OPS[el.value] ? el.value : null;
@@ -150,6 +174,8 @@ function closeMenus(except) {
   document.querySelectorAll(".addmenu:not([hidden]), .swatches:not([hidden]), .vmenu:not([hidden]), .lmenu:not([hidden])").forEach(m => { if (m !== except) { m.hidden = true; m.previousElementSibling.setAttribute("aria-expanded", "false"); } });
 }
 document.addEventListener("click", e => { if (!e.target.closest(".add, .cpick, .nv, .lpick")) closeMenus(); });
+// typing in a text item: the code view follows each letter (the drawing waits for «ارسم»)
+$("prog").addEventListener("input", e => { if (e.target.dataset.k !== "txt") return; ownerOf(e.target).s = cleanText(e.target.value); renderCode(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenus(); });
 $("prog").addEventListener("click", e => {
   const open = e.target.closest("[data-open], [data-copen], [data-vopen], [data-lopen]");
@@ -162,13 +188,32 @@ $("prog").addEventListener("click", e => {
   if (lset) { closeMenus(); switchLoop(lset.closest(".blk"), lset.dataset.lset); return; }
   const sw = e.target.closest("button[data-c]");
   if (sw) { blockAt(sw.closest(".blk").dataset.path).c = sw.dataset.c; changed(); return; }
+  const tset = e.target.closest("[data-tset]");
+  if (tset) {                                       // an item becomes a text: a variable gives its name («العمر» the word), a number its digits
+    const it = ownerOf(tset); closeMenus();
+    if (it.s == null) { it.s = cleanText(isRef(it.n) ? vname(it.n) : String(nf(it.n))); delete it.n; changed(); }
+    return;
+  }
   const vset = e.target.closest("[data-vset]");
+  if (vset && vset.closest("[data-item]")) {        // an item becomes a number (1, or the number it held) or a variable
+    const it = ownerOf(vset), to = vset.dataset.vset;
+    const n = to || (it.s == null && !isRef(it.n) ? it.n : Number.isFinite(+it.s) && it.s.trim() !== "" ? Math.max(-VMAX, Math.min(VMAX, +it.s)) : 1);
+    delete it.s; it.n = n; changed(); return;
+  }
   if (vset) {                                       // a number box: «رقم» or a variable
     const b = ownerOf(vset), k = vset.dataset.vk, to = vset.dataset.vset;
     if (to) b[k] = to;
-    else if (isRef(b[k])) { const lo = +vset.dataset.lo, hi = +vset.dataset.hi; b[k] = Math.min(hi, Math.max(lo, k === "w" || k === "a" || k === "b" || k === "sec" ? 1 : k === "size" ? 100 : 10)); }
+    else if (isRef(b[k])) { const lo = +vset.dataset.lo, hi = +vset.dataset.hi; b[k] = Math.min(hi, Math.max(lo, k === "w" || k === "a" || k === "b" || k === "sec" ? 1 : k === "size" ? (b.t === "write" ? 18 : 100) : 10)); }
     changed(); return;
   }
+  const padd = e.target.closest("[data-padd]");
+  if (padd) {                                       // «＋» of «اطبع»: after a text comes a value (the first variable), after a value a text
+    const b = blockAt(padd.closest(".blk").dataset.path); if (b.items.length >= LIMITS.items) return;
+    const last = b.items[b.items.length - 1];
+    b.items.push(last.s != null ? VL(vars.length ? "$" + vars[0].id : 1) : TX(T("كلمة", "word"))); changed(); return;
+  }
+  const pdel = e.target.closest("[data-pdel]");
+  if (pdel) { const b = blockAt(pdel.closest(".blk").dataset.path); if (b.items.length > 1) { b.items.splice(+pdel.dataset.pdel, 1); changed(); } return; }
   const addf = e.target.closest("[data-addf]");
   if (addf) {                                       // «＋ وإلا إذا»: a new question, asked after the ones above
     const b = blockAt(addf.closest(".blk").dataset.path); b.elifs = b.elifs || [];

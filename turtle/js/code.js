@@ -3,6 +3,9 @@
    renderCode() and the Logo / Python switch, lapUsed() (does an «if» ask this loop's lap?), loopLogo() / loopPy() (the new loops:
    FOREVER / WHILE / DO.WHILE in Logo; while True / while cond / while True … break in Python), the helpers clear_paper() and
    `import time` only when the program needs them.
+   «🖨️ اطبع»: Python print("عمري", age, "سنوات") / Logo (PRINT [عمري] :age [سنوات]). «✍️ اكتب على الورقة»: Python t.write(...)
+   (always horizontal) or the helper write_turned() (along the heading, on the Tk canvas: t.write cannot turn), Logo LABEL.
+   Texts: pyStr() (a valid Python string for any text: quotes, backslashes) and logoText() (a valid UCBLogo list).
    Depends on: core, blocks, state, engine.
    Change here: a new block kind needs one line in logoCode() AND one in pyCode(). */
 "use strict";
@@ -34,6 +37,10 @@ function logoCode(list, ind, depth = 0) {
     if (b.t === "repeat") return `${p}REPEAT ${isRef(b.n) && fracVars.has(b.n.slice(1)) ? "INT " : ""}${lg(b.n)} [\n${lapUsed(b.body, 0) ? `${p}  MAKE "${VARS[depth]} REPCOUNT\n` : ""}${logoCode(b.body, ind + 2, depth + 1)}\n${p}]`;
     if (b.t === "wait") return `${p}WAIT ${isRef(b.sec) ? lg(b.sec) + " * 60" : Math.round(b.sec * 60)}   ; ${T(`${isRef(b.sec) ? vname(b.sec) : nf(b.sec)} ثانية (60 = ثانية واحدة)`, `${isRef(b.sec) ? vname(b.sec) : nf(b.sec)} s (60 = one second)`)}`;
     if (b.t === "clear") return `${p}CS`;
+    if (b.t === "print") return b.items.length === 1 ? `${p}PRINT ${logoItem(b.items[0])}` : `${p}(PRINT ${b.items.map(logoItem).join(" ")})`;
+    if (b.t === "write") return `${p}LABEL ${logoItem(b.item)}   ; ${b.rot === "flat"
+      ? T(`الحجم ${secName(b.size)} في الصفحة فقط. LABEL في UCBLogo يبدأ من مكان السلحفاة، والصفحة تجعل السلحفاة في وسط الكتابة`, `size ${secName(b.size)}: page only. UCBLogo's LABEL starts at the turtle; the page centres the text on it`)
+      : T(`الحجم ${secName(b.size)} والكتابة مع اتجاه السلحفاة: في الصفحة فقط. LABEL في UCBLogo يكتب أفقيًّا، وبعض نسخ Logo تديره مع اتجاه السلحفاة`, `size ${secName(b.size)} and turning with the heading: page only. UCBLogo's LABEL writes horizontally; some Logos turn it with the heading`)}`;
     if (b.t === "loop") return loopLogo(b, p, ind, depth);
     if (b.t === "if") {                              // «وإلا إذا» = another IFELSE inside the «else» part
       const cond = c => TESTS[c.k].logo(isRef(c.on) ? lg(c.on) : ":" + VARS[Math.max(0, depth - 1 - (c.lv || 0))], lg(c.n));
@@ -73,6 +80,9 @@ function pyCode(list, ind, depth = 0) {
     }
     if (b.t === "wait") return `${p}time.sleep(${pv(b.sec)})`;
     if (b.t === "clear") return `${p}clear_paper()`;
+    if (b.t === "print") return `${p}print(${b.items.map(pyItem).join(", ")})`;
+    if (b.t === "write") return b.rot === "flat" ? `${p}t.write(${pyItem(b.item)}, align="center", font=("Arial", ${pv(b.size)}, "normal"))`
+      : `${p}write_turned(${pyItem(b.item)}, ${pv(b.size)})`;
     if (b.t === "loop") return loopPy(b, p, ind, depth);
     if (b.t === "if") {
       const cond = c => TESTS[c.k].py(isRef(c.on) ? pv(c.on) : VARS[Math.max(0, depth - 1 - (c.lv || 0))], pv(c.n));
@@ -82,6 +92,17 @@ function pyCode(list, ind, depth = 0) {
     }
   }).join("\n");
 }
+// texts of «اطبع» / «اكتب». Python: JSON's string form is also a valid Python 3 string (\" \\ \n \uXXXX), for any language.
+const pyStr = t => JSON.stringify(String(t));
+const pyItem = i => i.s != null ? pyStr(txtOf(i)) : pv(i.n);
+// Logo: a list prints its words without the brackets. A text of plain words is [عمري سنوات]; one with signs Logo reads in a
+// special way ([ ] ( ) { } ; \ | ~), or with extra spaces, is ONE word between vertical bars: [|a  (b)|] (\ and | escaped)
+function logoText(t) {
+  t = String(t);
+  if (/^[^\s\[\](){};\\|~]+( [^\s\[\](){};\\|~]+)*$/u.test(t) || t === "") return `[${t}]`;
+  return `[|${t.replace(/[\\|]/g, "\\$&")}|]`;
+}
+const logoItem = i => i.s != null ? logoText(txtOf(i)) : lg(i.n);
 // the new loops. A loop whose lap is asked about counts its laps itself (Python's while has no counter): i = 0 … i = i + 1
 const askLogo = (b, depth) => TESTS[b.k].logo(isRef(b.on) ? lg(b.on) : ":" + VARS[Math.max(0, depth - 1 - (b.lv || 0))], lg(b.n));
 const askPy = (b, depth) => TESTS[b.k].py(isRef(b.on) ? pv(b.on) : VARS[Math.max(0, depth - 1 - (b.lv || 0))], pv(b.n));
@@ -128,8 +149,12 @@ function pyProgram() {                            // only the helpers this progr
   penStyled = anyStyle(prog);
   let body = pyCode(prog, 0); const use = w => body.includes(w + "(");
   // a live program: the turtle starts facing up, as on the page, so «امسح الورقة» (back to the start) and the clock agree
+  // a live program, or one that writes on the paper: the turtle starts facing up, as on the page, so «امسح الورقة» (back to
+  // the start), the clock and the written texts (their places and their direction) agree with the page
+  const writes = anyBlock(prog, b => b.t === "write");
   const head = [(body.includes("random.") ? "import random\n" : "") + (body.includes("time.") ? "import time\n" : "") + "import turtle\nt = turtle.Turtle()\nt.speed(0)" +
-    (isLive(prog) ? `\nt.setheading(90)   # ${T("السلحفاة تبدأ متّجهة إلى الأعلى، كما في الصفحة", "the turtle starts facing up, as on the page")}` : "")];
+    (isLive(prog) || writes ? `\nt.setheading(90)   # ${T("السلحفاة تبدأ متّجهة إلى الأعلى، كما في الصفحة", "the turtle starts facing up, as on the page")}` : "") +
+    (writes ? `\n# ${T("ملاحظة: الحروف العربية على نافذة السلحفاة قد تظهر منفصلة في بعض الأجهزة؛ الأرقام والإنجليزية تظهر صحيحة", "Note: Arabic letters on the turtle window may show unjoined on some computers; numbers and English show correctly")}` : "")];
   if (body.includes("COLORS")) head.push(`COLORS = ${JSON.stringify(PALETTE).replace(/,/g, ", ")}`);
   if (use("polygon")) head.push("def polygon(n, size):\n    for _ in range(n):\n        t.forward(size)\n        t.right(360 / n)");
   if (use("star")) head.push("def star(size):\n    for _ in range(5):\n        t.forward(size)\n        t.right(144)");
@@ -142,6 +167,15 @@ function pyProgram() {                            // only the helpers this progr
     if down:
         t.pendown()`);
   if (use("circle_shape")) head.push("def circle_shape(d):\n    for _ in range(36):\n        t.forward(3.14159 * d / 36)\n        t.right(10)");
+  if (use("write_turned")) {                       // t.write() cannot turn a text: write it on the window's Tk canvas, at the turtle's angle
+    head.push(`written = []   # ${T("الكتابات المائلة، حتى تمسحها «امسح الورقة»", "the turned texts, so «clear the paper» can remove them")}
+def write_turned(text, size):   # ${T("«اكتب على الورقة» مع اتجاه السلحفاة: t.write لا يدير الكتابة، فنكتب على لوحة Tk نفسها", "«write on the paper» along the heading: t.write cannot turn text, so it goes on the Tk canvas itself")}
+    x, y = t.position()
+    canvas = t.getscreen().getcanvas()   # ${T("في لوحة Tk يتّجه y إلى الأسفل، فنكتب عند -y", "on the Tk canvas y points down, so the text goes at -y")}
+    written.append(canvas.create_text(x, -y, text=str(text), angle=t.heading(), fill=t.pencolor(), font=("Arial", size, "normal")))`);
+    const cp = head.findIndex(x => x.startsWith("def clear_paper"));   // «امسح الورقة» removes them too (t.clear() does not see them)
+    if (cp >= 0) head[cp] = head[cp].replace("    t.clear()\n", "    t.clear()\n    for item in written:\n        t.getscreen().getcanvas().delete(item)\n    written.clear()\n");
+  }
   if (penStyled) {                                 // Python turtle has no dashed lines: forward() draws them piece by piece
     head.splice(1, 0, `dash = None   # ${T("None = خط متصل، و(رسم، فراغ) = متقطّع أو منقّط. لا يوجد أمر للتقطيع في Python turtle، فهذه الدالة ترسمه قطعة قطعة", "None = a solid line; (draw, gap) = dashed or dotted. Python turtle has no dashed lines, so this function draws them piece by piece")}
 def forward(n):

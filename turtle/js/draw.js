@@ -1,7 +1,9 @@
 /* draw.js — the paper: the two canvases and the animation.
    Holds: ink (the drawing) and topCtx (the turtle + highlights on top), N (paper size 1000), job (the drawing now running),
    fitOf() / fitBox() (zoom to fit), line styles, drawSegs(), drawTurtle(), drawTop(), the speeds RATE/WALK,
-   advanceDraw() (draw the next lines at the chosen speed; shared with live.js) and tick() (one frame of a normal program).
+   advanceDraw() (draw the next lines at the chosen speed; shared with live.js) and tick() (one frame of a normal program),
+   the written texts of «✍️ اكتب على الورقة»: segsBox() (bounds incl. texts, shared by the zoom, the cards and the vote picture),
+   paintText() (one text on any canvas: any language, its own direction, turned with the turtle), segHead(), textHit().
    Depends on: core.js, blocks.js, engine.js (job is filled by run.js, or by live.js for a live program). */
 "use strict";
 
@@ -17,11 +19,45 @@ const ink = $("ink").getContext("2d"), topCtx = $("top").getContext("2d"), N = 1
 let job = null;               // { segs, fit, done, paused, end } (+ live: true and the machine, for a live program: see live.js)
 let pick = null;              // highlighted segment index
 
-function fitOf(segs) {
+// the box around the drawing [left, top, right, bottom] in steps; a written text counts with its (estimated) size
+function segsBox(segs) {
   let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
-  for (const s of segs) { a = Math.min(a, s[0], s[2]); b = Math.min(b, s[1], s[3]); c = Math.max(c, s[0], s[2]); d = Math.max(d, s[1], s[3]); }
+  for (const s of segs) {
+    if (s[11]) { const t = s[11]; a = Math.min(a, s[0] - t.ex); b = Math.min(b, s[1] - t.ey); c = Math.max(c, s[0] + t.ex); d = Math.max(d, s[1] + t.ey); continue; }
+    a = Math.min(a, s[0], s[2]); b = Math.min(b, s[1], s[3]); c = Math.max(c, s[0], s[2]); d = Math.max(d, s[1], s[3]);
+  }
+  return [a, b, c, d];
+}
+function fitOf(segs) {
+  let [a, b, c, d] = segsBox(segs);
   if (!segs.length) { a = b = -1; c = d = 1; }
   return fitBox(a, b, c, d);
+}
+/* ---------------- written texts («✍️ اكتب على الورقة») ---------------- */
+// fonts for every script; the browser falls back to the system fonts for any letter they lack
+const TEXTFONT = `"Tajawal", "Noto Sans Arabic", "Noto Sans", "Noto Sans CJK SC", "Noto Sans Devanagari", "Noto Sans Hebrew", "Segoe UI", "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", system-ui, Arial, sans-serif`;
+// one text segment on a canvas g with the zoom f = { k, ox, oy }: centred on the turtle, letters as big as `size` steps,
+// turned by its angle (0 = horizontal; facing up = reads from bottom to top), right to left when its first letter is
+// Arabic, Hebrew…, joined letters (the canvas shapes Arabic itself)
+function paintText(g, s, f, alpha) {
+  const t = s[11], px = t.size * f.k; if (px < 1.5) return;
+  g.save(); g.translate(f.ox + f.k * s[0], f.oy + f.k * s[1]); if (t.a) g.rotate(t.a * Math.PI / 180);
+  g.font = `600 ${px}px ${TEXTFONT}`; g.direction = rtlText(t.s) ? "rtl" : "ltr"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.globalAlpha = alpha || 1; g.fillStyle = s[4]; g.fillText(t.s, 0, 0); g.restore();
+}
+// the heading of the turtle after a segment (a text segment has length 0: it keeps the turtle's own heading)
+const segHead = s => s[11] ? s[11].h : Math.atan2(s[3] - s[1], s[2] - s[0]) * 180 / Math.PI;
+// a soft box around a written text (step by step: the text just written; a tap: the text it found)
+function textHalo(g, s, f, color, lw) {
+  const t = s[11]; g.save(); g.translate(f.ox + f.k * s[0], f.oy + f.k * s[1]); if (t.a) g.rotate(t.a * Math.PI / 180);
+  const w = t.w * f.k / 2 + 6, hh = t.hh * f.k / 2 + 4; g.strokeStyle = color; g.lineWidth = lw; g.setLineDash([]);
+  g.beginPath(); g.roundRect(-w, -hh, 2 * w, 2 * hh, Math.min(12, hh)); g.stroke(); g.restore();
+}
+// how far (in canvas pixels) the point (px, py) is from a written text's box: 0 inside it
+function textHit(s, f, px, py) {
+  const t = s[11], r = -(t.a || 0) * Math.PI / 180, dx = px - (f.ox + f.k * s[0]), dy = py - (f.oy + f.k * s[1]);
+  const u = dx * Math.cos(r) - dy * Math.sin(r), v = dx * Math.sin(r) + dy * Math.cos(r);
+  return Math.max(0, Math.abs(u) - t.w * f.k / 2, Math.abs(v) - t.hh * f.k / 2);
 }
 function fitBox(a, b, c, d) {                       // the zoom that shows the box (a, b)–(c, d) in the middle of the paper
   const w = Math.max(c - a, 1), hh = Math.max(d - b, 1), k = Math.min(3, (N - 120) / Math.max(w, hh));
@@ -46,7 +82,9 @@ function drawSegs(from, to) {
   const many = !job.live && segs.length > 20000;   // a live drawing grows as it runs: it keeps one line width
   const lw = many ? 1 : BASEW; ink.lineCap = "round"; ink.globalAlpha = many ? .7 : .9;
   for (let i = from; i < to; i++) {
-    const s = segs[i]; if (!s[4]) continue; ink.strokeStyle = s[4]; lineStyle(ink, s, lw, fit.k);
+    const s = segs[i]; if (!s[4]) continue;
+    if (s[11]) { paintText(ink, s, fit); continue; }   // a written text
+    ink.strokeStyle = s[4]; lineStyle(ink, s, lw, fit.k);
     ink.beginPath(); ink.moveTo(X(fit, s[0]), Y(fit, s[1])); ink.lineTo(X(fit, s[2]), Y(fit, s[3])); ink.stroke();
   }
   ink.globalAlpha = 1; ink.setLineDash([]);
@@ -62,7 +100,8 @@ function drawTurtle(x, y, headDeg) {
 function drawTop() {
   topCtx.clearRect(0, 0, N, N); if (!job) return;
   const { segs, fit } = job;
-  if (pick !== null) {
+  if (pick !== null && segs[pick][11]) textHalo(topCtx, segs[pick], fit, "#FF5B2E", 4);   // a tapped text
+  else if (pick !== null) {
     topCtx.strokeStyle = "#FF5B2E"; topCtx.lineWidth = 7; topCtx.lineCap = "round";
     const s = segs[pick]; topCtx.beginPath(); topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, s[2]), Y(fit, s[3])); topCtx.stroke();
     topCtx.fillStyle = "#FF5B2E"; topCtx.beginPath(); topCtx.arc(X(fit, (s[0] + s[2]) / 2), Y(fit, (s[1] + s[3]) / 2), 9, 0, 7); topCtx.fill();
@@ -70,9 +109,9 @@ function drawTop() {
   if (job.pose) {                                  // step by step: the turtle where this command left it
     if (job.cur && job.cur[1] > job.cur[0]) {
       topCtx.lineCap = "round"; topCtx.strokeStyle = "rgba(15,27,45,.16)"; topCtx.lineWidth = 12; topCtx.beginPath();   // a soft grey halo (not yellow: yellow made red look orange, 18 Dec 2026)…
-      for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (!s[4]) continue; topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, s[2]), Y(fit, s[3])); }
+      for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (!s[4] || s[11]) continue; topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, s[2]), Y(fit, s[3])); }
       topCtx.stroke(); topCtx.lineWidth = 5;                                                                       // …and the line in its own colour, thick
-      for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (!s[4]) continue; topCtx.strokeStyle = s[4]; lineStyle(topCtx, s, BASEW, fit.k); topCtx.lineWidth = Math.max(5, topCtx.lineWidth); topCtx.beginPath(); topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, s[2]), Y(fit, s[3])); topCtx.stroke(); }
+      for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (s[11]) { textHalo(topCtx, s, fit, "rgba(15,27,45,.35)", 3); continue; } if (!s[4]) continue; topCtx.strokeStyle = s[4]; lineStyle(topCtx, s, BASEW, fit.k); topCtx.lineWidth = Math.max(5, topCtx.lineWidth); topCtx.beginPath(); topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, s[2]), Y(fit, s[3])); topCtx.stroke(); }
       topCtx.setLineDash([]);
     }
     drawTurtle(X(fit, job.pose.x), Y(fit, job.pose.y), job.pose.h); return;
@@ -80,11 +119,11 @@ function drawTop() {
   if (job.frac && job.done < segs.length) {        // half way along a line (slow speeds)
     const s = segs[job.done], f = job.frac, px = s[0] + (s[2] - s[0]) * f, py = s[1] + (s[3] - s[1]) * f;
     if (s[4]) { topCtx.strokeStyle = s[4]; lineStyle(topCtx, s, BASEW, fit.k); topCtx.lineCap = "round"; topCtx.beginPath(); topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, px), Y(fit, py)); topCtx.stroke(); topCtx.setLineDash([]); }
-    drawTurtle(X(fit, px), Y(fit, py), Math.atan2(s[3] - s[1], s[2] - s[0]) * 180 / Math.PI); return;
+    drawTurtle(X(fit, px), Y(fit, py), segHead(s)); return;
   }
   if (job.done < segs.length) {
     const s = segs[Math.max(0, job.done - 1)] || segs[0];
-    if (s) drawTurtle(X(fit, s[2]), Y(fit, s[3]), Math.atan2(s[3] - s[1], s[2] - s[0]) * 180 / Math.PI);
+    if (s) drawTurtle(X(fit, s[2]), Y(fit, s[3]), segHead(s));
   } else drawTurtle(X(fit, job.end.x), Y(fit, job.end.y), job.end.h);
 }
 const RATE = [1, 2, 4, 8, 16, 40, 100, 300, 1200, Infinity];
@@ -106,5 +145,6 @@ function tick() {                                  // a normal program: everythi
   drawTop();
   if (job.done < job.segs.length) { if (vars.length) { const s = job.segs[job.done - 1]; showVars(s ? s[10] : {}); } requestAnimationFrame(tick); }   // the values at the line being drawn
   else { setRun("again"); showVars(job.env); showInfo(job.over ? overText() : job.err || "", job.over || !!job.err); }
+  showOut();                                       // «🖥️ الشاشة»: the lines printed up to the line being drawn
 }
 

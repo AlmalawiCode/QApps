@@ -3,7 +3,9 @@
    pen styles, operators OPS, the questions TESTS of «إذا», KIND (the ＋ menu: name + new block) and KICON (its icons),
    kidsOf() / condsOf() (the lists inside a block), MAXELIF,
    the loop kinds LOOPS + makers FOREVER() EVERY() WHILE() DOWHILE(), WAIT(), CLS(), the real-time values CLOCKS,
-   someBlock(), isLive() / isEndless() (does a program need the live runner of live.js?).
+   someBlock(), isLive() / isEndless() (does a program need the live runner of live.js?),
+   «🖨️ اطبع» PRINT() and «✍️ اكتب على الورقة» WRITE() with their items TX() (a text) / VL() (a value), itemsOf(), ROTS,
+   usesPrint() (does the program need «🖥️ الشاشة»?) and textBox() (the size of a written text, for the zoom).
    Depends on: core.js.
    Change here: a new block kind starts in KIND + KICON (see README.md, "Add a new block kind"). */
 "use strict";
@@ -98,7 +100,30 @@ const someBlock = (list, f) => list.some(b => f(b) || kidsOf(b).some(l => someBl
 // a program with a new loop kind or «انتظر»/«امسح» runs live (live.js); an endless one (دائمًا / المؤقّت) runs until ⏹
 const isLive = list => someBlock(list, b => b.t === "loop" || b.t === "wait" || b.t === "clear");
 const isEndless = list => someBlock(list, b => b.t === "loop" && (b.lp === "forever" || b.lp === "timer"));
-const usesClock = list => someBlock(list, b => condsOf(b).some(c => Object.values(c).some(isClk)));
+// «🖨️ اطبع» and «✍️ اكتب على الورقة» (owner chose 1-A 2-A 3-A, 19 Dec 2026). An ITEM is a text or a value:
+//   { s: "عمري" }  a text, typed by the child (cleanText: one line, at most LIMITS.text characters)
+//   { n: 9 } / { n: "$v1" } / { n: "$@sec" }  a value: a number, a variable or a real-time value (the value menu of «=»)
+//   { t: "print", items: [item, …] }            «🖨️ اطبع» 1 to LIMITS.items items, joined by one space (Python print(a, b, c))
+//   { t: "write", item, size, rot }             «✍️ اكتب على الورقة» one item at the turtle, centred, in the pen colour;
+//                                                size 8 … 72 steps; rot "head" = along the turtle's heading, "flat" = always horizontal
+//   (an EXAMPLE's text may be a pair { s: [arabic, english] } (TX2): it is turned into the page's language when the example is
+//    loaded (gallery.js) and on the language switch (page.js); txtOf() reads either form)
+const TX = s => ({ s }), VL = n => ({ n }), TX2 = (ar, en) => ({ s: [ar, en] });
+const txtOf = i => Array.isArray(i.s) ? i.s[L === "ar" ? 0 : 1] : i.s;
+const PRINT = (...items) => ({ t: "print", items });
+const WRITE = (item, size = 18, rot = "head") => ({ t: "write", item, size, rot });
+const itemsOf = b => b.t === "print" ? b.items : b.t === "write" ? [b.item] : [];
+const ROTS = { head: { ar: "مع اتجاه السلحفاة", en: "along the turtle's heading" }, flat: { ar: "أفقي دائمًا", en: "always horizontal" } };
+const usesPrint = list => someBlock(list, b => b.t === "print");
+// the size of a written text in steps of the paper, without a canvas (the same on every device, so the zoom is too):
+// wide letters (Chinese, Japanese, Korean, emoji) count 1 size, others 0.6. Returns the half width and height of the
+// box around it once it is turned by a degrees: { w, hh, ex, ey } (ex, ey = half extents for the zoom)
+function textBox(s, size, a) {
+  let w = 0; for (const c of String(s)) { const k = c.codePointAt(0); w += k >= 0x1100 && (k <= 0x115f || k >= 0x2e80) ? 1 : k === 0x200c || k === 0x200d || (k >= 0x300 && k < 0x370) ? 0 : 0.6; }
+  w = Math.max(w, 0.6) * size; const hh = size * 1.25, r = a * Math.PI / 180, c = Math.abs(Math.cos(r)), n = Math.abs(Math.sin(r));
+  return { w, hh, ex: (w * c + hh * n) / 2, ey: (w * n + hh * c) / 2 };
+}
+const usesClock = list => someBlock(list, b => condsOf(b).some(c => Object.values(c).some(isClk)) || itemsOf(b).some(i => isClk(i.n)));
 const KIND = {
   shape: { ar: "ارسم شكلًا", en: "Draw a shape", make: () => S("tri", 100) },
   fd: { ar: "تقدّم", en: "Forward", make: () => FD(50) },
@@ -115,6 +140,8 @@ const KIND = {
   asg: { ar: "متغيّر =", en: "Variable =", make: v => ASG(v, 1) },
   wait: { ar: "انتظر", en: "Wait", make: () => WAIT(1) },
   clear: { ar: "امسح الورقة", en: "Clear the paper", make: () => CLS() },
+  print: { ar: "اطبع", en: "Print", make: () => PRINT(TX(T("مرحبًا يا عالم", "Hello, world"))) },
+  write: { ar: "اكتب على الورقة", en: "Write on the paper", make: () => WRITE(TX(T("مرحبًا", "Hello"))) },
 };
-const KICON = { shape: "⬟", fd: "⬆", bk: "⬇", turn: "↪", repeat: "🔁", forever: "∞", timer: "⏱", while: "🔄", do: "🔃", color: "🎨", pen: "✏️", if: "❓", asg: "📦", wait: "⏳", clear: "🧽" };
+const KICON = { shape: "⬟", fd: "⬆", bk: "⬇", turn: "↪", repeat: "🔁", forever: "∞", timer: "⏱", while: "🔄", do: "🔃", color: "🎨", pen: "✏️", if: "❓", asg: "📦", wait: "⏳", clear: "🧽", print: "🖨️", write: "✍️" };
 const LOOPKINDS = new Set(["repeat", "forever", "timer", "while", "do"]);   // the ＋ menu items that make a loop (limited by LIMITS.depth)
