@@ -49,6 +49,11 @@ TURNSTILE_SITE_KEY = os.environ.get("TURNSTILE_SITE_KEY", "")
 # (contact card, «Message on WhatsApp» buttons, suggest-form fallback).
 # Set True to bring all of it back.
 SHOW_WHATSAPP = False
+# Owner, 2026-12-19: no email contact on the site either — messages come only
+# through the form at /suggest/, so everything lands in one list (/admin/).
+# The privacy policies and the terms keep the address (legal contact) until the
+# owner decides on them.
+SHOW_EMAIL = False
 WHATSAPP_DISPLAY = "+966 55 426 0804"          # shown to visitors (only if SHOW_WHATSAPP)
 WHATSAPP_NUMBER = "966554260804"               # E.164 digits for wa.me
 WHATSAPP_LINK = f"https://wa.me/{WHATSAPP_NUMBER}"
@@ -93,6 +98,15 @@ WHATSAPP_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="
                 '.02-.52-.08-.15-.66-1.6-.9-2.18-.24-.58-.48-.5-.66-.5l-.57-.02c-.2 0-.52.07-.8.37-.27.3-'
                 '1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 '
                 '1.36.2 1.87.12.57-.08 1.75-.72 2-1.4.24-.7.24-1.28.17-1.4z"/></svg>')
+
+
+def contact_line():
+    """One sentence that sends the visitor to the form (or shows the email, if switched back on)."""
+    if SHOW_EMAIL:
+        return p(f'Email us any time: <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>',
+                 f'راسلنا في أي وقت: <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>')
+    return p('Need help or have an idea? <a href="/suggest/">Send us a message</a> and we will get back to you.',
+             'تحتاج مساعدة أو عندك فكرة؟ <a href="/suggest/">أرسل لنا رسالة</a> وسنرد عليك.')
 
 
 def whatsapp_button():
@@ -1299,8 +1313,7 @@ def page_support_index():
   {p("We're here to help. Choose your app below for common questions and troubleshooting, or contact us directly.",
      "نحن هنا للمساعدة. اختر تطبيقك أدناه لتطّلع على الأسئلة الشائعة وحلول المشكلات، أو تواصل معنا مباشرةً.", "lead")}
   <div class="callout">
-    {p(f'Email us any time: <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>',
-       f'راسلنا في أي وقت: <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>')}
+    {contact_line()}
     <div style="margin-top:10px">{whatsapp_button()}</div>
   </div>
 </div>
@@ -1330,7 +1343,7 @@ def support_page(slug, title_en, title_ar, desc_en, desc_ar, faqs, trouble):
      &nbsp;·&nbsp;
      <a href="/privacy/{slug}/"><span data-en>Privacy policy</span><span data-ar>سياسة الخصوصية</span></a></p>
   <div class="callout">
-    {p(f'Contact support: <a href="mailto:{SUPPORT_EMAIL}?subject={a["name_en"]} support">{SUPPORT_EMAIL}</a>',
+    {contact_line() if not SHOW_EMAIL else p(f'Contact support: <a href="mailto:{SUPPORT_EMAIL}?subject={a["name_en"]} support">{SUPPORT_EMAIL}</a>',
        f'تواصل مع الدعم: <a href="mailto:{SUPPORT_EMAIL}?subject={a["name_ar"]} - دعم">{SUPPORT_EMAIL}</a>')}
     <div style="margin-top:10px">{whatsapp_button()}</div>
   </div>
@@ -1415,6 +1428,15 @@ def page_contact():
       {p("Message us on WhatsApp for the quickest reply.", "راسلنا على واتساب لأسرع ردّ.")}
       <div style="margin-top:14px">{whatsapp_button()}</div>
     </div>''' if SHOW_WHATSAPP else "")
+    email_card = (f'''<div class="card">
+      {h(3, "Email", "البريد الإلكتروني")}
+      <p style="font-size:1.15rem"><a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a></p>
+      {p("We aim to respond to support requests as soon as possible.", "نسعى للردّ على طلبات الدعم في أقرب وقت ممكن.")}
+    </div>''' if SHOW_EMAIL else f'''<div class="card">
+      {h(3, "Send us a message", "أرسل لنا رسالة")}
+      {contact_line()}
+      {p("We aim to respond to support requests as soon as possible.", "نسعى للردّ على طلبات الدعم في أقرب وقت ممكن.")}
+    </div>''')
     body = f'''{crumbs([("Home","الرئيسية","/"),("Contact","تواصل معنا",None)])}
 <section class="section"><div class="container prose">
   {h(1, "Contact us", "تواصل معنا")}
@@ -1422,11 +1444,7 @@ def page_contact():
      "أسئلة أو ملاحظات أو تحتاج إلى مساعدة في أحد تطبيقاتنا؟ يسعدنا أن نسمع منك.", "lead")}
   <div class="grid grid-2" style="margin-top:24px">
     {wa_card}
-    <div class="card">
-      {h(3, "Email", "البريد الإلكتروني")}
-      <p style="font-size:1.15rem"><a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a></p>
-      {p("We aim to respond to support requests as soon as possible.", "نسعى للردّ على طلبات الدعم في أقرب وقت ممكن.")}
-    </div>
+    {email_card}
   </div>
   <div style="margin-top:24px">
     {p("Looking for something specific?", "تبحث عن شيء محدّد؟")}
@@ -1440,8 +1458,10 @@ def page_contact():
     return render("/contact/",
                   "Contact — Q Apps",
                   "تواصل معنا — كيو آبز",
-                  f"Contact Q Apps by email at {SUPPORT_EMAIL} for questions, feedback, or app support.",
-                  f"تواصل مع كيو آبز عبر البريد {SUPPORT_EMAIL} للأسئلة أو الملاحظات أو دعم التطبيقات.",
+                  (f"Contact Q Apps by email at {SUPPORT_EMAIL} for questions, feedback, or app support." if SHOW_EMAIL
+                   else "Send Q Apps a message for questions, feedback, or app support."),
+                  (f"تواصل مع كيو آبز عبر البريد {SUPPORT_EMAIL} للأسئلة أو الملاحظات أو دعم التطبيقات." if SHOW_EMAIL
+                   else "أرسل رسالة إلى كيو آبز للأسئلة أو الملاحظات أو دعم التطبيقات."),
                   body, active="")
 
 
@@ -1481,7 +1501,7 @@ def page_about():
      "خزنة الضمانات و«كم مضى وكم بقي» متاحان الآن، والمزيد من التطبيقات قريبًا.")}
   <p><a class="btn btn-primary" href="/apps/"><span data-en>See our apps</span><span data-ar>شاهد تطبيقاتنا</span></a></p>
   {h(2, "Get in touch", "تواصل معنا")}
-  {p(f'For anything at all, email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.',
+  {contact_line() if not SHOW_EMAIL else p(f'For anything at all, email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.',
      f'لأي أمر، راسلنا على <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.')}
 </div></section>{_about_moved()}'''
     return render("/about/",
@@ -1546,6 +1566,9 @@ def page_terms():
 
 def page_suggest():
     wa_attr = f' data-wa="{WHATSAPP_NUMBER}"' if SHOW_WHATSAPP else ""
+    mail_attr = f' data-email="{SUPPORT_EMAIL}"' if SHOW_EMAIL else ""
+    mail_fallback = ('      <button class="btn btn-secondary" type="button" data-fb-mail><span data-en>Send by email</span><span data-ar>أرسل بالبريد</span></button>'
+                     if SHOW_EMAIL else "")
     wa_fallback = ('<button class="btn btn-secondary" type="button" data-fb-wa><span data-en>Send on WhatsApp</span><span data-ar>أرسل عبر واتساب</span></button>\n'
                    if SHOW_WHATSAPP else "")
     """/suggest/ — «Contact & suggest» (proposal proposals/qapps_feedback_proposal_ar.html,
@@ -1597,7 +1620,7 @@ def page_suggest():
   {h(1, "Contact &amp; suggest", "تواصل واقترح")}
   {p("Send us a message, an improvement, an idea for a new feature, or a problem you ran into. We read every message ourselves. When we find a good opportunity to build your idea, we add it for everyone — at no extra cost to you.",
      "أرسل لنا رسالة، أو اقتراح تحسين، أو فكرة ميزة جديدة، أو مشكلة واجهتك. نقرأ كل رسالة بأنفسنا، وإذا وجدنا فرصة مناسبة لتنفيذ فكرتك أضفناها للجميع — دون أي تكلفة إضافية عليك.", "lead")}
-  <form class="card suggest-form fb-form" data-fb-form data-sitekey="{TURNSTILE_SITE_KEY}" data-email="{SUPPORT_EMAIL}"{wa_attr} novalidate>
+  <form class="card suggest-form fb-form" data-fb-form data-sitekey="{TURNSTILE_SITE_KEY}"{mail_attr}{wa_attr} novalidate>
     <label><span class="lbl"><span data-en>Which app?</span><span data-ar>عن أي تطبيق؟</span></span>
       <select name="app">{options}</select></label>
     <fieldset class="fb-types"><legend class="lbl"><span data-en>What would you like to send?</span><span data-ar>ماذا تريد أن ترسل؟</span></legend>{type_html}</fieldset>
@@ -1624,7 +1647,7 @@ def page_suggest():
     <p class="fb-status" data-fb-status role="status" hidden></p>
     <div class="btn-row"><button class="btn btn-accent" type="submit" data-fb-submit><span data-en>Send</span><span data-ar>أرسل</span></button></div>
     <div class="fb-fallback" data-fb-fallback hidden>
-      {wa_fallback}      <button class="btn btn-secondary" type="button" data-fb-mail><span data-en>Send by email</span><span data-ar>أرسل بالبريد</span></button>
+      {wa_fallback}{mail_fallback}
     </div>
     <p class="fineprint" data-en>We keep your message, the pictures and voice you add, and your name and contact only if you write them, to read and answer it — nothing else. See <a href="/privacy/#messages">Privacy</a>.</p>
     <p class="fineprint" data-ar>نحفظ رسالتك، والصور والصوت إن أضفتها، واسمك وطريقة التواصل إن كتبتهما، لنقرأها ونرد عليها فقط. انظر <a href="/privacy/#messages">الخصوصية</a>.</p>
