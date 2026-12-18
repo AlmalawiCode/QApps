@@ -273,15 +273,19 @@
       (contact ? "\n" + TA("Reply to: ", "للرد: ") + contact : "");
   }
 
+  // The buttons to send another way exist only while the site shows a contact
+  // address (owner, 2026-12-19: the form is the only way in).
+  var hasOther = !!form.querySelector("[data-fb-mail], [data-fb-wa]");
   function openFallback(reason) {
-    fallback.hidden = false;
+    fallback.hidden = !hasOther;
     show(reason, "warn");
   }
   var waBtn = form.querySelector("[data-fb-wa]");   // absent while WhatsApp is hidden
   if (waBtn) waBtn.addEventListener("click", function () {
     window.open("https://wa.me/" + form.getAttribute("data-wa") + "?text=" + encodeURIComponent(composed()), "_blank", "noopener");
   });
-  form.querySelector("[data-fb-mail]").addEventListener("click", function () {
+  var mailBtn = form.querySelector("[data-fb-mail]");   // absent while the email is hidden
+  if (mailBtn) mailBtn.addEventListener("click", function () {
     location.href = "mailto:" + form.getAttribute("data-email") +
       "?subject=" + encodeURIComponent("[" + appLabel() + " · " + typeLabel() + "]") +
       "&body=" + encodeURIComponent(composed());
@@ -322,8 +326,10 @@
       return;
     }
     if (!siteKey) {
-      openFallback(T("Sending from the website is not ready yet — send it by email below.",
-                     "الإرسال من الموقع غير جاهز بعد — أرسلها بالبريد بالأسفل."));
+      openFallback(hasOther ? T("Sending from the website is not ready yet — send it by email below.",
+                     "الإرسال من الموقع غير جاهز بعد — أرسلها بالبريد بالأسفل.")
+        : T("We could not send it right now. Your message is still here — please try again in a moment.",
+            "تعذّر الإرسال الآن. رسالتك ما زالت هنا — حاول مرة أخرى بعد قليل."));
       return;
     }
     var tokenField = form.querySelector('[name="cf-turnstile-response"]');
@@ -375,12 +381,16 @@
       if (err === "file_too_large" || err === "too_large" || err === "audio_too_long") return show(T("A picture or the recording is too large.", "إحدى الصور أو التسجيل أكبر من المسموح."), "err");
       if (err === "file_type") return show(T("Only pictures and voice recordings can be sent.", "تُرسل الصور والتسجيلات الصوتية فقط."), "err");
       if (err === "length") return show(T("Your message is too short or too long.", "رسالتك قصيرة جدًا أو طويلة جدًا."), "err");
-      openFallback(T("We could not send it from the website right now — send it by email below.",
-                     "تعذّر الإرسال من الموقع الآن — أرسلها بالبريد بالأسفل."));
+      openFallback(hasOther ? T("We could not send it from the website right now — send it by email below.",
+                     "تعذّر الإرسال من الموقع الآن — أرسلها بالبريد بالأسفل.")
+        : T("We could not send it right now. Your message is still here — please try again in a moment.",
+            "تعذّر الإرسال الآن. رسالتك ما زالت هنا — حاول مرة أخرى بعد قليل."));
     }).catch(function () {
       submit.disabled = false;
-      openFallback(T("No connection to the website right now — send it by email below.",
-                     "لا اتصال بالموقع الآن — أرسلها بالبريد بالأسفل."));
+      openFallback(hasOther ? T("No connection to the website right now — send it by email below.",
+                     "لا اتصال بالموقع الآن — أرسلها بالبريد بالأسفل.")
+        : T("No connection right now. Your message is still here — please try again in a moment.",
+            "لا اتصال الآن. رسالتك ما زالت هنا — حاول مرة أخرى بعد قليل."));
     });
   });
 })();
