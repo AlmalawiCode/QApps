@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Countdown Keeper チュートリアル</title>
-<meta name="description" content="Countdown Keeper の使い方：出来事の追加、ヒジュラ暦／西暦の繰り返し日付、リマインダー、内蔵の日付ツール。">
+<meta name="description" content="Countdown Keeper の使い方：イベント、ヒジュラ暦／西暦の日付、リマインダーとアラーム、会議プランナー、予定表、場所、共有、日付ツール。">
 <link rel="canonical" href="https://qeuapps.com/ja/tutorials/countdown-keeper/">
 <meta name="theme-color" content="#0F1B2D">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Q Apps">
 <meta property="og:title" content="Countdown Keeper チュートリアル">
-<meta property="og:description" content="Countdown Keeper の使い方：出来事の追加、ヒジュラ暦／西暦の繰り返し日付、リマインダー、内蔵の日付ツール。">
+<meta property="og:description" content="Countdown Keeper の使い方：イベント、ヒジュラ暦／西暦の日付、リマインダーとアラーム、会議プランナー、予定表、場所、共有、日付ツール。">
 <meta property="og:url" content="https://qeuapps.com/ja/tutorials/countdown-keeper/">
 <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Countdown Keeper チュートリアル">
-<meta name="twitter:description" content="Countdown Keeper の使い方：出来事の追加、ヒジュラ暦／西暦の繰り返し日付、リマインダー、内蔵の日付ツール。">
+<meta name="twitter:description" content="Countdown Keeper の使い方：イベント、ヒジュラ暦／西暦の日付、リマインダーとアラーム、会議プランナー、予定表、場所、共有、日付ツール。">
 <meta name="twitter:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
 
 <link rel="alternate" hreflang="en" href="https://qeuapps.com/tutorials/countdown-keeper/">
@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500..700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Manrope:wght@400..800&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css?v=27122cec70">
+<link rel="stylesheet" href="/assets/css/styles.css?v=c1bcd13ee0">
 <style>
 .qa-grid-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
 .qa-grid-head h1,.qa-grid-head h2{margin:0;font-size:clamp(26px,3vw,36px)}
@@ -123,7 +123,7 @@
 <div class="container"><nav class="crumbs" aria-label="パンくずリスト"><a href="/ja/"><span>ホーム</span></a><span aria-hidden="true">/</span><a href="/ja/tutorials/"><span>チュートリアル</span></a><span aria-hidden="true">/</span><span>Countdown Keeper</span></nav></div>
 <section class="section"><div class="container prose">
   <h1>Countdown Keeper チュートリアル</h1>
-  <p class="lead">出来事の追加、リマインダー、繰り返しの日付、内蔵の日付ツールの使い方を学びましょう。</p>
+  <p class="lead">イベントの追加、リマインダーとアラームの使い方、ほかの人との会議の調整、日付の予定表の管理、内蔵の日付ツールの使い方を紹介します。</p>
   <div class="tl-box">
   <h2>動画チュートリアルを見る</h2>
   <p>言語を選ぶと、YouTubeの再生リストが開きます。</p>
@@ -152,10 +152,11 @@ var q=new URLSearchParams(location.search).get('lang');if(q)l=q.slice(0,2);
 var e=document.querySelector('.tl-ready[data-tl="'+l+'"]')||document.querySelector('.tl-ready[data-tl="en"]');
 if(e){e.classList.add('tl-mine');}}catch(e){}})();</script>
   <h2>はじめに</h2>
-  <ol class="steps"><li><h4>最初の出来事を追加</h4><p>＋ボタンをタップし、タイトルを入力して、日付（必要なら時刻も）を選びます。</p></li><li><h4>暦を選ぶ</h4><p>日付の計算と表示に使う暦を、西暦かヒジュラ暦から選びます。</p></li><li><h4>ひと目でわかるように</h4><p>出来事に色と絵文字をつけたり、ご自分の写真を添えたりして、メモを追加します。</p></li><li><h4>リマインダーをオンにする</h4><p>必要に応じて、その時刻、1 日前、または 1 週間前の通知を有効にできます。</p></li><li><h4>大切なものをピン留め</h4><p>大切な出来事をピン留めすると、リストの一番上に表示されます。</p></li></ol>
-  <h2>ヒント</h2><ul><li>出来事の編集画面で毎月の繰り返しを設定すると、繰り返しの日付を自動で管理できます。</li><li>「ツール」タブでは、年齢計算、日付の差、退職日の目安が使えます。</li><li>出来事を JSON ファイルに書き出せば、ご自身で完全に管理できる個人用バックアップになります。</li></ul>
+  <ol class="steps"><li><h4>最初の出来事を追加</h4><p>＋ボタンをタップし、タイトルを入力して、日付（必要なら時刻も）を選びます。</p></li><li><h4>暦を選ぶ</h4><p>日付ピッカーでは、☀️ が西暦、🌙 がヒジュラ暦（ウンム・アル＝クラー暦）です。イベントは選んだ暦でカウントされます。</p></li><li><h4>ひと目でわかるように</h4><p>名前の横のボックスをタップするとアイコンや自分の写真を選べます。色のドットをタップするとカードに色を付けられます。</p></li><li><h4>リマインダーまたはアラームをオンにする</h4><p>通知のタイミングを選びます：時刻ちょうど、1 日前、1 週間前――または ⏰ アラームを選ぶと、イベントの時刻に鳴ります。</p></li><li><h4>大切なものをピン留め</h4><p>大切な出来事をピン留めすると、リストの一番上に表示されます。</p></li></ol>
+  <h2>機能別ガイド</h2><ul class="guide-toc"><li><a href="#meeting-planner">🤝 <span>会議プランナー</span></a></li><li><a href="#schedule">🗓️ <span>予定表</span></a></li><li><a href="#alarm">⏰ <span>アラーム</span></a></li><li><a href="#location">📍 <span>イベントの場所</span></a></li><li><a href="#share">📤 <span>イベントを共有</span></a></li></ul><section class="guide" id="meeting-planner"><h2>🤝 会議プランナー</h2><p>長いグループチャットなしで、全員に都合のよい時間を見つけられます。会議はアプリで作成し、ほかの人はアプリから、またはブラウザから直接回答します――何もインストールする必要はありません。ツール → 会議プランナー から開きます。</p><ol class="steps"><li><h4>会議を作成する</h4><p>「新しい会議」をタップし、タイトルと、必要に応じて場所を入力します。次に回答方法を選びます：「🗳️ 候補を提案する」――あなたがいくつかの時間を選び、みんなが投票します。または「🖐️ 各自が都合を入力」――一人ひとりが都合のよい時間を塗ります。</p></li><li><h4>日にちと時間を選ぶ</h4><p>日にちを選び、次に投票する時間を選びます。各自が都合を入力する場合は、1 日の時間帯と各マスの長さを選びます。</p></li><li><h4>リンクを送る</h4><p>アプリがリンクと短いコードを発行します。WhatsApp などで送ってください。リンクを開いた人はブラウザで回答し、アプリを持っている人はコードを入力できます。</p></li><li><h4>回答が届くのを確認する</h4><p>誰が参加し、誰が回答したかを確認できます。「各自が都合を入力」では、多くの人が空いているベストな時間帯と、時間ごとのマップが結果に表示されます。👥 をタップすると、そのマスで誰が空いているかがわかります。</p></li><li><h4>会議の中で話す</h4><p>💬 チャットで、全員または一人にメッセージを送れます――たとえば、まだ回答していない人へのリマインドに。</p></li><li><h4>時間を確定する</h4><p>決まったら時間を確定すると、全員に通知されます。続けて「イベントに追加」をタップすると、前日のリマインダー付きでその日までカウントダウンできます。</p></li></ol></section><section class="guide" id="schedule"><h2>🗓️ 予定表</h2><p>学期の予定、試験、講座、プロジェクトの各段階など、複数の日付を 1 枚のカードにまとめられます。ホームには次の日付までカウントする 1 枚のカードが表示されます。ツール → 予定表 から開きます。</p><ol class="steps"><li><h4>予定表に名前を付ける</h4><p>名前、アイコンまたは写真、色を設定します。</p></li><li><h4>日付を追加する</h4><p>各日付の名前を入力して日にちを選ぶか、開始日と期間（年・月・日）を選び、「追加」をタップします。</p></li><li><h4>またはファイルから読み込む</h4><p>日付が Excel にありますか？「日付を追加」の横の 📥 をタップし、名前の列と日付の列がある .xlsx または .csv ファイルを選びます。ヒジュラ暦と西暦の日付を認識し、保存前にすべての行を確認できます。</p></li><li><h4>予定表を開く</h4><p>ホームでカードをタップすると、各日付がそれぞれのカウント付きで表示されます：これからの日付が先、過ぎた日付がその後です。</p></li></ol></section><section class="guide" id="alarm"><h2>⏰ アラーム</h2><p>絶対に逃せない瞬間には、通常のリマインダーではなく ⏰ アラームを選びましょう。</p><ol class="steps"><li><h4>⏰ アラームを選ぶ</h4><p>イベントのリマインダーの行で ⏰ アラームをタップします。イベントの時刻に鳴ります（時刻のないイベントは午前 9:00）。</p></li><li><h4>音を選ぶ</h4><p>設定 → 通知 → アラーム音。</p></li><li><h4>停止またはスヌーズ</h4><p>鳴ったら「停止」をタップするか、「スヌーズ」で 10 分後にもう一度鳴らします。Android では時計のアラームのように全画面で表示されます。アプリから求められたら許可してください。iOS 26 の iPhone では、許可するとマナーモードでも鳴らせます。</p></li></ol></section><section class="guide" id="location"><h2>📍 イベントの場所</h2><p>イベントが行われる場所を保存しておけば、当日ワンタップで地図を開けます。</p><ol class="steps"><li><h4>イベントの入力画面で 📍 をタップ</h4><p>時刻の行の端にあります。</p></li><li><h4>リンクを貼り付けるか、現在地を使う</h4><p>地図のリンク――リンクを含む WhatsApp のメッセージ全体でも OK――を貼り付けるか、「現在地」をタップします。場所の名前を入力するだけでもかまいません。</p></li><li><h4>行く、または共有する</h4><p>イベントを開き、「行く」で地図を開き、「場所を共有」でほかの人に送ります。</p></li></ol></section><section class="guide" id="share"><h2>📤 イベントを共有</h2><p>家族や同僚に日付を送れば、相手のスマートフォンにも同じカウントが表示されます。</p><ol class="steps"><li><h4>イベントを選ぶ</h4><p>ツール → イベントを共有 で、イベントにチェックを入れ、写真を含めるかどうかを選びます。</p></li><li><h4>ファイルを送る</h4><p>WhatsApp、メール、そのほかのアプリで送れます。</p></li><li><h4>相手のスマートフォンで開く</h4><p>ファイルをタップすると Countdown Keeper が開き、追加するイベントが表示されます。リマインダーも一緒に届きます。</p></li></ol></section>
+  <h2>ヒント</h2><ul><li>イベント編集画面でイベントを毎月繰り返しに設定すると、給料日、家賃、分割払いの日付を自動で管理できます。</li><li>ツールタブでは、日付変換、年齢計算、日付の差、日付の加算・減算、定年退職の見積もり、入学判定が使えます。</li><li>アプリの色は 設定 → テーマ → アプリの色 から変更できます――10 色、すべて無料です。</li><li>設定からすべてのデータの暗号化バックアップを作成し、パスワードは大切に保管してください――パスワードは復元できません。</li></ul>
   <h2>よくある質問</h2>
-  <div class="faq"><details><summary><span>インターネット接続は必要ですか？</span></summary><p>いいえ。Countdown Keeper は完全にオフラインで動作し、出来事はお使いの端末に保存されます。</p></details><details><summary><span>削除した出来事を元に戻すには？</span></summary><p>「ゴミ箱」を開き、完全に削除される前に復元してください。</p></details><details><summary><span>ヒジュラ暦で日付を表示できますか？</span></summary><p>はい。ヒジュラ暦（ウンム・アル＝クラー暦）または西暦で日付を表示でき、ヒジュラ暦の日付で出来事を繰り返すこともできます。</p></details></div>
+  <div class="faq"><details><summary><span>インターネット接続は必要ですか？</span></summary><p>イベントについては不要です。データは端末に保存され、オフラインで動作します。インターネットを使うのは会議プランナーだけで、招待した人がそこから回答するためです。</p></details><details><summary><span>会議に招待した人はアプリが必要ですか？</span></summary><p>いいえ。送られたリンクを開いて、ブラウザで回答できます。アプリを持っていれば、アプリからも回答できます。</p></details><details><summary><span>会議プランナーは有料ですか？</span></summary><p>会議の作成には、主催者がアプリ内で小さなパックとして購入するポイントを使います（Apple または Google でサインイン）。回答する人が支払うことはありません。</p></details><details><summary><span>削除した出来事を元に戻すには？</span></summary><p>ゴミ箱を開き、30 日以内に復元してください。</p></details><details><summary><span>ヒジュラ暦で日付を表示できますか？</span></summary><p>はい。設定で「ヒジュラ暦」をオンにすると、各イベントをヒジュラ暦（ウンム・アル＝クラー暦）または西暦でカウントでき、ヒジュラ暦の日付で毎月繰り返すこともできます。</p></details></div>
   <div class="callout" style="margin-top:28px">
     <p>さらにお困りですか？<a href="/ja/support/countdown-keeper/">Countdown Keeper サポート</a>をご覧いただくか、メールでご連絡ください。</p>
   </div>

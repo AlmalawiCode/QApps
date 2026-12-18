@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Countdown Keeper 튜토리얼</title>
-<meta name="description" content="Countdown Keeper 사용법: 이벤트 추가, 히즈라력/그레고리력 반복 날짜 설정, 알림, 내장 날짜 도구 사용.">
+<meta name="description" content="Countdown Keeper 사용법: 이벤트, 히즈라력/양력 날짜, 알림과 알람, 회의 플래너, 일정표, 장소, 공유, 날짜 도구.">
 <link rel="canonical" href="https://qeuapps.com/ko/tutorials/countdown-keeper/">
 <meta name="theme-color" content="#0F1B2D">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Q Apps">
 <meta property="og:title" content="Countdown Keeper 튜토리얼">
-<meta property="og:description" content="Countdown Keeper 사용법: 이벤트 추가, 히즈라력/그레고리력 반복 날짜 설정, 알림, 내장 날짜 도구 사용.">
+<meta property="og:description" content="Countdown Keeper 사용법: 이벤트, 히즈라력/양력 날짜, 알림과 알람, 회의 플래너, 일정표, 장소, 공유, 날짜 도구.">
 <meta property="og:url" content="https://qeuapps.com/ko/tutorials/countdown-keeper/">
 <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
 <meta property="og:locale" content="ko_KR">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Countdown Keeper 튜토리얼">
-<meta name="twitter:description" content="Countdown Keeper 사용법: 이벤트 추가, 히즈라력/그레고리력 반복 날짜 설정, 알림, 내장 날짜 도구 사용.">
+<meta name="twitter:description" content="Countdown Keeper 사용법: 이벤트, 히즈라력/양력 날짜, 알림과 알람, 회의 플래너, 일정표, 장소, 공유, 날짜 도구.">
 <meta name="twitter:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
 
 <link rel="alternate" hreflang="en" href="https://qeuapps.com/tutorials/countdown-keeper/">
@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500..700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Manrope:wght@400..800&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css?v=27122cec70">
+<link rel="stylesheet" href="/assets/css/styles.css?v=c1bcd13ee0">
 <style>
 .qa-grid-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
 .qa-grid-head h1,.qa-grid-head h2{margin:0;font-size:clamp(26px,3vw,36px)}
@@ -123,7 +123,7 @@
 <div class="container"><nav class="crumbs" aria-label="이동 경로"><a href="/ko/"><span>홈</span></a><span aria-hidden="true">/</span><a href="/ko/tutorials/"><span>튜토리얼</span></a><span aria-hidden="true">/</span><span>Countdown Keeper</span></nav></div>
 <section class="section"><div class="container prose">
   <h1>Countdown Keeper 튜토리얼</h1>
-  <p class="lead">이벤트 추가, 알림, 반복 날짜, 내장 날짜 도구 사용법을 알아보세요.</p>
+  <p class="lead">이벤트 추가, 알림과 알람 사용, 다른 사람과 회의 일정 잡기, 날짜 일정표 관리, 내장 날짜 도구 사용법을 알아보세요.</p>
   <div class="tl-box">
   <h2>동영상 사용법 보기</h2>
   <p>언어를 선택하면 YouTube 재생목록이 열립니다.</p>
@@ -152,10 +152,11 @@ var q=new URLSearchParams(location.search).get('lang');if(q)l=q.slice(0,2);
 var e=document.querySelector('.tl-ready[data-tl="'+l+'"]')||document.querySelector('.tl-ready[data-tl="en"]');
 if(e){e.classList.add('tl-mine');}}catch(e){}})();</script>
   <h2>시작하기</h2>
-  <ol class="steps"><li><h4>첫 이벤트 추가</h4><p>+ 버튼을 탭하고, 제목을 입력한 뒤 날짜(필요하면 시간도)를 선택하세요.</p></li><li><h4>달력 선택</h4><p>날짜를 계산하고 표시할 달력으로 그레고리력 또는 히즈라력을 선택하세요.</p></li><li><h4>알아보기 쉽게</h4><p>이벤트에 색상과 이모지를 지정하거나 내 사진을 첨부하고, 메모를 추가하세요.</p></li><li><h4>알림 켜기</h4><p>원하면 정시, 하루 전 또는 일주일 전 알림을 켤 수 있습니다.</p></li><li><h4>중요한 것은 고정</h4><p>중요한 이벤트를 고정하면 목록 맨 위에 유지됩니다.</p></li></ol>
-  <h2>팁</h2><ul><li>이벤트 편집 화면에서 매월 반복을 설정하면 반복되는 날짜를 자동으로 관리할 수 있습니다.</li><li>‘도구’ 탭에서 나이 계산기, 날짜 차이, 은퇴일 예측을 이용하세요.</li><li>이벤트를 JSON 파일로 내보내면 직접 완전히 관리하는 개인 백업이 됩니다.</li></ul>
+  <ol class="steps"><li><h4>첫 이벤트 추가</h4><p>+ 버튼을 탭하고, 제목을 입력한 뒤 날짜(필요하면 시간도)를 선택하세요.</p></li><li><h4>달력 선택</h4><p>날짜 선택기에서 ☀️는 양력, 🌙는 히즈라력(움 알쿠라)입니다. 이벤트는 선택한 달력으로 계산됩니다.</p></li><li><h4>알아보기 쉽게</h4><p>이름 옆의 상자를 탭해 아이콘이나 내 사진을 고르고, 색상 점을 탭해 카드에 색을 입히세요.</p></li><li><h4>알림 또는 알람 켜기</h4><p>알림 시점을 고르세요: 정시, 하루 전, 일주일 전 — 또는 ⏰ 알람을 고르면 이벤트 시각에 울립니다.</p></li><li><h4>중요한 것은 고정</h4><p>중요한 이벤트를 고정하면 목록 맨 위에 유지됩니다.</p></li></ol>
+  <h2>기능별 가이드</h2><ul class="guide-toc"><li><a href="#meeting-planner">🤝 <span>회의 플래너</span></a></li><li><a href="#schedule">🗓️ <span>일정표</span></a></li><li><a href="#alarm">⏰ <span>알람</span></a></li><li><a href="#location">📍 <span>이벤트 장소</span></a></li><li><a href="#share">📤 <span>이벤트 공유</span></a></li></ul><section class="guide" id="meeting-planner"><h2>🤝 회의 플래너</h2><p>긴 단체 채팅 없이 모두에게 맞는 시간을 찾으세요. 회의는 앱에서 만들고, 다른 사람들은 앱이나 브라우저에서 바로 응답합니다 — 아무것도 설치할 필요가 없습니다. 도구 → 회의 플래너에서 여세요.</p><ol class="steps"><li><h4>회의 만들기</h4><p>«새 회의»를 탭하고 제목과, 원하면 장소를 입력하세요. 그런 다음 응답 방식을 고르세요: «🗳️ 내가 시간 제안» — 내가 몇 가지 시간을 고르면 사람들이 투표합니다. 또는 «🖐️ 각자 시간 표시» — 각자 편한 시간을 칠합니다.</p></li><li><h4>날짜와 시간 고르기</h4><p>날짜를 고른 다음 투표할 시간을 고르세요. 각자 시간을 표시하는 방식이라면 하루 중 시간대와 칸 하나의 길이를 고르세요.</p></li><li><h4>링크 보내기</h4><p>앱이 링크와 짧은 코드를 만들어 줍니다. WhatsApp이나 어디로든 보내세요. 링크를 연 사람은 브라우저에서 응답하고, 앱이 있는 사람은 코드를 입력할 수 있습니다.</p></li><li><h4>도착하는 응답 확인하기</h4><p>누가 참여했고 누가 응답했는지 확인하세요. «각자 시간 표시»에서는 가장 많은 사람이 가능한 최적의 시간대와 시간별 지도가 결과로 표시됩니다. 👥를 탭하면 해당 칸에서 누가 가능한지 볼 수 있습니다.</p></li><li><h4>회의 안에서 대화하기</h4><p>💬 채팅으로 모두에게 또는 한 사람에게 메시지를 보내세요 — 예를 들어 아직 응답하지 않은 사람에게 알려 줄 때.</p></li><li><h4>시간 확정하기</h4><p>마음에 들면 시간을 확정하세요. 모두에게 알림이 갑니다. 그런 다음 «내 이벤트에 추가»를 탭하면 하루 전 알림과 함께 그날까지 카운트다운합니다.</p></li></ol></section><section class="guide" id="schedule"><h2>🗓️ 일정표</h2><p>학기 일정, 시험, 강좌, 프로젝트 단계처럼 여러 날짜를 카드 하나에 담으세요. 홈 화면에는 다음 날짜까지 카운트하는 카드 하나가 표시됩니다. 도구 → 일정표에서 여세요.</p><ol class="steps"><li><h4>일정표 이름 정하기</h4><p>이름, 아이콘 또는 사진, 색상을 정하세요.</p></li><li><h4>날짜 추가하기</h4><p>날짜마다 이름을 쓰고 날짜를 고르거나, 시작일과 기간(년, 월, 일)을 고른 다음 추가를 탭하세요.</p></li><li><h4>또는 파일에서 가져오기</h4><p>날짜가 Excel에 있나요? «날짜 추가» 옆의 📥를 탭하고 이름 열과 날짜 열이 있는 .xlsx 또는 .csv 파일을 고르세요. 히즈라력과 양력 날짜를 모두 인식하며, 저장하기 전에 모든 줄을 확인할 수 있습니다.</p></li><li><h4>일정표 열기</h4><p>홈 화면에서 카드를 탭하면 각 날짜가 저마다의 카운터와 함께 표시됩니다: 다가오는 날짜가 먼저, 지난 날짜가 그다음입니다.</p></li></ol></section><section class="guide" id="alarm"><h2>⏰ 알람</h2><p>절대 놓치면 안 되는 순간에는 일반 알림 대신 ⏰ 알람을 고르세요.</p><ol class="steps"><li><h4>⏰ 알람 고르기</h4><p>이벤트의 알림 줄에서 ⏰ 알람을 탭하세요. 이벤트 시각에 울립니다(시간이 없는 이벤트는 오전 9:00).</p></li><li><h4>소리 고르기</h4><p>설정 → 알림 → 알람 소리.</p></li><li><h4>중지 또는 다시 알림</h4><p>알람이 울리면 중지를 탭하거나, 다시 알림을 탭해 10분 뒤에 다시 울리게 하세요. Android에서는 시계 알람처럼 전체 화면으로 표시되니, 앱이 요청하면 허용하세요. iOS 26을 쓰는 iPhone에서는 허용하면 무음 모드에서도 울릴 수 있습니다.</p></li></ol></section><section class="guide" id="location"><h2>📍 이벤트 장소</h2><p>이벤트가 열리는 곳을 저장해 두면, 당일에 한 번의 탭으로 지도를 열 수 있습니다.</p><ol class="steps"><li><h4>이벤트 입력 화면에서 📍 탭하기</h4><p>시간 줄 끝에 있습니다.</p></li><li><h4>링크를 붙여넣거나 현재 위치 사용하기</h4><p>지도 링크를 붙여넣거나 — 링크가 들어 있는 WhatsApp 메시지 전체도 가능 — «현재 위치»를 탭하세요. 장소 이름만 입력해도 됩니다.</p></li><li><h4>가기 또는 공유</h4><p>이벤트를 열어 «가기»를 누르면 지도가 열리고, «장소 공유»를 누르면 다른 사람에게 보냅니다.</p></li></ol></section><section class="guide" id="share"><h2>📤 이벤트 공유</h2><p>가족이나 동료에게 날짜를 보내면, 그들의 휴대폰에도 같은 카운터가 생깁니다.</p><ol class="steps"><li><h4>이벤트 고르기</h4><p>도구 → 이벤트 공유에서 이벤트를 체크하고, 사진을 포함할지 고르세요.</p></li><li><h4>파일 보내기</h4><p>WhatsApp, 이메일 또는 어떤 앱으로든 보내세요.</p></li><li><h4>다른 휴대폰에서 열기</h4><p>파일을 탭하면 Countdown Keeper가 열리고 추가할 이벤트가 표시됩니다. 알림도 함께 옵니다.</p></li></ol></section>
+  <h2>팁</h2><ul><li>이벤트 편집기에서 이벤트를 매월 반복으로 설정하면 월급날, 월세, 할부 날짜를 자동으로 관리할 수 있습니다.</li><li>도구 탭에서 날짜 변환기, 나이 계산기, 날짜 차이, 더하기 / 빼기, 은퇴 예상, 입학 확인을 사용하세요.</li><li>설정 → 테마 → 앱 색상에서 앱의 색을 바꾸세요 — 10가지 색상, 모두 무료입니다.</li><li>설정에서 모든 데이터의 암호화 백업을 만들고, 비밀번호를 안전하게 보관하세요 — 비밀번호는 복구할 수 없습니다.</li></ul>
   <h2>자주 묻는 질문</h2>
-  <div class="faq"><details><summary><span>인터넷 연결이 필요한가요?</span></summary><p>아니요. Countdown Keeper는 완전히 오프라인으로 작동하며, 이벤트는 기기에 보관됩니다.</p></details><details><summary><span>삭제한 이벤트는 어떻게 복구하나요?</span></summary><p>휴지통을 열고 영구 삭제되기 전에 복원하세요.</p></details><details><summary><span>히즈라력으로 날짜를 표시할 수 있나요?</span></summary><p>네. 히즈라력(움무 알쿠라) 또는 그레고리력으로 날짜를 볼 수 있고, 히즈라력 날짜로 이벤트를 반복할 수도 있습니다.</p></details></div>
+  <div class="faq"><details><summary><span>인터넷 연결이 필요한가요?</span></summary><p>이벤트에는 필요 없습니다. 기기에 저장되며 오프라인으로 작동합니다. 인터넷을 사용하는 것은 회의 플래너뿐인데, 초대한 사람들이 이를 통해 응답하기 때문입니다.</p></details><details><summary><span>회의에 초대한 사람도 앱이 필요한가요?</span></summary><p>아니요. 보내 준 링크를 열어 브라우저에서 응답하면 됩니다. 앱이 있다면 앱에서도 응답할 수 있습니다.</p></details><details><summary><span>회의 플래너는 유료인가요?</span></summary><p>회의를 만들 때는 주최자가 앱에서 작은 팩으로 구매하는 포인트를 사용합니다(Apple 또는 Google로 로그인). 응답하는 사람은 절대 비용을 내지 않습니다.</p></details><details><summary><span>삭제한 이벤트는 어떻게 복구하나요?</span></summary><p>휴지통을 열고 30일 이내에 복원하세요.</p></details><details><summary><span>히즈라력으로 날짜를 표시할 수 있나요?</span></summary><p>네. 설정에서 «히즈라력»을 켜면 각 이벤트를 히즈라력(움 알쿠라) 또는 양력으로 계산할 수 있고, 히즈라력 날짜에 매월 반복할 수도 있습니다.</p></details></div>
   <div class="callout" style="margin-top:28px">
     <p>도움이 더 필요하신가요? <a href="/ko/support/countdown-keeper/">Countdown Keeper 지원</a>을 방문하거나 이메일을 보내 주세요.</p>
   </div>
