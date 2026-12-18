@@ -25,180 +25,203 @@ header{background:var(--ink);color:#fff;padding:16px 20px;display:flex;align-ite
 header h1{font-size:20px}
 header h1 b{color:var(--accent)}
 header small{color:#C9D2DE}
-.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.stat b{display:block;font-family:"Alexandria",sans-serif;font-size:26px;color:var(--accent);line-height:1.2}
-.stat span{color:var(--muted);font-size:13.5px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.bar .lbl{color:var(--muted);font-size:13px;font-weight:600;margin-left:4px;min-width:56px}
-.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 13px;font:inherit;font-size:14px;cursor:pointer}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip i{font-style:normal;opacity:.7;margin-right:4px;font-size:12px}
-input[type=search]{flex:1;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;background:var(--surface)}
-.list{display:grid;gap:12px;margin-top:14px}
-.msg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-right:5px solid var(--line)}
-.msg.s-new{border-right-color:var(--accent)} .msg.s-review{border-right-color:#E8A500} .msg.s-done{border-right-color:var(--mint)} .msg.s-archived{opacity:.7}
-.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--muted)}
-.tag{background:var(--soft);color:var(--ink);border-radius:8px;padding:1px 9px;font-weight:600}
-.tag.app{background:var(--accent-soft)}
-.tag.flag{background:var(--bad-soft);color:var(--bad)}
-.tag.src-app{background:#FFF1CC;color:#8A5A00}
-.msg.from-app{box-shadow:0 0 0 2px #F5C04A inset}
-.body{white-space:pre-wrap;margin:8px 0;font-size:16px}
-.files{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px;align-items:center}
+.wrap{max-width:1000px;margin:0 auto;padding:14px 12px 60px}
+.topbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:0;background:transparent;font:inherit;font-weight:700;font-size:16px;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.tab.on{background:var(--ink);color:#fff}
+.tab i{font-style:normal;font-weight:600;opacity:.75;margin-inline-start:6px}
+input[type=search]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;background:var(--surface)}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:14px 190px 1fr auto;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-inline:0;border-top:0;font:inherit;color:inherit;text-align:start}
+.row:last-child{border-bottom:0}
+.row:hover,.row:focus-visible{background:#F7F9FB;outline:0}
+.dot{width:10px;height:10px;border-radius:50%;background:transparent}
+.row.wait .dot{background:var(--accent)}
+.row.wait .nm,.row.wait .sn b{font-weight:700}
+.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn{display:flex;gap:6px;min-width:0;color:var(--muted)}
+.sn b{color:var(--ink);font-weight:500;white-space:nowrap}
+.sn .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+.dt{color:var(--muted);font-size:14px;white-space:nowrap}
+.ready{color:var(--mint);font-weight:700}
+.empty,.err{text-align:center;color:var(--muted);padding:44px 10px}
+.err{color:var(--bad)}
+.back{border:0;background:none;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;padding:6px 4px;margin-bottom:6px}
+.open{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.open h2{font-size:20px}
+.meta{color:var(--muted);font-size:14px;margin:2px 0 12px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:6px 0 14px}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px;align-items:center}
 .files img{width:120px;height:120px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
-.files .voice{display:flex;align-items:center;gap:8px;flex:1 1 280px}.files audio{flex:1;min-width:220px}
-.who{font-size:14px;color:var(--muted)}
-.who b{color:var(--ink)}
-.act{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:10px}
-select{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:var(--surface)}
-textarea{flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;min-height:38px;resize:vertical}
-button.save{border:0;border-radius:10px;padding:7px 14px;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
-button.save:disabled{opacity:.5}
-.saved{color:var(--mint);font-size:13px;align-self:center}
-.tolist{align-self:center;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:10px;padding:5px 10px}
-.empty,.err{text-align:center;color:var(--muted);padding:40px 10px;background:var(--surface);border:1px dashed var(--line);border-radius:16px}
-.err{color:var(--bad);border-color:#F3C6C1;background:var(--bad-soft)}
-.more{display:block;margin:16px auto 0;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 18px;font:inherit;cursor:pointer}
+.files audio{min-width:240px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.lbl{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 4px}
+.why{background:var(--warn-soft);border-radius:10px;padding:8px 12px;font-size:15px;white-space:pre-wrap}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:200px;resize:vertical;line-height:1.8}
+textarea.sm{min-height:56px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button.b{border:0;border-radius:12px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+button.b.go{background:var(--mint);color:#fff}
+button.b:disabled{opacity:.55;cursor:default}
+.spin{width:16px;height:16px;border:3px solid rgba(15,27,45,.25);border-top-color:currentColor;border-radius:50%;animation:sp .8s linear infinite;display:none}
+button.busy .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+a.wa{background:#25D366;color:#fff;border-radius:12px;padding:10px 18px;text-decoration:none;font-weight:700}
+.sent{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px 14px}
+.okmsg{background:var(--mint-soft);border-radius:10px;padding:10px 14px;font-weight:600}
+a.small{font-size:14px;color:var(--accent);font-weight:600}
+@media (max-width:640px){.row{grid-template-columns:12px 1fr auto;grid-template-areas:"d n t" "d s s";row-gap:0}.dot{grid-area:d}.nm{grid-area:n}.sn{grid-area:s}.dt{grid-area:t}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1><b>كيو</b> آبز · الرسائل</h1><small>تواصل واقترح — لك وحدك</small></div>
-  <nav><a href="/admin/" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent)">الرسائل</a> <a href="/admin/replies/" style="color:#C9D2DE;font-weight:600;text-decoration:none;margin-inline-start:14px">الردود</a> <a href="/admin/issues/" style="color:#C9D2DE;font-weight:600;text-decoration:none;margin-inline-start:14px">المشكلات المعروفة</a> <a href="/admin/testers/" style="color:#C9D2DE;font-weight:600;text-decoration:none;margin-inline-start:14px">طلبات التجربة</a> <a href="/admin/promo/" style="color:#C9D2DE;font-weight:600;text-decoration:none;margin-inline-start:14px">الأكواد والتحميل</a></nav>
+  <div><h1><b>كيو</b> آبز · الرسائل</h1><small>كل ما وصلك، في قائمة واحدة</small></div>
+  <nav><a href="/admin/" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent)">الرسائل</a> <a href="/admin/issues/" style="color:#C9D2DE;font-weight:600;text-decoration:none;margin-inline-start:14px">المشكلات المعروفة</a> <a href="/admin/testers/" style="color:#C9D2DE;font-weight:600;text-decoration:none;margin-inline-start:14px">طلبات التجربة</a> <a href="/admin/promo/" style="color:#C9D2DE;font-weight:600;text-decoration:none;margin-inline-start:14px">الأكواد والتحميل</a></nav>
 </header>
 <div class="wrap">
-  <div class="stats" id="stats"></div>
-  <div class="bar" id="f-source"><span class="lbl">المصدر</span></div>
-  <div class="bar" id="f-status"><span class="lbl">الحالة</span></div>
-  <div class="bar" id="f-app"><span class="lbl">التطبيق</span></div>
-  <div class="bar" id="f-type"><span class="lbl">النوع</span></div>
-  <div class="bar" id="f-category"><span class="lbl">جزء التطبيق</span></div>
-  <div class="bar"><input type="search" id="q" placeholder="ابحث في النص أو الاسم أو الملاحظة…"></div>
-  <div class="list" id="list"></div>
-  <button class="more" id="more" hidden>المزيد</button>
+  <div id="listView">
+    <div class="topbar"><button class="tab on" data-box="open">الوارد<i id="nOpen"></i></button><button class="tab" data-box="done">المنتهية<i id="nDone"></i></button><input type="search" id="q" placeholder="ابحث…"></div>
+    <div class="list" id="list"><div class="empty">…</div></div>
+  </div>
+  <div id="openView" hidden></div>
 </div>
 <script>
 (function () {
   "use strict";
-  var APP = {docmatic: "DocMatic", vault: "خزنة الضمانات", "countdown-keeper": "كم مضى وكم بقي", mishkat: "مشكاة المسلم", onetalk: "One Talk", "new-app": "فكرة تطبيق جديد", general: "الموقع / عام"};
-  var TYPE = {message: "💬 رسالة", improve: "💡 تحسين", feature: "🚀 فكرة ميزة", problem: "🐞 مشكلة"};
-  var STATUS = {new: "جديدة", review: "قيد الدراسة", done: "نُفّذت", archived: "مؤرشفة"};
-  var SOURCE = {app: "📱 من التطبيق (أولوية)", web: "من الموقع"};
-  var PLATFORM = {ios: "آيفون", android: "أندرويد"};
-  var state = {source: "", status: "", app: "", type: "", category: "", q: "", offset: 0, rows: []};
-  // Parts of the app for «الإبلاغ عن مشكلة» (assets/data/report-mishkat.json).
-  var CATEGORY = {};
-  fetch("/assets/data/report-mishkat.json").then(function (r) { return r.json(); }).then(function (d) {
-    (d.categories || []).forEach(function (c) { CATEGORY[c.id] = c.icon + " " + c.ar; });
-    if (state.rows.length) render(lastData);
-  }).catch(function () {});
-  var lastData = null;
+  var APP = {docmatic: "DocMatic", vault: "خزنة الضمانات", "countdown-keeper": "كم مضى وكم بقي", mishkat: "مشكاة المسلم", onetalk: "One Talk", "new-app": "فكرة تطبيق", general: "عام"};
   var $ = function (id) { return document.getElementById(id); };
-
+  var box = "open", q = "", rows = [], cur = null, busy = false;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function when(iso) {
-    var d = new Date(iso);
-    return d.toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", {day: "numeric", month: "short"}) + " · " +
-      d.toLocaleTimeString("ar-SA-u-nu-latn", {hour: "2-digit", minute: "2-digit"});
+  function day(iso) {
+    var d = new Date(iso); if (isNaN(d)) return "";
+    var same = d.toDateString() === new Date().toDateString();
+    return same ? d.toLocaleTimeString("ar-SA-u-nu-latn", {hour: "2-digit", minute: "2-digit"}) : d.toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", {day: "numeric", month: "short"});
   }
-
-  function chips(box, key, map, counts) {
-    var el = $(box);
-    el.querySelectorAll(".chip").forEach(function (c) { c.remove(); });
-    var all = [["", key === "status" ? "الكل (بلا المؤرشفة)" : "الكل"]].concat(Object.keys(map).map(function (k) { return [k, map[k]]; }));
-    all.forEach(function (p) {
-      var b = document.createElement("button");
-      b.className = "chip" + (state[key] === p[0] ? " on" : "");
-      b.innerHTML = esc(p[1]) + (counts && counts[p[0]] ? "<i>" + counts[p[0]] + "</i>" : "");
-      b.onclick = function () { state[key] = p[0]; load(true); };
-      el.appendChild(b);
-    });
+  function full(iso) { var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("ar-SA-u-ca-gregory-nu-latn", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"}); }
+  function isMail(c) { return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(c || ""); }
+  function phone(c) { var d = String(c || "").replace(/[^\d+]/g, ""); if (!/^\+?\d{9,15}$/.test(d)) return ""; d = d.replace(/^\+/, ""); if (/^05\d{8}$/.test(d)) d = "966" + d.slice(1); return d; }
+  function dirOf(t) { return /[\u0600-\u06FF]/.test(t || "") || !t ? "rtl" : "ltr"; }
+  function call(url, body) {
+    return fetch(url, {method: body ? "POST" : "GET", credentials: "same-origin", cache: "no-store", headers: body ? {"content-type": "application/json"} : {}, body: body ? JSON.stringify(body) : undefined})
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d._code = r.status; return d; }); });
   }
+  // Waiting for the owner: no decision saved on it yet.
+  function waits(x) { return x.open && !(x.reply && x.reply.state === "approved"); }
 
-  function render(d) {
-    lastData = d;
-    var c = d.counts || {status: {}, app: {}, week: {}};
-    var w = c.week || {};
-    $("stats").innerHTML =
-      '<div class="stat"><b>' + (c.status.new || 0) + '</b><span>رسائل جديدة</span></div>' +
-      '<div class="stat"><b>' + (w.feature || 0) + '</b><span>أفكار ميزات هذا الأسبوع</span></div>' +
-      '<div class="stat"><b>' + (w.problem || 0) + '</b><span>مشكلات هذا الأسبوع</span></div>' +
-      '<div class="stat"><b>' + (c.status.done || 0) + '</b><span>نُفّذت</span></div>';
-    chips("f-source", "source", SOURCE, c.source || {});
-    chips("f-status", "status", STATUS, c.status);
-    chips("f-app", "app", APP, c.app);
-    chips("f-type", "type", TYPE, null);
-    chips("f-category", "category", CATEGORY, c.category || {});
-    var list = $("list");
-    if (!state.rows.length) { list.innerHTML = '<div class="empty">لا توجد رسائل هنا.</div>'; $("more").hidden = true; return; }
-    list.innerHTML = state.rows.map(function (m) {
-      var opts = Object.keys(STATUS).map(function (k) { return '<option value="' + k + '"' + (m.status === k ? " selected" : "") + ">" + STATUS[k] + "</option>"; }).join("");
-      var fromApp = m.source === "app";
-      return '<article class="msg s-' + esc(m.status) + (fromApp ? " from-app" : "") + '" data-id="' + m.id + '">' +
-        '<div class="top">' +
-        (fromApp ? '<span class="tag src-app">📱 من التطبيق' + (m.platform ? " · " + esc(PLATFORM[m.platform] || m.platform) : "") + (m.app_version ? " · " + esc(m.app_version) : "") + '</span>' : "") +
-        '<span class="tag app">' + esc(APP[m.app] || m.app) + '</span><span class="tag">' + esc(TYPE[m.type] || m.type) + '</span>' +
-        (m.flagged ? '<span class="tag flag">مشبوهة (روابط كثيرة)</span>' : "") +
-        (m.category ? '<span class="tag app">' + esc(CATEGORY[m.category] || m.category) + '</span>' : "") +
-        (m.device ? '<span class="tag">📱 ' + esc(m.device) + '</span>' : "") +
-        '<span>#' + m.id + ' · ' + when(m.created_at) + (m.user_lang && m.user_lang !== m.lang ? " · لغته: " + esc(m.user_lang) : (m.lang ? " · " + (m.lang === "ar" ? "عربي" : "English") : "")) + '</span></div>' +
-        '<div class="body">' + esc(m.body) + '</div>' +
-        ((m.attachments || []).length ? '<div class="files">' + m.attachments.map(function (a) {
-          var u = "/api/admin/file?id=" + a.id;
-          return a.kind === "image"
-            ? '<a href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="صورة" loading="lazy"></a>'
-            : '<div class="voice">🎙️ ' + (a.seconds ? Math.floor(a.seconds / 60) + ":" + String(a.seconds % 60).padStart(2, "0") + " · " : "") + '<audio controls preload="none" src="' + u + '"></audio></div>';
-        }).join("") + '</div>' : "") +
-        ((m.name || m.contact) ? '<div class="who">' + (m.name ? "الاسم: <b>" + esc(m.name) + "</b>" : "") + (m.name && m.contact ? " · " : "") + (m.contact ? "للرد: <b>" + esc(m.contact) + "</b>" : "") + '</div>' : "") +
-        '<div class="act"><select data-status>' + opts + '</select>' +
-        '<textarea data-note placeholder="ملاحظتك الخاصة…">' + esc(m.note || "") + '</textarea>' +
-        '<button class="save" data-save>حفظ</button><span class="saved" data-saved hidden>✓ حُفظ</span>' +
-        (m.category ? '<a class="tolist" href="/admin/issues/?from=' + m.id + '&app=' + encodeURIComponent(m.app) + '&cat=' + encodeURIComponent(m.category) + '">➕ أضف إلى المشكلات المعروفة</a>' : "") +
-        '</div></article>';
+  function drawList() {
+    if (!rows.length) { $("list").innerHTML = '<div class="empty">' + (box === "open" ? (q ? "لا نتائج." : "لا شيء جديد. 🎉") : "لا شيء هنا.") + "</div>"; return; }
+    $("list").innerHTML = rows.map(function (x, i) {
+      var first = (x.subject ? x.subject + " — " : "") + String(x.body || "").replace(/\s+/g, " ");
+      var ready = x.open && x.reply && x.reply.state === "approved";
+      return '<button class="row' + (waits(x) ? " wait" : "") + '" data-i="' + i + '"><span class="dot"></span>' +
+        '<span class="nm">' + esc(x.name || "بلا اسم") + "</span>" +
+        '<span class="sn">' + (ready ? '<span class="ready">سيُرسَل ✓ </span>' : "") + "<b>" + esc(APP[x.app] || x.app || "") + '</b><span class="tx" dir="auto">' + esc(first.slice(0, 160)) + "</span></span>" +
+        '<span class="dt">' + day(x.at) + "</span></button>";
     }).join("");
-    $("more").hidden = state.rows.length >= d.total;
+  }
+  function load() {
+    return call("/api/admin/inbox?box=" + box + "&q=" + encodeURIComponent(q)).then(function (d) {
+      if (d._code === 401) { $("list").innerHTML = '<div class="err">غير مسموح. سجّل الدخول عبر Cloudflare Access.</div>'; return; }
+      if (!d.ok) { $("list").innerHTML = '<div class="err">تعذّر التحميل.</div>'; return; }
+      rows = d.rows || [];
+      $("nOpen").textContent = d.counts.open ? d.counts.open : "";
+      $("nDone").textContent = "";
+      drawList();
+    }).catch(function () { $("list").innerHTML = '<div class="err">لا اتصال.</div>'; });
   }
 
-  function load(reset) {
-    if (reset) { state.offset = 0; state.rows = []; }
-    var u = new URLSearchParams({source: state.source, status: state.status, app: state.app, type: state.type, category: state.category, q: state.q, offset: state.offset});
-    fetch("/api/admin/messages?" + u, {credentials: "same-origin", cache: "no-store"})
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return {code: r.status, d: d}; }); })
-      .then(function (res) {
-        if (res.code === 401) return fail("غير مسموح. افتح هذه الصفحة بعد تسجيل الدخول عبر Cloudflare Access (رمز يصل إلى بريدك).");
-        if (res.code === 503) return fail("النظام غير مُعدّ بعد: قاعدة البيانات غير مربوطة بالموقع (انظر README).");
-        if (!res.d.ok) return fail("تعذّر تحميل الرسائل.");
-        state.rows = state.rows.concat(res.d.messages || []);
-        state.offset = state.rows.length;
-        render(res.d);
-      })
-      .catch(function () { fail("لا اتصال بالموقع."); });
+  function show(x) {
+    cur = x;
+    var r = x.reply, ph = phone(x.contact), mail = isMail(x.contact);
+    var h = '<button class="back" id="back">→ رجوع</button><div class="open">' +
+      "<h2>" + esc(x.name || "بلا اسم") + "</h2>" +
+      '<div class="meta">' + esc(APP[x.app] || x.app || "") + " · " + full(x.at) +
+      (x.contact ? ' · <span class="ltr">' + esc(x.contact) + "</span>" : " · لم يكتب وسيلة للرد") +
+      (x.from_app ? " · من داخل التطبيق" + (x.app_version ? ' <span class="ltr">' + esc(x.app_version) + "</span>" : "") : "") +
+      (x.device ? " · " + esc(x.device) : "") + "</div>" +
+      (x.subject ? '<div class="lbl">الموضوع</div><div>' + esc(x.subject) + "</div>" : "") +
+      '<div class="body" dir="auto">' + esc(x.body) + "</div>" +
+      ((x.attachments || []).length ? '<div class="files">' + x.attachments.map(function (a) {
+        var u = "/api/admin/file?id=" + a.id;
+        return a.kind === "image" ? '<a href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="صورة" loading="lazy"></a>' : '<audio controls preload="none" src="' + u + '"></audio>';
+      }).join("") + "</div>" : "");
+    if (r && r.state === "sent") {
+      h += '<hr><div class="lbl">الرد الذي أُرسل · ' + full(r.sent_at) + '</div><div class="sent" dir="auto">' + esc(r.reply) + "</div>";
+    } else if (x.open && r) {
+      h += "<hr>" + (r.state === "approved" ? '<div class="okmsg">وافقتَ على هذا الرد. سيُرسَل من بريد QeuApps.</div>' : "") +
+        (r.why ? '<div class="lbl">ملاحظة على الرد</div><div class="why" dir="auto">' + esc(r.why) + "</div>" : "") +
+        '<div class="lbl">عنوان الرد</div><input type="text" id="rs" dir="' + dirOf(r.reply) + '" maxlength="200" value="' + esc(r.reply_subject || "") + '">' +
+        '<div class="lbl">الرد المقترح (عدّله إن شئت)</div><textarea id="rt" dir="' + dirOf(r.reply) + '" maxlength="6000">' + esc(r.reply || "") + "</textarea>" +
+        '<div class="lbl">لا يعجبك؟ اكتب ماذا تريد أن يتغيّر</div><textarea class="sm" id="rc" dir="auto" maxlength="1500">' + esc(r.comment || "") + "</textarea>" +
+        '<div class="btns">' +
+        (mail ? '<button class="b go" data-do="accept"><span class="spin"></span>موافق، أرسله</button>' : "") +
+        (ph ? '<a class="wa" id="wa" href="#" target="_blank" rel="noopener">أرسله أنت بواتساب</a>' : "") +
+        '<button class="b" data-do="remark"><span class="spin"></span>احفظ ملاحظتي</button>' +
+        (r.state === "approved" ? '<button class="b" data-do="undo"><span class="spin"></span>تراجع عن الموافقة</button>' : "") + "</div>";
+    } else if (x.open) {
+      h += '<hr><div class="meta">لم يُقترح رد لهذه الرسالة بعد.</div>';
+    }
+    if (x.kind === "note") {
+      h += '<hr><div class="lbl">ملاحظتك الخاصة</div><textarea class="sm" id="pn" maxlength="2000">' + esc(x.note || "") + "</textarea>" +
+        (x.category ? '<p><a class="small" href="/admin/issues/?from=' + x.id + "&app=" + encodeURIComponent(x.app) + "&cat=" + encodeURIComponent(x.category) + '">➕ أضف إلى المشكلات المعروفة</a></p>' : "");
+    }
+    h += '<div class="btns">' + (x.open ? '<button class="b" data-do="done"><span class="spin"></span>انتهت، أخفِها</button>' : (r && r.state === "sent" ? "" : '<button class="b" data-do="reopen"><span class="spin"></span>أرجِعها إلى الوارد</button>')) +
+      (x.kind === "note" ? '<button class="b" data-do="note"><span class="spin"></span>احفظ الملاحظة</button>' : "") + "</div></div>";
+    $("openView").innerHTML = h;
+    $("listView").hidden = true; $("openView").hidden = false; window.scrollTo(0, 0);
+    var rt = $("rt"); if (rt) rt.style.height = Math.min(900, rt.scrollHeight + 6) + "px";
   }
-  function fail(t) { $("list").innerHTML = '<div class="err">' + esc(t) + "</div>"; $("more").hidden = true; }
+  function close() { cur = null; $("openView").hidden = true; $("openView").innerHTML = ""; $("listView").hidden = false; }
 
-  $("list").addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-save]");
-    if (!btn) return;
-    var card = btn.closest(".msg");
-    var body = {id: Number(card.getAttribute("data-id")), status: card.querySelector("[data-status]").value, note: card.querySelector("[data-note]").value};
-    btn.disabled = true;
-    fetch("/api/admin/messages", {method: "POST", headers: {"content-type": "application/json"}, credentials: "same-origin", body: JSON.stringify(body)})
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        btn.disabled = false;
-        if (!d.ok) return alert("لم يُحفظ.");
-        card.className = "msg s-" + body.status;
-        var s = card.querySelector("[data-saved]"); s.hidden = false; setTimeout(function () { s.hidden = true; }, 1600);
-        state.rows.forEach(function (m) { if (m.id === body.id) { m.status = body.status; m.note = body.note; } });
+  function val(id) { var e = $(id); return e ? e.value : undefined; }
+  function act(what, btn) {
+    if (busy || !cur) return;
+    var x = cur, r = x.reply, jobs = [];
+    var item = r ? {id: r.id, reply: val("rt"), reply_subject: val("rs"), comment: val("rc") || ""} : null;
+    if (what === "accept") {
+      if (!String(item.reply || "").trim()) { alert("الرد فارغ."); return; }
+      item.accepted = true; item.comment = ""; jobs.push(["/api/admin/replies", {items: [item]}]);
+    } else if (what === "remark") {
+      if (!String(item.comment).trim()) { alert("اكتب ملاحظتك أولاً."); return; }
+      item.accepted = false; jobs.push(["/api/admin/replies", {items: [item]}]);
+    } else if (what === "undo") {
+      item.accepted = false; item.comment = ""; jobs.push(["/api/admin/replies", {items: [item]}]);
+    } else if (what === "done") {
+      if (r && r.state !== "sent") jobs.push(["/api/admin/replies", {items: [{id: r.id, close: true}]}]);
+      if (x.kind === "note") jobs.push(["/api/admin/messages", {id: x.id, status: "done", note: val("pn")}]);
+    } else if (what === "reopen") {
+      if (r) jobs.push(["/api/admin/replies", {items: [{id: r.id, accepted: false, comment: ""}]}]);
+      if (x.kind === "note") jobs.push(["/api/admin/messages", {id: x.id, status: "review"}]);
+    } else if (what === "note") {
+      jobs.push(["/api/admin/messages", {id: x.id, note: val("pn")}]);
+    }
+    if (!jobs.length) return;
+    busy = true; btn.classList.add("busy");
+    document.querySelectorAll("#openView button.b").forEach(function (b) { b.disabled = true; });
+    jobs.reduce(function (p, j) { return p.then(function (ok) { return ok === false ? false : call(j[0], j[1]).then(function (d) { return !!d.ok; }); }); }, Promise.resolve(true))
+      .then(function (ok) {
+        busy = false;
+        if (!ok) { alert("لم يُحفظ. حاول مرة أخرى."); btn.classList.remove("busy"); document.querySelectorAll("#openView button.b").forEach(function (b) { b.disabled = false; }); return; }
+        close(); return load();
       })
-      .catch(function () { btn.disabled = false; alert("لا اتصال."); });
+      .catch(function () { busy = false; alert("لا اتصال. لم يُحفظ."); btn.classList.remove("busy"); document.querySelectorAll("#openView button.b").forEach(function (b) { b.disabled = false; }); });
+  }
+
+  $("list").addEventListener("click", function (e) { var b = e.target.closest(".row"); if (b) show(rows[Number(b.getAttribute("data-i"))]); });
+  $("openView").addEventListener("click", function (e) {
+    if (e.target.closest("#back")) { close(); return; }
+    var w = e.target.closest("#wa");
+    if (w) { w.href = "https://wa.me/" + phone(cur.contact) + "?text=" + encodeURIComponent(String(val("rt") || "").replace(/^(> |!! )/gm, "").replace(/\*\*/g, "")); return; }
+    var b = e.target.closest("[data-do]"); if (b) act(b.getAttribute("data-do"), b);
+  });
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.onclick = function () { box = t.getAttribute("data-box"); document.querySelectorAll(".tab").forEach(function (o) { o.classList.toggle("on", o === t); }); load(); };
   });
   var timer;
-  $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { state.q = $("q").value.trim(); load(true); }, 350); });
-  $("more").addEventListener("click", function () { load(false); });
-  load(true);
+  $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { q = $("q").value.trim(); load(); }, 300); });
+  load();
 })();
 </script>
 </body>
