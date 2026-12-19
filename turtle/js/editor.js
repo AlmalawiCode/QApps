@@ -236,6 +236,27 @@ $("prog").addEventListener("click", e => {
 // a value as a plain number again (from a text «5»): its number, else 1
 const toNum = t => typeof t === "number" ? t : isTxt(t) && readNum(txtOf(t)) !== null ? Math.max(-NMAX, Math.min(NMAX, readNum(txtOf(t)))) : 1;   // «٥» -> 5
 // «X has no value yet»: one tap adds «X = 0» at the start of the program and draws again (owner chose 1-A, 19 Dec 2026)
+// the line that stopped the program (owner, 20 Dec 2026: «highlight the line that caused the problem»): it gets a red frame
+// in «برنامجك», and the message gets «📍 أرني السطر», which opens the program (its own tab on a phone) and shows that line
+let errAt = null;
+function markErr(path) {
+  errAt = path; paintErr();
+  if (path == null || !errBlk()) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "errgo"; b.textContent = T("📍 أرني السطر", "📍 Show me the line");
+  b.onclick = () => {
+    const tab = document.querySelector('#tabbar [data-tab="code"]');   // a phone: the program is in its own tab (phone.js)
+    if (tab && tab.offsetParent !== null) tab.click();
+    requestAnimationFrame(() => {
+      const el = errBlk(); if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.remove("errflash"); void el.offsetWidth; el.classList.add("errflash");
+    });
+  };
+  $("info").prepend(b, " ");                       // first: on a phone the message is cut at two lines
+}
+const errBlk = () => errAt == null ? null : document.querySelector(`#prog .blk[data-path="${errAt}"]`);
+function paintErr() { document.querySelectorAll("#prog .blk.errblk").forEach(e => e.classList.remove("errblk")); const el = errBlk(); if (el) el.classList.add("errblk"); }
 function needFix(id) {
   if (!id || !vars.some(v => v.id === id)) return;
   const name = vname("$" + id), b = document.createElement("button");
@@ -363,7 +384,7 @@ function listAt(prefix) {                          // "" = the program; "0.1." =
   if (/^f\d+$/.test(last)) return blockAt(parts.slice(0, -1).join(".")).elifs[+last.slice(1)].body;
   return blockAt(parts.join(".")).body;
 }
-function render() { pruneVars(); clocksOn = isLive(prog) || usesClock(prog); $("prog").innerHTML = listHTML(prog, "", 0); renderCode(); showVars(null); screenOn(); document.dispatchEvent(new Event("turtle:rendered")); }
+function render() { pruneVars(); clocksOn = isLive(prog) || usesClock(prog); $("prog").innerHTML = listHTML(prog, "", 0); paintErr(); renderCode(); showVars(null); screenOn(); document.dispatchEvent(new Event("turtle:rendered")); }
 const changed = () => { render(); stale(); saveHash(); };
 // the block (or the «وإلا إذا» of an «if», or an item of «اطبع» / «اكتب») that a field belongs to
 function ownerOf(el) {

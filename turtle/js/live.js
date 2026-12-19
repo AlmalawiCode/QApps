@@ -78,9 +78,9 @@ function liveFrame(j) {
 }
 // the program has ended by itself
 function liveDone(j) {
-  const M = j.M; j.ended = true; j.end = M.pose(); j.env = Object.assign({}, M.env); j.over = M.over; j.err = M.err; j.need = M.err ? M.need : null;
+  const M = j.M; j.ended = true; j.end = M.pose(); j.env = Object.assign({}, M.env); j.over = M.over; j.err = M.err; j.errPath = M.err ? M.errPath : null; j.need = M.err ? M.need : null;
   drawTop(); setRun("again"); showVars(j.env); showOut();
-  if (M.err) { showInfo(M.err, true); needFix(j.need); }
+  if (M.err) { showInfo(M.err, true); needFix(j.need); markErr(j.errPath); }
   else if (M.over) showInfo(overText(), true);
   else if (M.why) showInfo(M.why);                 // «طالما» that never ran, or «نفّذ» that ran once: say why
   else if (!M.inked && M.out.n) showInfo(printOnly());   // it only prints: the lines are on «🖥️ الشاشة»

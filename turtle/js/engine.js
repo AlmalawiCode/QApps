@@ -208,7 +208,7 @@ function machine(p, o = {}) {
       if (M.over) return;
       const b = list[i], path = prefix + i, s0 = M.segs.length;
       try { yield* one(b, path, it, ns, s0); }
-      catch (e) { if (e && e.err && !e.noted) { e.noted = true; M.err = e.err; note(b, "err", path, it, ns, s0, { msg: e.err }); } throw e; }   // step by step ends on the error
+      catch (e) { if (e && e.err && !e.noted) { e.noted = true; M.err = e.err; M.errPath = path; note(b, "err", path, it, ns, s0, { msg: e.err }); } throw e; }   // step by step ends on the error
     }
   }
   function* one(b, path, it, ns, s0) {
@@ -307,7 +307,11 @@ function machine(p, o = {}) {
     } } catch (e) { if (e !== BREAK) throw e; }    // «اكسر الحلقة»: the loop ends; the program goes on after it
   }
   // a «=» box that cannot be read stops the WHOLE program before anything runs, as a SyntaxError does in Python (owner chose 4-A)
-  const bad = (function find(list) { for (const b of list) { if (b.t === "asg" && b.bad) return b; for (const l of kidsOf(b)) { const r = find(l); if (r) return r; } } return null; })(p);
+  let badPath = null;                               // (where it is: the page marks that line)
+  const bad = (function find(list, pre) { for (let i = 0; i < list.length; i++) { const b = list[i]; if (b.t === "asg" && b.bad) { badPath = pre + i; return b; }
+    const ks = [["body", "."], ...(b.elifs || []).map((f, k) => [k, `.f${k}.`]), ["alt", ".e."]];
+    for (const [k, suf] of ks) { const l = typeof k === "number" ? b.elifs[k].body : b[k]; if (!Array.isArray(l)) continue; const r = find(l, pre + i + suf); if (r) return r; } } return null; })(p, "");
+  if (bad) M.errPath = badPath;
   if (bad) M.err = T(`لم يبدأ البرنامج: السطر «${vname("$" + bad.v)} = ${srcShow(srcOf(bad))}» لا يُقرأ. ${bad.bad.err[0]}`,
     `The program did not start: the line “${vname("$" + bad.v)} = ${srcShow(srcOf(bad))}” cannot be read. ${bad.bad.err[1]}`) + pyName(bad.bad.py);
   M.gen = (function* () { if (bad) return; try { yield* run(p, "", []); } catch (e) { if (!(e && e.err)) throw e; } })();
@@ -318,7 +322,7 @@ function machine(p, o = {}) {
 function compile(p, trace, seed, vs = vars) {
   const M = machine(p, { trace, seed, vs }), live = isLive(p);
   for (let r = M.gen.next(); !r.done; r = M.gen.next()) if (live && (trace ? trace.cut : r.value.endless)) break;
-  return { segs: M.segs, over: M.over, end: M.pose(), env: Object.assign({}, M.env), err: M.err, why: M.why, out: M.out, need: M.err ? M.need : null };
+  return { segs: M.segs, over: M.over, end: M.pose(), env: Object.assign({}, M.env), err: M.err, errPath: M.err ? M.errPath : null, why: M.why, out: M.out, need: M.err ? M.need : null };
 }
 
 function lapOf(b, it) { return it[Math.max(0, it.length - 1 - (b.lv || 0))]; }   // lv 0 = the nearest loop

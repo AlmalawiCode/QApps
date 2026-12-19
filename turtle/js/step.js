@@ -107,7 +107,7 @@ $("step").onclick = () => {
       const trace = [], c = compile(prog, trace, seed);
       if (!trace.length) { showInfo(T("البرنامج فارغ: أضف أمرًا أولًا.", "The program is empty: add a command first."), true); return; }
       const fit = isLive(prog) ? liveFit(prog, seed) : fitOf(c.segs);   // the same zoom as the live run
-      job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, need: c.need, why: c.why, fit, done: 0, paused: true, seed, key, out: c.out }; clearInk();
+      job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, errPath: c.errPath, need: c.need, why: c.why, fit, done: 0, paused: true, seed, key, out: c.out }; clearInk();
       step = { trace, i: 0 }; $("stepbar").hidden = false; setRun("resume"); stepShow();
       // keep the drawing and the step bar in view together (phone: drawing on top, bar right under it)
     } finally { b.disabled = false; b.innerHTML = html0; }
@@ -120,7 +120,7 @@ function stepGo(d) {
   if (i >= step.trace.length) {
     if (step.trace.cut) { toast(T("خطوات كثيرة: اضغط «ارسم الباقي»", "Too many steps: press “Draw the rest”")); return false; }
     stepEnd(); job.outAt = null; drawSegs(job.done, job.segs.length); job.done = job.segs.length; job.frac = 0; drawTop(); setRun("again"); showVars(job.env); showOut();
-    if (job.err) { showInfo(job.err, true); needFix(job.need); } else showInfo(T("✓ انتهى البرنامج.", "✓ The program has finished.") + (job.why ? " " + job.why : "")); return false;
+    if (job.err) { showInfo(job.err, true); needFix(job.need); markErr(job.errPath); } else showInfo(T("✓ انتهى البرنامج.", "✓ The program has finished.") + (job.why ? " " + job.why : "")); return false;
   }
   step.i = i; stepShow(); return true;
 }

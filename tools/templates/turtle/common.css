@@ -328,6 +328,10 @@
     .blk.wait, .mi.wait, .stepchip.wait, .stepchip.tick { background:var(--time); }
     .blk.clear, .mi.clear, .stepchip.clear { background:var(--clr); }
     .blk.brk, .mi.brk, .stepchip.brk { background:#c92a2a; }
+    #prog .blk.errblk { position:relative; outline:4px solid #d62828; outline-offset:2px; box-shadow:0 0 0 8px rgba(214,40,40,.18); }
+    #prog .blk.errblk::after { content:"⚠"; position:absolute; inset-inline-end:8px; top:-12px; background:#d62828; color:#fff; border-radius:999px; font-size:13px; padding:1px 7px; }
+    #prog .blk.errflash { animation:errflash 1s ease 2; }
+    @keyframes errflash { 50% { box-shadow:0 0 0 14px rgba(214,40,40,.35); } }
     .addmenu .mi.brk.off { background:#c9a3a3; }    /* outside a loop: shown greyed; a tap says where it goes */
     .blk.brk .brkw { opacity:.85; font-weight:normal; }
     .mi.forever, .mi.timer, .mi.while, .mi.do, .stepchip.while, .stepchip.dowhile { background:var(--rep); }
@@ -432,7 +436,8 @@
     .xvmenu button.clk { background:#0b7285; } .xvmenu button.t { background:#3f4f8f; } .xvmenu button.nw { background:#eef1f6; color:#1f2328; }
     @media (pointer: coarse) { .xkeys button { height:38px; min-width:40px; font-size:17px; } .xbox { min-height:40px; font-size:18px; } .xvmenu button { padding:9px 14px; } }
     /* the button after «X has no value yet»: adds «X = 0» at the start (owner chose 1-A, 19 Dec 2026) */
-    .fixbtn { display:inline-block; margin:4px 6px 0; border:none; border-radius:999px; background:var(--var); color:#fff; font:inherit; font-size:14px; font-weight:800; padding:5px 14px; cursor:pointer; }
+    .fixbtn, .errgo { display:inline-block; margin:4px 6px 0; border:none; border-radius:999px; background:var(--var); color:#fff; font:inherit; font-size:14px; font-weight:800; padding:5px 14px; cursor:pointer; }
+    .errgo { background:#d62828; margin-inline-start:0; }
     .fixbtn:disabled { opacity:.6; cursor:default; }
 
     /* ---- drag and drop (drag.js, owner 19 Dec 2026): ⠿ on every command, the variables to drag, the line and the note ---- */

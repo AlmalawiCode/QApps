@@ -20,11 +20,11 @@ function setRun(state) {
   tips();
 }
 function start() {
-  stepEnd(); if (job && job.live) job.ended = true; setRun("busy"); showInfo(""); pick = null; unhighlight();
+  stepEnd(); if (job && job.live) job.ended = true; setRun("busy"); showInfo(""); pick = null; unhighlight(); errAt = null; paintErr();   // (a new run: the old red frame goes)
   setTimeout(() => {                               // let the spinner paint before the heavy work
     if (isLive(prog)) { liveStart(); return; }      // time, endless loops, «طالما»: computed while it draws (live.js)
     const seed = newSeed(), c = compile(prog, null, seed);
-    job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, need: c.need, fit: fitOf(c.segs), done: 0, paused: false, seed, key: JSON.stringify([prog, vars]), out: c.out };
+    job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, errPath: c.errPath, need: c.need, fit: fitOf(c.segs), done: 0, paused: false, seed, key: JSON.stringify([prog, vars]), out: c.out };
     clearInk(); showOut();
     if (!c.segs.length && c.out.n && !c.err) { setRun("again"); showVars(c.env); showInfo(printOnly()); drawTop(); return; }   // it only prints («جدول الضرب»)
     if (!c.segs.length) { setRun("draw"); showVars(c.env); showInfo(c.err || (TASK && !prog.length ? taskHint() : T("البرنامج لا يرسم شيئًا بعد: أضف «ارسم شكلًا» أو «تقدّم».", "Nothing to draw yet: add “draw a shape” or “forward”.")), !!c.err || !TASK || !!prog.length); needFix(c.need); drawTop(); return; }   // (task mode, empty program: the task's hint, task.js)
@@ -49,6 +49,7 @@ function resumeJob() {
   if (job.live) liveResume(); else requestAnimationFrame(tick);
 }
 function stale() {                               // the program changed: offer a fresh drawing
+  if (errAt != null) { errAt = null; paintErr(); $("info").querySelectorAll(".errgo").forEach(b => b.remove()); }   // an edit: the red frame goes
   if (step) { stepEnd(); job = null; clearInk(); }
   if (job && job.live) liveStop(true);             // a live run ends: its program is not the one on screen any more
   if (job && !job.paused && job.done < job.segs.length) job.paused = true;

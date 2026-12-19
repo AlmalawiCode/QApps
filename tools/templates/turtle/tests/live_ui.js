@@ -25,7 +25,7 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
   // pick / restart remember the job before, so the waits below look only at the NEW run (start() makes it 30 ms later)
   const pick = (p, i) => p.evaluate(i => { window.__old = job; document.querySelector(`[data-ex="${i}"]`).click(); }, i);
   const runText = p => p.$eval('#run', x => x.textContent);
-  const info = p => p.$eval('#info', x => x.textContent);
+  const info = p => p.$eval('#info', x => { const c = x.cloneNode(true); c.querySelectorAll('.errgo').forEach(b => b.remove()); return c.textContent.trimStart(); });   // (without «📍 أرني السطر»)
   const inkURL = p => p.evaluate(() => document.getElementById('ink').toDataURL());
   const waitFor = async (p, f, ms = 8000, arg) => { const t = Date.now(); while (Date.now() - t < ms) { if (await p.evaluate(f, arg)) return true; await sleep(40); } return false; };
   const firstWait = p => waitFor(p, () => !!(job && job !== window.__old && job.live && job.pend && job.pend.until));

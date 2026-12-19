@@ -21,7 +21,7 @@ const R = []; const ok = (name, cond, info = '') => { R.push((cond ? 'PASS ' : '
   const pickEx = async i => { await pg.evaluate(i => { document.querySelector(`[data-ex="${i}"]`).click(); }, i); await sleep(80); };
   const setSpeedMax = () => pg.evaluate(() => { const s = document.getElementById('speed'); s.value = s.max; s.dispatchEvent(new Event('input')); });
   const code = k => pg.evaluate(k => { document.querySelector(`[data-code="${k}"]`).click(); return document.getElementById('code').textContent; }, k);
-  const info = () => pg.$eval('#info', i => i.textContent);
+  const info = () => pg.$eval('#info', i => { const c = i.cloneNode(true); c.querySelectorAll('.errgo').forEach(b => b.remove()); return c.textContent.trimStart(); });   // (without «📍 أرني السطر»)
   const vbox = () => pg.$eval('#varsBox', b => b.hidden ? 'HIDDEN' : b.innerText.replace(/\s+/g, ' '));
   const shotCanvas = async f => pg.screenshot({ path: D + f, clip: await pg.$eval('#canvases', c => { const r = c.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }) });
 

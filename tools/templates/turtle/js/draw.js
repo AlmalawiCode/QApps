@@ -160,7 +160,7 @@ function tick() {                                  // a normal program: everythi
   advanceDraw(+$("speed").value);
   drawTop();
   if (job.done < job.segs.length) { if (vars.length) { const s = job.segs[job.done - 1]; showVars(s ? s[10] : {}); } requestAnimationFrame(tick); }   // the values at the line being drawn
-  else { setRun("again"); showVars(job.env); showInfo(job.over ? overText() : job.err || "", job.over || !!job.err); if (!job.over) needFix(job.need); }
+  else { setRun("again"); showVars(job.env); showInfo(job.over ? overText() : job.err || "", job.over || !!job.err); if (!job.over) { needFix(job.need); if (job.err) markErr(job.errPath); } }
   showOut();                                       // «🖥️ الشاشة»: the lines printed up to the line being drawn
 }
 

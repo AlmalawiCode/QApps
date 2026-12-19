@@ -17,13 +17,14 @@ body[data-tab="draw"] .stagecard, body[data-tab="code"] .panel, body[data-tab="e
 /* 🎨 drawing */
 .stagecard { flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:6px; background:var(--paper); position:absolute; top:0; }
 .stagecard .canvases { flex:0 0 auto; margin:0; min-width:0; border-radius:12px; }
-.side { flex:0 0 auto; width:100%; height:112px; }
+.side { flex:0 0 auto; width:100%; height:140px; }   /* 112 + the © line (20 Dec 2026), so the message keeps its two lines */
 .side .tools { justify-content:space-between; gap:4px; }
 .side .tools .spacer { display:none; }
 .side .btn { min-width:42px; padding:6px 8px; font-size:19px; }
 .side .speed input { width:76px; }
 .side .speed .ic.tiponly:last-of-type { display:none; }
 .side .info { font-size:14px; }
+.side .cprt { margin-top:0; font-size:11.5px; line-height:1.3; }
 .side .stepchip-row { flex-wrap:wrap; }
 .side .stepchip { flex:1 1 100%; white-space:normal; font-size:15px; padding:6px 10px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
 .side .stepbtns { flex:1 1 100%; } .side .stepbtns .btn { flex:1 1 auto; }
