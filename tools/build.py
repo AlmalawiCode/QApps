@@ -1995,9 +1995,11 @@ def page_turtle():
         subdirs[:] = sorted(s for s in subdirs if s not in ("tests", "node_modules") and not s.startswith("."))
         rel = os.path.relpath(d, src)
         names += [n if rel == "." else f"{rel.replace(os.sep, '/')}/{n}" for n in sorted(files) if n.endswith((".css", ".js"))]
+    # owner chose 3-A (20 Dec 2026): every published script and style says whose it is, so a copy elsewhere can be taken down
+    notice = "/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */\n".encode("utf-8")
     for name in names:
         with open(os.path.join(src, *name.split("/")), "rb") as f:
-            data = f.read()
+            data = notice + f.read()
         dest = os.path.join(out_dir, *name.split("/"))
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "wb") as f:

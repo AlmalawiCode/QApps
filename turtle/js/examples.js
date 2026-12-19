@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* examples.js — the ready-made examples (data only) and their sections.
    Holds: EXAMPLES (each: names ar/en, section cat, what it teaches t, variables v, program p) and EXCATS (the sections, in order,
    each with the order of its cards: a path from easy to hard).
@@ -234,6 +235,24 @@ const EXAMPLES = [
   { ar: "هل أنت سارة؟", en: "Are you Sara?", cat: "var", t: ["«إذا» تسأل عن نص: هل الاسم يساوي «سارة»؟ غيّر الاسم وشغّل مرة أخرى", "«If» asks about a text: is the name equal to «Sara»? Change the name and run again"],
     v: [V("v1", "الاسم", "name", "name")],
     p: [ASG("v1", TX2("سارة", "Sara")), IFX(Q("eq", TX2("سارة", "Sara"), "$v1"), [PRINT(TX2("أهلًا يا سارة", "Hello Sara")), PEN("down", 4), COL("green"), S("star", 100)], [], [PRINT(TX2("من أنت؟", "Who are you?")), PEN("down", 4), COL("red"), S("sq", 80)])] },
+  // «⛔ اكسر الحلقة» and «%» (owner chose 1-A 2-A, 20 Dec 2026): appended, so the numbers of the old examples stay
+  { ar: "اكسر الحلقة: مربعات تكبر", en: "Break the loop: growing squares", cat: "brk", t: ["«كرّر دائمًا» لا ينتهي وحده: «إذا» تسأل عن الطول، و«⛔ اكسر الحلقة» تخرج منها، ثم يكمل البرنامج بالسطر الذي بعدها", "“Repeat forever” never ends by itself: an “if” asks about the size, and “⛔ Break the loop” leaves it; then the program goes on with the line after it"],
+    v: [V("v1", "الطول", "size", "size")],
+    p: [ASG("v1", 20), COL("blue"), PEN("down", 2), FOREVER(S("sq", "$v1"), ASG("v1", "$v1", "+", 20), IFX(Q("gt", 160, "$v1"), [BRK()])),
+      PRINT(TX2("انتهيت، والطول الآن", "Done, and the size is now"), VL("$v1"))] },
+  { ar: "باقي القسمة: ثلاثة ألوان بالتناوب", en: "The remainder: three colours in turn", cat: "var", t: ["«%» باقي القسمة: العدد % 3 يعطي 1 ثم 2 ثم 0 ثم 1 من جديد، فتتناوب ثلاثة ألوان", "“%” the remainder: number % 3 gives 1, 2, 0, then 1 again, so three colours take turns"],
+    v: [V("v1", "العدد", "number", "number"), V("v2", "الباقي", "rest", "rest")],
+    p: [ASG("v1", 0), PEN("down", 3), R(36, ASG("v1", "$v1", "+", 1), ASG("v2", "$v1", "%", 3),
+      IFX(Q("eq", 0, "$v2"), [COL("red")], [[Q("eq", 1, "$v2"), [COL("green")]]], [COL("blue")]), FD(120), BK(120), TURN(10))] },
+  { ar: "أول عدد يقبل القسمة على 7", en: "The first number that 7 divides", cat: "brk", t: ["يجمع الاثنين: يعدّ من 51، و«% 7» يعطي الباقي؛ عندما يصير الباقي 0 يطبع العدد و«⛔ اكسر الحلقة»", "Both together: it counts from 51, and “% 7” gives the remainder; when the remainder is 0 it prints the number and “⛔ Break the loop”"],
+    v: [V("v1", "العدد", "number", "number"), V("v2", "الباقي", "rest", "rest")],
+    p: [ASG("v1", 50), FOREVER(ASG("v1", "$v1", "+", 1), ASG("v2", "$v1", "%", 7), PRINT(VL("$v1"), TX2("% 7 =", "% 7 ="), VL("$v2")),
+      IFX(Q("eq", 0, "$v2"), [PRINT(TX2("وجدته:", "Found it:"), VL("$v1")), BRK()])),
+      PEN("up"), COL("green"), WRITE(VL("$v1"), 72, "flat")] },
+  { ar: "الساعة بنظام 12", en: "The 12-hour clock", cat: "var", t: ["«الساعة الآن» من 0 إلى 23، و«% 12» يجعل 13 هي 1 و23 هي 11؛ و«إذا» تجعل 0 هي 12", "“Hour now” is 0 to 23; “% 12” turns 13 into 1 and 23 into 11; an “if” turns 0 into 12"],
+    v: [V("v1", "الساعة", "hour", "hour")],
+    p: [ASG("v1", "$@hour", "%", 12), IFX(Q("eq", 0, "$v1"), [ASG("v1", 12)]), PRINT(TX2("الساعة الآن", "The hour now"), VL("$v1")),
+      PEN("up"), COL("purple"), WRITE(VL("$v1"), 90, "flat")] },
 ];
 // the examples' sections, in the order a child learns them (owner, 19 Dec 2026). Display only: data-ex stays the index in EXAMPLES.
 // Each section lists its cards in the order of the course (18 Dec 2026): one new idea at a time, easy before hard.
@@ -244,10 +263,11 @@ const EXCATS = [
   ["col", "الألوان والقلم", "Colours and the pen", [23, 2, 24, 27, 11, 25, 26]],      // one colour, a colour per lap, own colours, the pen
   ["if", "إذا… وإلا", "If … else", [8, 28, 9, 29, 10, 30, 31, 32]],                // even, odd, multiple, <, >, =, no else, outer lap
   ["elif", "وإلا إذا", "Else if", [14, 33]],
-  ["var", "المتغيّرات", "Variables", [12, 34, 15, 16, 42, 41, 73, 74, 71, 72, 36, 35, 38, 37, 13, 75]],   // + − × ÷, brackets, an average, a text, a text × 3, then a variable as a count, two variables, «إذا» (a number, a text)
+  ["var", "المتغيّرات", "Variables", [12, 34, 15, 16, 42, 41, 73, 74, 71, 72, 36, 35, 38, 37, 13, 75, 77, 79]],   // + − × ÷, brackets, an average, a text, a text × 3, then a variable as a count, two variables, «إذا» (a number, a text)
   // print: a text, the word vs the variable, compute, print once after a loop, debug, print + if, print + else-if;
   // then write: flat numbers, labels, a ruler, a compass, a bar chart, a nested-loop table; then turned words, a name in a star, languages
   ["print", "اطبع واكتب", "Print and write", [52, 53, 54, 60, 55, 59, 70, 56, 62, 64, 65, 63, 69, 57, 66, 58]],
   ["time", "الوقت والتكرار الذي لا ينتهي", "Time and endless loops", [43, 44, 45, 46, 68, 47, 48, 49, 50, 61]],   // wait, forever, timer, stopwatch, clock, while, do-while, countdown
+  ["brk", "اكسر الحلقة", "Break the loop", [76, 78]],                              // «⛔ اكسر الحلقة» (20 Dec 2026)
   ["proj", "مشاريع تجمع كل شيء", "Projects that combine everything", [39, 40, 51, 67]],
 ];

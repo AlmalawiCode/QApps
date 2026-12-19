@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* blocks.js — the language of the program: what a block can be.
    Holds: shapes, colours (+ "random" palette), block makers R() S() FD() BK() TURN() COL() PEN() IF() IFX() Q() ASG() V(),
    pen styles, operators OPS, the questions TESTS of «إذا», KIND (the ＋ menu: name + new block) and KICON (its icons),
@@ -69,7 +70,8 @@ const xDepth = x => x.reduce((d, t, i) => i % 2 || !t || !Array.isArray(t.p) ? d
 const xHas = (x, op) => x.some((t, i) => i % 2 ? t === op : !!(t && Array.isArray(t.p) && xHas(t.p, op)));
 const isTxt = t => !!t && typeof t === "object" && t.s != null;   // a text value { s }
 const isFl = t => !!t && typeof t === "object" && typeof t.f === "number";   // 2.0 typed with its point: a decimal (float) in Python, { f: 2 }
-const OPS = { "+": { s: "+" }, "-": { s: "−" }, "*": { s: "×" }, "/": { s: "÷" } };   // the code uses the key (+ - * /), the page the sign
+// «%» باقي القسمة (owner chose it, 20 Dec 2026): 13 % 12 = 1, with Python's sign rule (-1 % 12 = 11); as × ÷ in the order
+const OPS = { "+": { s: "+" }, "-": { s: "−" }, "*": { s: "×" }, "/": { s: "÷" }, "%": { s: "%" } };   // the code uses the key (+ - * /), the page the sign
 
 /* ---------------- the «=» box: what the child types (owner chose 1-A … 5-A, 19 Dec 2026) ----------------
    The right side of «=» is ONE box. The child types numbers (digits of any language, one decimal point), + − × ÷ (also * and /),
@@ -78,7 +80,7 @@ const OPS = { "+": { s: "+" }, "-": { s: "−" }, "*": { s: "×" }, "/": { s: "�
    real-time value "@sec"). parseSrc() turns it into b.x, the line the engine calculates (values and operations taking turns,
    ( … ) as { p: [...] }, a minus before a variable or brackets as { p: [...], neg: true }), or into a kind SyntaxError message. */
 const QUOTES = { "«": "»", '"': '"', "“": "”" };
-const OPCH = { "+": "+", "-": "-", "−": "-", "–": "-", "*": "*", "×": "*", "/": "/", "÷": "/", "(": "(", ")": ")", "（": "(", "）": ")" };
+const OPCH = { "+": "+", "-": "-", "−": "-", "–": "-", "*": "*", "×": "*", "/": "/", "÷": "/", "%": "%", "٪": "%", "(": "(", ")": ")", "（": "(", "）": ")" };
 const srcErr = (ar, en, py = "SyntaxError") => ({ err: [ar, en], py });
 function srcTokens(src) {                          // -> [{ k: "num"|"txt"|"var"|"op", v, raw }] or throws srcErr
   const out = [];
@@ -103,7 +105,7 @@ function srcTokens(src) {                          // -> [{ k: "num"|"txt"|"var"
       }
       if (/\p{L}/u.test(c)) throw srcErr("الحروف خارج العلامتين لا تُقرأ: اختر المتغيّر من القائمة (الزر الأيمن)، أو ضع الكلمة بين «» لتكون نصًّا.",
         "Letters outside quote marks are not read: choose the variable from the list (right click), or put the word between quote marks to make it a text.", "NameError");
-      throw srcErr(`الرمز «${c}» لا تعرفه الصفحة. المسموح: أرقام، ومتغيّرات، ونص بين علامتين، و + − × ÷ ( ).`, `The page does not know the sign “${c}”. Allowed: numbers, variables, a text between quote marks, + − × ÷ ( ).`);
+      throw srcErr(`الرمز «${c}» لا تعرفه الصفحة. المسموح: أرقام، ومتغيّرات، ونص بين علامتين، و + − × ÷ % ( ).`, `The page does not know the sign “${c}”. Allowed: numbers, variables, a text between quote marks, + − × ÷ ( ).`);
     }
   }
   return out;
@@ -203,6 +205,11 @@ const EVERY = (sec, ...body) => ({ t: "loop", lp: "timer", sec, body });
 const WHILE = (q, ...body) => Object.assign({ t: "loop", lp: "while" }, q, { body });
 const DOWHILE = (q, ...body) => Object.assign({ t: "loop", lp: "do" }, q, { body });
 const WAIT = sec => ({ t: "wait", sec });            // «⏳ انتظر [N] ثانية»: 0.1 to 60, real seconds
+// «⛔ اكسر الحلقة» (owner, 20 Dec 2026: «مهم جدًا»; chose 1-A 2-A): Python's break. It leaves the NEAREST loop at once and the
+// program goes on after that loop. Only inside a loop (the ＋ menu offers it there only; outside one it is a SyntaxError, as Python).
+const BRK = () => ({ t: "brk" });
+// does this loop body break ITS loop? (a «اكسر» in it or in its «إذا», not one inside an inner loop)
+const hasBrk = list => list.some(b => b.t === "brk" || (b.t === "if" && kidsOf(b).some(hasBrk)));
 const CLS = () => ({ t: "clear" });                  // «🧽 امسح الورقة»: clean paper, turtle back in the middle facing up (4-A)
 // the loop kinds, in the order of the small list on a loop's first word («كرّر ▾»)
 const LOOPS = {
@@ -224,7 +231,7 @@ const isClk = x => typeof x === "string" && x[0] === "$" && !!CLOCKS[x.slice(1)]
 const someBlock = (list, f) => list.some(b => f(b) || kidsOf(b).some(l => someBlock(l, f)));
 // a program with a new loop kind or «انتظر»/«امسح» runs live (live.js); an endless one (دائمًا / المؤقّت) runs until ⏹
 const isLive = list => someBlock(list, b => b.t === "loop" || b.t === "wait" || b.t === "clear");
-const isEndless = list => someBlock(list, b => b.t === "loop" && (b.lp === "forever" || b.lp === "timer"));
+const isEndless = list => someBlock(list, b => b.t === "loop" && (b.lp === "forever" || b.lp === "timer") && !hasBrk(b.body));   // (one that can break may end)
 // «🖨️ اطبع» and «✍️ اكتب على الورقة» (owner chose 1-A 2-A 3-A, 19 Dec 2026). An ITEM is a text or a value:
 //   { s: "عمري" }  a text, typed by the child (cleanText: one line, at most LIMITS.text characters)
 //   { n: 9 } / { n: "$v1" } / { n: "$@sec" }  a value: a number, a variable or a real-time value (the value menu of «=»)
@@ -273,8 +280,9 @@ const KIND = {
   asg: { ar: "متغيّر =", en: "Variable =", make: v => ASG(v, 1) },
   wait: { ar: "انتظر", en: "Wait", make: () => WAIT(1) },
   clear: { ar: "امسح الورقة", en: "Clear the paper", make: () => CLS() },
+  brk: { ar: "اكسر الحلقة", en: "Break the loop", make: () => BRK() },
   print: { ar: "اطبع", en: "Print", make: () => PRINT(TX(T("مرحبًا يا عالم", "Hello, world"))) },
   write: { ar: "اكتب على الورقة", en: "Write on the paper", make: () => WRITE(TX(T("مرحبًا", "Hello"))) },
 };
-const KICON = { shape: "⬟", fd: "⬆", bk: "⬇", turn: "↪", repeat: "🔁", forever: "∞", timer: "⏱", while: "🔄", do: "🔃", color: "🎨", pen: "✏️", if: "❓", asg: "📦", wait: "⏳", clear: "🧽", print: "🖨️", write: "✍️" };
+const KICON = { shape: "⬟", fd: "⬆", bk: "⬇", turn: "↪", repeat: "🔁", forever: "∞", timer: "⏱", while: "🔄", do: "🔃", color: "🎨", pen: "✏️", if: "❓", asg: "📦", wait: "⏳", clear: "🧽", print: "🖨️", write: "✍️", brk: "⛔" };
 const LOOPKINDS = new Set(["repeat", "forever", "timer", "while", "do"]);   // the ＋ menu items that make a loop (limited by LIMITS.depth)

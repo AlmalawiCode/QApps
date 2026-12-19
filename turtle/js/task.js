@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* task.js — «سلّم الحل»: the task mode (/turtle/?task=seed-05-2) and the link to one example (/turtle/?ex=N).
    Holds: TASK (the task now open, or null), linkStart() (called by main.js at start-up: ?task= / ?ex=),
    the banner above the paper (title, request, «✅ سلّم الحل», «↩ إلى الدرس», the answer), the target drawn faintly

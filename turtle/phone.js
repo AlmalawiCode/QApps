@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* /turtle on a phone or an upright tablet: the three tabs at the bottom (owner chose 2-A and 4-A, 17 Dec 2026).
    🎨 drawing · 🧩 code · 📚 examples. The turtle itself lives in turtle.js (shared with the computer screen). */
 (() => {

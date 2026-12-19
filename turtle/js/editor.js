@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* editor.js — «برنامجك»: the blocks on screen and every tap / change on them.
    Holds: blockHTML() (one block -> HTML, per kind), listHTML(), askHTML() (a question of «إذا» / «طالما»), numIn() / varSel()
    (number boxes and the variable menu, with the real-time values «🕒 الثانية الآن» when clocksOn), lpick() + switchLoop()
@@ -61,11 +62,11 @@ const badText = b => b.bad ? `⚠ ${T(b.bad.err[0], b.bad.err[1])}${pyName(b.bad
 function xboxHTML(b) {
   const keys = vars.map(x => `<button type="button" class="vk" data-xk-v="${x.id}">${esc(x.name)}</button>`).join("") +
     clockIds().map(id => `<button type="button" class="vk clk" data-xk-v="${id}">${xvName(id)}</button>`).join("") +
-    ["+", "−", "×", "÷", "(", ")"].map(c => `<button type="button" class="ok" data-xk="${c}">${c}</button>`).join("") +
+    ["+", "−", "×", "÷", "%", "(", ")"].map(c => `<button type="button" class="ok" data-xk="${c}">${c}</button>`).join("") +
     `<button type="button" class="tk" data-xk-t>«${T("نص", "text")}»</button>`;
   return `<span class="xline">${varSel(b)} <b class="eq">=</b> <span class="xbox${b.bad ? " bad" : ""}" contenteditable="true" dir="${T("rtl", "ltr")}" spellcheck="false" autocorrect="off" autocapitalize="off" ` +
     `role="textbox" aria-label="${T("الجهة اليمنى من =: أرقام ورموز، والمتغيّر يُختار بالزر الأيمن", "The right side of =: numbers and signs; choose a variable with a right click")}" ` +
-    `title="${T("اكتب أرقامًا و + − × ÷ ( ). المتغيّر: الزر الأيمن أو ضغطة طويلة", "Type numbers and + − × ÷ ( ). A variable: right click or long press")}">${srcHTML(srcOf(b))}</span></span>` +
+    `title="${T("اكتب أرقامًا و + − × ÷ % ( ). المتغيّر: الزر الأيمن أو ضغطة طويلة", "Type numbers and + − × ÷ % ( ). A variable: right click or long press")}">${srcHTML(srcOf(b))}</span></span>` +
     `<span class="xkeys" aria-label="${T("أزرار", "keys")}">${keys}</span><span class="xerr" role="alert"${b.bad ? "" : " hidden"}>${esc(badText(b))}</span>`;
 }
 // the box read back: typed text, and { v: id } for each piece (a <br> or a <div> a browser may add is read as its text)
@@ -315,6 +316,7 @@ function blockHTML(b, path, depth) {
   }
   else if (b.t === "wait") inner = `⏳ ${T("انتظر", "Wait")} ${numIn("sec", b.sec, LIMITS.secMin, LIMITS.secMax)} ${T("ثانية", "s")}`;
   else if (b.t === "clear") inner = `🧽 ${T("امسح الورقة", "Clear the paper")}`;
+  else if (b.t === "brk") inner = `⛔ ${T("اكسر الحلقة", "Break the loop")} <small class="brkw">${T("اخرج من الحلقة الآن", "leave the loop now")}</small>`;
   else if (b.t === "print") inner = `🖨️ ${T("اطبع", "Print")} <span class="pitems">${b.items.map((it, k) => itemHTML(it, k, b.items.length > 1)).join("")}` +
     (b.items.length < LIMITS.items ? `<button type="button" class="padd" data-padd title="${T("أضف خانة: نص أو قيمة", "Add an item: a text or a value")}" aria-label="${T("أضف خانة", "Add an item")}">＋</button>` : "") + `</span>`;
   else if (b.t === "write") inner = `✍️ ${T("اكتب على الورقة", "Write on the paper")} ${itemHTML(b.item, 0, false)} ${T("بحجم", "size")} ${numIn("size", b.size, LIMITS.wsMin, LIMITS.wsMax, 2)} ` +
@@ -341,7 +343,7 @@ function blockHTML(b, path, depth) {
 function addHTML(prefix, depth, label, title, inFt) {
   // «إذا» needs a loop around it, unless there is a variable to ask about. The ＋ opens a short list of the commands as
   // small coloured blocks (owner, 18 Dec 2026: "a list to choose")
-  const kinds = Object.entries(KIND).filter(([k]) => (!LOOPKINDS.has(k) || depth < LIMITS.depth) && (k !== "if" || depth > 0 || vars.length || clocksOn));
+  const kinds = Object.entries(KIND).filter(([k]) => (!LOOPKINDS.has(k) || depth < LIMITS.depth) && (k !== "if" || depth > 0 || vars.length || clocksOn) && (k !== "brk" || depth > 0));   // «اكسر الحلقة»: inside a loop only
   return `<div class="add${inFt ? " inft" : ""}${label ? " lab" : ""}" data-list="${prefix}" data-d="${depth}"><button type="button" class="addbtn" data-open aria-haspopup="true" aria-expanded="false" title="${title || T("أضف أمرًا", "Add a command")}">` +
     (label ? `<span class="addlab">${label}</span>` : `<span class="plus">＋</span>${depth ? "" : `<span class="addlab">${T("أضف أمرًا", "Add a command")}</span>`}`) + `</button>` +
     `<div class="addmenu" role="menu" hidden>${kinds.map(([k, v]) => `<button type="button" role="menuitem" class="mi ${k}" data-add="${k}"><span class="ico">${KICON[k]}</span>${L === "ar" ? v.ar : v.en}</button>`).join("")}</div></div>`;

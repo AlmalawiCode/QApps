@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* run.js — the «ارسم» button, pausing, and «tap a line to see its command».
    Holds: runState + setRun() (the button's busy / pause / resume / stop / again states), start() (compile + start drawing,
    or the live runner for a program that works with time), resumeJob() (▶ after a pause or after step by step),
@@ -130,6 +131,7 @@ function blockText(b, env) {
   if (b.t === "asg") return `${vname("$" + b.v)} = ${xText(xOf(b), env)}`;
   if (b.t === "wait") return T(`انتظر ${fmt(b.sec, env)} ثانية`, `wait ${fmt(b.sec, env)} s`);
   if (b.t === "clear") return T("امسح الورقة", "clear the paper");
+  if (b.t === "brk") return T("اكسر الحلقة", "break the loop");
   if (b.t === "loop") return loopText(b, env);
   if (b.t === "print") return T("اطبع ", "print ") + itemsText(b.items, env);
   if (b.t === "write") return T(`اكتب على الورقة ${itemsText([b.item], env)} بحجم ${fmt(b.size, env)}`, `write on the paper ${itemsText([b.item], env)} size ${fmt(b.size, env)}`)

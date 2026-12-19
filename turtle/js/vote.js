@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* vote.js — «شارك للتصويت»: a picture card for a WhatsApp group, made on the device.
    Holds: the card font and logo, makeCard() (the picture), the vote dialog and its preview.
    Depends on: core, draw (the canvas, segsBox, paintText: written texts are on the card too), run (job), gallery (chosen). */

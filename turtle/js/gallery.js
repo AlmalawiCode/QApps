@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* gallery.js — the examples window: cards with small drawings, choosing one, «صفحة فارغة».
    Holds: chosen (index of the example now in «برنامجك»), exProg() (a copy of an example, its texts in the page's language),
    summary() (one line per program), screenThumb() (the card of a program that only prints), thumb() (an endless program:
@@ -19,7 +20,7 @@ function summary(list) {                          // one short line, e.g. «كر
     if (b.t === "color") return `${T("لون", "colour")}: ${b.c === "random" ? T(COLORS.random.ar, COLORS.random.en) : colName(b.c)}`;
     if (b.t === "repeat") return `${T("كرّر", "repeat")} ${fmt(b.n)}: ${summary(b.body)}`;
     if (b.t === "loop") return b.lp === "do" ? `${T("نفّذ", "do")} (${summary(b.body)}) ${loopText(b).replace(/^.*?(ثم|then)/, "$1")}` : `${loopText(b)}: ${summary(b.body)}`;
-    if (b.t === "wait" || b.t === "clear" || b.t === "print" || b.t === "write") return blockText(b);
+    if (b.t === "wait" || b.t === "clear" || b.t === "brk" || b.t === "print" || b.t === "write") return blockText(b);
     if (b.t === "if") return condsOf(b).map((c, i) => { const sub = isRef(c.on) ? vname(c.on) : T("اللفة", "the lap");
         return T(`${i ? " وإلا إذا" : "إذا"} ${sub} ${condText(c)} (${summary(c.body)})`, `${i ? " else if" : "if"} ${sub} ${condText(c)} (${summary(c.body)})`); }).join("") +
       (b.alt.length ? T(` وإلا (${summary(b.alt)})`, ` else (${summary(b.alt)})`) : "");

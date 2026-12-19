@@ -172,6 +172,21 @@ The lesson pages (`/learn/programming/seed/ep-EE/`, built by `tools/learn_pages.
 - To fit these programs, `LIMITS.blocks` is 60 (it was 40). A clock that is never cleared keeps its lines: 250,000
   (`LIMITS.segments`) is about 5 hours of «ساعة كاملة».
 
+## «⛔ اكسر الحلقة» and «%» (owner: «مهم جدًا»; chose 1-A 2-A 3-A, 20 Dec 2026)
+- `{ t: "brk" }` (`BRK()`), Python's `break`: engine.js throws `BREAK`; the nearest «كرّر N» / `loop()` catches it and ends,
+  and the program goes on after that loop. Allowed in all five loops (1-A); the ＋ menu offers it only inside a loop
+  (`addHTML`: depth = loops around the list); outside one (a dragged block) it stops with a SyntaxError, as Python.
+  `hasBrk(body)` (blocks.js) = this loop's body breaks it (a «اكسر» in it or in its «إذا», not in an inner loop):
+  such a «دائمًا» / timer loop is not «endless» (`isEndless`, `Y_ENDLESS`), because it may end.
+- Python `break`. Logo has no break (2-A): a loop that breaks becomes a procedure `TO LOOP1 … END` written at the top,
+  called where the loop was, and «اكسر» is `STOP` (code.js `logoProcs`).
+- `%` «باقي القسمة»: in `OPS`, `OPCH` (also «٪»), `OPRANK` 2 (as × ÷, left to right), `pyOp` with Python's sign rule
+  (the sign of the divisor: -1 % 12 = 11); % 0 is a ZeroDivisionError. Logo `(MODULO a b)` (same sign rule).
+  The «=» keypad has a % key. vars_cases m1–m9 and k1–k6 check both against real Python.
+- 3-A: build.py puts a © notice at the top of every published turtle .js / .css; index.html has it in a comment and in the footer.
+- Examples 76–79 (appended): growing squares (break), three colours in turn (% 3), the first number 7 divides (both),
+  the 12-hour clock (% 12); section «اكسر الحلقة» in EXCATS.
+
 ## Add a new block kind (for example a new loop)
 
 1. `js/blocks.js`: write a maker (like `R()`), and add the kind to `KIND` (menu name + new block) and `KICON`. If it holds blocks, keep them in `body` so `kidsOf()` finds them. A new loop kind: add it to `LOOPS` and `LOOPKINDS` too. If it needs time, make `isLive()` see it.

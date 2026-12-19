@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* page.js — the page around the program: language, themes, help, the size of the drawing.
    Holds: applyLang() and the AR/EN button, tips() (button names on hover), THEMES + setTheme(), the «?» window,
    fitStage() (the biggest drawing the screen allows, with «🖥️ الشاشة» under it when the program prints, and the task

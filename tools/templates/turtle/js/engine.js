@@ -31,6 +31,7 @@ function clockNow(id) {
 }
 const secOf = v => Math.round(Math.min(LIMITS.secMax, Math.max(LIMITS.secMin, Number.isFinite(v) ? v : 1)) * 10) / 10;   // 0.1 … 60 seconds
 // what the machine gives back when it stops for a moment (the live runner waits for the drawing, or for real time)
+const BREAK = { brk: true };                      // thrown by «اكسر الحلقة», caught by the nearest loop (never an error)
 const Y_LAP = { t: "lap" }, Y_ENDLESS = { t: "lap", endless: true }, Y_CLEAR = { t: "clear" };
 
 /* ---------------- values, as in Python (owner chose 1-A 2-A 3-A 4-A, 19 Dec 2026) ---------------- */
@@ -74,16 +75,20 @@ function pyOp(a, op, b) {
       if (readNum(tx) !== null) throw kidErr(`«${tx}» هنا نص لأنه بين علامتين، وليس رقمًا. احذف العلامتين ليصبح رقمًا.`, `«${tx}» is a text here, because it is between quote marks, not a number. Remove the marks to make it a number.`, "TypeError");
       throw kidErr(`لا أستطيع أن أجمع نصًّا («${tx}») مع رقم (${nf(other)}). اجعل الاثنين نصًّا أو الاثنين رقمًا.`, `I cannot add a text («${tx}») and a number (${nf(other)}). Make both texts, or both numbers.`, "TypeError");
     }
-    throw kidErr(`${op === "-" ? "الطرح" : "القسمة"} للأرقام فقط، و«${tx}» نص.`, `${op === "-" ? "Subtraction" : "Division"} is for numbers only, and «${tx}» is a text.`, "TypeError");
+    throw kidErr(`${op === "-" ? "الطرح" : op === "%" ? "باقي القسمة" : "القسمة"} للأرقام فقط، و«${tx}» نص.`, `${op === "-" ? "Subtraction" : op === "%" ? "The remainder" : "Division"} is for numbers only, and «${tx}» is a text.`, "TypeError");
   }
   const x = numV(a), y = numV(b), fl = isFlt(a) || isFlt(b) || !Number.isInteger(x) || !Number.isInteger(y);
   let r;
   if (op === "/") { if (y === 0) throw { zero: true }; r = x / y; }
+  else if (op === "%") {                           // Python: the remainder has the sign of the divisor (-1 % 12 = 11, 7 % -3 = -2)
+    if (y === 0) throw { zero: true };
+    r = x % y; if (r !== 0 && (r < 0) !== (y < 0)) r += y; if (r === 0) r = 0;   // (no −0)
+  }
   else r = op === "+" ? x + y : op === "-" ? x - y : x * y;
   if (!Number.isFinite(r) || Math.abs(r) > NMAX) throw kidErr("هذا الرقم أكبر مما تستطيع الصفحة حفظه بدقّة (أكبر من 1,000,000,000,000,000).", "This number is bigger than the page can keep exactly (more than 1,000,000,000,000,000).");
   return op === "/" || fl ? new Flt(r) : r;
 }
-const OPRANK = { "+": 1, "-": 1, "*": 2, "/": 2 };
+const OPRANK = { "+": 1, "-": 1, "*": 2, "/": 2, "%": 2 };
 // a value of a «=» line: a number (2 or 2.5), a text { s }, brackets { p }, or "$<id>" (get() reads it)
 const litV = n => Number.isInteger(n) ? n : new Flt(n);
 // a minus before a value (−الطول, −(2 + 3)): as Python's unary minus; a text cannot take it
@@ -227,18 +232,25 @@ function machine(p, o = {}) {
         try { r = evalX(x, val); }
         catch (e) {                                  // ÷ 0: which value is 0 now
           if (!e || !e.zero) throw e;
-          const z = (() => { let id = null; const look = l => l.forEach((t, i) => { if (i > 1 && l[i - 1] === "/" && isRef(t) && numV(val(t)) === 0) id = t; if (t && Array.isArray(t.p)) look(t.p); }); look(x); return id; })();
-          throw z && !isClk(z) ? kidErr(`لا يمكن القسمة على صفر: قيمة ${nm(z.slice(1))} الآن 0`, `You cannot divide by zero: ${nm(z.slice(1))} is 0 now`, "ZeroDivisionError")
-            : kidErr("لا يمكن القسمة على صفر.", "You cannot divide by zero.", "ZeroDivisionError");
+          const z = (() => { let id = null; const look = l => l.forEach((t, i) => { if (i > 1 && (l[i - 1] === "/" || l[i - 1] === "%") && isRef(t) && numV(val(t)) === 0) id = t; if (t && Array.isArray(t.p)) look(t.p); }); look(x); return id; })();
+          const md = !xHas(x, "/") ? T(" (ولا حساب باقي القسمة عليه)", " (nor take a remainder by it)") : "";   // the 0 came after «%»
+          throw z && !isClk(z) ? kidErr(`لا يمكن القسمة على صفر${md}: قيمة ${nm(z.slice(1))} الآن 0`, `You cannot divide by zero${md}: ${nm(z.slice(1))} is 0 now`, "ZeroDivisionError")
+            : kidErr(`لا يمكن القسمة على صفر${md}.`, `You cannot divide by zero${md}.`, "ZeroDivisionError");
         }
         env[b.v] = r; snap = Object.assign({}, env); note(b, "asg", path, it, ns, s0, { steps });
       }
       else if (b.t === "repeat") { const n = Math.trunc(clamp(numIn(b.n, ["كرّر", "Repeat"]), 0, LIMITS.repeat));   // the count is read once, when the loop starts; a whole number ≥ 0, as Python int()
-        for (let k = 0; k < n && !M.over; k++) {
-          note(b, "lap", path, it.concat(k + 1), ns.concat(n), M.segs.length);
-          yield* run(b.body, path + ".", it.concat(k + 1), ns.concat(n));
-          if (o.live) yield Y_LAP;
-        } }
+        try {
+          for (let k = 0; k < n && !M.over; k++) {
+            note(b, "lap", path, it.concat(k + 1), ns.concat(n), M.segs.length);
+            yield* run(b.body, path + ".", it.concat(k + 1), ns.concat(n));
+            if (o.live) yield Y_LAP;
+          }
+        } catch (e) { if (e !== BREAK) throw e; } }   // «اكسر الحلقة»: this loop ends here; the program goes on after it
+      else if (b.t === "brk") {                     // «⛔ اكسر الحلقة»: Python's break
+        if (!it.length) throw kidErr("«اكسر الحلقة» يعمل داخل حلقة فقط: ضعه داخل «كرّر»، وغالبًا داخل «إذا».", "“Break the loop” works only inside a loop: put it inside a «Repeat», usually inside an «If».", "SyntaxError");
+        note(b, "brk", path, it, ns, s0); throw BREAK;
+      }
       else if (b.t === "if" && (it.length || isRef(b.on))) {
         const cs = condsOf(b); let br = -1;           // asked top to bottom; each question reads its variables only when it is asked
         for (let q = 0; q < cs.length; q++) { askOk(cs[q]); if (passes(cs[q], it, env)) { br = q; break; } }
@@ -270,7 +282,8 @@ function machine(p, o = {}) {
     const answer = () => { askOk(b); return passes(b, it, env); };   // the question is asked outside the lap
     const why = () => `${subjNow(b, it, env)} ${condText(b, false, env)}`;
     let k = 0, laps = 0, w0 = M.waits;
-    for (;;) {
+    const ends = hasBrk(b.body);                    // a «اكسر الحلقة» inside: «دائمًا» / the timer may end, so they are not «endless»
+    try { for (;;) {
       if (M.over) return;
       if (lp === "while") {                         // «طالما»: asked BEFORE every lap
         const yes = answer(); note(b, "while", path, it, ns, M.segs.length, { yes, lap: k + 1 });
@@ -289,8 +302,8 @@ function machine(p, o = {}) {
         const yes = answer(); note(b, "dowhile", path, it, ns, M.segs.length, { yes, lap: k });
         if (!yes) { if (k === 1 && !M.why) M.why = T(`«نفّذ» عمل مرة واحدة، ثم سأل: ${why()}، فتوقّف.`, `“Do” ran once, then asked: ${why()}, so it stopped.`); return; }
       }
-      yield lp === "forever" || lp === "timer" ? Y_ENDLESS : Y_LAP;
-    }
+      yield (lp === "forever" || lp === "timer") && !ends ? Y_ENDLESS : Y_LAP;
+    } } catch (e) { if (e !== BREAK) throw e; }    // «اكسر الحلقة»: the loop ends; the program goes on after it
   }
   // a «=» box that cannot be read stops the WHOLE program before anything runs, as a SyntaxError does in Python (owner chose 4-A)
   const bad = (function find(list) { for (const b of list) { if (b.t === "asg" && b.bad) return b; for (const l of kidsOf(b)) { const r = find(l); if (r) return r; } } return null; })(p);

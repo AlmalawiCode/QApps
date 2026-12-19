@@ -24,6 +24,8 @@ function loopsText(it, ns) {
 function stepText(e) {
   const b = e.b;
   const env = e.env, ns = e.ns[e.ns.length - 1];
+  if (e.kind === "brk") return T("⛔ اكسر الحلقة<small>نخرج من الحلقة الآن، ولا نكمل لفّاتها. البرنامج يكمل بالسطر الذي بعدها.</small>",
+    "⛔ Break the loop<small>We leave the loop now, with no more laps. The program goes on with the line after it.</small>");
   if (b.t === "loop" || e.kind === "wait" || e.kind === "clear") return loopStepText(e);
   if (e.kind === "lap") return T(`كرّر: بداية اللفة ${e.it[e.it.length - 1]} من ${ns}`, `Repeat: lap ${e.it[e.it.length - 1]} of ${ns} starts`);
   if (e.kind === "if") {                           // every question asked, top to bottom, until the first «yes»

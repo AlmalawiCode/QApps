@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* live.js — the live runner, for programs that work with time: «كرّر دائمًا ∞», «⏱ كل N ثانية، كرّر», «كرّر طالما»,
    «نفّذ … ثم كرّر طالما», «⏳ انتظر» and «🧽 امسح الورقة» (owner chose 1-A 2-A 3-A 4-A, 18 Dec 2026).
    A normal program is computed first (compile) and then animated (tick in draw.js). A live program may never end, so here

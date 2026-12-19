@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* cards.js — the slim one-line cards (owner chose 1-A … 6-A, 19 Dec 2026, proposal «Compact Cards»).
    Holds:
    - the touched card: touching a card (or tabbing into it) marks it .sel, and only then its ▲▼✕ show, as a small bar above

@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* main.js — start-up. Loaded LAST, after every other file (see index.html).
    Opens the program from the link (#p=…), or the task / example the link names (?task=, ?ex=: task.js), or example 0;
    applies the language, sizes the drawing and draws.

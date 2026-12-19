@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* share.js — the program in the link (#p=...), «شارك» and «احفظ الصورة».
    Holds: enc() / dec(), saveHash(), loadHash() (also old links), sanitize() + sanVars() (a shared link may hold anything:
    keep only known blocks, safe numbers and safe names), rawHas() / needsStart().
@@ -78,6 +79,7 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
     }
     else if (b.t === "wait") out.push(WAIT(sec(b.sec)));
     else if (b.t === "clear") out.push(CLS());
+    else if (b.t === "brk" && depth > 0) out.push(BRK());   // «اكسر الحلقة»: only inside a loop (depth = loops around it)
     else if (b.t === "print") { const its = (Array.isArray(b.items) ? b.items.slice(0, LIMITS.items) : []).map(item).filter(Boolean); if (its.length) out.push(PRINT(...its)); }
     else if (b.t === "write") { const it = item(b.item); if (it) out.push(WRITE(it, num(b.size, LIMITS.wsMin, LIMITS.wsMax, 18), b.rot === "flat" ? "flat" : "head")); }
     else if (b.t === "asg" && known.has(b.v)) {

@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* draw.js — the paper: the two canvases and the animation.
    Holds: ink (the drawing) and topCtx (the turtle + highlights on top), N (paper size 1000), job (the drawing now running),
    fitOf() / fitBox() (zoom to fit), line styles, drawSegs(), drawTurtle(), drawTop(), the speeds RATE/WALK,

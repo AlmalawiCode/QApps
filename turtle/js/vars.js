@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* vars.js — the «متغيّر جديد» window and the «📦 المتغيّرات» panel.
    Holds: VDICT (Arabic name -> code name), codeFor(), askVar() / varDone() (the dialog), showVars() (each variable and its value,
    and the real-time values the program uses).

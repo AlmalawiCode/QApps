@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* state.js — the program being edited and its variables.
    Holds: prog (the blocks in «برنامجك»), vars (its variables), variable helpers (isRef, varOf, vname, exVars, codeOk,
    RESERVED names), refsIn() / pruneVars() (a variable no block uses is dropped), clocksOn / usedClocks (the real-time values:

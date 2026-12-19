@@ -130,6 +130,7 @@ function blockText(b, env) {
   if (b.t === "asg") return `${vname("$" + b.v)} = ${xText(xOf(b), env)}`;
   if (b.t === "wait") return T(`انتظر ${fmt(b.sec, env)} ثانية`, `wait ${fmt(b.sec, env)} s`);
   if (b.t === "clear") return T("امسح الورقة", "clear the paper");
+  if (b.t === "brk") return T("اكسر الحلقة", "break the loop");
   if (b.t === "loop") return loopText(b, env);
   if (b.t === "print") return T("اطبع ", "print ") + itemsText(b.items, env);
   if (b.t === "write") return T(`اكتب على الورقة ${itemsText([b.item], env)} بحجم ${fmt(b.size, env)}`, `write on the paper ${itemsText([b.item], env)} size ${fmt(b.size, env)}`)

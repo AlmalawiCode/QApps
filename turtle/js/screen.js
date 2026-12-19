@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* screen.js — «🖥️ الشاشة»: where «🖨️ اطبع» writes its lines (owner chose 1-A 2-A 3-A, 19 Dec 2026).
    Holds: screenOn() (the strip is shown ONLY when the program has «اطبع»; the drawing shrinks a little to make room,
    see fitStage() in page.js), outNow() (which printed lines are on the screen now), showOut() (the last LIMITS.outShow

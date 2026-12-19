@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* core.js — the shared basics every other file uses.
    Holds: $ (getElementById), PHONE (the phone layout rule), the page language L and T(arabic, english),
    LIMITS (the largest numbers a program may use), esc() for HTML, showInfo() (the line under the drawing), toast(),

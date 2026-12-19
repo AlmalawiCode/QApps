@@ -46,6 +46,8 @@
   "ar:card37": "1c4b9de4d635",
   "ar:card13": "4ed0d5cbed2d",
   "ar:card75": "3f7ee120b0af",
+  "ar:card77": "9ca22015f41c",
+  "ar:card79": "7f0f6c226b03",
   "ar:card52": "8c1fea4d54cf",
   "ar:card53": "8afbcd315d87",
   "ar:card54": "7a3255beb0d1",
@@ -72,11 +74,13 @@
   "ar:card49": "2be6226a2342",
   "ar:card50": "dd49cb790713",
   "ar:card61": "ea945adcaadc",
+  "ar:card76": "e313e841cbf7",
+  "ar:card78": "92101f704810",
   "ar:card39": "03fc07814899",
   "ar:card40": "3dcfd94844bb",
   "ar:card51": "b3f0a2ead53f",
   "ar:card67": "1c7eafb4fcc7",
-  "ar:sections": "1أوامر بالترتيب:17,18 | 2التكرار:19,4,5,3,0,1,7,20 | 3تكرار داخل تكرار:21,6,22 | 4الألوان والقلم:23,2,24,27,11,25,26 | 5إذا… وإلا:8,28,9,29,10,30,31,32 | 6وإلا إذا:14,33 | 7المتغيّرات:12,34,15,16,42,41,73,74,71,72,36,35,38,37,13,75 | 8اطبع واكتب:52,53,54,60,55,59,70,56,62,64,65,63,69,57,66,58 | 9الوقت والتكرار الذي لا ينتهي:43,44,45,46,68,47,48,49,50,61 | 10مشاريع تجمع كل شيء:39,40,51,67",
+  "ar:sections": "1أوامر بالترتيب:17,18 | 2التكرار:19,4,5,3,0,1,7,20 | 3تكرار داخل تكرار:21,6,22 | 4الألوان والقلم:23,2,24,27,11,25,26 | 5إذا… وإلا:8,28,9,29,10,30,31,32 | 6وإلا إذا:14,33 | 7المتغيّرات:12,34,15,16,42,41,73,74,71,72,36,35,38,37,13,75,77,79 | 8اطبع واكتب:52,53,54,60,55,59,70,56,62,64,65,63,69,57,66,58 | 9الوقت والتكرار الذي لا ينتهي:43,44,45,46,68,47,48,49,50,61 | 10اكسر الحلقة:76,78 | 11مشاريع تجمع كل شيء:39,40,51,67",
   "ar:0": {
    "done": true,
    "py": "2d63b7a76609",
@@ -202,7 +206,7 @@
    "py": "b4fe4a062734",
    "logo": "925d0bb6f6c3",
    "ink": "76e6b57ded09",
-   "prog": "c6b3f32c4191",
+   "prog": "6676862db646",
    "info": "",
    "vars": "96f27ede8e3c",
    "from": "da092ebd06fe"
@@ -212,7 +216,7 @@
    "py": "be33c99611e0",
    "logo": "634f018f9e7a",
    "ink": "c86410c904cc",
-   "prog": "dec5e072e71f",
+   "prog": "7e824cc40489",
    "info": "",
    "vars": "558eea9eb0d3",
    "from": "05d610055a58"
@@ -232,7 +236,7 @@
    "py": "376fa2f0153c",
    "logo": "e7e1d339f9b1",
    "ink": "fcbeaff1bd07",
-   "prog": "881f63df7226",
+   "prog": "0ec88f6acda7",
    "info": "",
    "vars": "856842f6fe60",
    "from": "72655686ca11"
@@ -242,7 +246,7 @@
    "py": "ff59b0484a23",
    "logo": "34ec30a9005a",
    "ink": "3d3bd4173693",
-   "prog": "9cc527d0e515",
+   "prog": "bae6309c3b81",
    "info": "",
    "vars": "4e89abc57b19",
    "from": "8bd494c455b3"
@@ -422,7 +426,7 @@
    "py": "6b11f2dc8529",
    "logo": "fa48bfd730e0",
    "ink": "fe807ffb0e2f",
-   "prog": "15c375827182",
+   "prog": "82d3528efabc",
    "info": "",
    "vars": "2ffe522841fc",
    "from": "dbfdc68a1ac0"
@@ -432,7 +436,7 @@
    "py": "d31c721980a3",
    "logo": "8553d6b3f52f",
    "ink": "f66efcddc1dd",
-   "prog": "334b2a8b6a9f",
+   "prog": "0206d56b82dc",
    "info": "",
    "vars": "a63eeeb04eed",
    "from": "2c5b9e86f564"
@@ -442,7 +446,7 @@
    "py": "d37a3bc5e518",
    "logo": "db59925a6e95",
    "ink": "15e5fef6655a",
-   "prog": "1679887cd44a",
+   "prog": "fc9335269cae",
    "info": "",
    "vars": "39ae4b2cb629",
    "from": "341ab98a5c9e"
@@ -452,7 +456,7 @@
    "py": "faf31707ac76",
    "logo": "d4e4bae18a18",
    "ink": "1de8b8cf972f",
-   "prog": "71b112cadb6a",
+   "prog": "c2df8ee78d69",
    "info": "",
    "vars": "1f93f07f36e6",
    "from": "7d92d0ccdb1b"
@@ -462,7 +466,7 @@
    "py": "308501d47704",
    "logo": "96a4bb77b2ae",
    "ink": "fbe5b75d66c3",
-   "prog": "6b599f032ae7",
+   "prog": "3ffa97bb1e8d",
    "info": "",
    "vars": "855e297563c3",
    "from": "6f750593cb95"
@@ -472,7 +476,7 @@
    "py": "7efa11830858",
    "logo": "db71572ba146",
    "ink": "3ced4781d92b",
-   "prog": "a2e2424f8fc9",
+   "prog": "19ea6bd69363",
    "info": "",
    "vars": "182b8ec701bd",
    "from": "2dd2f13a97bf"
@@ -482,7 +486,7 @@
    "py": "8bd091a2ce3e",
    "logo": "483ca16cc613",
    "ink": "980523d7730b",
-   "prog": "ad306508e888",
+   "prog": "7c55dd01369c",
    "info": "",
    "vars": "9b77d2d18244",
    "from": "3b4c04aeb7f0"
@@ -492,7 +496,7 @@
    "py": "182e27547d02",
    "logo": "63fb92454070",
    "ink": "593b72eb5d28",
-   "prog": "b5c10147f58e",
+   "prog": "fe53252d2b08",
    "info": "",
    "vars": "e04ecd497db9",
    "from": "0358a77db7dd"
@@ -502,7 +506,7 @@
    "py": "df012f4450e2",
    "logo": "4b0afb079e3b",
    "ink": "60b3de5df505",
-   "prog": "a63b154c0cff",
+   "prog": "ddb6dcaebf6e",
    "info": "",
    "vars": "0d8993e9cffc",
    "from": "dba57302c916"
@@ -542,7 +546,7 @@
    "py": "8384fc9872c7",
    "logo": "a4544136917a",
    "ink": "f3fefc8b08a9",
-   "prog": "10b585e0242c",
+   "prog": "08f3feeebed5",
    "info": "هذا البرنامج يعمل بلا نهاية. اضغط «⏹ أوقف» لإيقافه.",
    "vars": "cc3bbb0bf66c",
    "from": "a74352555f74"
@@ -552,7 +556,7 @@
    "py": "2ef9e02d9bd8",
    "logo": "b8f52e0e2618",
    "ink": "84005c56b1fb",
-   "prog": "113019f04eca",
+   "prog": "760f1f3639e3",
    "info": "هذا البرنامج يعمل بلا نهاية. اضغط «⏹ أوقف» لإيقافه.",
    "vars": "d3ba6b192f32",
    "from": "f9927d5ea64d"
@@ -562,7 +566,7 @@
    "py": "d5eb3144b593",
    "logo": "025876b9ed66",
    "ink": "b45f84d28fff",
-   "prog": "9098c65881a0",
+   "prog": "eb01c6eb05fd",
    "info": "",
    "vars": "da098c26e428",
    "from": "07994d36231e"
@@ -572,7 +576,7 @@
    "py": "0dfe733779cd",
    "logo": "cbe976fa4dcb",
    "ink": "80f26c9a2bd6",
-   "prog": "c8fbe3a1f50b",
+   "prog": "67c574f990d7",
    "info": "«كرّر طالما» لم يدخل ولا مرة: سأل أولًا، والطول (300) ليس أصغر من 200.",
    "vars": "d1889f819168",
    "from": "9744e6077909"
@@ -582,7 +586,7 @@
    "py": "f3567c2728d0",
    "logo": "bf601f71ff2c",
    "ink": "319cd8d7d4fe",
-   "prog": "205626d8c832",
+   "prog": "bd6de16b0ccf",
    "info": "«نفّذ» عمل مرة واحدة، ثم سأل: الطول (310) ليس أصغر من 200، فتوقّف.",
    "vars": "e79554b7bfa4",
    "from": "fb1c85721dc8"
@@ -592,7 +596,7 @@
    "py": "4c6c81874f5d",
    "logo": "0f6e8957e7fc",
    "ink": "ae45f924d782",
-   "prog": "20f75f3a692f",
+   "prog": "4b4a0cc07e47",
    "info": "هذا البرنامج يعمل بلا نهاية. اضغط «⏹ أوقف» لإيقافه.",
    "vars": "e90c5ca875e1",
    "from": "417220ee0f9a"
@@ -612,7 +616,7 @@
    "py": "bca9a397b925",
    "logo": "969d3747e310",
    "ink": "80f26c9a2bd6",
-   "prog": "cbcd1cb83b2d",
+   "prog": "a9f6f7b4c4f3",
    "info": "هذا البرنامج لا يرسم: ما طبعه تجده في «🖥️ الشاشة».",
    "vars": "1123db5e4265",
    "from": "910cc8ad0c95"
@@ -622,7 +626,7 @@
    "py": "9414fd739a36",
    "logo": "b2bb231f1116",
    "ink": "80f26c9a2bd6",
-   "prog": "7dde0300c420",
+   "prog": "1a94075dfeab",
    "info": "هذا البرنامج لا يرسم: ما طبعه تجده في «🖥️ الشاشة».",
    "vars": "d3b679afa431",
    "from": "dbec515196e3"
@@ -632,7 +636,7 @@
    "py": "970784dd0bc1",
    "logo": "709f4a52a9d5",
    "ink": "8315e322d0ac",
-   "prog": "a9f4cecf3878",
+   "prog": "2b91f9ecbfaf",
    "info": "",
    "vars": "ce8a9616e54a",
    "from": "a44e07f73a57"
@@ -642,7 +646,7 @@
    "py": "b300eb1bdf5f",
    "logo": "ece3fd5d765d",
    "ink": "86565557aece",
-   "prog": "f7675c02fd07",
+   "prog": "2bb2e42e430e",
    "info": "",
    "vars": "c289383ac516",
    "from": "f32931083e37"
@@ -672,7 +676,7 @@
    "py": "5c7e50352c9e",
    "logo": "b1bfc6eff2a0",
    "ink": "80f26c9a2bd6",
-   "prog": "e58d065aee20",
+   "prog": "ca6230d5eb22",
    "info": "هذا البرنامج لا يرسم: ما طبعه تجده في «🖥️ الشاشة».",
    "vars": "ef3aee99b420",
    "from": "cb2661dd5187"
@@ -682,7 +686,7 @@
    "py": "b7f78df49c1c",
    "logo": "b5f2e06b2e4d",
    "ink": "80f26c9a2bd6",
-   "prog": "cf908e1c644d",
+   "prog": "25b9df12d896",
    "info": "هذا البرنامج لا يرسم: ما طبعه تجده في «🖥️ الشاشة».",
    "vars": "cac229becc73",
    "from": "45f5592d132b"
@@ -692,7 +696,7 @@
    "py": "d90e4dca5ead",
    "logo": "7909818db8cd",
    "ink": "b51be5e1da27",
-   "prog": "d6bcfa621925",
+   "prog": "a7e36e551cb8",
    "info": "",
    "vars": "ef3aee99b420",
    "from": "418ed12e5fef"
@@ -712,7 +716,7 @@
    "py": "0dafc7e98fee",
    "logo": "cfc127ff384f",
    "ink": "8eaa1da1a9f1",
-   "prog": "998250816fd3",
+   "prog": "52ac1d86935b",
    "info": "",
    "vars": "da89d27f9d4c",
    "from": "d22d5dd86ed9"
@@ -722,7 +726,7 @@
    "py": "c03b44fb1cc6",
    "logo": "427366d8bd55",
    "ink": "8fd7044dbe86",
-   "prog": "7e6b380a45be",
+   "prog": "2ab23d366a63",
    "info": "",
    "vars": "4cca6192e521",
    "from": "34c9bbd46a00"
@@ -752,7 +756,7 @@
    "py": "abc2f8d6a614",
    "logo": "8c22920352ca",
    "ink": "3fd4eb2accd2",
-   "prog": "ccdabd82f02c",
+   "prog": "0f41a721708f",
    "info": "هذا البرنامج يعمل بلا نهاية. اضغط «⏹ أوقف» لإيقافه.",
    "vars": "9acb71a8d5cb",
    "from": "de0fc1cc2791"
@@ -762,7 +766,7 @@
    "py": "75b14cf6f60d",
    "logo": "3674235d010a",
    "ink": "f75635e57954",
-   "prog": "a171da120114",
+   "prog": "448aa17daeef",
    "info": "هذا البرنامج يعمل بلا نهاية. اضغط «⏹ أوقف» لإيقافه.",
    "vars": "e531c6888389",
    "from": "0f97e8b8e57d"
@@ -772,7 +776,7 @@
    "py": "c6cf6b6367ba",
    "logo": "f34f4340135f",
    "ink": "240688ee3d98",
-   "prog": "2749238f8cbb",
+   "prog": "cdc2be05da9d",
    "info": "",
    "vars": "e3f1b90c2409",
    "from": "db9bea58512d"
@@ -782,7 +786,7 @@
    "py": "15cd9f7f0024",
    "logo": "0691eb7c4003",
    "ink": "80f26c9a2bd6",
-   "prog": "04c76516004b",
+   "prog": "85a30f8e662a",
    "info": "هذا البرنامج لا يرسم: ما طبعه تجده في «🖥️ الشاشة».",
    "vars": "1123db5e4265",
    "from": "ac5a820548ca"
@@ -792,7 +796,7 @@
    "py": "415b7e88fc06",
    "logo": "7a22e1f6b119",
    "ink": "80c1022afead",
-   "prog": "d270fc3fe718",
+   "prog": "8e2e2463608c",
    "info": "",
    "vars": "8e8ba53266b8",
    "from": "ac5e152c539b"
@@ -802,7 +806,7 @@
    "py": "9096a3f3b82a",
    "logo": "e86cb5140515",
    "ink": "69a420276a83",
-   "prog": "6f70d1fdb6d4",
+   "prog": "a52b56a01723",
    "info": "",
    "vars": "cbdd6fbe13bc",
    "from": "78e63f017d4d"
@@ -812,7 +816,7 @@
    "py": "b03e8aa933b0",
    "logo": "11b4c463b8c2",
    "ink": "ef39b4a243ac",
-   "prog": "122b20379aa4",
+   "prog": "4bf38b9629f4",
    "info": "",
    "vars": "36141d23d45a",
    "from": "0a15429a1311"
@@ -822,7 +826,7 @@
    "py": "a9113738c6c8",
    "logo": "5e4577c0cafc",
    "ink": "486b15bf322e",
-   "prog": "cc0fbc6e165f",
+   "prog": "d2c26308c1c8",
    "info": "",
    "vars": "92ee92610ffb",
    "from": "8b7bfecf242b"
@@ -832,10 +836,50 @@
    "py": "06b875c03370",
    "logo": "345052b15704",
    "ink": "a71bf071d5ed",
-   "prog": "0f2612d06315",
+   "prog": "eb89162a5111",
    "info": "",
    "vars": "ada7b77bf6b9",
    "from": "e719d2401560"
+  },
+  "ar:76": {
+   "done": true,
+   "py": "64e46dc4a085",
+   "logo": "035b2069d3b1",
+   "ink": "a1b7423316fa",
+   "prog": "17c8d70d14eb",
+   "info": "",
+   "vars": "20ae61996052",
+   "from": "49f4e561fac1"
+  },
+  "ar:77": {
+   "done": true,
+   "py": "46bec0c18ffe",
+   "logo": "6b81b2b43b4e",
+   "ink": "4e818b3c8482",
+   "prog": "6906485bfd1e",
+   "info": "",
+   "vars": "7b437e598048",
+   "from": "453de74b72a5"
+  },
+  "ar:78": {
+   "done": true,
+   "py": "10deb128a026",
+   "logo": "a4f5dd167fd5",
+   "ink": "f312b8de008b",
+   "prog": "a1a3a517b860",
+   "info": "",
+   "vars": "b81a505a542e",
+   "from": "5c2606e61c8f"
+  },
+  "ar:79": {
+   "done": true,
+   "py": "9a5989b2ce75",
+   "logo": "dde659318409",
+   "ink": "ed57899cd450",
+   "prog": "8d7617ae13b7",
+   "info": "",
+   "vars": "03262ba6f76a",
+   "from": "02bc808170b7"
   },
   "en:card17": "1ddd315f47ec",
   "en:card18": "e1863a2f2578",
@@ -883,6 +927,8 @@
   "en:card37": "a575466a4151",
   "en:card13": "56d37862d423",
   "en:card75": "ff40423c1c1a",
+  "en:card77": "c8b48b739767",
+  "en:card79": "ed41663bbaf8",
   "en:card52": "b7f4c7e4f964",
   "en:card53": "e0b0ec4b7159",
   "en:card54": "b20b2be5773e",
@@ -909,11 +955,13 @@
   "en:card49": "250499fbb39b",
   "en:card50": "4ec0643555cd",
   "en:card61": "9c95b425e425",
+  "en:card76": "687b892f0cdf",
+  "en:card78": "edd396cd2e8f",
   "en:card39": "0fba9758358d",
   "en:card40": "8d6332d39594",
   "en:card51": "6ee4d83639bf",
   "en:card67": "1eb15fbaa595",
-  "en:sections": "1Commands in order:17,18 | 2Repeat:19,4,5,3,0,1,7,20 | 3Loop inside a loop:21,6,22 | 4Colours and the pen:23,2,24,27,11,25,26 | 5If … else:8,28,9,29,10,30,31,32 | 6Else if:14,33 | 7Variables:12,34,15,16,42,41,73,74,71,72,36,35,38,37,13,75 | 8Print and write:52,53,54,60,55,59,70,56,62,64,65,63,69,57,66,58 | 9Time and endless loops:43,44,45,46,68,47,48,49,50,61 | 10Projects that combine everything:39,40,51,67",
+  "en:sections": "1Commands in order:17,18 | 2Repeat:19,4,5,3,0,1,7,20 | 3Loop inside a loop:21,6,22 | 4Colours and the pen:23,2,24,27,11,25,26 | 5If … else:8,28,9,29,10,30,31,32 | 6Else if:14,33 | 7Variables:12,34,15,16,42,41,73,74,71,72,36,35,38,37,13,75,77,79 | 8Print and write:52,53,54,60,55,59,70,56,62,64,65,63,69,57,66,58 | 9Time and endless loops:43,44,45,46,68,47,48,49,50,61 | 10Break the loop:76,78 | 11Projects that combine everything:39,40,51,67",
   "en:0": {
    "done": true,
    "py": "2d63b7a76609",
@@ -1039,7 +1087,7 @@
    "py": "ffae0e3100b7",
    "logo": "d07d3f94013e",
    "ink": "76e6b57ded09",
-   "prog": "eab1c6762045",
+   "prog": "f9bc0b40f8fa",
    "info": "",
    "vars": "92e948314ed7",
    "from": "d723daa925da"
@@ -1049,7 +1097,7 @@
    "py": "8ba6cc424837",
    "logo": "e7ba881529f8",
    "ink": "c86410c904cc",
-   "prog": "b650b8b32d18",
+   "prog": "341b43cdaba8",
    "info": "",
    "vars": "3d28065f57de",
    "from": "9198b6242be9"
@@ -1069,7 +1117,7 @@
    "py": "f94c002ac91d",
    "logo": "4db5d7109de6",
    "ink": "fcbeaff1bd07",
-   "prog": "2b40d55d7c9e",
+   "prog": "a46c9cf35aec",
    "info": "",
    "vars": "80ab434f52fe",
    "from": "7e56057f1bfb"
@@ -1079,7 +1127,7 @@
    "py": "065e54937610",
    "logo": "972b411fc8cc",
    "ink": "3d3bd4173693",
-   "prog": "488401f38ba0",
+   "prog": "b57c41c2aff2",
    "info": "",
    "vars": "e556d149ce45",
    "from": "7727762ee0a1"
@@ -1259,7 +1307,7 @@
    "py": "cfba2637ef97",
    "logo": "7280d4ca7dee",
    "ink": "fe807ffb0e2f",
-   "prog": "b65b93a7eb9c",
+   "prog": "dfb36bd6aef3",
    "info": "",
    "vars": "5a4712ec9db8",
    "from": "fdc9624178ba"
@@ -1269,7 +1317,7 @@
    "py": "e7c37488b12f",
    "logo": "3a2d709e304f",
    "ink": "f66efcddc1dd",
-   "prog": "2239c47dc240",
+   "prog": "14341b33d105",
    "info": "",
    "vars": "16e76b41f5a0",
    "from": "cc6473a63162"
@@ -1279,7 +1327,7 @@
    "py": "886ce5218d7e",
    "logo": "610e98dda1aa",
    "ink": "15e5fef6655a",
-   "prog": "9e74111f33bd",
+   "prog": "974dfbc69e58",
    "info": "",
    "vars": "54f8ebadfb21",
    "from": "158c960ad40b"
@@ -1289,7 +1337,7 @@
    "py": "f129aec50f4d",
    "logo": "1abbf0c95083",
    "ink": "1de8b8cf972f",
-   "prog": "6307f9cbcf8d",
+   "prog": "bd748d2c505c",
    "info": "",
    "vars": "4d76ff20361e",
    "from": "4be837eaca9e"
@@ -1299,7 +1347,7 @@
    "py": "ea07c99303f6",
    "logo": "e0beb99e3977",
    "ink": "fbe5b75d66c3",
-   "prog": "6346a7b1f70d",
+   "prog": "c0f97e1a5e69",
    "info": "",
    "vars": "a35198ef5026",
    "from": "c5534045cd83"
@@ -1309,7 +1357,7 @@
    "py": "15ee4094b196",
    "logo": "a8b03b780b30",
    "ink": "3ced4781d92b",
-   "prog": "f51a36fbc150",
+   "prog": "c90824acacce",
    "info": "",
    "vars": "0326038fd538",
    "from": "f73ed7e7b1c7"
@@ -1319,7 +1367,7 @@
    "py": "6dc0f993d0f1",
    "logo": "c4f77cdfbb83",
    "ink": "980523d7730b",
-   "prog": "66b1f572bbd6",
+   "prog": "1d04aefe13e3",
    "info": "",
    "vars": "19bea694f1a4",
    "from": "ae9fde13e9bc"
@@ -1329,7 +1377,7 @@
    "py": "c9841a7be49e",
    "logo": "28984b20eed0",
    "ink": "593b72eb5d28",
-   "prog": "ddb7142b855d",
+   "prog": "dcd0952591e5",
    "info": "",
    "vars": "19e3f6b91a31",
    "from": "8f10893e7a45"
@@ -1339,7 +1387,7 @@
    "py": "66e6e03e72cf",
    "logo": "cd64beaa59af",
    "ink": "60b3de5df505",
-   "prog": "fd1d1eff0cbf",
+   "prog": "d7f38d8d9ab7",
    "info": "",
    "vars": "2799a7c93285",
    "from": "8b6f68a9afc7"
@@ -1379,7 +1427,7 @@
    "py": "49264aa94cc6",
    "logo": "1afb437285d1",
    "ink": "f3fefc8b08a9",
-   "prog": "48a884d375df",
+   "prog": "99bd1179ad0c",
    "info": "This program runs forever. Press “⏹ Stop” to stop it.",
    "vars": "9ff5b578d3cf",
    "from": "8f74e009faea"
@@ -1389,7 +1437,7 @@
    "py": "c5383d81d29d",
    "logo": "a54756baa5ce",
    "ink": "84005c56b1fb",
-   "prog": "f9c8787a0cc8",
+   "prog": "b6f425c0268e",
    "info": "This program runs forever. Press “⏹ Stop” to stop it.",
    "vars": "bf07d31d551f",
    "from": "0d8f0d1893d3"
@@ -1399,7 +1447,7 @@
    "py": "2d71da007411",
    "logo": "768f22db9a2a",
    "ink": "b45f84d28fff",
-   "prog": "5f58a96a71b2",
+   "prog": "7dd04a0743bc",
    "info": "",
    "vars": "99f1db19b30b",
    "from": "7c5f5f4bcc6e"
@@ -1409,7 +1457,7 @@
    "py": "9c6c8508d807",
    "logo": "ca0d83861dd5",
    "ink": "80f26c9a2bd6",
-   "prog": "bebd2765cf5c",
+   "prog": "30ef36068453",
    "info": "“Repeat while” never ran: it asked first, and size (300) is not less than 200.",
    "vars": "2bd66739bb0f",
    "from": "31dae5ef3cb9"
@@ -1419,7 +1467,7 @@
    "py": "bbd024744db6",
    "logo": "2a5f68169909",
    "ink": "319cd8d7d4fe",
-   "prog": "ee0bf559d314",
+   "prog": "5970873b9054",
    "info": "“Do” ran once, then asked: size (310) is not less than 200, so it stopped.",
    "vars": "9f9afc7e4467",
    "from": "c5d8619e7708"
@@ -1429,7 +1477,7 @@
    "py": "6d42e90b997c",
    "logo": "5e02f6529ea7",
    "ink": "ae45f924d782",
-   "prog": "7bd3b75670e4",
+   "prog": "761c0dca56df",
    "info": "This program runs forever. Press “⏹ Stop” to stop it.",
    "vars": "1f417ea271d5",
    "from": "48f7666d896f"
@@ -1449,7 +1497,7 @@
    "py": "677c427dd06f",
    "logo": "e75562fc8889",
    "ink": "80f26c9a2bd6",
-   "prog": "bed128db891d",
+   "prog": "95e429e8c506",
    "info": "This program draws nothing: what it printed is on the “🖥️ Screen”.",
    "vars": "3e4c26da6058",
    "from": "25804e048f6e"
@@ -1459,7 +1507,7 @@
    "py": "717b218bda70",
    "logo": "5d2aa930d1cb",
    "ink": "80f26c9a2bd6",
-   "prog": "83f44343acbf",
+   "prog": "33247d737e50",
    "info": "This program draws nothing: what it printed is on the “🖥️ Screen”.",
    "vars": "af51c4bc21d0",
    "from": "0e37f82c1550"
@@ -1469,7 +1517,7 @@
    "py": "a3213bb0c264",
    "logo": "f5f897ae1d53",
    "ink": "8315e322d0ac",
-   "prog": "8068a458fff4",
+   "prog": "9d4eeb4dff46",
    "info": "",
    "vars": "220c7e266a3c",
    "from": "53c847acf37e"
@@ -1479,7 +1527,7 @@
    "py": "10c66b6d72ea",
    "logo": "1a3afd22d06e",
    "ink": "86565557aece",
-   "prog": "632743d10fa2",
+   "prog": "e646d77fd7bf",
    "info": "",
    "vars": "c064d7fe4a8d",
    "from": "0c4c75173a68"
@@ -1509,7 +1557,7 @@
    "py": "a2995605fb6a",
    "logo": "d36ed92a0571",
    "ink": "80f26c9a2bd6",
-   "prog": "ae6f6c10a91d",
+   "prog": "8db2fefdd6dc",
    "info": "This program draws nothing: what it printed is on the “🖥️ Screen”.",
    "vars": "2e0d632753ae",
    "from": "15405575eee6"
@@ -1519,7 +1567,7 @@
    "py": "ff662757fe05",
    "logo": "221dcdd29991",
    "ink": "80f26c9a2bd6",
-   "prog": "ea03ae21a270",
+   "prog": "e1585cb5240a",
    "info": "This program draws nothing: what it printed is on the “🖥️ Screen”.",
    "vars": "2578e4e5f679",
    "from": "87fd53b112a0"
@@ -1529,7 +1577,7 @@
    "py": "383d6a16f8da",
    "logo": "6fd3237c3e42",
    "ink": "b51be5e1da27",
-   "prog": "999132193096",
+   "prog": "754e6004fa26",
    "info": "",
    "vars": "5f2f86ee17fa",
    "from": "bb62fddcff7a"
@@ -1549,7 +1597,7 @@
    "py": "4a61b0a067bf",
    "logo": "4fd26af1385d",
    "ink": "de260515c36e",
-   "prog": "6b8dbe5c89e1",
+   "prog": "1851fd9065ca",
    "info": "",
    "vars": "6ddb0b522e89",
    "from": "c6f6749d179c"
@@ -1559,7 +1607,7 @@
    "py": "5c6cefd1099a",
    "logo": "240ceaae7f93",
    "ink": "8fd7044dbe86",
-   "prog": "3e49bdcc3900",
+   "prog": "d8002e9bebbd",
    "info": "",
    "vars": "1b0f9442ceb3",
    "from": "1fa823743a6b"
@@ -1589,7 +1637,7 @@
    "py": "82acd276960a",
    "logo": "b99c1b3e0af6",
    "ink": "3fd4eb2accd2",
-   "prog": "a2f8f0ee669b",
+   "prog": "4e4bb43e40e4",
    "info": "This program runs forever. Press “⏹ Stop” to stop it.",
    "vars": "ef1f43857342",
    "from": "168d5040cf1f"
@@ -1599,7 +1647,7 @@
    "py": "fecc76cc2796",
    "logo": "610800555176",
    "ink": "7be220e49509",
-   "prog": "5edd6224d6ca",
+   "prog": "d03ec509126d",
    "info": "This program runs forever. Press “⏹ Stop” to stop it.",
    "vars": "6352d68acb2b",
    "from": "869d049f22fb"
@@ -1609,7 +1657,7 @@
    "py": "86f93ab9535c",
    "logo": "a5e96c1fd31f",
    "ink": "240688ee3d98",
-   "prog": "fadd4451853b",
+   "prog": "511ffb5253d4",
    "info": "",
    "vars": "92752c3c0b84",
    "from": "8111d7df199b"
@@ -1619,7 +1667,7 @@
    "py": "9f7cf25735fe",
    "logo": "89052da69cac",
    "ink": "80f26c9a2bd6",
-   "prog": "890798cd74ab",
+   "prog": "1b78c3304d91",
    "info": "This program draws nothing: what it printed is on the “🖥️ Screen”.",
    "vars": "3e4c26da6058",
    "from": "5753eda392a3"
@@ -1629,7 +1677,7 @@
    "py": "f3f0bb1a0b8d",
    "logo": "ed3657ff642c",
    "ink": "72831ca9460b",
-   "prog": "bc4411b77b4e",
+   "prog": "c94f03fa7af8",
    "info": "",
    "vars": "f8f9881dbbd2",
    "from": "566e92cad902"
@@ -1639,7 +1687,7 @@
    "py": "b80653b3a288",
    "logo": "372684160f73",
    "ink": "1be5b242e410",
-   "prog": "73386dc60af6",
+   "prog": "c1c6567f322b",
    "info": "",
    "vars": "c4b565c06c3f",
    "from": "20d5b1f82c79"
@@ -1649,7 +1697,7 @@
    "py": "79b9512efc00",
    "logo": "8c0a0e1fca49",
    "ink": "ef39b4a243ac",
-   "prog": "ae46762088f1",
+   "prog": "81d5f832b109",
    "info": "",
    "vars": "9c4fedc0b42e",
    "from": "0c9022a9f8bf"
@@ -1659,7 +1707,7 @@
    "py": "76c44efa3db1",
    "logo": "db83a105fae5",
    "ink": "486b15bf322e",
-   "prog": "c9540b3e2fe9",
+   "prog": "a4b59f9981be",
    "info": "",
    "vars": "1156551123fe",
    "from": "60f92c3f79bb"
@@ -1669,10 +1717,50 @@
    "py": "275ffbf908b5",
    "logo": "f365948c30bb",
    "ink": "a71bf071d5ed",
-   "prog": "9446721f2136",
+   "prog": "a79c5a172d62",
    "info": "",
    "vars": "d578b78a9fa3",
    "from": "878b320929fa"
+  },
+  "en:76": {
+   "done": true,
+   "py": "817d5ae0d9ad",
+   "logo": "7387f0bfc128",
+   "ink": "a1b7423316fa",
+   "prog": "e5af0839d00c",
+   "info": "",
+   "vars": "3f97417c145f",
+   "from": "5186190ecd23"
+  },
+  "en:77": {
+   "done": true,
+   "py": "1f392c633322",
+   "logo": "88b3ddd78920",
+   "ink": "4e818b3c8482",
+   "prog": "f2079ef251cb",
+   "info": "",
+   "vars": "248da7579e09",
+   "from": "1445b8d6f051"
+  },
+  "en:78": {
+   "done": true,
+   "py": "9b789dbad690",
+   "logo": "3eeba76aedc7",
+   "ink": "f312b8de008b",
+   "prog": "c48f5d663601",
+   "info": "",
+   "vars": "0da70f7db957",
+   "from": "23a04dfbfc92"
+  },
+  "en:79": {
+   "done": true,
+   "py": "16c5894d876b",
+   "logo": "03da5dd7a47d",
+   "ink": "ed57899cd450",
+   "prog": "14576d9d0416",
+   "info": "",
+   "vars": "00bd41f6d4c6",
+   "from": "553c67666bd5"
   }
  },
  "errs": []

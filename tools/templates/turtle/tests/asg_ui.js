@@ -104,7 +104,7 @@ const R = []; const ok = (name, cond, info = '') => { R.push((cond ? 'PASS ' : '
   const inner = '#prog .blk.repeat .blk.asg';
   await clear(inner);
   ok('the keys under the box show while it is in use', await pg.$eval(inner + ' .xkeys', k => getComputedStyle(k).display === 'flex') &&
-    (await pg.$$eval(inner + ' .xkeys button', x => x.map(b => b.textContent).join('|'))) === 'العمر|+|−|×|÷|(|)|«نص»', await pg.$$eval(inner + ' .xkeys button', x => x.map(b => b.textContent).join('|')));
+    (await pg.$$eval(inner + ' .xkeys button', x => x.map(b => b.textContent).join('|'))) === 'العمر|+|−|×|÷|%|(|)|«نص»', await pg.$$eval(inner + ' .xkeys button', x => x.map(b => b.textContent).join('|')));
   ok('the keys are hidden when the box is not in use', await pg.$eval('#prog > .blk.asg .xkeys', k => getComputedStyle(k).display === 'none'));
   // 3) a letter typed outside «»: it is NOT written; the list opens, with a short reason
   await pg.keyboard.type('ع'); await sleep(60);

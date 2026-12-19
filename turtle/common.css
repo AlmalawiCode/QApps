@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
     :root {
       --navy:#0F1B2D; --orange:#FF5B2E; --ink:#1f2328; --muted:#5b6577; --paper:#f7f3ea; --card:#ffffff;
       --line:#e4e0d6; --bar:#0F1B2D; --strong:#0F1B2D; --surface:#ffffff; --chip:#f3efe6; --primary-hover:#1b2c47; --shape:#4f7cf0; --move:#2e8b57; --rep:#e4572e; --col:#8b5cf6; --turn:#23966f; --if:#0b8ba1; --bk:#1f6f46; --lv1:#b0297a; --lv1-line:#ffd1ea; --lv2:#8a5a12; --lv3:#1d6fa5; --lv4:#5a6b0d; --else:#9a3b12; --var:#d9822b; --radius:18px;
@@ -325,6 +326,8 @@
     :root { --time:#0f5f8c; --clr:#7a5c4f; }
     .blk.wait, .mi.wait, .stepchip.wait, .stepchip.tick { background:var(--time); }
     .blk.clear, .mi.clear, .stepchip.clear { background:var(--clr); }
+    .blk.brk, .mi.brk, .stepchip.brk { background:#c92a2a; }
+    .blk.brk .brkw { opacity:.85; font-weight:normal; }
     .mi.forever, .mi.timer, .mi.while, .mi.do, .stepchip.while, .stepchip.dowhile { background:var(--rep); }
     /* the loop's first word «كرّر ▾»: a small list that changes the kind of loop */
     .lpick { position:relative; display:inline-flex; }

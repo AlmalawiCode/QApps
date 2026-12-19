@@ -19,7 +19,7 @@ function summary(list) {                          // one short line, e.g. «كر
     if (b.t === "color") return `${T("لون", "colour")}: ${b.c === "random" ? T(COLORS.random.ar, COLORS.random.en) : colName(b.c)}`;
     if (b.t === "repeat") return `${T("كرّر", "repeat")} ${fmt(b.n)}: ${summary(b.body)}`;
     if (b.t === "loop") return b.lp === "do" ? `${T("نفّذ", "do")} (${summary(b.body)}) ${loopText(b).replace(/^.*?(ثم|then)/, "$1")}` : `${loopText(b)}: ${summary(b.body)}`;
-    if (b.t === "wait" || b.t === "clear" || b.t === "print" || b.t === "write") return blockText(b);
+    if (b.t === "wait" || b.t === "clear" || b.t === "brk" || b.t === "print" || b.t === "write") return blockText(b);
     if (b.t === "if") return condsOf(b).map((c, i) => { const sub = isRef(c.on) ? vname(c.on) : T("اللفة", "the lap");
         return T(`${i ? " وإلا إذا" : "إذا"} ${sub} ${condText(c)} (${summary(c.body)})`, `${i ? " else if" : "if"} ${sub} ${condText(c)} (${summary(c.body)})`); }).join("") +
       (b.alt.length ? T(` وإلا (${summary(b.alt)})`, ` else (${summary(b.alt)})`) : "");

@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* code.js — the code views: the same program as Logo and as Python.
    Holds: logoCode() / logoShape(), pyCode(), pyProgram() (the Python file with only the helpers it needs),
    renderCode() and the Logo / Python switch, lapUsed() (does an «if» ask this loop's lap?), loopLogo() / loopPy() (the new loops:
@@ -29,7 +30,18 @@ const logoWord = t => /^[^\s\[\](){};\\|~"]+$/u.test(String(t)) ? `"${t}` : `"|$
 function lgX(x) {
   const txt = t => isTxt(t) || (isRef(t) && textVars.has(t.slice(1))) || (t && Array.isArray(t.p) && xIsText(t.p));
   const val = t => t && typeof t === "object" && Array.isArray(t.p) ? (t.neg ? `(MINUS ${t.p.length === 1 ? val(t.p[0]) : `(${lgX(t.p)})`})` : `(${lgX(t.p)})`) : lg(t);
-  if (!xIsText(x)) return x.map((t, i) => i % 2 ? t : val(t)).join(" ");
+  if (!xIsText(x)) {
+    if (!x.includes("%")) return x.map((t, i) => i % 2 ? t : val(t)).join(" ");
+    // «%»: Logo has no sign for it; MODULO keeps Python's rule (the sign of the divisor). × ÷ % are worked left to right, as Python
+    const out = []; let cur = val(x[0]);
+    for (let i = 1; i < x.length; i += 2) {
+      const op = x[i], v = val(x[i + 1]);
+      if (op === "%") cur = `(MODULO ${/\s/.test(cur) && !/^\(.*\)$/.test(cur) ? `(${cur})` : cur} ${v})`;
+      else if (op === "*" || op === "/") cur = `${cur} ${op} ${v}`;
+      else { out.push(cur, op); cur = v; }
+    }
+    out.push(cur); return out.join(" ");
+  }
   // a text line: Logo's words. «أ + ب + ج» -> (WORD a b c); «النص × 3» -> REPEAT.WORD text 3
   const parts = []; let cur = null;
   for (let i = 0; i < x.length; i += 2) {
@@ -43,8 +55,17 @@ function lgX(x) {
 let textVars = new Set(), usesRepWord = false;
 const xIsText = x => { let k = false; xVals(x, t => { if (isTxt(t) || (isRef(t) && textVars.has(t.slice(1)))) k = true; }); return k; };
 const vnote = id => { const v = vars.find(x => x.id === id); return v && v.name !== v.code ? v.name : ""; };
+// «اكسر الحلقة» in Logo (owner chose 2-A, 20 Dec 2026): Logo has no break, so a loop that breaks becomes a small procedure
+// (TO LOOP1 … END, written at the top) and «اكسر» is STOP, which leaves that procedure — the usual way in Logo.
+let logoProcs = [], logoInProc = new Set();
 function logoCode(list, ind, depth = 0) {
   return list.map(b => {
+    if ((b.t === "repeat" || b.t === "loop") && hasBrk(b.body) && !logoInProc.has(b)) {
+      logoInProc.add(b); const name = `LOOP${logoProcs.length + 1}`; logoProcs.push(null);   // (its number is taken now; inner ones get the next)
+      const k = logoProcs.length - 1;
+      logoProcs[k] = `TO ${name}   ; ${T("حلقة فيها «اكسر الحلقة»: STOP يخرج من هذا الإجراء", "a loop with «break the loop»: STOP leaves this procedure")}\n${logoCode([b], 2, depth)}\nEND`;
+      return `${" ".repeat(ind)}${name}`;
+    }
     if (b.t === "shape") return logoShape(b, ind);
     const p = " ".repeat(ind);
     if (b.t === "color" && b.c === "random") return `${p}SETPENCOLOR 1 + RANDOM 15   ; ${T("لون عشوائي واحد", "one random colour")}`;
@@ -58,6 +79,7 @@ function logoCode(list, ind, depth = 0) {
     if (b.t === "repeat") return `${p}REPEAT ${isRef(b.n) && fracVars.has(b.n.slice(1)) ? "INT " : ""}${lg(b.n)} [\n${lapUsed(b.body, 0) ? `${p}  MAKE "${VARS[depth]} REPCOUNT\n` : ""}${logoCode(b.body, ind + 2, depth + 1)}\n${p}]`;
     if (b.t === "wait") return `${p}WAIT ${isRef(b.sec) ? lg(b.sec) + " * 60" : Math.round(b.sec * 60)}   ; ${T(`${isRef(b.sec) ? vname(b.sec) : nf(b.sec)} ثانية (60 = ثانية واحدة)`, `${isRef(b.sec) ? vname(b.sec) : nf(b.sec)} s (60 = one second)`)}`;
     if (b.t === "clear") return `${p}CS`;
+    if (b.t === "brk") return `${p}STOP   ; ${T("اكسر الحلقة", "break the loop")}`;
     if (b.t === "print") return b.items.length === 1 ? `${p}PRINT ${logoItem(b.items[0])}` : `${p}(PRINT ${b.items.map(logoItem).join(" ")})`;
     if (b.t === "write") return `${p}LABEL ${logoItem(b.item)}   ; ${b.rot === "flat"
       ? T(`الحجم ${secName(b.size)} في الصفحة فقط. LABEL في UCBLogo يبدأ من مكان السلحفاة، والصفحة تجعل السلحفاة في وسط الكتابة`, `size ${secName(b.size)}: page only. UCBLogo's LABEL starts at the turtle; the page centres the text on it`)
@@ -102,6 +124,7 @@ function pyCode(list, ind, depth = 0) {
     }
     if (b.t === "wait") return `${p}time.sleep(${pv(b.sec)})`;
     if (b.t === "clear") return `${p}clear_paper()`;
+    if (b.t === "brk") return `${p}break   # ${T("اكسر الحلقة", "break the loop")}`;
     if (b.t === "print") return `${p}print(${b.items.map(pyItem).join(", ")})`;
     if (b.t === "write") return b.rot === "flat" ? `${p}t.write(${pyItem(b.item)}, align="center", font=("Arial", ${pv(b.size)}, "normal"))`
       : `${p}write_turned(${pyItem(b.item)}, ${pv(b.size)})`;
@@ -166,7 +189,8 @@ function renderCode() {
       if (tx && !textVars.has(b.v)) { textVars.add(b.v); grew = true; }
       return false; }); }
   const clockNote = usedClocks.length ? "; " + T("لا يوجد في Logo أمر قياسي للوقت: SECOND و MINUTE و HOUR هنا تعني وقت الجهاز الآن", "Logo has no standard clock: SECOND, MINUTE and HOUR here mean the device's time now") + "\n" : "";
-  const logo = codeKind === "logo" ? logoCode(prog, 0) : "";   // once: it notes each variable's first line
+  logoProcs = []; logoInProc = new Set();
+  const logo0 = codeKind === "logo" ? logoCode(prog, 0) : "", logo = logoProcs.length ? logoProcs.join("\n\n") + "\n\n" + logo0 : logo0;   // once: it notes each variable's first line
   const repWord = usesRepWord ? `TO REPEAT.WORD :w :n   ; ${T("يكرّر النص n مرة، مثل «ها» × 3 في الصفحة", "repeats a text n times, like «ha» × 3 on the page")}\n  IF :n < 1 [OUTPUT "||]\n  OUTPUT WORD :w REPEAT.WORD :w :n - 1\nEND\n` : "";
   $("code").textContent = codeKind === "logo" ? (logo ? clockNote + repWord + logo : "; " + T("فارغ", "empty")) : pyProgram();
 }

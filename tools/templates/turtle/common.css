@@ -325,6 +325,8 @@
     :root { --time:#0f5f8c; --clr:#7a5c4f; }
     .blk.wait, .mi.wait, .stepchip.wait, .stepchip.tick { background:var(--time); }
     .blk.clear, .mi.clear, .stepchip.clear { background:var(--clr); }
+    .blk.brk, .mi.brk, .stepchip.brk { background:#c92a2a; }
+    .blk.brk .brkw { opacity:.85; font-weight:normal; }
     .mi.forever, .mi.timer, .mi.while, .mi.do, .stepchip.while, .stepchip.dowhile { background:var(--rep); }
     /* the loop's first word «كرّر ▾»: a small list that changes the kind of loop */
     .lpick { position:relative; display:inline-flex; }

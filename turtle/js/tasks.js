@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* tasks.js — the tasks of «تعلّم لغة الكمبيوتر مع السلحفاة» (the «بذرة» seed course, episodes 1-10): data only.
    Holds: TASKS, one entry per task id "seed-EE-K" (EE = episode 01..10, K = 2 «ارسم» draw this, K = 3 «تحدٍّ» challenge;
    test 1 of each episode is the quiz on the lesson page, not here).

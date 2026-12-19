@@ -1,3 +1,4 @@
+/* © 2026 qeuapps.com (Q Apps) — جميع الحقوق محفوظة. All rights reserved. Copying or republishing without permission is not allowed. */
 /* drag.js — drag and drop in «برنامجك» (owner, 19 Dec 2026: "complete the process of drag and drop"; proposal choices
    1-A … 5-A of proposals/2026-12-19_Drag_and_Drop_Proposal_AR.html):
    1-A  a whole command moves with everything inside it (a loop with its body, «إذا» with all its branches), and a
