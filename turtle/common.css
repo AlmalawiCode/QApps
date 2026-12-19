@@ -1,6 +1,6 @@
     :root {
       --navy:#0F1B2D; --orange:#FF5B2E; --ink:#1f2328; --muted:#5b6577; --paper:#f7f3ea; --card:#ffffff;
-      --line:#e4e0d6; --bar:#0F1B2D; --strong:#0F1B2D; --surface:#ffffff; --chip:#f3efe6; --primary-hover:#1b2c47; --shape:#4f7cf0; --move:#2e8b57; --rep:#e4572e; --col:#8b5cf6; --turn:#23966f; --if:#0b8ba1; --bk:#1f6f46; --lv1:#b0297a; --lv1-line:#ffd1ea; --lv2:#8a5a12; --else:#9a3b12; --var:#d9822b; --radius:18px;
+      --line:#e4e0d6; --bar:#0F1B2D; --strong:#0F1B2D; --surface:#ffffff; --chip:#f3efe6; --primary-hover:#1b2c47; --shape:#4f7cf0; --move:#2e8b57; --rep:#e4572e; --col:#8b5cf6; --turn:#23966f; --if:#0b8ba1; --bk:#1f6f46; --lv1:#b0297a; --lv1-line:#ffd1ea; --lv2:#8a5a12; --lv3:#1d6fa5; --lv4:#5a6b0d; --else:#9a3b12; --var:#d9822b; --radius:18px;
     }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
     body { margin:0; background:var(--paper); color:var(--ink);
@@ -49,8 +49,8 @@
     .exsec span { flex:0 0 auto; width:24px; height:24px; border-radius:50%; background:var(--navy); color:#fff; font-size:13px; display:grid; place-items:center; }
     .exsec::after { content:""; flex:1; height:1px; background:var(--line); }
     .excard .teach { font-style:normal; color:var(--ink); font-size:12.5px; line-height:1.35; background:rgba(47,111,222,.08); border-radius:8px; padding:3px 6px; }
-    .proghead { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
-    .proghead h2 { margin:0; }
+    .proghead { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-bottom:4px; }   /* longer English words: the buttons wrap, never a sideways bar (owner, 19 Dec 2026) */
+    .proghead h2 { margin:0; white-space:nowrap; }
     .proghead .spacer { flex:1; }
     .small { color:var(--ink); border:1.5px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 12px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
     .from { color:var(--muted); font-size:15px; margin:0 0 6px; min-height:22px; }
@@ -65,7 +65,7 @@
     .blk.color { background:var(--col); } .blk.repeat { background:var(--rep); }
     /* every loop level has its own colour, so a nested loop is easy to see (owner, 16 Dec 2026) */
     .lvl { font-size:12px; font-weight:800; background:rgba(255,255,255,.95); color:var(--rep); border-radius:999px; padding:2px 8px; }
-    .blk.repeat.lv1 .lvl { color:var(--lv1); }
+    .blk.repeat.lv1 .lvl { color:var(--lv1); } .blk.repeat.lv2 .lvl { color:var(--lv2); } .blk.repeat.lv3 .lvl { color:var(--lv3); } .blk.repeat.lv4 .lvl { color:var(--lv4); }
     /* «إذا… وإلا»: a condition on the lap number (owner chose 1-A 2-A 3-A, 16 Dec 2026) */
     .blk.cond { background:var(--if); }
     .blk.cond .branch { width:100%; }
@@ -108,7 +108,7 @@
     .stepbtns #stepExit { flex:0 0 auto; }
     .blk.hl { box-shadow:0 0 0 4px #ffd54a, 0 0 0 7px var(--navy); }
     .blk select, .blk input { font:inherit; font-weight:800; font-size:15px; border:none; border-radius:8px; padding:3px 6px; background:rgba(255,255,255,.92); color:#1f2328; }
-    .blk input[type=number] { width:58px; text-align:center; direction:ltr; -moz-appearance:textfield; appearance:textfield; }
+    .blk input.numbox { width:58px; text-align:center; direction:ltr; -moz-appearance:textfield; appearance:textfield; }
     .blk input[type=number]::-webkit-inner-spin-button, .blk input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
     /* − number ＋ : phones hide the browser's arrows, so every number has its own buttons (owner, 16 Dec 2026) */
     .num { display:inline-flex; align-items:center; gap:3px; direction:ltr; }
@@ -136,7 +136,7 @@
     /* «كرّر» and «إذا» are OPEN boxes (C shape): top bar, side bar, bottom bar; the open side is left in Arabic and
        right in English, by logical properties (owner, 18 Dec 2026: "make the student familiar with the block") */
     .blk.repeat, .blk.cond { --k:var(--rep); background:none; padding:0; display:block; color:#fff; }
-    .blk.repeat.lv1 { --k:var(--lv1); } .blk.repeat.lv2 { --k:var(--lv2); } .blk.cond { --k:var(--if); }
+    .blk.repeat.lv1 { --k:var(--lv1); } .blk.repeat.lv2 { --k:var(--lv2); } .blk.repeat.lv3 { --k:var(--lv3); } .blk.repeat.lv4 { --k:var(--lv4); } .blk.cond { --k:var(--if); }
     .blk > .hd, .blk > .branch > .bar, .blk > .ft { background:var(--k); }
     .blk > .hd { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 10px; border-radius:14px; border-end-start-radius:0; }
     .blk.cond > .hd { border-end-end-radius:0; padding-bottom:2px; }
@@ -144,7 +144,10 @@
     .blk > .branch.no > .bar { border-start-end-radius:12px; padding-top:6px; }
     .blk.cond .blab { margin-top:0; }
     .blk.repeat > .body, .blk > .branch > .body { color:var(--ink); background:none; border-radius:0; margin:0; min-height:44px;
-      border-inline-start:22px solid var(--k); padding:3px 0; padding-inline-start:8px; }
+      border-inline-start:var(--bw,22px) solid var(--k); padding:3px 0; padding-inline-start:var(--bp,8px); }
+    /* the side bar of a loop / «إذا» gets thinner the deeper it sits, so 5 nested frames still leave room (owner, 19 Dec 2026) */
+    .body .blk { --bw:16px; --bp:6px; } .body .body .blk { --bw:11px; --bp:4px; } .body .body .body .blk { --bw:8px; --bp:3px; }
+    .body .body .body .body .blk { --bw:6px; --bp:2px; } .body .body .body .body .body .blk { --bw:5px; --bp:2px; }
     .blk > .ft { width:min(160px, 45%); height:22px; border-radius:0 0 12px 12px; border-start-end-radius:12px; font-size:14px; line-height:22px; padding-inline-start:9px; color:rgba(255,255,255,.9); user-select:none; }
     .blk.repeat.hl, .blk.cond.hl { box-shadow:none; }
     .blk.hl > .hd, .blk.hl > .ft, .blk.hl > .branch > .bar { box-shadow:0 0 0 4px #ffd54a; }
@@ -190,7 +193,7 @@
     @media (pointer: coarse) {
       .blk .ctl button { width:38px; height:38px; font-size:15px; }
       .blk select, .blk input { font-size:16px; min-height:38px; }
-      .blk input[type=number] { width:60px; }
+      .blk input.numbox { width:60px; }
       .num button { width:40px; height:40px; font-size:22px; }
       .add button, .small, .codehead button { min-height:40px; }
       .btn { min-height:48px; }
@@ -255,16 +258,16 @@
     body { background:var(--paper); color:var(--ink); }
     html[data-theme="night"] { --bar:#0b1220; --navy:#3b82f6; --primary-hover:#2563eb; --orange:#f59e0b; --paper:#111827; --card:#1f2937; --surface:#273449;
       --line:#374151; --ink:#e5e7eb; --muted:#9ca3af; --strong:#e5e7eb; --chip:#374151; color-scheme:dark;
-      --rep:#c2410c; --shape:#2563eb; --move:#15803d; --turn:#0f766e; --col:#6d28d9; --if:#0e7490; --bk:#166534; --lv1:#9d174d; --lv1-line:#f9a8d4; --lv2:#854d0e; --else:#c2410c;  --var:#b8641a;}
+      --rep:#c2410c; --shape:#2563eb; --move:#15803d; --turn:#0f766e; --col:#6d28d9; --if:#0e7490; --bk:#166534; --lv1:#9d174d; --lv1-line:#f9a8d4; --lv2:#854d0e; --lv3:#1d4ed8; --lv4:#4d7c0f; --else:#c2410c;  --var:#b8641a;}
     html[data-theme="sky"] { --bar:#1e4e8c; --navy:#1e4e8c; --primary-hover:#163d6e; --orange:#ff8a00; --paper:#e8f3ff; --card:#ffffff; --surface:#ffffff;
       --line:#cfe0f5; --ink:#14213d; --muted:#4a6285; --strong:#1e4e8c; --chip:#e2eefc;
-      --rep:#1e40af; --shape:#0284c7; --move:#0d9488; --turn:#0f766e; --col:#6366f1; --if:#0891b2; --bk:#115e59; --lv1:#7c3aed; --lv1-line:#ddd6fe; --lv2:#a16207; --else:#b45309;  --var:#d9822b;}
+      --rep:#1e40af; --shape:#0284c7; --move:#0d9488; --turn:#0f766e; --col:#6366f1; --if:#0891b2; --bk:#115e59; --lv1:#7c3aed; --lv1-line:#ddd6fe; --lv2:#a16207; --lv3:#be185d; --lv4:#3f6212; --else:#b45309;  --var:#d9822b;}
     html[data-theme="candy"] { --bar:#7c3aed; --navy:#7c3aed; --primary-hover:#6d28d9; --orange:#ec4899; --paper:#fff0f7; --card:#ffffff; --surface:#ffffff;
       --line:#f6d1e6; --ink:#3b0a45; --muted:#8a5a99; --strong:#7c3aed; --chip:#fbe3f1;
-      --rep:#db2777; --shape:#7c3aed; --move:#ea580c; --turn:#0d9488; --col:#0284c7; --if:#a21caf; --bk:#9a3412; --lv1:#be123c; --lv1-line:#fecdd3; --lv2:#6d28d9; --else:#be123c;  --var:#d97706;}
+      --rep:#db2777; --shape:#7c3aed; --move:#ea580c; --turn:#0d9488; --col:#0284c7; --if:#a21caf; --bk:#9a3412; --lv1:#be123c; --lv1-line:#fecdd3; --lv2:#6d28d9; --lv3:#0f766e; --lv4:#a16207; --else:#be123c;  --var:#d97706;}
     html[data-theme="forest"] { --bar:#1f5135; --navy:#1f5135; --primary-hover:#163d28; --orange:#e9a23b; --paper:#eef6ee; --card:#ffffff; --surface:#ffffff;
       --line:#d3e6d3; --ink:#1b2e22; --muted:#55705d; --strong:#1f5135; --chip:#e3f0e3;
-      --rep:#b45309; --shape:#2f855a; --move:#4d7c0f; --turn:#0f766e; --col:#9d174d; --if:#0e7490; --bk:#365314; --lv1:#92400e; --lv1-line:#fde68a; --lv2:#6b21a8; --else:#9a3412;  --var:#c26d1a;}
+      --rep:#b45309; --shape:#2f855a; --move:#4d7c0f; --turn:#0f766e; --col:#9d174d; --if:#0e7490; --bk:#365314; --lv1:#92400e; --lv1-line:#fde68a; --lv2:#6b21a8; --lv3:#1d4ed8; --lv4:#be185d; --else:#9a3412;  --var:#c26d1a;}
     /* theme window */
     dialog.themedlg { border:none; border-radius:20px; padding:16px 18px 18px; width:min(94vw, 520px); box-shadow:0 30px 80px -20px rgba(0,0,0,.5); color:var(--ink); background:var(--card); }
     dialog.themedlg::backdrop { background:rgba(15,27,45,.55); }
@@ -306,7 +309,7 @@
     .blk.cond .branch.elif .blab { color:var(--if); }
     .delf { margin-inline-start:auto; background:rgba(0,0,0,.16); color:#fff; border:none; border-radius:7px; width:28px; height:28px; font-size:14px; cursor:pointer; }
     .delf:hover { background:rgba(0,0,0,.3); }
-    .addf { border-inline-start:22px solid var(--k); padding:0 0 6px; padding-inline-start:8px; }
+    .addf { border-inline-start:var(--bw,22px) solid var(--k); padding:0 0 6px; padding-inline-start:var(--bp,8px); }
     .addf button { border:2px dashed color-mix(in srgb, var(--k) 55%, transparent); background:var(--surface); color:var(--k); border-radius:999px; height:28px; padding:0 10px;
       font:inherit; font-weight:800; font-size:13px; cursor:pointer; }
     .addf button:hover { border-style:solid; background:color-mix(in srgb, var(--k) 10%, var(--surface)); }
@@ -376,3 +379,150 @@
     .outlines .ol.hi { background:#ffd54a; color:#0f1b2d; }
     .outlines .omore, .outlines .oempty { color:#9fb3d1; font-size:13px; font-weight:600; }
     .stepchip bdi { unicode-bidi:isolate; }
+    /* ---- task mode (task.js, /turtle/?task=…): the banner above the paper, the ghost and the marks ---- */
+    .taskbar { flex:0 0 auto; box-sizing:border-box; max-width:100%; background:var(--surface); border:2px solid var(--line); border-radius:14px;
+      padding:8px 12px; display:flex; flex-direction:column; gap:6px; color:var(--ink); transition:border-color .2s, box-shadow .2s; }
+    .taskbar .thead { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .taskbar .tk { font-size:12.5px; font-weight:800; background:var(--navy); color:#fff; border-radius:999px; padding:2px 10px; white-space:nowrap; }
+    .taskbar .tk.ch { background:var(--orange); }
+    .taskbar .tt { font-size:17px; line-height:1.3; color:var(--strong); }
+    .taskbar .tdone { color:#1f9d55; font-weight:800; font-size:14px; }
+    .taskbar .task-ask { margin:0; font-size:15px; line-height:1.45; }
+    .taskbar .tacts { display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; }
+    .taskbar #handIn { background:#1f9d55; min-width:140px; padding:8px 16px; font-size:16px; }
+    .taskbar #handIn:hover { background:#188a4a; }
+    .taskbar #handIn.busy { opacity:.85; cursor:wait; }
+    .taskbar .tback { text-decoration:none; display:inline-block; }
+    .taskbar .tleg { font-size:13px; color:var(--muted); display:inline-flex; align-items:center; gap:6px; }
+    .taskbar .tleg i { width:22px; height:7px; border-radius:4px; background:#8a94a6; opacity:.45; }
+    .taskbar .tfb { margin:0; font-weight:800; font-size:15px; line-height:1.4; }
+    .taskbar .tfb { min-height:1.4em; }   /* kept even when empty, so the paper does not move when the answer comes */
+    .taskbar .tfb.ok { color:#1f7a45; } .taskbar .tfb.no { color:#b3261e; }
+    .taskbar.solved { border-color:#1f9d55; box-shadow:0 0 0 3px rgba(31,157,85,.2); }
+    .taskbar.unknown { border-style:dashed; }
+    .canvases #marks { pointer-events:none; }
+    .tconf { position:absolute; bottom:8%; font-size:30px; pointer-events:none; z-index:4; animation:tconf 1.5s ease-out forwards; }
+    @keyframes tconf { 0% { transform:translateY(0) scale(.6); opacity:0; } 15% { opacity:1; } 100% { transform:translateY(-420%) scale(1.15) rotate(25deg); opacity:0; } }
+    /* the «=» line (owner chose 1-A … 5-A, 19 Dec 2026): ONE box; a variable is a chosen piece, never typed */
+    .xline { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px; }
+    .xbox { display:inline-block; min-width:7em; max-width:100%; min-height:32px; background:#fff; color:#1f2328; border-radius:9px; padding:2px 9px;
+      font-size:17px; font-weight:800; line-height:1.75; outline:none; cursor:text; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:isolate; text-align:start; }
+    /* the box keeps ONE direction (Arabic page: right to left) whatever it starts with; plaintext made «2 + 3» or «(5» run left to right (owner, 19 Dec 2026) */
+    .xbox:focus { box-shadow:0 0 0 3px rgba(255,255,255,.75); }
+    .xbox.bad { box-shadow:0 0 0 3px #b42318; }
+    .xbox .vp { display:inline-block; background:var(--var); color:#fff; border-radius:999px; padding:0 9px; margin:0 1px; line-height:1.55; font-weight:800; user-select:all; cursor:default; }
+    .xbox .vp.clk { background:#0b7285; }
+    .xkeys { display:none; flex-wrap:wrap; gap:5px; width:100%; margin-top:6px; }
+    .blk:focus-within > .xkeys, .blk:focus-within > .bodyrow > .xkeys, .xline:focus-within ~ .xkeys { display:flex; }
+    .xkeys button { border:none; border-radius:999px; font:inherit; font-weight:800; font-size:15px; min-width:32px; height:30px; padding:0 10px; cursor:pointer; color:#fff; }
+    .xkeys .vk { background:var(--var); border:2px solid rgba(255,255,255,.9); } .xkeys .vk.clk { background:#0b7285; }
+    .xkeys .ok { background:#1f2328; } .xkeys .tk { background:#3f4f8f; }
+    .xerr { display:block; width:100%; margin-top:5px; background:#fff4f2; color:#8a1c12; border-radius:8px; padding:4px 9px; font-size:14px; font-weight:700; line-height:1.5; }
+    .xerr[hidden] { display:none; }
+    .xvmenu { position:fixed; z-index:60; display:flex; flex-direction:column; gap:5px; min-width:160px; max-width:min(320px, 92vw); max-height:60vh; overflow:auto;
+      background:#fff; border:1.5px solid #c9ced8; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.2); padding:8px; }
+    .xvmenu[hidden] { display:none; }
+    .xvmenu .hd { font-size:13.5px; color:#555; font-weight:700; } .xvmenu .why { font-size:13.5px; color:#7a4a00; font-weight:700; background:#fff6e0; border-radius:8px; padding:4px 8px; }
+    .xvmenu button { font:inherit; font-weight:800; font-size:16px; border:none; border-radius:999px; padding:6px 12px; background:var(--var); color:#fff; cursor:pointer; text-align:start; }
+    .xvmenu button.clk { background:#0b7285; } .xvmenu button.t { background:#3f4f8f; } .xvmenu button.nw { background:#eef1f6; color:#1f2328; }
+    @media (pointer: coarse) { .xkeys button { height:38px; min-width:40px; font-size:17px; } .xbox { min-height:40px; font-size:18px; } .xvmenu button { padding:9px 14px; } }
+    /* the button after «X has no value yet»: adds «X = 0» at the start (owner chose 1-A, 19 Dec 2026) */
+    .fixbtn { display:inline-block; margin:4px 6px 0; border:none; border-radius:999px; background:var(--var); color:#fff; font:inherit; font-size:14px; font-weight:800; padding:5px 14px; cursor:pointer; }
+    .fixbtn:disabled { opacity:.6; cursor:default; }
+
+    /* ---- drag and drop (drag.js, owner 19 Dec 2026): ⠿ on every command, the variables to drag, the line and the note ---- */
+    .blk .grip { flex:0 0 auto; background:rgba(0,0,0,.16); color:#fff; border:none; border-radius:7px; width:24px; height:28px; padding:0;
+      font-size:17px; line-height:28px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+    .blk .grip:hover { background:rgba(0,0,0,.3); }
+    .blk.dragging { opacity:.35; }
+    .dragghost { position:fixed; z-index:1000; pointer-events:none; opacity:.93; transform:rotate(-1.5deg); box-shadow:0 18px 40px -12px rgba(0,0,0,.55); max-height:220px; overflow:hidden; }
+    .dropline { position:fixed; z-index:999; height:6px; border-radius:3px; background:#2563eb; box-shadow:0 0 0 2px #fff; pointer-events:none; }
+    .dropline.bad { background:#dc2626; }
+    .dragnote { position:fixed; z-index:1001; bottom:18px; left:50%; transform:translateX(-50%); max-width:92vw; background:#0f1b2d; color:#fff;
+      padding:9px 16px; border-radius:12px; font-weight:700; font-size:15px; pointer-events:none; box-shadow:0 10px 30px -10px rgba(0,0,0,.5); }
+    .dragnote.bad { background:#b91c1c; }
+    body.isdragging, body.isdragging * { user-select:none; -webkit-user-select:none; cursor:grabbing; }
+    .vchips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 8px; }
+    .vchips[hidden] { display:none; }
+    .vchl { font-size:14px; font-weight:800; color:var(--muted); }
+    .vchip { display:inline-flex; align-items:center; gap:5px; background:var(--var); color:#fff; border-radius:999px; padding:4px 12px 4px 6px;
+      font-weight:800; font-size:15px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+    .vchip i { font-style:normal; background:rgba(0,0,0,.18); border-radius:999px; padding:0 6px; }
+    .vdrop { outline:3px solid #2563eb; outline-offset:2px; border-radius:8px; }
+    .blk.landed { animation:landed .9s ease-out; }
+    @keyframes landed { 0% { box-shadow:0 0 0 4px #2563eb; } 100% { box-shadow:0 0 0 0 rgba(37,99,235,0); } }
+    .small.undo:disabled { opacity:.45; cursor:default; }
+    @media (pointer: coarse) { .blk .grip { width:30px; height:38px; line-height:38px; font-size:20px; } }
+    /* the question's > < == (owner, 19 Dec 2026: symbols instead of words, to save space) */
+    .blk select.testsel.sym { font-weight:900; font-size:18px; min-width:52px; text-align:center; }
+    /* ---- slim one-line cards (owner chose 1-A … 6-A, 19 Dec 2026; proposal «Compact Cards»). Overrides the sizes above. ---- */
+    .blk { padding:4px 8px; margin:4px 0; gap:6px; min-height:38px; border-radius:11px; box-sizing:border-box; }
+    .body .blk { margin:4px 0; }
+    .blk > .hd { padding:4px 8px; gap:6px; min-height:38px; border-radius:11px; border-end-start-radius:0; box-sizing:border-box; }
+    .blk.cond > .hd { border-end-end-radius:11px; padding-bottom:4px; }
+    .blk select, .blk input { padding:2px 6px; }
+    .blk input.numbox { min-width:0; padding:2px 4px; cursor:pointer; }
+    .blk input.numbox.popon { outline:3px solid #ffc83d; outline-offset:1px; }
+    .blk .grip { width:20px; height:26px; line-height:26px; font-size:15px; background:transparent; opacity:.8; }
+    .blk .grip:hover { background:rgba(0,0,0,.2); opacity:1; }
+    /* ▲▼✕ only on the touched card, as a small dark bar above it (2-A) */
+    .blk .ctl { display:none; position:absolute; z-index:25; top:-24px; inset-inline-end:8px; margin:0; gap:3px; background:#0F1B2D; border-radius:10px; padding:3px;
+      box-shadow:0 6px 16px -6px rgba(0,0,0,.5); }
+    .blk.sel > .ctl, .blk.sel > .hd > .ctl { display:flex; }
+    .blk .ctl button { width:32px; height:26px; background:rgba(255,255,255,.14); }
+    .blk .ctl button:hover { background:rgba(255,255,255,.3); }
+    .blk.sel:not(.repeat):not(.cond), .blk.sel > .hd { outline:3px solid #ffc83d; outline-offset:1px; }
+    .dragghost .ctl { display:none !important; } .dragghost, .dragghost .hd { outline:none !important; }
+    /* the loop level: a small number; its words when the card is touched (4-A) */
+    .lvl { margin-inline-start:auto; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-width:22px; height:22px; padding:0 6px; box-sizing:border-box; font-size:12px; }
+    .lvl b { font-weight:900; }
+    .blk .ctl .ctlw { color:#fff; font-size:12px; font-weight:800; padding:0 6px; align-self:center; white-space:nowrap; }
+    /* the box's inside and its tail; the ＋ of the last part sits IN the tail */
+    .blk.repeat > .body, .blk > .branch > .body { min-height:8px; padding-top:1px; padding-bottom:1px; }
+    .blk > .ft { height:26px; width:max-content; min-width:min(110px, 45%); max-width:100%; display:flex; align-items:center; gap:5px; padding-inline-start:34px; padding-inline-end:8px;
+      border-radius:0 0 11px 11px; border-start-end-radius:11px; line-height:26px; box-sizing:border-box; }
+    .blk > .ft.ask { height:auto; min-height:30px; padding:3px 8px; padding-inline-start:34px; }
+    .add.inft { position:absolute; bottom:2px; inset-inline-start:5px; margin:0; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; }
+    .add.inft { z-index:31; } .ft .add .addmenu, .add.inft .addmenu { line-height:normal; top:calc(100% + 6px); }   /* the ＋ list keeps its own look (owner, 19 Dec 2026: «very bad look») */
+    .add.inft .addbtn { min-width:22px; height:22px; padding:0 5px; border:none; background:#fff; color:var(--k); }
+    .body > .add:not(.inft) { margin:2px 0; } .body > .add:not(.inft) .addbtn { height:26px; min-width:26px; padding:0 5px; }
+    .ft .add { position:relative; margin:0; }
+    .ft .add .addbtn, .ft .addf { height:22px; min-width:22px; border:none; background:#fff; color:var(--k); font:inherit; font-size:13px; font-weight:800; padding:0 8px; border-radius:999px; cursor:pointer; }
+    .ft .add .addbtn:hover, .ft .addf:hover { background:color-mix(in srgb, var(--k) 12%, #fff); }
+    .blk > .branch > .bar { padding:2px 8px; min-height:26px; display:flex; align-items:center; box-sizing:border-box; }
+    .blk > .branch.elif > .bar { padding:3px 8px; }
+    .blk.cond .blab { font-size:12px; padding:0 8px; }
+    .empty { font-size:13px; padding:2px; }
+    /* the number window (3-A): −10 − [number] ＋ ＋10, ready values, «⌨» on a phone */
+    .addmenu.fit { grid-template-columns:repeat(2, minmax(0, 1fr)); box-sizing:border-box; } .addmenu.fit .mi { min-width:0; }
+    /* a wide program (deep loops, a long question): every card keeps its row and the panel scrolls sideways, in both
+       languages (owner chose 8-A, 19 Dec 2026: «a horizontal bar when the program becomes larger is a good feature») */
+    .prog { width:max-content; min-width:100%; box-sizing:border-box; }
+    /* lines that are help, not commands, wrap as before and never make the program wider: the keys under the «=» box,
+       its error line, the «empty» texts (width 0 adds nothing to the program's width; min-width 100% fills the line) */
+    .prog .xkeys, .prog .xerr, .prog .empty { width:0; min-width:100%; box-sizing:border-box; }
+    /* only the program moves sideways: the title, the note, the chips and the Python view stay where they are */
+    .panel > .proghead, .panel > .from, .panel > .vchips, .panel > #codebox { position:sticky; inset-inline-start:0; }
+    .panel > .runbar { inset-inline-start:0; }
+    .numpop { position:fixed; z-index:1100; background:var(--surface); border:1.5px solid var(--line); border-radius:14px; box-shadow:0 12px 32px -10px rgba(15,27,45,.5);
+      padding:8px; display:flex; flex-direction:column; gap:6px; max-width:calc(100vw - 12px); box-sizing:border-box; }
+    .numpop[hidden] { display:none; }
+    .numpop .nrow, .numpop .nquick { display:flex; flex-wrap:wrap; gap:5px; direction:ltr; align-items:center; justify-content:center; }
+    .numpop button { font:inherit; font-weight:800; font-size:16px; border:none; border-radius:9px; min-width:42px; height:38px; padding:0 8px; background:var(--chip); color:var(--ink);
+      cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+    .numpop button:hover { filter:brightness(.95); }
+    .numpop .nquick button { height:34px; min-width:40px; font-size:15px; background:color-mix(in srgb, var(--move) 14%, var(--surface)); }
+    .numpop .nval { min-width:58px; text-align:center; font-weight:900; font-size:20px; line-height:38px; border-radius:9px; background:var(--strong); color:#fff; padding:0 6px; }
+    .numpop .nfoot { display:flex; gap:6px; justify-content:space-between; }
+    .numpop .nok { background:var(--strong); color:#fff; margin-inline-start:auto; }
+    .numpop .nrow button, .numpop .nquick button { direction:ltr; unicode-bidi:isolate; }
+    @media (pointer: coarse) {
+      .blk select, .blk input { min-height:32px; }
+      .blk .ctl { top:-30px; } .blk .ctl button { width:40px; height:32px; }
+      .blk .grip { width:26px; height:32px; line-height:32px; font-size:18px; }
+      .blk > .ft { height:30px; padding-inline-start:38px; }
+      .add.inft .addbtn, .ft .add .addbtn, .ft .addf { height:26px; min-width:26px; min-height:0; }
+      .body > .add:not(.inft) .addbtn { height:30px; min-height:0; min-width:30px; }
+      .delf { width:32px; height:32px; } .vbtn { height:32px; } .vpill { min-height:32px; }
+      .numpop button { min-width:46px; height:42px; } .numpop .nquick button { height:38px; }
+    }

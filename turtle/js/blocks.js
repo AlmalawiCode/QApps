@@ -46,23 +46,142 @@ const PENS = { up: { ar: "مرفوع ✋", en: "up ✋" }, down: { ar: "منزل
 const STYLES = { solid: { ar: "━━ متصل", en: "━━ solid", word: ["متصل", "solid"] }, dash: { ar: "╍╍ متقطّع", en: "╍╍ dashed", word: ["متقطّع", "dashed"], py: "(8, 5)" },
   dot: { ar: "┈┈ منقّط", en: "┈┈ dotted", word: ["منقّط", "dotted"], py: "(1, 6)" } };
 const IF = (k, n, then, alt = [], lv = 0) => ({ t: "if", k, n, lv, body: then, alt });
-// variables: a named box that holds a number. A number box may hold "$<id>" instead of a number.
-// «العمر = العمر + 1» (owner chose 1-A 2-A 3-A, 18 Dec 2026): one line, written like code: a value, or two values and ONE operation.
-// Calculations happen only in this line; a value is a number or "$<id>".
-const ASG = (v, a, op = null, b = 1) => ({ t: "asg", v, a, op, b });
+// variables: a named box (a container) that holds a number OR a text, as in Python. A number box may hold "$<id>" instead of a number.
+// «العمر = العمر + 1» (owner, 18 Dec 2026), and since 19 Dec 2026 (owner chose 1-A 2-A 3-A 4-A): ONE line, read right to left,
+// the same as the Python line; any number of operations (up to LIMITS.xvals values) and brackets (up to LIMITS.xdepth deep).
+//   { t: "asg", v, x: [value, op, value, op, value …] }   op = "+" "-" "*" "/"; Python's order: brackets, then × ÷, then + −,
+//   left to right. A VALUE is a number (2, 2.5), "$<id>" (a variable or "$@sec"), a text { s: "سارة" } (or { s: [ar, en] } in an
+//   example, as TX2), or brackets { p: [value, op, value …] }.
+//   Old links stored { a, op, b }: xOf() reads them; sanitize() turns them into x.
+const ASG = (v, a, op = null, b = 1) => ({ t: "asg", v, x: op ? [a, op, b] : [a] });
+const ASGX = (v, ...x) => ({ t: "asg", v, x });      // «الاسم = الأول + « » + الأخير»
+const PAR = (...x) => ({ p: x });                    // ( … ) inside a «=» line
+const xOf = b => Array.isArray(b.x) ? b.x : b.op ? [b.a, b.op, b.b] : [b.a];
+function xVals(x, f) { x.forEach((t, i) => { if (i % 2) return; if (t && typeof t === "object" && Array.isArray(t.p)) xVals(t.p, f); else f(t); }); }   // every value, also inside brackets
+const xCount = x => { let n = 0; xVals(x, () => n++); return n; };
+const xDepth = x => x.reduce((d, t, i) => i % 2 || !t || !Array.isArray(t.p) ? d : Math.max(d, 1 + xDepth(t.p)), 0);
+const xHas = (x, op) => x.some((t, i) => i % 2 ? t === op : !!(t && Array.isArray(t.p) && xHas(t.p, op)));
+const isTxt = t => !!t && typeof t === "object" && t.s != null;   // a text value { s }
+const isFl = t => !!t && typeof t === "object" && typeof t.f === "number";   // 2.0 typed with its point: a decimal (float) in Python, { f: 2 }
 const OPS = { "+": { s: "+" }, "-": { s: "−" }, "*": { s: "×" }, "/": { s: "÷" } };   // the code uses the key (+ - * /), the page the sign
+
+/* ---------------- the «=» box: what the child types (owner chose 1-A … 5-A, 19 Dec 2026) ----------------
+   The right side of «=» is ONE box. The child types numbers (digits of any language, one decimal point), + − × ÷ (also * and /),
+   brackets, and texts between «…» or "…". A variable is never typed: it is chosen (right click, long press, its button, or a letter
+   opens the list) and sits in the box as one piece. Stored as b.src: a list of typed pieces of text and { v: id } (a variable or a
+   real-time value "@sec"). parseSrc() turns it into b.x, the line the engine calculates (values and operations taking turns,
+   ( … ) as { p: [...] }, a minus before a variable or brackets as { p: [...], neg: true }), or into a kind SyntaxError message. */
+const QUOTES = { "«": "»", '"': '"', "“": "”" };
+const OPCH = { "+": "+", "-": "-", "−": "-", "–": "-", "*": "*", "×": "*", "/": "/", "÷": "/", "(": "(", ")": ")", "（": "(", "）": ")" };
+const srcErr = (ar, en, py = "SyntaxError") => ({ err: [ar, en], py });
+function srcTokens(src) {                          // -> [{ k: "num"|"txt"|"var"|"op", v, raw }] or throws srcErr
+  const out = [];
+  for (const seg of src) {
+    if (seg && typeof seg === "object") { out.push({ k: "var", v: "$" + seg.v, raw: CLOCKS[seg.v] ? T(CLOCKS[seg.v].ar, CLOCKS[seg.v].en) : vname("$" + seg.v) }); continue; }
+    const ch = Array.from(String(seg));
+    for (let i = 0; i < ch.length;) {
+      const c = ch[i];
+      if (/\s/u.test(c)) { i++; continue; }
+      if (OPCH[c]) { out.push({ k: "op", v: OPCH[c], raw: c }); i++; continue; }
+      if (ND.test(c) || ".٫．".includes(c)) {
+        let raw = ""; while (i < ch.length && (ND.test(ch[i]) || ".٫．".includes(ch[i]))) raw += ch[i++];
+        const v = readNum(raw);
+        if (v === null) throw srcErr(`«${raw}» ليس رقمًا: في الرقم نقطة عشرية واحدة فقط.`, `“${raw}” is not a number: a number has one decimal point only.`);
+        out.push({ k: "num", v, raw }); continue;
+      }
+      if (QUOTES[c]) {
+        const close = QUOTES[c]; let j = i + 1, t = "";
+        while (j < ch.length && ch[j] !== close && !(c === '"' && ch[j] === "”")) t += ch[j++];
+        if (j >= ch.length) throw srcErr("النص بدأ بعلامة ولم ينتهِ. أغلقه بعلامة مثلها.", "The text starts with a quote mark and does not end. Close it with the same mark.");
+        out.push({ k: "txt", v: cleanText(t), raw: ch.slice(i, j + 1).join("") }); i = j + 1; continue;
+      }
+      if (/\p{L}/u.test(c)) throw srcErr("الحروف خارج العلامتين لا تُقرأ: اختر المتغيّر من القائمة (الزر الأيمن)، أو ضع الكلمة بين «» لتكون نصًّا.",
+        "Letters outside quote marks are not read: choose the variable from the list (right click), or put the word between quote marks to make it a text.", "NameError");
+      throw srcErr(`الرمز «${c}» لا تعرفه الصفحة. المسموح: أرقام، ومتغيّرات، ونص بين علامتين، و + − × ÷ ( ).`, `The page does not know the sign “${c}”. Allowed: numbers, variables, a text between quote marks, + − × ÷ ( ).`);
+    }
+  }
+  return out;
+}
+function parseSrc(src) {                           // -> { x } or { err: [ar, en], py }
+  try {
+    const ts = srcTokens(Array.isArray(src) ? src : []);
+    let i = 0, n = 0;
+    const what = t => t ? t.raw : "";
+    const value = d => {                             // one value: a number, a text, a variable, ( … ), or − before one
+      const t = ts[i];
+      if (!t) throw i ? srcErr(`بعد «${what(ts[i - 1])}» يجب أن يأتي رقم أو متغيّر.`, `After “${what(ts[i - 1])}” a number or a variable must come.`) : srcErr("اكتب قيمة بعد «=».", "Write a value after “=”.");
+      if (++n > LIMITS.xvals) throw srcErr(`السطر طويل: ${LIMITS.xvals} قيمة على الأكثر.`, `The line is long: ${LIMITS.xvals} values at most.`);
+      if (t.k === "op" && t.v === "(") {
+        if (d >= LIMITS.xdepth) throw srcErr(`أقواس كثيرة داخل بعضها: ${LIMITS.xdepth} على الأكثر.`, `Too many brackets inside each other: ${LIMITS.xdepth} at most.`);
+        i++; n--; const p = line(d + 1);
+        if (!ts[i] || ts[i].v !== ")") throw srcErr("قوس فتحته ولم تغلقه. أضف «)».", "A bracket is opened and not closed. Add “)”.");
+        i++; return { p };
+      }
+      if (t.k === "op" && t.v === "-") {             // −5 is the number -5; −الطول and −( … ) keep their minus
+        i++; n--;
+        if (ts[i] && ts[i].k === "num") { i++; n++; return -ts[i - 1].v; }
+        const v = value(d + 1); return v && typeof v === "object" && Array.isArray(v.p) && !v.neg ? { p: v.p, neg: true } : { p: [v], neg: true };
+      }
+      if (t.k === "op") throw t.v === ")" ? srcErr("قوس إغلاق زائد: لا يوجد «(» قبله.", "An extra closing bracket: there is no “(” before it.")
+        : srcErr(`قبل «${t.raw}» يجب أن يأتي رقم أو متغيّر.`, `Before “${t.raw}” a number or a variable must come.`);
+      i++;
+      if (t.k === "num") { const v = Math.max(-NMAX, Math.min(NMAX, t.v)); return Number.isInteger(v) && /[.٫．]/.test(t.raw) ? { f: v } : v; }
+      return t.k === "txt" ? TX(t.v) : t.v;
+    };
+    const line = d => {
+      const x = [value(d)];
+      while (ts[i] && ts[i].k === "op" && OPS[ts[i].v]) { x.push(ts[i++].v); x.push(value(d)); }
+      return x;
+    };
+    const x = line(0);
+    if (i < ts.length) {
+      const t = ts[i];
+      throw t.v === ")" ? srcErr("قوس إغلاق زائد: لا يوجد «(» قبله.", "An extra closing bracket: there is no “(” before it.")
+        : srcErr(`بين «${what(ts[i - 1])}» و«${what(t)}» تنقص عملية مثل + أو ×.`, `Between “${what(ts[i - 1])}” and “${what(t)}” an operation such as + or × is missing.`);
+    }
+    return { x };
+  } catch (e) { if (e && e.err) return e; throw e; }
+}
+// a line (x) written back as what the child would type: the examples and old links open with their line in the box
+function xToSrc(x) {
+  const out = []; let s = "";
+  const flush = () => { if (s) { out.push(s); s = ""; } };
+  const val = t => {
+    if (t && typeof t === "object" && Array.isArray(t.p)) {
+      if (t.neg && t.p.length === 1 && !(t.p[0] && typeof t.p[0] === "object" && Array.isArray(t.p[0].p))) { s += "-"; val(t.p[0]); return; }
+      s += (t.neg ? "-" : "") + "("; t.p.forEach((u, i) => i % 2 ? (s += ` ${OPS[u].s} `) : val(u)); s += ")"; return;
+    }
+    if (isTxt(t)) { const v = String(txtOf(t)); s += v.includes("»") ? `"${v.replace(/"/g, "")}"` : `«${v}»`; return; }
+    if (isRef(t)) { flush(); out.push({ v: t.slice(1) }); return; }
+    s += isFl(t) ? String(t.f) + (Number.isInteger(t.f) ? ".0" : "") : String(t);
+  };
+  x.forEach((t, i) => i % 2 ? (s += ` ${OPS[t].s} `) : val(t));
+  flush(); return out;
+}
+const srcOf = b => Array.isArray(b.src) ? b.src : xToSrc(xOf(b));
+// set what was typed: b.src, and b.x (or b.bad, the kind SyntaxError message, when it cannot be read)
+function setSrc(b, src) {
+  b.src = src; const r = parseSrc(src);
+  if (r.err) { b.bad = r; b.x = b.x || [0]; } else { delete b.bad; b.x = r.x; }
+  delete b.a; delete b.op; delete b.b;
+}
 const Q = (k, n = 2, on) => on ? { k, n, lv: 0, on } : { k, n, lv: 0 };          // one question: «اللفة زوجية» or «العمر أصغر من 12»
 // «إذا … وإلا إذا … وإلا»: the computer asks top to bottom and runs only the FIRST branch whose answer is yes
 const IFX = (q, then, elifs = [], alt = []) => Object.assign({ t: "if" }, q, { body: then, alt }, elifs.length ? { elifs: elifs.map(([c, body]) => Object.assign({}, c, { body })) } : {});
+// sym: what the question's list shows instead of the words (owner, 19 Dec 2026: "use the symbol instead of the letter", to save
+// space); == as in Python (a single = is the «=» line that gives a variable a value). On an Arabic page the line reads right to
+// left, so > and < are written the Arabic way (the wide side faces the bigger value): «العدد < 10» read from the right is
+// count > 10. symOf() gives the sign for the page's language; the list is dir="ltr" so no browser mirrors it a second time.
+const symOf = t => t.sym && L === "ar" ? t.sym.replace(/[<>]/g, c => c === "<" ? ">" : "<") : t.sym;
 const TESTS = {                                      // questions about the lap number (laps count from 1) or a variable
   even: { ar: "زوجية", arv: "عدد زوجي", en: "even", py: v => `${v} % 2 == 0`, logo: v => `(REMAINDER ${v} 2) = 0`, ok: (x) => x % 2 === 0 },
   odd:  { ar: "فردية", arv: "عدد فردي", en: "odd", py: v => `${v} % 2 == 1`, logo: v => `(REMAINDER ${v} 2) = 1`, ok: (x) => ((x % 2) + 2) % 2 === 1 },
   mult: { ar: "من مضاعفات", en: "a multiple of", num: true, py: (v, n) => `${v} % ${n} == 0`, logo: (v, n) => `(REMAINDER ${v} ${n}) = 0`, ok: (x, n) => n !== 0 && x % n === 0 },
-  gt:   { ar: "أكبر من", en: "greater than", num: true, py: (v, n) => `${v} > ${n}`, logo: (v, n) => `${v} > ${n}`, ok: (x, n) => x > n },
-  lt:   { ar: "أصغر من", en: "less than", num: true, py: (v, n) => `${v} < ${n}`, logo: (v, n) => `${v} < ${n}`, ok: (x, n) => x < n },
-  eq:   { ar: "تساوي", arv: "يساوي", en: "equal to", num: true, py: (v, n) => `${v} == ${n}`, logo: (v, n) => `${v} = ${n}`, ok: (x, n) => x === n },
+  gt:   { ar: "أكبر من", en: "greater than", sym: ">", num: true, py: (v, n) => `${v} > ${n}`, logo: (v, n) => `${v} > ${n}`, ok: (x, n) => x > n },
+  lt:   { ar: "أصغر من", en: "less than", sym: "<", num: true, py: (v, n) => `${v} < ${n}`, logo: (v, n) => `${v} < ${n}`, ok: (x, n) => x < n },
+  eq:   { ar: "تساوي", arv: "يساوي", en: "equal to", sym: "==", num: true, py: (v, n) => `${v} == ${n}`, logo: (v, n) => `${v} = ${n}`, ok: (x, n) => x === n },
 };
-const VARS = ["i", "j", "k"];                         // loop counters in the code view: outer i, then j, then k
+const VARS = ["i", "j", "k", "m", "n"];               // loop counters in the code view: outer i, then j, k, m, n (5 loops, LIMITS.depth)
 const V = (id, ar, en, code) => ({ id, ar, en, code });   // an example's variable: its name in both languages, and its name in the code
 const kidsOf = b => [b.body, ...(b.elifs || []).map(f => f.body), b.alt].filter(Array.isArray);
 const condsOf = b => [b, ...(b.elifs || [])];
@@ -113,6 +232,13 @@ const txtOf = i => Array.isArray(i.s) ? i.s[L === "ar" ? 0 : 1] : i.s;
 const PRINT = (...items) => ({ t: "print", items });
 const WRITE = (item, size = 18, rot = "head") => ({ t: "write", item, size, rot });
 const itemsOf = b => b.t === "print" ? b.items : b.t === "write" ? [b.item] : [];
+// every text a block holds (items, texts of a «=» line, a question's text): an example's [ar, en] pairs are turned into one language
+function textsOf(b) {
+  const out = itemsOf(b).filter(i => i.s != null);
+  if (b.t === "asg") xVals(xOf(b), t => { if (isTxt(t)) out.push(t); });
+  for (const c of condsOf(b)) if (isTxt(c.n)) out.push(c.n);
+  return out;
+}
 const ROTS = { head: { ar: "مع اتجاه السلحفاة", en: "along the turtle's heading" }, flat: { ar: "أفقي دائمًا", en: "always horizontal" } };
 const usesPrint = list => someBlock(list, b => b.t === "print");
 // the size of a written text in steps of the paper, without a canvas (the same on every device, so the zoom is too):
@@ -123,7 +249,8 @@ function textBox(s, size, a) {
   w = Math.max(w, 0.6) * size; const hh = size * 1.25, r = a * Math.PI / 180, c = Math.abs(Math.cos(r)), n = Math.abs(Math.sin(r));
   return { w, hh, ex: (w * c + hh * n) / 2, ey: (w * n + hh * c) / 2 };
 }
-const usesClock = list => someBlock(list, b => condsOf(b).some(c => Object.values(c).some(isClk)) || itemsOf(b).some(i => isClk(i.n)));
+const usesClock = list => someBlock(list, b => condsOf(b).some(c => Object.values(c).some(isClk)) || itemsOf(b).some(i => isClk(i.n))
+  || (b.t === "asg" && (() => { let k = false; xVals(xOf(b), t => { if (isClk(t)) k = true; }); return k; })()));
 const KIND = {
   shape: { ar: "ارسم شكلًا", en: "Draw a shape", make: () => S("tri", 100) },
   fd: { ar: "تقدّم", en: "Forward", make: () => FD(50) },

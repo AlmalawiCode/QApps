@@ -38,9 +38,12 @@ function stepText(e) {
   // the child's own text: always through esc() (the step chip is HTML)
   if (e.kind === "print") return T(`اطبع: <bdi>${esc(e.line)}</bdi><small>يظهر سطرًا في «🖥️ الشاشة».</small>`, `Print: <bdi>${esc(e.line)}</bdi><small>It shows as a line on the “🖥️ Screen”.</small>`);
   if (e.kind === "write") return T(`اكتب على الورقة: <bdi>${esc(e.line)}</bdi><small>في مكان السلحفاة وبلون القلم. السلحفاة لا تتحرّك.</small>`, `Write on the paper: <bdi>${esc(e.line)}</bdi><small>At the turtle, in the pen colour. The turtle does not move.</small>`);
-  if (e.kind === "asg") {                          // «العمر = العمر + 1 ← 5 + 1 ← العمر صار 6»: the right side, its numbers, the result
-    const nmv = vname("$" + b.v), ar = T(" ← ", " → "), nums = b.op ? `${nf(e.av)} ${OPS[b.op].s} ${nf(e.bv)}` : nf(e.av);
-    return esc(blockText(b)) + (b.op || isRef(b.a) ? ar + nums : "") + ar + esc(T(`${nmv} الآن ${nf(env[b.v])}`, `${nmv} is now ${nf(env[b.v])}`));   // «الآن», not «صار»: right for every name (owner, 18 Dec 2026)
+  if (e.kind === "asg") {                          // «العمر = العمر + 1 ← 5 + 1 ← 6 ← العمر الآن 6»: the values put in, then one operation at a time
+    const nmv = vname("$" + b.v), ar = T(" ← ", " → "), x = xOf(b), st = e.steps || [];
+    let refs = false; xVals(x, t => { if (isRef(t)) refs = true; });
+    const mid = st.slice(refs ? 0 : 1, -1);        // the first line is the block itself when it has no variables; the last is «الآن»
+    const calc = mid.length ? ar + mid.map(esc).join(ar) : "";
+    return esc(blockText(b)) + calc + ar + esc(T(`${nmv} الآن ${shownV(env[b.v])}`, `${nmv} is now ${shownV(env[b.v])}`));   // «الآن», not «صار»: right for every name (owner, 18 Dec 2026)
   }
   if (e.kind === "turn") return T(`استدر ${b.dir === "l" ? "يسارًا" : "يمينًا"} ${fmt(b.deg, env)} درجة`, `Turn ${b.dir === "l" ? "left" : "right"} ${fmt(b.deg, env)}°`);
   if (e.kind === "pen") return b.p === "up"
@@ -101,7 +104,7 @@ $("step").onclick = () => {
       const trace = [], c = compile(prog, trace, seed);
       if (!trace.length) { showInfo(T("البرنامج فارغ: أضف أمرًا أولًا.", "The program is empty: add a command first."), true); return; }
       const fit = isLive(prog) ? liveFit(prog, seed) : fitOf(c.segs);   // the same zoom as the live run
-      job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, why: c.why, fit, done: 0, paused: true, seed, key, out: c.out }; clearInk();
+      job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, need: c.need, why: c.why, fit, done: 0, paused: true, seed, key, out: c.out }; clearInk();
       step = { trace, i: 0 }; $("stepbar").hidden = false; setRun("resume"); stepShow();
       // keep the drawing and the step bar in view together (phone: drawing on top, bar right under it)
     } finally { b.disabled = false; b.innerHTML = html0; }
@@ -114,7 +117,7 @@ function stepGo(d) {
   if (i >= step.trace.length) {
     if (step.trace.cut) { toast(T("خطوات كثيرة: اضغط «ارسم الباقي»", "Too many steps: press “Draw the rest”")); return false; }
     stepEnd(); job.outAt = null; drawSegs(job.done, job.segs.length); job.done = job.segs.length; job.frac = 0; drawTop(); setRun("again"); showVars(job.env); showOut();
-    if (job.err) showInfo(job.err, true); else showInfo(T("✓ انتهى البرنامج.", "✓ The program has finished.") + (job.why ? " " + job.why : "")); return false;
+    if (job.err) { showInfo(job.err, true); needFix(job.need); } else showInfo(T("✓ انتهى البرنامج.", "✓ The program has finished.") + (job.why ? " " + job.why : "")); return false;
   }
   step.i = i; stepShow(); return true;
 }

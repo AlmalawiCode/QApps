@@ -25,7 +25,9 @@ function liveFit(p, seed) {
   if (isEndless(p)) return Object.assign({}, LIVEFIT);
   const M = machine(p, { seed, vs: vars, box: true }), t0 = performance.now();
   for (let r = M.gen.next(), n = 1; !r.done; r = M.gen.next(), n++) if (n % 64 === 0 && performance.now() - t0 > 80) return Object.assign({}, LIVEFIT);
-  const B = M.box; return B[0] === Infinity ? fitBox(-1, -1, 1, 1) : fitBox(B[0], B[1], B[2], B[3]);
+  const B = M.box[0] === Infinity ? [-1, -1, 1, 1] : M.box.slice(), t = taskBox();   // task mode: the target fits too
+  if (t) { B[0] = Math.min(B[0], t[0]); B[1] = Math.min(B[1], t[1]); B[2] = Math.max(B[2], t[2]); B[3] = Math.max(B[3], t[3]); }
+  return fitBox(B[0], B[1], B[2], B[3]);
 }
 // start a live run. o.seed: the same random colours as step by step; o.skip: «ارسم الباقي» after step by step — the first
 // o.skip commands run at once (no waits, drawn instantly), then the program goes on live
@@ -75,9 +77,9 @@ function liveFrame(j) {
 }
 // the program has ended by itself
 function liveDone(j) {
-  const M = j.M; j.ended = true; j.end = M.pose(); j.env = Object.assign({}, M.env); j.over = M.over; j.err = M.err;
+  const M = j.M; j.ended = true; j.end = M.pose(); j.env = Object.assign({}, M.env); j.over = M.over; j.err = M.err; j.need = M.err ? M.need : null;
   drawTop(); setRun("again"); showVars(j.env); showOut();
-  if (M.err) showInfo(M.err, true);
+  if (M.err) { showInfo(M.err, true); needFix(j.need); }
   else if (M.over) showInfo(overText(), true);
   else if (M.why) showInfo(M.why);                 // «طالما» that never ran, or «نفّذ» that ran once: say why
   else if (!M.inked && M.out.n) showInfo(printOnly());   // it only prints: the lines are on «🖥️ الشاشة»

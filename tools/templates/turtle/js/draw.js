@@ -4,7 +4,8 @@
    advanceDraw() (draw the next lines at the chosen speed; shared with live.js) and tick() (one frame of a normal program),
    the written texts of «✍️ اكتب على الورقة»: segsBox() (bounds incl. texts, shared by the zoom, the cards and the vote picture),
    paintText() (one text on any canvas: any language, its own direction, turned with the turtle), segHead(), textHit().
-   Depends on: core.js, blocks.js, engine.js (job is filled by run.js, or by live.js for a live program). */
+   Depends on: core.js, blocks.js, engine.js (job is filled by run.js, or by live.js for a live program).
+   Task mode (task.js): fitOf() also fits the target (taskBox()), and clearInk() redraws it faintly (taskGhost()). */
 "use strict";
 
 const BASEW = 1.6;                                  // screen pixels of a size-1 line
@@ -31,6 +32,8 @@ function segsBox(segs) {
 function fitOf(segs) {
   let [a, b, c, d] = segsBox(segs);
   if (!segs.length) { a = b = -1; c = d = 1; }
+  const t = taskBox();                              // task mode (task.js): the target drawn faintly must fit too
+  if (t) { a = Math.min(a, t[0]); b = Math.min(b, t[1]); c = Math.max(c, t[2]); d = Math.max(d, t[3]); }
   return fitBox(a, b, c, d);
 }
 /* ---------------- written texts («✍️ اكتب على الورقة») ---------------- */
@@ -76,7 +79,7 @@ function lookAlike(a, b) {                         // a new random colour must l
   const x = hueOf(a), y = hueOf(b); if (x === null || y === null) return false;
   const dd = Math.abs(x - y); return Math.min(dd, 360 - dd) < 35;
 }
-function clearInk() { ink.clearRect(0, 0, N, N); topCtx.clearRect(0, 0, N, N); drawTurtle(N / 2, N / 2, -90); }   // an empty paper still shows the turtle, in the middle, facing up (18 Dec 2026)
+function clearInk() { ink.clearRect(0, 0, N, N); topCtx.clearRect(0, 0, N, N); drawTurtle(N / 2, N / 2, -90); taskGhost(); }   // an empty paper still shows the turtle, in the middle, facing up (18 Dec 2026); task mode: the target, faint (task.js)
 function drawSegs(from, to) {
   const { segs, fit } = job;
   const many = !job.live && segs.length > 20000;   // a live drawing grows as it runs: it keeps one line width
@@ -144,7 +147,7 @@ function tick() {                                  // a normal program: everythi
   advanceDraw(+$("speed").value);
   drawTop();
   if (job.done < job.segs.length) { if (vars.length) { const s = job.segs[job.done - 1]; showVars(s ? s[10] : {}); } requestAnimationFrame(tick); }   // the values at the line being drawn
-  else { setRun("again"); showVars(job.env); showInfo(job.over ? overText() : job.err || "", job.over || !!job.err); }
+  else { setRun("again"); showVars(job.env); showInfo(job.over ? overText() : job.err || "", job.over || !!job.err); if (!job.over) needFix(job.need); }
   showOut();                                       // «🖥️ الشاشة»: the lines printed up to the line being drawn
 }
 

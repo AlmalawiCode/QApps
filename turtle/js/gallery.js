@@ -28,7 +28,7 @@ function summary(list) {                          // one short line, e.g. «كر
 // a copy of an example's program for «برنامجك»: its texts ([arabic, english]) in the page's language
 function exProg(x) {
   const p = JSON.parse(JSON.stringify(x.p));
-  const fix = list => list.forEach(b => { itemsOf(b).forEach(i => { if (Array.isArray(i.s)) i.s = txtOf(i); }); kidsOf(b).forEach(fix); });
+  const fix = list => list.forEach(b => { textsOf(b).forEach(i => { if (Array.isArray(i.s)) i.s = txtOf(i); }); kidsOf(b).forEach(fix); });
   fix(p); return p;
 }
 // the card of a program that prints but draws nothing («جدول الضرب»): a small «🖥️ الشاشة» with its first lines

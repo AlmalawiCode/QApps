@@ -19,14 +19,18 @@ Only the `.css` and `.js` files and `index.html` are published. `tests/` and thi
 | `js/live.js` | the live runner for programs that work with time: `liveStart()`, `liveFrame()`, `liveStop()` (⏹), pause/resume, the fixed scale `LIVEFIT` |
 | `js/run.js` | the «ارسم» button states (incl. ⏹ «أوقف»), `start()`, `resumeJob()`, `stale()`, tap a line to see its command, `blockText()`, `loopText()` |
 | `js/step.js` | «خطوة بخطوة»: `stepText()` (+ `loopStepText()` for the new loops, «انتظر», «امسح»), `stepShow()`, `stepGo()`, the step bar |
-| `js/editor.js` | «برنامجك»: `blockHTML()`, `listHTML()`, `render()`, `changed()`, the ＋ and colour menus, − / ＋ buttons, the «كرّر ▾» loop-kind list (`lpick`, `switchLoop`), `addAsk()` |
+| `js/editor.js` | «برنامجك»: `blockHTML()`, `listHTML()`, `render()`, `changed()`, the ＋ and colour menus, the step code of − / ＋ (`bump`, `stepKeys`), the «كرّر ▾» loop-kind list (`lpick`, `switchLoop`), `addAsk()` |
+| `js/cards.js` | the slim one-line cards (owner chose 1-A … 6-A, 19 Dec 2026, proposal «Compact Cards»): the touched card (`selB`, `applySel`: ▲▼✕ only on it, as a bar above it, with a loop's words), the number window (`openPop`, `quickFor`: −big − [n] ＋ ＋big, ready values, ✓, «⌨» on a phone; no keyboard on a phone until «⌨») |
+| `js/drag.js` | drag and drop (owner, 19 Dec 2026): ⠿ moves a command with everything inside it (`slots`, `pickSlot`, `why` = the reason a place is refused), variable chips (`renderVchips`, `varTarget`, `dropVar`), «↶ تراجع» (`remember`, `undoLast`; 30 steps), auto-scroll near the edge. Pointer Events: mouse, finger, pen |
 | `js/vars.js` | the «متغيّر جديد» window, `VDICT`, the «📦 المتغيّرات» panel (`showVars`) |
 | `js/screen.js` | «🖥️ الشاشة»: `screenOn()` (shown only when the program prints), `outNow()`, `showOut()` (last 200 lines, «…» note, the step's line lit), the «نسخ» button |
 | `js/code.js` | the Logo and Python views (`logoCode`, `pyCode`, `pyProgram`, `renderCode`) |
 | `js/gallery.js` | the examples window: cards, thumbnails, choosing an example, «صفحة فارغة» |
 | `js/share.js` | the link `#p=…` (`saveHash`, `loadHash`, `sanitize`), share, save picture |
 | `js/vote.js` | «شارك للتصويت»: the picture card for a WhatsApp group |
-| `js/page.js` | language switch, tips, themes, help window, `fitStage()` |
+| `js/page.js` | language switch, tips, themes, help window, `fitStage()` (also places the task banner) |
+| `js/tasks.js` | `TASKS` (data only): the tasks of the seed course, strict JSON between `/*JSON*/` and `/*END*/` (see "Tasks" below) |
+| `js/task.js` | task mode `?task=<id>` («✅ سلّم الحل»: banner, ghost, `taskJudge()`, marks, solved list) and the link `?ex=N`; `linkStart()` for main.js |
 | `js/main.js` | start-up (always last) |
 
 Each `js/` file starts with a short header: what it holds, what it uses, where to change common things.
@@ -34,7 +38,7 @@ Each `js/` file starts with a short header: what it holds, what it uses, where t
 ## How the scripts work together
 
 The files are plain scripts, not modules. They share one global scope, as if they were one file.
-- **Load order** (in `index.html`): `core → blocks → examples → state → engine → draw → live → run → step → editor → vars → screen → code → gallery → share → vote → page → main`, then `phone.js`.
+- **Load order** (in `index.html`): `core → blocks → examples → state → engine → draw → live → run → step → editor → vars → screen → code → gallery → share → vote → page → tasks → task → main`, then `phone.js`.
 - A file may **call** functions from any file inside functions and event handlers. These run only after `main.js`.
 - Code that runs **while the file loads** may use only earlier files. Examples: `EXAMPLES` uses the block makers, and `prog` starts as `EXAMPLES[0]`.
 - New files: add a `<script src="js/name.js">` line in the right place. The build stops if a `.js`/`.css` file is not linked in `index.html`.
@@ -78,10 +82,80 @@ The files are plain scripts, not modules. They share one global scope, as if the
 | «✍️ اكتب على الورقة» | `{ t: "write", item, size, rot }` size 8–72 steps, `rot` `"head"` (along the heading, default) / `"flat"` | flat: `t.write(x, align="center", font=("Arial", size, "normal"))`; head: helper `write_turned()` (Tk `create_text(x, -y, angle=t.heading())`) | `LABEL x` + a comment (size/turning are page only) |
 
 - **An item** is a text `{ s: "عمري" }` or a value `{ n: 9 | "$v1" | "$@sec" }` (the value menu of «=» + «✎ نص»). An example's text may be `{ s: [ar, en] }` (`TX2`): `exProg()` (gallery.js) and the language switch (page.js) turn it into one language.
-- **Output** joins the items with one space, like Python's `print(a, b, c)`; numbers as in the variables panel (`nf`: 2 decimals at most).
+- **Output** joins the items with one space, like Python's `print(a, b, c)`; numbers exactly as Python prints them (`nf`, see below).
 - **The engine**: a print adds `{ s, i, k, e }` to `M.out` (k = segments drawn before it, e = «امسح» count), so a line shows when the drawing reaches it; trace entries carry `o` (lines printed so far) for step by step. A written text is a segment of length 0 with a 12th field `{ s, size, a, h, w, hh, ex, ey }`; it counts in the zoom (`segsBox`), cards, the vote picture, step by step and taps.
 - **Languages**: texts are cleaned by `cleanText()` (no control characters, no bidi overrides/isolates U+202A–202E, U+2066–2069, 60 characters). Screen lines use `dir="auto"` + `unicode-bidi: plaintext`; the canvas sets `direction` from the first strong letter (`rtlText`). Python strings are `JSON.stringify` (valid Python 3); Logo uses `[words]` or `[|text|]` with `\` escapes when the text has `[ ] ( ) { } ; \ | ~` or extra spaces.
 - **Python** of a program that writes starts with `t.setheading(90)` (as the page), so places and angles match; a comment warns that Arabic on the turtle window may show unjoined letters.
+
+## Variables: values, «=» lines, texts and brackets, exactly as Python (owner chose 1-A 2-A 3-A 4-A, 19 Dec 2026)
+
+The rule: a child who moves to Python sees the same thing. Every case is tested one by one against real Python (`tests/vars_cases.js`).
+The cases and the owner's decisions: `Tathqifi/series_programming/proposals/2026-12-19_Variables_All_Cases_vs_Python_AR.html`.
+
+- **A «=» line** is ONE line, read right to left like the Python line: `{ t: "asg", v, x: [value, op, value, op, …] }`. A value is a number
+  (`2`, `2.5`), a text `{ s: "سارة" }` (`TX`; examples `TX2`), a variable / real-time value `"$v1"`, or brackets `{ p: [ … ] }` (`PAR`).
+  Makers `ASG(v, a, op, b)` (the old short form) and `ASGX(v, ...x)`. At most `LIMITS.xvals` (12) values, brackets `LIMITS.xdepth` (4) deep.
+- Loops inside each other: at most `LIMITS.depth` (5) (owner, 19 Dec 2026; it was 2). Python counters `VARS` = i, j, k, m, n (reserved as variable codes); a shared link with a 6th loop drops that loop.
+  Helpers (blocks.js): `xOf` (old `{a, op, b}` -> x), `xVals`, `xCount`, `xDepth`, `xHas`, `isTxt`, `textsOf`.
+- **Values** (engine.js): a whole number is a JS number (Python int); a number with a fraction is a `Flt` (Python float): every ÷ gives a
+  `Flt`, so 360 ÷ 4 shows `90.0`; int with Flt gives Flt. `nf()` writes a value as Python's `print()` (`pyFloat`: `51.42857142857143`,
+  `1e-05`, `1.5e+16`, `0.0`). A text is a JS string; the panel shows it between «», `print` without.
+- **Calculation** `evalX()`: Python's order (brackets, then × ÷, then + − left to right). `pyOp()` has Python's type rules: text + text
+  joins, text × whole number repeats (≤ 0 gives an empty text), every other mix stops with a kind message that names the Python error
+  (`kidErr(ar, en, "TypeError")`: «لا أستطيع أن أجمع نصًّا مع رقم…», ««5» هنا نص… احذف العلامتين», ÷ 0 -> ZeroDivisionError, no value
+  yet -> NameError). Limits instead of silent clamps: a number above `NMAX` (10^15, still exact) or a text above `LIMITS.textMax` (200
+  letters) stops kindly (Python would go on: the only two "page only" cases).
+- **Step by step** (`xSteps`): the line with its values put in, then one operation at a time: `(7 + 3) × 4 ← 10 × 4 ← العمر الآن 40`.
+- **Blocks that need a number** (`numIn` in the machine: تقدّم، ارجع، استدر، كرّر، الشكل، القلم، انتظر، اكتب، كل N ثانية) stop kindly on a
+  text (TypeError, as Python). «استدر» turns by any number (`% 360`); «كرّر» uses the whole part (Python code keeps `int()`).
+- **Questions**: «يساوي / أكبر من / أصغر من» may compare with a text (`{ s }` in `n`; menu «✎ نص»). Text = number is False (Python);
+  even / odd / multiple of a text, and text < number, stop kindly (TypeError).
+- **Code**: Python `pyX()` writes the same tokens and brackets (`full = first + " " + last`, never `+=`); `fracVars` (int() for range)
+  and `textVars` are found from ÷, decimals and texts. Logo: texts joined with `(WORD …)`, a text × n with the helper `REPEAT.WORD`
+  (defined once at the top when used).
+- **Editor** (old notes; since 19 Dec 2026 the «=» line is ONE typed box: `xboxHTML`, `readBox`, `parseSrc` — see editor.js head) (editor.js `xHTML`, `xMenu`, `xSet`, `xAt`): each value has a box and a ▾ (رقم، ✎ نص، the variables, the time, «( ) ضعه بين
+  قوسين», «✕ احذف هذه القيمة»); each operation is a list; «＋ عملية» adds «+ 1» (inside brackets: a small ＋); the «(» opens «احذف القوسين».
+- **Numbers typed in any language** (`readNum`, core.js; owner, 19 Dec 2026): every number box is a text box that accepts the decimal
+  digits of every script (`\p{Nd}`: 12, ١٢, ۱۲, १२, ১২, １２ …), ONE decimal point (`.` `٫` `．`) and a minus at the start. Anything else
+  (letters, «五», 1,000, 1e5, two points) is refused: the old value stays and a kind note shows. All ~700 Unicode digits give the value
+  Python's `unicodedata.decimal()` gives (checked by the test). The code always shows ASCII digits.
+- **Links**: `sanitize()` turns an old `{a, op, b}` line into `x`; a broken line (odd length, unknown operation, too deep, too many values,
+  unknown variable) becomes «= 0»; texts go through `cleanText()`; numbers are kept within ±`NMAX`.
+- **Examples** 71–75 (appended; 0–70 unchanged): a text in the box, a text × 3, brackets first, the average, a question about a text.
+
+## Tasks: «✅ سلّم الحل» (`?task=<id>`) and `?ex=N`
+
+The lesson pages (`/learn/programming/seed/ep-EE/`, built by `tools/learn_pages.py`) link here.
+
+- **`/turtle/?ex=N`** opens example N (its index in `EXAMPLES`) exactly as if it was chosen in the examples window ("try it yourself").
+  A bad N keeps the normal page. A program in the link (`#p=…`) wins over `?ex`.
+- **`/turtle/?task=seed-05-2`** opens a task: a banner above the paper (title, request, «✅ سلّم الحل / Hand in», «↩ إلى الدرس»
+  to `/learn/programming/seed/ep-05/`, the answer line), the program starts empty (or from the task's `start`), and the target is
+  drawn faintly (canvas `#ghost`, under `#ink`) in the same coordinates (`taskBox()` widens the zoom of `fitOf` / `liveFit` so both fit;
+  `clearInk()` redraws it). The student's work stays in `#p=…` like any program. An unknown id shows a friendly note and the normal page.
+  On a phone held sideways `fitStage()` moves the banner beside the paper.
+- **Data** (`js/tasks.js`): `const TASKS = /*JSON*/{ … }/*END*/;` — STRICT JSON (Python reads it). Each task:
+  `{ "id": "seed-05-2", "ep": 5, "k": 2, "title": [en, ar], "ask": [en, ar], "target": [blocks], "vars"?: [V], "start"?: [blocks], "rules": {…} }`.
+  Ids `seed-EE-K`: EE = episode 01–10, K = 2 «ارسم» (draw this), K = 3 «تحدٍّ» (challenge). Test 1 of each episode is the quiz on the lesson page.
+  Blocks are in the stored format (as in share links). A task may use only the blocks taught up to its episode (checked by `tests/task_ui.js`).
+- **Rules** (checked from the program, through every block body): `use` [kinds that must appear], `forbid` [kinds not allowed],
+  `maxBlocks` N (every block counts, also those inside loops), `minCount` {kind: N}, `nest` N (2 = a loop inside a loop),
+  `colours` true (compare ink colours) or [colour names that must be used], `out` [printed lines], `live` true (allow an endless/live
+  program; otherwise it is refused kindly), `mirror` false (the side matters). Kinds: `fd bk turn shape repeat color pen if asg print write`,
+  and for the other loops their `lp` (`forever timer while do`).
+- **The check** (`taskJudge(task, program, vars)`, no page access; `compile()` with a fixed seed for both programs):
+  only pen-down ink and written texts count (pen-up moves do not); points every diagonal/160 steps along every line;
+  the two drawings are lined up by their boxes (centre, or an edge, or the start point: the best of 16 tries), so the start point,
+  the order and the direction of the lines do not matter; the left-right mirror image is tried too (a shape drawn turning left instead
+  of right), unless `mirror: false`. Tolerance `TOL`: 2 % of the target's diagonal, at least 3 and at most 8 steps; up to 0.5 % of the
+  points may miss. Every target point needs student ink near it (else «ينقص جزء», red rings), every student point target ink (else
+  «خطوط زائدة», orange rings); with `colours`, ink of the same colour must lie on each target point (else purple rings). Colours are
+  ignored otherwise, and also when the target uses «لون عشوائي». Then the rules. Results: `why` = `empty live error over out nothing
+  missing extra both colour use forbid maxBlocks minCount nest colours ok`.
+- **Hand in**: the spinner shows on the first tap and repeat taps do nothing until the answer; the student's drawing is drawn at once
+  (ghost under it, rings on `#marks` above it). A right answer is saved in **`localStorage["qapps-learn-tasks"]`** = JSON array of task
+  ids (this device only, nothing is sent); the lesson pages read the same key to show ✓. The banner then shows «✓ حللته».
+- Add a task: write it in `tasks.js`, then add its solutions to `SOL` in `tests/task_ui.js` (one drawn another way, two wrong ones).
 
 ## Add a new block kind (for example a new loop)
 
@@ -119,10 +193,15 @@ The tests run headless Chrome with puppeteer-core. Change the paths with `TURTLE
 |---|---|
 | `vhash.js` | `compile()` of all examples = `ref/vhash.json` (segments, fixed seed, time 10:10:30) |
 | `snapshot.js` | per example, AR + EN: finished drawing (pixels), Python, Logo, blocks, info line, each card, the sections = `ref/snapshot.json`. Live examples are taken at their first real wait (or end). Blocks are compared without the ＋ menus and with «كرّر ▾» read as its word |
-| `asg_ui.js` | the whole page (37 checks): every example draws in AR and EN; variables, the «=» line and its window; step texts; errors; share and old links; phone 390×844; no page errors. Saves every Python program to `out/py/` |
+| `asg_ui.js` | the whole page (49 checks): every example draws in AR and EN; variables, the «=» line (values, ▾, ＋ عملية, ✕, typing 2.5, brackets, the 6-value limit, a text, a text question) and its window; step texts; errors; share and old links; phone 390×844; no page errors. Saves every Python program to `out/py/` |
+| `cards_ui.js` | the slim one-line cards (owner, 19 Dec 2026): every command and loop head is one row; ▲▼✕ hidden until a card is touched, then only on it, ▲ twice in a row, ✕, a tap outside / Esc unmark, ⠿ does not mark, a loop's words in the bar and nothing moves; the number window (keys, ready values per kind, hold ＋, ✓ / Esc, no phone keyboard until «⌨», typing on a computer); a loop's ＋ in its tail; «إذا» without «✔ نفّذ», «وإلا» only when it holds a command, «＋ وإلا» / «＋ وإلا إذا» in the tail; phone sizes (square ≤ 300 px, 5 loops + «إذا» ≤ 760 px); Python runs |
+| `dnd_ui.js` | drag and drop (owner, 19 Dec 2026, choices 1-A … 5-A): ⠿ with the mouse (AR, EN) and a finger (phone); a loop / «إذا» moves with everything inside; refused moves (into itself, a 6th loop, a lap question out of its loop) stay put with a red line and the reason; Esc / letting go outside cancel; variable chips onto number boxes, «=» boxes, «اطبع», «إذا»; «↶ تراجع» after every kind of change; the question signs > < == (mirrored the Arabic way on the Arabic page); every new program's Python runs |
+| `nest_ui.js` | loops inside each other, up to 5 (owner, 19 Dec 2026): built with the mouse (AR, EN, phone), no 6th loop offered, labels and colours of the 5 levels, the side bar getting thinner with each level (22 16 11 8 6 px; phone 14 10 7 5 4), Python counters i j k m n, the page's output = real Python, links with 5 and 6 loops |
 | `ui_small.js` | step highlight, colour menu (computer + phone), pen sizes/dashes in Logo, the ＋ menu inside a nested loop (AR, EN, phone) |
 | `live_ui.js` | time and endless loops (about 50 checks): the clock runs and its hand moves, ⏹, timer timing ± 15 %, the «طالما» spiral, the pair with 300 (0 lines / 1 line), the 10,000-lap guard (AR+EN), «دائمًا» at the line limit with the page answering (a 100 ms timer is never 200 ms late), step by step through a wait, ⏩ live, share links (good and bad), the ＋ menu and «كرّر ▾», EN, phone 390×844. Screenshots `out/live_*.png` |
 | `print_ui.js` | «اطبع» / «🖥️ الشاشة» / «اكتب على الورقة» (142 checks): each example's lines (AR+EN) = Python's lines (stub), the 200-line cap with a timer, step highlight and going back, «نسخ», no screen without «اطبع», items ＋ ✕ ▾, rotated pixels (vertical / 45° / flat), Python text places and angles = page, 12 languages (directions, natural order, Arabic joined), link cleaning, `" \\ '` in Python, Logo bars, phone 390×844 and sideways. Screenshots `out/print_*.png` |
+| `task_ui.js` | task mode (about 200 checks): `tasks.js` is strict JSON with the 20 ids and only taught blocks; for EVERY task the target, the same drawing from another start, a correct solution drawn another way pass and two or more wrong ones fail with the right reason; endless programs refused; the spinner on the first tap (repeat taps blocked); red / purple rings; ✔ saved in `qapps-learn-tasks` (also after a reload); «ابدأ من الصفر»; EN; `#p=`; phone 390×844 and 844×390; `?ex=N`; unknown ids. Screenshots `out/task_*.png` |
+| `vars_cases.js` | every variable case ONE BY ONE (93 cases, about 170 checks): the page against real Python with the stub (printed lines, final values, distance walked, the error and where it stops, the step-by-step reduction, an exact expected answer); English, Chinese, Hindi, Russian and emoji texts; digits of every Unicode script vs Python's `unicodedata`; typing in the boxes; error messages in English; old and broken links; Logo of texts; examples 71–75 in AR and EN. Report `out/vars_cases.txt` |
 | `py_run.sh` | every saved Python program runs with the stub turtle `tests/stub/turtle.py` (through `tests/stub/run_one.py`). The stub is put first on `sys.path`, so no window opens. It also checks `t.write` and the Tk canvas of `write_turned` (`STUB_DUMP` saves every text). `time.sleep` does not sleep: after 5 calls (or 300,000 moves) the stub stops an endless program with `StubStop` («STUB_OK stopped …») |
 
 `vhash` and `snapshot` prove that a refactor changed nothing. After a change in behaviour on purpose, refresh them with `UPDATE_REF=1`.

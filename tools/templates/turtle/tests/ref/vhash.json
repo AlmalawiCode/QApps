@@ -576,6 +576,51 @@
    "out": "عمرك 9\nأنت طفل",
    "h": "97d170e1550e",
    "ph": "97d170e1550e"
+  },
+  {
+   "en": "Your name in the box",
+   "err": null,
+   "n": 2,
+   "ink": 1,
+   "out": "مرحبًا سارة",
+   "h": "0235a6077728",
+   "ph": "f1b1268204f1"
+  },
+  {
+   "en": "The turtle laughs",
+   "err": null,
+   "n": 2,
+   "ink": 1,
+   "out": "هاهاها",
+   "h": "dcc2edee764d",
+   "ph": "f1b1268204f1"
+  },
+  {
+   "en": "Brackets first",
+   "err": null,
+   "n": 4,
+   "ink": 2,
+   "out": "14 20",
+   "h": "7f31564dc9b4",
+   "ph": "33f44bc69649"
+  },
+  {
+   "en": "The average",
+   "err": null,
+   "n": 1,
+   "ink": 1,
+   "out": "المتوسّط 5.5",
+   "h": "2ac76ccb3bef",
+   "ph": "acb0f0fa4150"
+  },
+  {
+   "en": "Are you Sara?",
+   "err": null,
+   "n": 5,
+   "ink": 5,
+   "out": "أهلًا يا سارة",
+   "h": "139d2f1ca23d",
+   "ph": "49e7f53a02d3"
   }
  ],
  "errs": []

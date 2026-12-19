@@ -203,6 +203,26 @@ const EXAMPLES = [
     v: [V("v1", "العمر", "age", "age")],
     p: [ASG("v1", 9), PRINT(TX2("عمرك", "Your age is"), VL("$v1")),
       IFX(Q("lt", 13, "$v1"), [PRINT(TX2("أنت طفل", "You are a child"))], [[Q("lt", 20, "$v1"), [PRINT(TX2("أنت مراهق", "You are a teenager"))]]], [PRINT(TX2("أنت بالغ", "You are an adult"))])] },
+  // 19 Dec 2026 (owner chose 1-A 2-A 3-A 4-A): a text in the box, a text repeated, brackets first, an average with a fraction,
+  // a question about a text. Appended at the END: the numbers 0–70 above never change (links and tests use them).
+  { ar: "اسمك في الصندوق", en: "Your name in the box", cat: "var", t: ["المتغيّر يحمل نصًّا أيضًا: الاسم = «سارة». نص + نص يلتصقان: «مرحبًا » + الاسم. غيّر الاسم إلى اسمك", "A variable holds a text too: name = «Sara». A text + a text join: «Hello » + name. Change the name to yours"],
+    v: [V("v1", "الاسم", "name", "name"), V("v2", "التحية", "greeting", "greeting")],
+    p: [ASG("v1", TX2("سارة", "Sara")), ASGX("v2", TX2("مرحبًا ", "Hello "), "+", "$v1"), PRINT(VL("$v2")), PEN("up"), WRITE(VL("$v2"), 36, "flat"), BK(70)] },
+  { ar: "ضحكة السلحفاة", en: "The turtle laughs", cat: "var", t: ["نص × رقم يكرّر النص: «ها» × 3 = «هاهاها». جرّب × 5", "A text × a number repeats the text: «ha» × 3 = «hahaha». Try × 5"],
+    v: [V("v1", "الضحكة", "laugh", "laugh")],
+    p: [ASG("v1", TX2("ها", "ha")), ASG("v1", "$v1", "*", 3), PRINT(VL("$v1")), PEN("up"), WRITE(VL("$v1"), 40, "flat"), BK(70)] },
+  { ar: "الأقواس أولًا", en: "Brackets first", cat: "var", t: ["2 + 3 × 4 = 14 لأن الضرب أولًا، و(2 + 3) × 4 = 20 لأن الأقواس أولًا. الخطّان يُريانك الفرق", "2 + 3 × 4 = 14 because × comes first, and (2 + 3) × 4 = 20 because brackets come first. The two lines show the difference"],
+    v: [V("v1", "الأول", "first", "first"), V("v2", "الثاني", "second", "second"), V("v3", "الطول", "length", "length")],
+    p: [ASGX("v1", 2, "+", 3, "*", 4), ASGX("v2", PAR(2, "+", 3), "*", 4), PRINT(VL("$v1"), VL("$v2")), TURN(90), PEN("down", 6),
+      COL("blue"), ASG("v3", "$v1", "*", 10), FD("$v3"), PEN("up"), BK("$v3"), TURN(90), FD(40), TURN(90, "l"), PEN("down", 6),
+      COL("red"), ASG("v3", "$v2", "*", 10), FD("$v3")] },
+  { ar: "المتوسّط", en: "The average", cat: "var", t: ["المتوسّط = (أ + ب) ÷ 2. بلا أقواس تُقسم ب وحدها فيخرج 7.5 بدل 5.5. القسمة تعطي دائمًا رقمًا بكسر، كما في Python", "average = (a + b) ÷ 2. Without brackets only b is divided: 7.5 instead of 5.5. Division always gives a number with a fraction, as in Python"],
+    v: [V("v1", "أ", "a", "a"), V("v2", "ب", "b", "b"), V("v3", "المتوسط", "average", "average"), V("v4", "الطول", "length", "length")],
+    p: [ASG("v1", 4), ASG("v2", 7), ASGX("v3", PAR("$v1", "+", "$v2"), "/", 2), PRINT(TX2("المتوسّط", "average"), VL("$v3")),
+      ASG("v4", "$v3", "*", 20), TURN(90), PEN("down", 8), COL("green"), FD("$v4")] },
+  { ar: "هل أنت سارة؟", en: "Are you Sara?", cat: "var", t: ["«إذا» تسأل عن نص: هل الاسم يساوي «سارة»؟ غيّر الاسم وشغّل مرة أخرى", "«If» asks about a text: is the name equal to «Sara»? Change the name and run again"],
+    v: [V("v1", "الاسم", "name", "name")],
+    p: [ASG("v1", TX2("سارة", "Sara")), IFX(Q("eq", TX2("سارة", "Sara"), "$v1"), [PRINT(TX2("أهلًا يا سارة", "Hello Sara")), PEN("down", 4), COL("green"), S("star", 100)], [], [PRINT(TX2("من أنت؟", "Who are you?")), PEN("down", 4), COL("red"), S("sq", 80)])] },
 ];
 // the examples' sections, in the order a child learns them (owner, 19 Dec 2026). Display only: data-ex stays the index in EXAMPLES.
 // Each section lists its cards in the order of the course (18 Dec 2026): one new idea at a time, easy before hard.
@@ -213,7 +233,7 @@ const EXCATS = [
   ["col", "الألوان والقلم", "Colours and the pen", [23, 2, 24, 27, 11, 25, 26]],      // one colour, a colour per lap, own colours, the pen
   ["if", "إذا… وإلا", "If … else", [8, 28, 9, 29, 10, 30, 31, 32]],                // even, odd, multiple, <, >, =, no else, outer lap
   ["elif", "وإلا إذا", "Else if", [14, 33]],
-  ["var", "المتغيّرات", "Variables", [12, 34, 15, 16, 42, 41, 36, 35, 38, 37, 13]],   // + − × ÷, then a variable as a count, two variables, «إذا»
+  ["var", "المتغيّرات", "Variables", [12, 34, 15, 16, 42, 41, 73, 74, 71, 72, 36, 35, 38, 37, 13, 75]],   // + − × ÷, brackets, an average, a text, a text × 3, then a variable as a count, two variables, «إذا» (a number, a text)
   // print: a text, the word vs the variable, compute, print once after a loop, debug, print + if, print + else-if;
   // then write: flat numbers, labels, a ruler, a compass, a bar chart, a nested-loop table; then turned words, a name in a star, languages
   ["print", "اطبع واكتب", "Print and write", [52, 53, 54, 60, 55, 59, 70, 56, 62, 64, 65, 63, 69, 57, 66, 58]],

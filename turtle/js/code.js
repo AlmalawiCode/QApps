@@ -19,8 +19,29 @@ function lapUsed(list, up) {
 /* ---------------- code view ---------------- */
 let codeKind = "logo";
 const vcode = id => { if (CLOCKS[id]) return CLOCKS[id].py; const v = vars.find(x => x.id === id); return v ? v.code : "x"; };
-const pv = x => isRef(x) ? vcode(x.slice(1)) : x;          // Python: a number or a variable's name (or time.localtime().tm_sec)
-const lg = x => isClk(x) ? CLOCKS[x.slice(1)].logo : isRef(x) ? ":" + vcode(x.slice(1)) : x;    // Logo: a number or :name (or SECOND)
+const pv = x => isTxt(x) ? pyStr(txtOf(x)) : isRef(x) ? vcode(x.slice(1)) : isFl(x) ? nf(new Flt(x.f)) : x;          // Python: a number, a text "سارة" or a variable's name (or time.localtime().tm_sec)
+const lg = x => isTxt(x) ? logoWord(txtOf(x)) : isClk(x) ? CLOCKS[x.slice(1)].logo : isRef(x) ? ":" + vcode(x.slice(1)) : isFl(x) ? x.f : x;    // Logo: a number, "word, or :name (or SECOND)
+// a «=» line in Python: the same values, the same operations and brackets, in the same order (never +=)
+const pyG = t => t.neg && t.p.length === 1 && !(t.p[0] && Array.isArray(t.p[0].p)) ? `-${pv(t.p[0])}` : `${t.neg ? "-" : ""}(${pyX(t.p)})`;   // -size, -(2 + 3)
+const pyX = x => x.map((t, i) => i % 2 ? t : t && typeof t === "object" && Array.isArray(t.p) ? pyG(t) : pv(t)).join(" ");
+// in Logo: + between texts joins them with WORD; a text × number repeats it with the helper REPEAT.WORD (Logo has no such operation)
+const logoWord = t => /^[^\s\[\](){};\\|~"]+$/u.test(String(t)) ? `"${t}` : `"|${String(t).replace(/[\\|]/g, "\\$&")}|`;
+function lgX(x) {
+  const txt = t => isTxt(t) || (isRef(t) && textVars.has(t.slice(1))) || (t && Array.isArray(t.p) && xIsText(t.p));
+  const val = t => t && typeof t === "object" && Array.isArray(t.p) ? (t.neg ? `(MINUS ${t.p.length === 1 ? val(t.p[0]) : `(${lgX(t.p)})`})` : `(${lgX(t.p)})`) : lg(t);
+  if (!xIsText(x)) return x.map((t, i) => i % 2 ? t : val(t)).join(" ");
+  // a text line: Logo's words. «أ + ب + ج» -> (WORD a b c); «النص × 3» -> REPEAT.WORD text 3
+  const parts = []; let cur = null;
+  for (let i = 0; i < x.length; i += 2) {
+    const op = x[i - 1], t = x[i];
+    if (op === "*" || op === "/") { const n = txt(t) ? cur : val(t), w = txt(t) ? val(t) : cur; usesRepWord = true; cur = `(REPEAT.WORD ${w} ${n})`; }
+    else { if (cur != null) parts.push(cur); cur = val(t); }
+  }
+  parts.push(cur);
+  return parts.length > 1 ? `(WORD ${parts.join(" ")})` : parts[0];
+}
+let textVars = new Set(), usesRepWord = false;
+const xIsText = x => { let k = false; xVals(x, t => { if (isTxt(t) || (isRef(t) && textVars.has(t.slice(1)))) k = true; }); return k; };
 const vnote = id => { const v = vars.find(x => x.id === id); return v && v.name !== v.code ? v.name : ""; };
 function logoCode(list, ind, depth = 0) {
   return list.map(b => {
@@ -33,7 +54,7 @@ function logoCode(list, ind, depth = 0) {
       (b.s && b.s !== "solid" ? `   ; ${T(`${STYLES[b.s].word[0]}: لا يوجد أمر له في Logo، يظهر في الصفحة فقط`, `${STYLES[b.s].word[1]}: Logo has no command for it; shown on the page only`)}` : "");
     if (b.t === "turn") return `${p}${b.dir === "l" ? "LT" : "RT"} ${lg(b.deg)}`;
     if (b.t === "color") return `${p}SETPENCOLOR ${COLORS[b.c] ? (COLORS[b.c].logo || '"' + COLORS[b.c].en) : rgbList(colVal(b.c))}`;
-    if (b.t === "asg") return `${p}MAKE "${vcode(b.v)} ${lg(b.a)}${b.op ? ` ${b.op} ${lg(b.b)}` : ""}${firstNote(b.v, "   ; ")}`;   // MAKE "age :age + 1
+    if (b.t === "asg") return `${p}MAKE "${vcode(b.v)} ${lgX(xOf(b))}${firstNote(b.v, "   ; ")}`;   // MAKE "age :age + 1
     if (b.t === "repeat") return `${p}REPEAT ${isRef(b.n) && fracVars.has(b.n.slice(1)) ? "INT " : ""}${lg(b.n)} [\n${lapUsed(b.body, 0) ? `${p}  MAKE "${VARS[depth]} REPCOUNT\n` : ""}${logoCode(b.body, ind + 2, depth + 1)}\n${p}]`;
     if (b.t === "wait") return `${p}WAIT ${isRef(b.sec) ? lg(b.sec) + " * 60" : Math.round(b.sec * 60)}   ; ${T(`${isRef(b.sec) ? vname(b.sec) : nf(b.sec)} ثانية (60 = ثانية واحدة)`, `${isRef(b.sec) ? vname(b.sec) : nf(b.sec)} s (60 = one second)`)}`;
     if (b.t === "clear") return `${p}CS`;
@@ -72,7 +93,7 @@ function pyCode(list, ind, depth = 0) {
       (penStyled ? `\n${p}dash = ${b.s && b.s !== "solid" ? STYLES[b.s].py : "None"}` : "");
     if (b.t === "turn") return `${p}t.${b.dir === "l" ? "left" : "right"}(${pv(b.deg)})`;
     if (b.t === "color") return b.c === "random" ? `${p}t.pencolor(random.choice(COLORS))   # ${T("لون عشوائي واحد", "one random colour")}` : `${p}t.pencolor("${COLORS[b.c] ? (COLORS[b.c].py || COLORS[b.c].en) : colVal(b.c)}")`;
-    if (b.t === "asg") return `${p}${vcode(b.v)} = ${pv(b.a)}${b.op ? ` ${b.op} ${pv(b.b)}` : ""}${firstNote(b.v, "   # ")}`;   // age = age + 1, as on the page (never +=)
+    if (b.t === "asg") return `${p}${vcode(b.v)} = ${pyX(xOf(b))}${firstNote(b.v, "   # ")}`;   // age = age + 1, as on the page (never +=)
     if (b.t === "repeat") {                         // laps count from 1, as on the page
       const n = isRef(b.n) && fracVars.has(b.n.slice(1)) ? `int(${pv(b.n)})` : pv(b.n);   // a variable that may hold a decimal (from ÷): range() needs a whole number
       const head = lapUsed(b.body, 0) ? `${p}for ${VARS[depth]} in range(1, ${isRef(b.n) ? n + " + 1" : b.n + 1}):` : `${p}for _ in range(${n}):`;
@@ -132,12 +153,21 @@ let noted = new Set(), fracVars = new Set();
 const firstNote = (id, mark) => { if (noted.has(id)) return ""; noted.add(id); const n = vnote(id); return n ? mark + n : ""; };
 const anyBlock = (list, f) => list.some(b => f(b) || kidsOf(b).some(l => anyBlock(l, f)));
 function renderCode() {
-  noted = new Set(); fracVars = new Set(); penSized = anyBlock(prog, b => b.t === "pen" && (b.w || 1) !== 1);          // variables that may hold a decimal: given a ÷, or a value from such a variable
+  noted = new Set(); fracVars = new Set(); textVars = new Set(); usesRepWord = false; penSized = anyBlock(prog, b => b.t === "pen" && (b.w || 1) !== 1);
+  // variables that may hold a decimal (a ÷, a number like 2.5, or a value from such a variable): range() needs int() for them;
+  // variables that may hold a text: Logo joins them with WORD
   for (let grew = true; grew;) { grew = false;
-    anyBlock(prog, b => { if (b.t === "asg" && !fracVars.has(b.v) && (b.op === "/" || [b.a, b.op && b.b].some(x => isRef(x) && fracVars.has(x.slice(1))))) { fracVars.add(b.v); grew = true; } return false; }); }
+    anyBlock(prog, b => {
+      if (b.t !== "asg") return false;
+      const x = xOf(b); let fr = xHas(x, "/"), tx = false;
+      xVals(x, t => { if ((typeof t === "number" && !Number.isInteger(t)) || isFl(t)) fr = true; if (isRef(t) && fracVars.has(t.slice(1))) fr = true; if (isTxt(t) || (isRef(t) && textVars.has(t.slice(1)))) tx = true; });
+      if (fr && !fracVars.has(b.v)) { fracVars.add(b.v); grew = true; }
+      if (tx && !textVars.has(b.v)) { textVars.add(b.v); grew = true; }
+      return false; }); }
   const clockNote = usedClocks.length ? "; " + T("لا يوجد في Logo أمر قياسي للوقت: SECOND و MINUTE و HOUR هنا تعني وقت الجهاز الآن", "Logo has no standard clock: SECOND, MINUTE and HOUR here mean the device's time now") + "\n" : "";
   const logo = codeKind === "logo" ? logoCode(prog, 0) : "";   // once: it notes each variable's first line
-  $("code").textContent = codeKind === "logo" ? (logo ? clockNote + logo : "; " + T("فارغ", "empty")) : pyProgram();
+  const repWord = usesRepWord ? `TO REPEAT.WORD :w :n   ; ${T("يكرّر النص n مرة، مثل «ها» × 3 في الصفحة", "repeats a text n times, like «ha» × 3 on the page")}\n  IF :n < 1 [OUTPUT "||]\n  OUTPUT WORD :w REPEAT.WORD :w :n - 1\nEND\n` : "";
+  $("code").textContent = codeKind === "logo" ? (logo ? clockNote + repWord + logo : "; " + T("فارغ", "empty")) : pyProgram();
 }
 // «القلم منزل» with size 1 after a thicker pen: the page sets size 1 again, so the code must too (only in programs that use
 // another size, so the code of other programs stays short)

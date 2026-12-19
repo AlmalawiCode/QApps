@@ -23,10 +23,10 @@ function start() {
   setTimeout(() => {                               // let the spinner paint before the heavy work
     if (isLive(prog)) { liveStart(); return; }      // time, endless loops, «طالما»: computed while it draws (live.js)
     const seed = newSeed(), c = compile(prog, null, seed);
-    job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, fit: fitOf(c.segs), done: 0, paused: false, seed, key: JSON.stringify([prog, vars]), out: c.out };
+    job = { segs: c.segs, over: c.over, end: c.end, env: c.env, err: c.err, need: c.need, fit: fitOf(c.segs), done: 0, paused: false, seed, key: JSON.stringify([prog, vars]), out: c.out };
     clearInk(); showOut();
     if (!c.segs.length && c.out.n && !c.err) { setRun("again"); showVars(c.env); showInfo(printOnly()); drawTop(); return; }   // it only prints («جدول الضرب»)
-    if (!c.segs.length) { setRun("draw"); showVars(c.env); showInfo(c.err || T("البرنامج لا يرسم شيئًا بعد: أضف «ارسم شكلًا» أو «تقدّم».", "Nothing to draw yet: add “draw a shape” or “forward”."), true); drawTop(); return; }
+    if (!c.segs.length) { setRun("draw"); showVars(c.env); showInfo(c.err || (TASK && !prog.length ? taskHint() : T("البرنامج لا يرسم شيئًا بعد: أضف «ارسم شكلًا» أو «تقدّم».", "Nothing to draw yet: add “draw a shape” or “forward”.")), !!c.err || !TASK || !!prog.length); needFix(c.need); drawTop(); return; }   // (task mode, empty program: the task's hint, task.js)
     setRun("pause"); requestAnimationFrame(tick);
   }, 30);
 }
@@ -118,13 +118,16 @@ function whyText(path, it, env) {                 // why each «if» on the way 
   return (out.length ? T(" — لأن ", " — because ") + out.join(T(" و", " and ")) : "") + prev.map(s => " — " + s).join("");
 }
 const penExtra = (b, env) => (b.w || 1) !== 1 || (b.s && b.s !== "solid") ? T(` · سُمك ${fmt(b.w || 1, env)} · ${STYLES[b.s || "solid"].word[0]}`, ` · size ${fmt(b.w || 1, env)} · ${STYLES[b.s || "solid"].word[1]}`) : "";
+// a «=» line in words, as on the page: العمر = (العمر (7) + 3) × 4
+const xText = (x, env) => x.map((t, i) => i % 2 ? OPS[t].s : t && typeof t === "object" && Array.isArray(t.p)
+  ? (t.neg && t.p.length === 1 && !(t.p[0] && Array.isArray(t.p[0].p)) ? `−${fmt(t.p[0], env)}` : `${t.neg ? "−" : ""}(${xText(t.p, env)})`) : fmt(t, env)).join(" ");
 function blockText(b, env) {
   if (!b) return "";
   if (b.t === "shape") return T(`ارسم ${SHAPES[b.shape].ar} بطول ${fmt(b.size, env)}`, `draw ${SHAPES[b.shape].en} size ${fmt(b.size, env)}`);
   if (b.t === "fd") return T(`تقدّم ${fmt(b.n, env)}`, `forward ${fmt(b.n, env)}`);
   if (b.t === "bk") return T(`ارجع ${fmt(b.n, env)}`, `back ${fmt(b.n, env)}`);
   if (b.t === "pen") return (b.p === "up" ? T("ارفع القلم", "pen up") : T("أنزل القلم", "pen down")) + penExtra(b, env);
-  if (b.t === "asg") return `${vname("$" + b.v)} = ${fmt(b.a, env)}${b.op ? ` ${OPS[b.op].s} ${fmt(b.b, env)}` : ""}`;
+  if (b.t === "asg") return `${vname("$" + b.v)} = ${xText(xOf(b), env)}`;
   if (b.t === "wait") return T(`انتظر ${fmt(b.sec, env)} ثانية`, `wait ${fmt(b.sec, env)} s`);
   if (b.t === "clear") return T("امسح الورقة", "clear the paper");
   if (b.t === "loop") return loopText(b, env);

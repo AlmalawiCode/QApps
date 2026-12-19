@@ -12,7 +12,9 @@ footer { display:none; }
   grid-template-columns:minmax(330px, 420px) 1fr; grid-template-rows:minmax(0, 1fr); align-items:stretch; }
 .wrap > * { min-width:0; }
 
-.panel { min-height:0; overflow-y:scroll; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-width:auto; scrollbar-color:#9aa3b2 transparent; }
+/* no scrollbar-gutter: the bar is always there (overflow-y:scroll), and in Chrome «stable» shifted a wide Arabic program by the
+   bar's width, hiding its start (19 Dec 2026) */
+.panel { min-height:0; overflow-y:scroll; overscroll-behavior:contain; scrollbar-width:auto; scrollbar-color:#9aa3b2 transparent; }
 .panel::-webkit-scrollbar { width:14px; } .panel::-webkit-scrollbar-track { background:transparent; border-radius:10px; }
 .panel::-webkit-scrollbar-thumb { background:#9aa3b2; border-radius:10px; border:3px solid var(--card); } .panel::-webkit-scrollbar-thumb:hover { background:#6b7486; }
 
@@ -37,3 +39,7 @@ footer { display:none; }
 .stagecard:has(.varsbox:not([hidden])) .side .stephead { max-width:calc(58% - 20px); }   /* the other top corner is for «📦 المتغيّرات» */
 /* «🖥 الشاشة» under the drawing: the floating message moves up with it, so it never covers the screen */
 .stagecard:has(.outbox:not([hidden])) .side .info { bottom:calc(78px + 108px + 8px); }
+/* «↶ تراجع» (drag.js): on a computer the program column is narrow, so the button shows only ↶ (its name is in the tooltip) */
+.proghead .small { white-space:nowrap; }
+.proghead .undo { font-size:20px; padding-inline:12px; }
+.proghead .undo span { display:none; }

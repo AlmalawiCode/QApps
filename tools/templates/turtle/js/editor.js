@@ -2,10 +2,15 @@
    Holds: blockHTML() (one block -> HTML, per kind), listHTML(), askHTML() (a question of «إذا» / «طالما»), numIn() / varSel()
    (number boxes and the variable menu, with the real-time values «🕒 الثانية الآن» when clocksOn), lpick() + switchLoop()
    (the «كرّر ▾» list that changes a loop's kind), addAsk() (a new «طالما» loop gets a question), listAt() / ownerOf(),
-   render(), changed(), the ＋ menu and colour menus, the − / ＋ buttons (tap or hold), countBlocks(),
+   render(), changed(), the ＋ menu (addHTML) and colour menus, bump() / stepKeys() (− / ＋ of the number window in cards.js: tap or hold), countBlocks(),
    itemHTML() (an item of «🖨️ اطبع» / «✍️ اكتب على الورقة»: a text in a dotted frame «…», or a value with the value menu of «=»
    plus «✎ نص»), and the item buttons: ＋ (add an item, up to LIMITS.items), ✕ (remove one), ▾ (text / number / variable / time).
    Depends on: core, blocks, state, engine, run (stale), vars.js (askVar), screen.js (screenOn), code.js (renderCode), share.js (saveHash).
+   The «=» line (owner chose 1-A … 5-A, 19 Dec 2026): ONE box (.xbox, contenteditable) where the child types numbers, + − × ÷,
+   brackets and texts «…»; a variable is never typed but chosen, and sits in the box as one piece (.vp). xboxHTML() draws it,
+   readBox() reads it back (parseSrc / setSrc in blocks.js), the list of variables opens by right click, long press, a letter
+   typed outside «…», or the keys under the box (.xkeys, seen while the box is in use). A line that cannot be read turns red
+   after a short pause (xCheck), and «ارسم» then does not start (engine.js).
    Change here: how a block looks -> blockHTML(); what its fields change -> the "change" and "click" listeners. */
 "use strict";
 
@@ -13,14 +18,17 @@
 const hasLoop = list => list.some(x => x.t === "repeat" || x.t === "loop" || (x.t === "if" && kidsOf(x).some(hasLoop)));
 function opts(map, cur) { return Object.entries(map).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${L === "ar" ? v.ar : v.en}</option>`).join(""); }
 const STEP = { size: 10, n: 1, deg: 1, sec: 0.5 };  // forward moves by 10, repeat and turn by 1, seconds by 0.5
+const COARSE = matchMedia("(pointer: coarse)").matches;           // a finger: no keyboard for numbers until «⌨»
+const numW = v => `calc(${Math.max(2, String(v).length)}ch + 16px)`;   // the box is as wide as its number
 const clockIds = () => clocksOn ? Object.keys(CLOCKS) : [];   // the real-time values offered in the menus
 // item: the box is a value item of «اطبع» / «اكتب»: its ▾ menu is always there and starts with «✎ نص» (make it a text)
 function numIn(key, v, lo, hi, step, item) {
   step = step || STEP[key] || 1;
   const dec = key === "sec";                        // seconds keep one decimal (0.1 … 60)
-  const box = isRef(v) ? "" : `<span class="num"><button type="button" data-step="${-step}" aria-label="${T("أنقص", "Less")}">−</button>` +
-    `<input type="number" inputmode="${dec ? "decimal" : "numeric"}" data-k="${key}" value="${v}" min="${lo}" max="${hi}"${dec ? ` step="0.1" data-dec="1"` : ""}>` +
-    `<button type="button" data-step="${step}" aria-label="${T("زِد", "More")}">＋</button></span>`;
+  // a slim number box; touching it opens the number window (cards.js: − ＋, ready values, ⌨) — no − ＋ beside it (owner chose 3-A, 19 Dec 2026).
+  // On a phone the keyboard stays closed (inputmode none) until «⌨» in that window is pressed.
+  const box = isRef(v) ? "" : `<span class="num"><input type="text" class="numbox" inputmode="${COARSE ? "none" : dec ? "decimal" : "numeric"}" data-im="${dec ? "decimal" : "numeric"}" autocomplete="off" spellcheck="false" ` +
+    `data-k="${key}" data-st="${step}" value="${v}" min="${lo}" max="${hi}"${dec ? ` step="0.1" data-dec="1"` : ""} style="width:${numW(v)}" aria-label="${T("رقم: المسه لتغييره", "A number: touch it to change it")}"></span>`;
   if (!vars.length && !clocksOn && !isRef(v) && !item) return box;   // no variables yet: the plain number box, as before
   // a number box may hold a variable: a small ▾ (or the variable's pill) opens «رقم» + the variables (+ the real-time values)
   const open = isRef(v) ? `<button type="button" class="vpill${isClk(v) ? " clk" : ""}" data-vopen data-vk="${key}" aria-haspopup="true" aria-expanded="false">${esc(vname(v))}<span class="caret">▾</span></button>`
@@ -34,7 +42,7 @@ function valMenu(key, v, lo, hi, item) {
     vars.map(x => `<button type="button" role="menuitem" class="v${v === "$" + x.id ? " on" : ""}" data-vset="$${x.id}" data-vk="${key}">${esc(x.name)}</button>`).join("") +
     clockIds().map(id => `<button type="button" role="menuitem" class="clk${v === "$" + id ? " on" : ""}" data-vset="$${id}" data-vk="${key}">🕒 ${T(CLOCKS[id].ar, CLOCKS[id].en)}</button>`).join("") + `</span>`;
 }
-const textOpt = on => `<button type="button" role="menuitem" class="txt${on ? " on" : ""}" data-tset="1">✎ ${T("نص", "text")}</button>`;
+const textOpt = on => `<button type="button" role="menuitem" class="txt${on ? " on" : ""}" data-tset="1">✎ ${T("نص", "text")}</button>`;   // also a question's value (owner of the menu: no [data-item])
 // one item of «اطبع» / «اكتب على الورقة» (k = its place). A text: «[typed text]» in a dotted frame, so it clearly differs from a
 // variable (the lesson of «العمر» the word vs العمر the variable); a value: the number box / variable pill of «=». del: show ✕
 function itemHTML(it, k, del) {
@@ -45,15 +53,213 @@ function itemHTML(it, k, del) {
   return `<span class="pit txt" data-item="${k}"><span class="nv"><span class="ptxt" title="${T("نص يُكتب كما هو", "A text, printed as it is")}">«<input type="text" data-k="txt" maxlength="${LIMITS.text}" dir="auto" autocomplete="off" spellcheck="false" value="${esc(it.s)}" aria-label="${T("النص", "the text")}">»</span>` +
     `<button type="button" class="vbtn" data-vopen aria-haspopup="true" aria-expanded="false" title="${T("نص أو رقم أو متغيّر", "A text, a number or a variable")}">▾</button>${menu}</span>${x}</span>`;
 }
+/* ---------------- the «=» line: one box (owner chose 1-A … 5-A, 19 Dec 2026) ---------------- */
+const xvName = id => CLOCKS[id] ? `🕒 ${T(CLOCKS[id].ar, CLOCKS[id].en)}` : vname("$" + id);
+const pieceHTML = id => `<span class="vp${CLOCKS[id] ? " clk" : ""}" contenteditable="false" data-pv="${esc(id)}">${esc(xvName(id))}</span>`;
+const srcHTML = src => src.map(t => typeof t === "string" ? esc(t) : pieceHTML(t.v)).join("");
+const badText = b => b.bad ? `⚠ ${T(b.bad.err[0], b.bad.err[1])}${pyName(b.bad.py)}` : "";
+function xboxHTML(b) {
+  const keys = vars.map(x => `<button type="button" class="vk" data-xk-v="${x.id}">${esc(x.name)}</button>`).join("") +
+    clockIds().map(id => `<button type="button" class="vk clk" data-xk-v="${id}">${xvName(id)}</button>`).join("") +
+    ["+", "−", "×", "÷", "(", ")"].map(c => `<button type="button" class="ok" data-xk="${c}">${c}</button>`).join("") +
+    `<button type="button" class="tk" data-xk-t>«${T("نص", "text")}»</button>`;
+  return `<span class="xline">${varSel(b)} <b class="eq">=</b> <span class="xbox${b.bad ? " bad" : ""}" contenteditable="true" dir="${T("rtl", "ltr")}" spellcheck="false" autocorrect="off" autocapitalize="off" ` +
+    `role="textbox" aria-label="${T("الجهة اليمنى من =: أرقام ورموز، والمتغيّر يُختار بالزر الأيمن", "The right side of =: numbers and signs; choose a variable with a right click")}" ` +
+    `title="${T("اكتب أرقامًا و + − × ÷ ( ). المتغيّر: الزر الأيمن أو ضغطة طويلة", "Type numbers and + − × ÷ ( ). A variable: right click or long press")}">${srcHTML(srcOf(b))}</span></span>` +
+    `<span class="xkeys" aria-label="${T("أزرار", "keys")}">${keys}</span><span class="xerr" role="alert"${b.bad ? "" : " hidden"}>${esc(badText(b))}</span>`;
+}
+// the box read back: typed text, and { v: id } for each piece (a <br> or a <div> a browser may add is read as its text)
+function readBox(box) {
+  const out = [];
+  const add = t => { if (typeof t === "string") { if (typeof out[out.length - 1] === "string") out[out.length - 1] += t; else if (t) out.push(t); } else out.push(t); };
+  const walk = n => n.childNodes.forEach(c => {
+    if (c.nodeType === 3) add(c.nodeValue.replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, ""));
+    else if (c.dataset && c.dataset.pv) add({ v: c.dataset.pv });
+    else if (c.nodeType === 1) walk(c);
+  });
+  walk(box); return out;
+}
+let xSaved = null, xTimer = null;
+const boxOf = el => el && el.closest && el.closest(".xbox");
+const xRange = box => {                              // the caret in this box (kept when a key or the list takes the focus)
+  const sel = getSelection();
+  if (sel.rangeCount && box.contains(sel.getRangeAt(0).startContainer)) return sel.getRangeAt(0);
+  if (xSaved && box.contains(xSaved.startContainer)) return xSaved;
+  const r = document.createRange(); r.selectNodeContents(box); r.collapse(false); return r;
+};
+function xKeep() { const sel = getSelection(); if (sel.rangeCount && boxOf(sel.getRangeAt(0).startContainer.parentElement || sel.getRangeAt(0).startContainer)) xSaved = sel.getRangeAt(0).cloneRange(); }
+// is the caret inside «…» or "…"? (letters are typed there; outside, a letter opens the list of variables)
+function inQuotes(box) {
+  const r = xRange(box), pre = document.createRange(); pre.selectNodeContents(box); pre.setEnd(r.startContainer, r.startOffset);
+  const d = document.createElement("div"); d.appendChild(pre.cloneContents()); d.querySelectorAll("[data-pv]").forEach(p => p.remove());
+  let open = null; for (const c of d.textContent) { if (!open && QUOTES[c]) open = QUOTES[c]; else if (open && (c === open || (open === '"' && c === "”"))) open = null; }
+  return !!open;
+}
+// put text or a piece at the caret; caretIn: the caret goes inside the new text, after its first character («|»)
+function xPut(box, node, caretIn) {
+  const r = xRange(box).cloneRange();                // read the caret first: giving the box the focus may move it to the start
+  box.focus({ preventScroll: true }); r.deleteContents();
+  const frag = document.createDocumentFragment(), nodes = Array.isArray(node) ? node : [node]; nodes.forEach(n => frag.appendChild(n));
+  const last = nodes[nodes.length - 1]; r.insertNode(frag);
+  const nr = document.createRange(); if (caretIn) nr.setStart(caretIn, 1); else nr.setStartAfter(last); nr.collapse(true);
+  const sel = getSelection(); sel.removeAllRanges(); sel.addRange(nr); xSaved = nr.cloneRange();
+  xInput(box);
+}
+function xAddVar(box, id) {
+  const tmp = document.createElement("span"); tmp.innerHTML = pieceHTML(id);
+  xPut(box, [document.createTextNode(" "), tmp.firstChild, document.createTextNode(" ")]);
+}
+function xAddText(box) { const t = document.createTextNode("«»"); xPut(box, t, t); }
+// the list of variables, at the caret (right click, long press, or a letter typed outside «…»)
+function xMenuOpen(box, x, y, why) {
+  let m = $("xvmenu");
+  if (!m) { m = document.createElement("div"); m.id = "xvmenu"; m.className = "xvmenu"; m.setAttribute("role", "menu"); document.body.appendChild(m); }
+  m.innerHTML = (why ? `<div class="why">${esc(why)}</div>` : "") + `<div class="hd">${T("اختر المتغيّر:", "Choose the variable:")}</div>` +
+    vars.map(v => `<button type="button" role="menuitem" data-mv="${v.id}">${esc(v.name)}</button>`).join("") +
+    clockIds().map(id => `<button type="button" role="menuitem" class="clk" data-mv="${id}">${xvName(id)}</button>`).join("") +
+    `<button type="button" role="menuitem" class="t" data-mt>«${T("نص", "text")}»</button>` +
+    `<button type="button" role="menuitem" class="nw" data-mnew>${T("＋ متغيّر جديد…", "＋ New variable…")}</button>`;
+  m.hidden = false; m.box = box;
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(6, Math.min(innerWidth - w - 6, x - w / 2)) + "px";
+  m.style.top = (y + 10 + h > innerHeight - 6 ? Math.max(6, y - h - 30) : y + 10) + "px";
+  m.querySelector("button").focus({ preventScroll: true });
+}
+function xMenuClose(back) { const m = $("xvmenu"); if (!m || m.hidden) return; m.hidden = true; if (back && m.box) { m.box.focus({ preventScroll: true }); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(xRange(m.box)); } }
+document.addEventListener("click", e => {
+  const m = $("xvmenu"); if (!m || m.hidden) return;
+  const b = e.target.closest("#xvmenu button");
+  if (!b) { if (!m.contains(e.target)) xMenuClose(); return; }
+  const box = m.box; m.hidden = true;
+  if (!box || !box.isConnected) return;
+  if (b.dataset.mv) xAddVar(box, b.dataset.mv);
+  else if (b.dataset.mt != null) xAddText(box);
+  else if (b.dataset.mnew != null) askVar(id => { if (!id) return; xAddVar(box, id); render(); });   // the new variable, put where the caret was
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") xMenuClose(true); }, true);
+const caretAt = (box, x, y) => {
+  const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : document.caretPositionFromPoint ? (p => { const q = document.createRange(); q.setStart(p.offsetNode, p.offset); return q; })(document.caretPositionFromPoint(x, y)) : null;
+  if (r && box.contains(r.startContainer)) { const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); xSaved = r.cloneRange(); }
+};
+const caretXY = box => { const r = xRange(box).getBoundingClientRect(), b = box.getBoundingClientRect(); return r.bottom ? [r.left, r.bottom] : [b.left + b.width / 2, b.bottom]; };
+const LETTER_WHY = () => T("الحروف لا تُكتب هنا: اختر المتغيّر، أو «نص» إن أردت كلمة.", "Letters are not typed here: choose the variable, or “text” for a word.");
+// letters typed outside «…» (a phone keyboard may not let beforeinput stop them): a whole variable name becomes its piece,
+// anything else is removed; then the list opens
+function xClean(box) {
+  let open = null, removed = false;
+  const names = new Map(vars.map(v => [v.name, v.id]));
+  [...box.childNodes].forEach(n => {
+    if (n.nodeType !== 3) return;
+    let o = "", run = "";
+    const flush = () => { if (!run) return; if (names.has(run)) { o += "\uE000" + names.get(run) + "\uE001"; } else removed = true; run = ""; };
+    for (const c of n.nodeValue) {
+      if (!open && /[\p{L}\p{M}_]/u.test(c)) { run += c; continue; }
+      flush();
+      if (!open && QUOTES[c]) open = QUOTES[c]; else if (open && (c === open || (open === '"' && c === "”"))) open = null;
+      o += c;
+    }
+    flush();
+    if (o === n.nodeValue) return;
+    const parts = o.split(/\uE000|\uE001/), frag = document.createDocumentFragment();
+    parts.forEach((p, i) => { if (i % 2) { const t = document.createElement("span"); t.innerHTML = pieceHTML(p); frag.appendChild(t.firstChild); } else if (p) frag.appendChild(document.createTextNode(p)); });
+    const last = frag.lastChild; n.replaceWith(frag);
+    if (last) { const r = document.createRange(); last.nodeType === 3 ? r.setStart(last, last.length) : r.setStartAfter(last); r.collapse(true); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); xSaved = r.cloneRange(); }
+  });
+  return removed;
+}
+// what is typed is read at once (the code view follows); the red message waits for a short pause in the typing (4-A)
+function xInput(box, now) {
+  const el = box.closest(".blk"); if (!el) return;
+  const b = blockAt(el.dataset.path);
+  box.querySelectorAll("br").forEach(n => n.remove());   // a browser adds <br> to an emptied box
+  if (xClean(box)) { const [x, y] = caretXY(box); xMenuOpen(box, x, y, LETTER_WHY()); }
+  let src = readBox(box), len = 0;
+  src = src.map(t => typeof t === "string" ? (t = t.slice(0, Math.max(0, LIMITS.srcMax - len)), len += t.length, t) : t).filter(t => t !== "");
+  // nothing changed (the box only lost the focus): nothing is redone. Redoing it would redraw «ارسم» while it is being pressed,
+  // and that press would be lost
+  if (JSON.stringify(src) !== JSON.stringify(srcOf(b))) { setSrc(b, src); renderCode(); stale(); saveHash(); }
+  clearTimeout(xTimer);
+  const show = () => { if (!box.isConnected) return; box.classList.toggle("bad", !!b.bad); const er = el.querySelector(":scope > .xerr, .xerr"); if (er) { er.hidden = !b.bad; er.textContent = badText(b); } };
+  if (!b.bad || now) show(); else xTimer = setTimeout(show, 900);
+}
+// the character just before the caret (the caret may sit after a variable piece, outside any text)
+const prevCh = box => { const r = xRange(box), pre = document.createRange(); pre.selectNodeContents(box); pre.setEnd(r.startContainer, r.startOffset); const t = pre.toString(); return t[t.length - 1] || ""; };
+$("prog").addEventListener("beforeinput", e => {
+  const box = boxOf(e.target); if (!box) return;
+  if (e.inputType === "insertParagraph" || e.inputType === "insertLineBreak") { e.preventDefault(); box.blur(); return; }   // one line
+  if (e.inputType === "insertFromDrop") { e.preventDefault(); return; }
+  // + − / typed right next to a number would join it into one left-to-right piece («2+3» shows as 2+3 even on the
+  // Arabic page): an operation is put in with a space on each side, so the line reads right to left, sign by sign
+  if (e.inputType === "insertText" && e.data === " " && !inQuotes(box)) {   // one space is enough (the page already put one after a sign)
+    if (prevCh(box) === " ") { e.preventDefault(); return; }
+  }
+  if (e.inputType === "insertText" && e.data && /^[+\-−–\/*×÷]$/.test(e.data) && !inQuotes(box)) {
+    e.preventDefault();
+    xPut(box, document.createTextNode(`${prevCh(box) === " " ? "" : " "}${e.data} `)); return;
+  }
+  if (e.data && /[\p{L}\p{M}_]/u.test(e.data) && !inQuotes(box) && e.inputType === "insertText") {
+    e.preventDefault(); const [x, y] = caretXY(box); xMenuOpen(box, x, y, LETTER_WHY());
+  }
+});
+const spaceOps = t => t.split(/(«[^»]*»|"[^"]*")/).map((p, i) => i % 2 ? p : p.replace(/\s*([+\-−–\/*×÷])\s*/g, " $1 ")).join("");
+$("prog").addEventListener("paste", e => {             // pasted: plain text only (a variable's whole name becomes its piece)
+  const box = boxOf(e.target); if (!box) return;
+  e.preventDefault(); const t = spaceOps(cleanText((e.clipboardData || window.clipboardData).getData("text")));
+  if (t) xPut(box, document.createTextNode(t));
+});
+$("prog").addEventListener("input", e => { const box = boxOf(e.target); if (box) xInput(box); });
+["keyup", "mouseup", "focusin"].forEach(k => $("prog").addEventListener(k, e => { if (boxOf(e.target)) xKeep(); }));
+$("prog").addEventListener("focusout", e => { const box = boxOf(e.target); if (box && !box.contains(e.relatedTarget)) { const m = $("xvmenu"); if (!m || m.hidden || m.box !== box) xInput(box, true); } });
+$("prog").addEventListener("contextmenu", e => {        // right click in the box: the list of variables, where the mouse is
+  const box = boxOf(e.target); if (!box) return;
+  e.preventDefault(); caretAt(box, e.clientX, e.clientY); xMenuOpen(box, e.clientX, e.clientY);
+});
+let xLp = null, xLpDone = false;                       // long press (a phone has no right click)
+$("prog").addEventListener("touchstart", e => {
+  const box = boxOf(e.target); if (!box) return;
+  const t = e.touches[0]; xLpDone = false; clearTimeout(xLp);
+  xLp = setTimeout(() => { xLpDone = true; caretAt(box, t.clientX, t.clientY); xMenuOpen(box, t.clientX, t.clientY); }, 550);
+}, { passive: true });
+$("prog").addEventListener("touchend", e => { clearTimeout(xLp); if (xLpDone && boxOf(e.target)) { e.preventDefault(); xLpDone = false; } });
+["touchmove", "touchcancel"].forEach(k => $("prog").addEventListener(k, () => clearTimeout(xLp), { passive: true }));
+// the keys under the box: they do not take the caret away from it
+$("prog").addEventListener("mousedown", e => { if (e.target.closest(".xkeys")) e.preventDefault(); });
+$("prog").addEventListener("click", e => {
+  const k = e.target.closest(".xkeys button"); if (!k) return;
+  const box = k.closest(".blk").querySelector(".xbox"); if (!box) return;
+  e.stopPropagation();
+  if (k.dataset.xkV) xAddVar(box, k.dataset.xkV);
+  else if (k.dataset.xkT != null) xAddText(box);
+  else xPut(box, document.createTextNode(` ${k.dataset.xk} `));
+}, true);
+// a value as a plain number again (from a text «5»): its number, else 1
+const toNum = t => typeof t === "number" ? t : isTxt(t) && readNum(txtOf(t)) !== null ? Math.max(-NMAX, Math.min(NMAX, readNum(txtOf(t)))) : 1;   // «٥» -> 5
+// «X has no value yet»: one tap adds «X = 0» at the start of the program and draws again (owner chose 1-A, 19 Dec 2026)
+function needFix(id) {
+  if (!id || !vars.some(v => v.id === id)) return;
+  const name = vname("$" + id), b = document.createElement("button");
+  b.type = "button"; b.className = "fixbtn"; b.textContent = T(`أضف «${name} = 0» في أول البرنامج`, `Add “${name} = 0” at the start`);
+  b.onclick = () => {
+    if (countBlocks(prog) >= LIMITS.blocks) { toast(T("وصلت إلى أقصى عدد من الأوامر", "Command limit reached")); return; }
+    b.disabled = true; prog.unshift(ASG(id, 0)); changed(); start();   // start() shows its spinner at once
+  };
+  $("info").append(" ", b);
+}
 function varSel(b) {                                // «[العمر ▾] =»: the variables, and «＋ متغيّر جديد…»
   return `<select data-k="v" class="vsel">${vars.map(x => `<option value="${x.id}"${x.id === b.v ? " selected" : ""}>${esc(x.name)}</option>`).join("")}` +
     `<option value="+new">${T("＋ متغيّر جديد…", "＋ New variable…")}</option></select>`;
 }
 // one question of «إذا» / «وإلا إذا» / «طالما»: [what it asks about ▾] [test ▾] [number]
 function askHTML(c, depth) {
-  const testSel = `<select data-k="k">${Object.entries(TESTS).map(([k, t]) => `<option value="${k}"${k === c.k ? " selected" : ""}>${T(isRef(c.on) && t.arv ? t.arv : t.ar, t.en)}</option>`).join("")}</select>`;
-  const n = TESTS[c.k].num ? numIn("n", c.n, c.k === "eq" || c.k === "gt" || c.k === "lt" ? -1000 : 1, 1000) : "";
-  const ring = (v, d) => { const dd = d - 1 - v; return dd === 0 ? T("الخارجية", "outer") : v === 0 ? T("الداخلية", "inner") : T("الوسطى", "middle"); };
+  const word = t => T(isRef(c.on) && t.arv ? t.arv : t.ar, t.en);   // > < == show as symbols; the words stay in the tooltip
+  const testSel = `<select data-k="k" class="testsel${TESTS[c.k].sym ? " sym" : ""}" dir="ltr" title="${esc(word(TESTS[c.k]))}" aria-label="${esc(word(TESTS[c.k]))}">${Object.entries(TESTS).map(([k, t]) => `<option value="${k}"${k === c.k ? " selected" : ""}${t.sym ? ` title="${esc(word(t))}"` : ""}>${t.sym ? symOf(t) : word(t)}</option>`).join("")}</select>`;
+  // «يساوي / أكبر من / أصغر من» may compare with a text («الاسم يساوي «سارة»»), once there are variables (19 Dec 2026)
+  const cmp = (c.k === "eq" || c.k === "gt" || c.k === "lt") && vars.length > 0, lo = c.k === "eq" || c.k === "gt" || c.k === "lt" ? -1000 : 1;
+  const n = !TESTS[c.k].num ? "" : isTxt(c.n)
+    ? `<span class="nv"><span class="ptxt" title="${T("نص", "A text")}">«<input type="text" data-k="qtxt" maxlength="${LIMITS.text}" dir="auto" autocomplete="off" spellcheck="false" value="${esc(txtOf(c.n))}" aria-label="${T("النص", "the text")}">»</span>` +
+      `<button type="button" class="vbtn" data-vopen aria-haspopup="true" aria-expanded="false">▾</button>${valMenu("n", null, lo, 1000, "text")}</span>`
+    : numIn("n", c.n, lo, 1000, null, cmp ? "q" : false);
+  const ring = (v, d) => { const dd = d - 1 - v; return dd === 0 ? T("الخارجية", "outer") : v === 0 ? T("الداخلية", "inner") : d <= 3 ? T("الوسطى", "middle") : T(`رقم ${dd + 1}`, `no. ${dd + 1}`); };   // 4–5 loops: the middle ones by number, counted from the outer one
   if (!vars.length && !clocksOn) {                  // no variables: the question is about the lap (the page as before)
     const lvl = depth > 1                            // more than one loop around: which loop's lap?
       ? `${T("لفّة الحلقة", "the lap of the")} <select data-k="lv">${Array.from({ length: depth }, (_, v) => `<option value="${v}"${v === (c.lv || 0) ? " selected" : ""}>${ring(v, depth)}</option>`).join("")}</select>${T("", " loop")}`
@@ -74,15 +280,18 @@ function lpick(b, word) {
     `<span class="lmenu" role="menu" hidden>${Object.entries(LOOPS).map(([k, v]) => `<button type="button" role="menuitem" class="${k === cur ? "on" : ""}" data-lset="${k}"><span class="ico">${v.icon}</span>${T(v.ar, v.en)}</button>`).join("")}</span></span>`;
 }
 function blockHTML(b, path, depth) {
+  // ⠿ : drag the command from here, with everything inside it (drag.js, owner 19 Dec 2026)
+  const grip = `<button type="button" class="grip" data-grip title="${T("اسحب لتنقل الأمر", "Drag to move the command")}" aria-label="${T("اسحب لتنقل الأمر", "Drag to move the command")}">⠿</button>`;
   const ctl = `<span class="ctl"><button type="button" data-act="up" title="${T("أعلى", "Up")}">▲</button><button type="button" data-act="down" title="${T("أسفل", "Down")}">▼</button><button type="button" data-act="del" title="${T("احذف", "Delete")}">✕</button></span>`;
   let inner = "";
   if (b.t === "shape") inner = `${T("ارسم", "Draw")} <select data-k="shape">${opts(SHAPES, b.shape)}</select> ${T("بطول", "size")} ${numIn("size", b.size, 5, LIMITS.size)}`;
   else if (b.t === "fd") inner = `${T("تقدّم", "Forward")} ${numIn("n", b.n, -LIMITS.fd, LIMITS.fd, 10)}`;
   else if (b.t === "bk") inner = `${T("ارجع", "Back")} ${numIn("n", b.n, 0, LIMITS.fd, 10)}`;
   else if (b.t === "turn") inner = `${T("استدر", "Turn")} <select data-k="dir"><option value="r"${b.dir === "r" ? " selected" : ""}>${T("يمينًا", "right")}</option><option value="l"${b.dir === "l" ? " selected" : ""}>${T("يسارًا", "left")}</option></select> ${numIn("deg", b.deg, 0, 360)} ${T("درجة", "°")}`;
-  else if (b.t === "asg") inner = `${varSel(b)} <b class="eq">=</b> ${numIn("a", b.a, -1000, 1000)} <select data-k="op" class="opsel" aria-label="${T("العملية", "operation")}">` +
-    `<option value=""${b.op ? "" : " selected"}>${T("بدون عملية", "no operation")}</option>${Object.entries(OPS).map(([k, o]) => `<option value="${k}"${k === b.op ? " selected" : ""}>${o.s}</option>`).join("")}</select>` +
-    (b.op ? ` ${numIn("b", b.b, -1000, 1000)}` : "");   // no operation: the second value is hidden
+  else if (b.t === "asg") {                        // ONE line, read right to left, the same as the Python line (owner, 19 Dec 2026)
+    if (!Array.isArray(b.x)) { b.x = xOf(b); delete b.a; delete b.op; delete b.b; }
+    inner = xboxHTML(b);
+  }
   else if (b.t === "color") {                       // colour squares, 🎲, and a picker for any colour
     const sw = Object.entries(COLORS).filter(([k]) => k !== "random").map(([k, v]) =>
       `<button type="button" class="sw${b.c === k ? " on" : ""}" data-c="${k}" style="background:${v.v}" title="${T(v.ar, v.en)}" aria-label="${T(v.ar, v.en)}"></button>`).join("");
@@ -93,14 +302,16 @@ function blockHTML(b, path, depth) {
       `<label class="sw pick${isHex(b.c) ? " on" : ""}" title="${T("اختر أي لون", "Pick any colour")}"${isHex(b.c) ? ` style="background:${b.c}"` : ""}><input type="color" data-k="c" value="${colVal(b.c)}" aria-label="${T("اختر أي لون", "Pick any colour")}"></label></span></span>`;
   }
   else if (b.t === "pen") inner = `${T("القلم", "Pen")} <select data-k="p">${opts(PENS, b.p)}</select> ${T("السُمك", "size")} ${numIn("w", b.w || 1, 1, 10, 1)} ${T("النوع", "line")} <select data-k="s">${opts(STYLES, b.s || "solid")}</select>`;
-  else if (b.t === "if") {
-    const fs = b.elifs || [];
+  else if (b.t === "if") {                         // compact (owner chose 5-A, 19 Dec 2026): no «✔ نفّذ» line; «وإلا» shows only when it
+    const fs = b.elifs || [], hasElse = b.alt.length > 0;   // holds a command; «＋ وإلا إذا» and «＋ وإلا» sit in the tail with the last ＋
+    const lastF = hasElse ? -2 : fs.length - 1;            // the last part shown: its ＋ goes into the tail (-1 = the «then» part)
     inner = `<div class="hd">${T("إذا", "If")} ${askHTML(b, depth)}${ctl}</div>` +
-      `<div class="branch yes"><div class="bar"><span class="blab">✔ ${T("نفّذ", "then do")}</span></div><div class="body">${listHTML(b.body, path + ".", depth, T("أضف ما يُنفَّذ إذا تحقّق الشرط", "Add what to do when it is true"))}</div></div>` +
+      `<div class="branch yes"><div class="body">${listHTML(b.body, path + ".", depth, T("أضف ما يُنفَّذ إذا تحقّق الشرط", "Add what to do when it is true"), lastF === -1)}</div></div>` +
       fs.map((f, k) => `<div class="branch elif"><div class="bar" data-f="${k}"><span class="blab">${T("وإلا إذا", "else if")}</span> ${askHTML(f, depth)}<button type="button" class="delf" data-delf="${k}" title="${T("احذف «وإلا إذا»", "Remove «else if»")}" aria-label="${T("احذف «وإلا إذا»", "Remove «else if»")}">✕</button></div>` +
-        `<div class="body">${listHTML(f.body, path + ".f" + k + ".", depth, T("أضف ما يُنفَّذ إذا تحقّق هذا الشرط", "Add what to do when this is true"))}</div></div>`).join("") +
-      (fs.length < MAXELIF ? `<div class="addf"><button type="button" data-addf title="${T("سؤال آخر قبل «وإلا»", "Another question before «else»")}">＋ ${T("وإلا إذا", "else if")}</button></div>` : "") +
-      `<div class="branch no"><div class="bar"><span class="blab">✘ ${T("وإلا", "else")}</span></div><div class="body">${listHTML(b.alt, path + ".e.", depth, T("اختياري: ما يُنفَّذ إذا لم يتحقّق", "Optional: what to do otherwise"))}</div></div><div class="ft" aria-hidden="true"></div>`;
+        `<div class="body">${listHTML(f.body, path + ".f" + k + ".", depth, T("أضف ما يُنفَّذ إذا تحقّق هذا الشرط", "Add what to do when this is true"), lastF === k)}</div></div>`).join("") +
+      (hasElse ? `<div class="branch no"><div class="bar"><span class="blab">✘ ${T("وإلا", "else")}</span></div><div class="body">${listHTML(b.alt, path + ".e.", depth, "", true)}</div></div>` : "") +
+      `<div class="ft">` + (fs.length < MAXELIF ? `<button type="button" class="addf" data-addf title="${T("سؤال آخر قبل «وإلا»", "Another question before «else»")}">＋ ${T("وإلا إذا", "else if")}</button>` : "") +
+      (hasElse ? "" : addHTML(path + ".e.", depth, `＋ ${T("وإلا", "else")}`, T("ما يُنفَّذ إذا لم يتحقّق الشرط", "What to do when it is not true"))) + `</div>`;
   }
   else if (b.t === "wait") inner = `⏳ ${T("انتظر", "Wait")} ${numIn("sec", b.sec, LIMITS.secMin, LIMITS.secMax)} ${T("ثانية", "s")}`;
   else if (b.t === "clear") inner = `🧽 ${T("امسح الورقة", "Clear the paper")}`;
@@ -109,7 +320,10 @@ function blockHTML(b, path, depth) {
   else if (b.t === "write") inner = `✍️ ${T("اكتب على الورقة", "Write on the paper")} ${itemHTML(b.item, 0, false)} ${T("بحجم", "size")} ${numIn("size", b.size, LIMITS.wsMin, LIMITS.wsMax, 2)} ` +
     `<select data-k="rot" class="rotsel" aria-label="${T("اتجاه الكتابة", "Direction of the text")}">${opts(ROTS, b.rot)}</select>`;
   else if (b.t === "repeat" || b.t === "loop") {   // every loop: the same open box; the first word («كرّر ▾») changes its kind
-    const lvl = hasLoop(b.body) || depth ? `<span class="lvl">${depth ? T("حلقة داخلية", "inner loop") : T("حلقة خارجية", "outer loop")}</span>` : "";
+    // the level: a small number; its words («حلقة داخلية 3») show in the bar of ▲▼✕ when the card is touched (owner chose 4-A, 19 Dec 2026)
+    const lw = !depth ? T("حلقة خارجية", "outer loop") : depth === 1 ? T("حلقة داخلية", "inner loop") : T(`حلقة داخلية ${depth + 1}`, `inner loop ${depth + 1}`);
+    const lvl = hasLoop(b.body) || depth ? `<span class="lvl" title="${lw}" aria-label="${lw}"><b>${depth + 1}</b></span>` : "";
+    const lctl = lvl ? ctl.replace('<span class="ctl">', `<span class="ctl"><span class="ctlw">${lw}</span>`) : ctl;   // the words, in the bar of ▲▼✕
     const head = b.t === "repeat" ? `${lpick(b, T("كرّر", "Repeat"))} ${numIn("n", b.n, 1, LIMITS.repeat)} ${T("مرة", "times")}`
       : b.lp === "forever" ? lpick(b, T("كرّر دائمًا ∞", "Repeat forever ∞"))
       : b.lp === "timer" ? `${lpick(b, T("⏱ كل", "⏱ Every"))} ${numIn("sec", b.sec, LIMITS.secMin, LIMITS.secMax)} ${T("ثانية، كرّر", "s, repeat")}`
@@ -117,18 +331,24 @@ function blockHTML(b, path, depth) {
       : lpick(b, T("نفّذ", "Do"));
     // «نفّذ … ثم كرّر طالما»: the question sits in the FOOT, because it is asked after the body
     const foot = b.lp === "do" ? `<div class="ft ask">${T("ثم كرّر طالما", "then repeat while")} ${askHTML(b, depth)}</div>` : `<div class="ft" aria-hidden="true">↻</div>`;
-    inner = `<div class="hd">${lvl}${head}${ctl}</div><div class="body">${listHTML(b.body, path + ".", depth + 1)}</div>${foot}`;
+    inner = `<div class="hd">${head}${lvl}${lctl}</div><div class="body">${listHTML(b.body, path + ".", depth + 1, "", true)}</div>${foot}`;
   }
   const cls = b.t === "if" ? "cond" : b.t === "loop" ? "repeat loop " + b.lp : b.t;
-  return `<div class="blk ${cls}${b.t === "repeat" || b.t === "loop" ? " lv" + depth : ""}" data-path="${path}">${inner}${b.t === "repeat" || b.t === "if" || b.t === "loop" ? "" : ctl}</div>`;
+  const box = b.t === "repeat" || b.t === "if" || b.t === "loop";
+  return `<div class="blk ${cls}${b.t === "repeat" || b.t === "loop" ? " lv" + depth : ""}" data-path="${path}">${box ? inner.replace('<div class="hd">', '<div class="hd">' + grip) : grip + inner}${box ? "" : ctl}</div>`;
 }
-function listHTML(list, prefix, depth, emptyText) {
-  const items = list.map((b, i) => blockHTML(b, prefix + i, depth)).join("");
-  // «إذا» needs a loop around it, unless there is a variable to ask about
-  const kinds = Object.entries(KIND).filter(([k]) => (!LOOPKINDS.has(k) || depth < LIMITS.depth - 1) && (k !== "if" || depth > 0 || vars.length || clocksOn));
-  // one ＋ mark; it opens a short list of the commands as small coloured blocks (owner, 18 Dec 2026: "a list to choose")
-  const add = `<div class="add" data-list="${prefix}" data-d="${depth}"><button type="button" class="addbtn" data-open aria-haspopup="true" aria-expanded="false" title="${T("أضف أمرًا", "Add a command")}"><span class="plus">＋</span>${depth ? "" : `<span class="addlab">${T("أضف أمرًا", "Add a command")}</span>`}</button>` +
+// one ＋ that opens the list of commands for the list «prefix». label: a word on it («＋ وإلا»); inFt: it sits in the tail of its box
+function addHTML(prefix, depth, label, title, inFt) {
+  // «إذا» needs a loop around it, unless there is a variable to ask about. The ＋ opens a short list of the commands as
+  // small coloured blocks (owner, 18 Dec 2026: "a list to choose")
+  const kinds = Object.entries(KIND).filter(([k]) => (!LOOPKINDS.has(k) || depth < LIMITS.depth) && (k !== "if" || depth > 0 || vars.length || clocksOn));
+  return `<div class="add${inFt ? " inft" : ""}${label ? " lab" : ""}" data-list="${prefix}" data-d="${depth}"><button type="button" class="addbtn" data-open aria-haspopup="true" aria-expanded="false" title="${title || T("أضف أمرًا", "Add a command")}">` +
+    (label ? `<span class="addlab">${label}</span>` : `<span class="plus">＋</span>${depth ? "" : `<span class="addlab">${T("أضف أمرًا", "Add a command")}</span>`}`) + `</button>` +
     `<div class="addmenu" role="menu" hidden>${kinds.map(([k, v]) => `<button type="button" role="menuitem" class="mi ${k}" data-add="${k}"><span class="ico">${KICON[k]}</span>${L === "ar" ? v.ar : v.en}</button>`).join("")}</div></div>`;
+}
+function listHTML(list, prefix, depth, emptyText, inFt) {
+  const items = list.map((b, i) => blockHTML(b, prefix + i, depth)).join("");
+  const add = addHTML(prefix, depth, "", "", inFt);
   const empty = !list.length ? `<div class="empty">${emptyText ? emptyText : depth ? T("فارغ: أضف أمرًا داخل التكرار", "Empty: add a command inside the repeat") : T("أضف أول أمر:", "Add your first command:")}</div>` : "";
   return empty + items + add;
 }
@@ -139,7 +359,7 @@ function listAt(prefix) {                          // "" = the program; "0.1." =
   if (/^f\d+$/.test(last)) return blockAt(parts.slice(0, -1).join(".")).elifs[+last.slice(1)].body;
   return blockAt(parts.join(".")).body;
 }
-function render() { pruneVars(); clocksOn = isLive(prog) || usesClock(prog); $("prog").innerHTML = listHTML(prog, "", 0); renderCode(); showVars(null); screenOn(); }
+function render() { pruneVars(); clocksOn = isLive(prog) || usesClock(prog); $("prog").innerHTML = listHTML(prog, "", 0); renderCode(); showVars(null); screenOn(); document.dispatchEvent(new Event("turtle:rendered")); }
 const changed = () => { render(); stale(); saveHash(); };
 // the block (or the «وإلا إذا» of an «if», or an item of «اطبع» / «اكتب») that a field belongs to
 function ownerOf(el) {
@@ -149,15 +369,12 @@ function ownerOf(el) {
 }
 
 $("prog").addEventListener("change", e => {
-  const el = e.target, k = el.dataset.k; if (!k) return;
+  const el = e.target;
+  const k = el.dataset.k; if (!k) return;
   const b = ownerOf(el);
   if (k === "txt") { b.s = cleanText(el.value); el.value = b.s; renderCode(); stale(); saveHash(); return; }   // a text item: one safe line
+  if (k === "qtxt") { b.n = TX(cleanText(el.value)); el.value = b.n.s; renderCode(); stale(); saveHash(); return; }   // a question's text
   if (el.type === "color") { b.c = el.value.toLowerCase(); changed(); return; }
-  if (k === "op") {                                 // «بدون عملية» hides the second value
-    b.op = OPS[el.value] ? el.value : null;
-    if (b.op && (b.b == null || (isRef(b.b) && !vars.some(v => "$" + v.id === b.b)))) b.b = 1;
-    changed(); return;
-  }
   if (k === "v") {                                  // «[variable ▾] =»
     if (el.value === "+new") { askVar(id => { if (id) b.v = id; changed(); }); return; }
     b.v = el.value; changed(); return;
@@ -167,7 +384,9 @@ $("prog").addEventListener("change", e => {
     changed(); return;
   }
   if (el.tagName === "SELECT") { b[k] = k === "lv" ? +el.value : el.value; if (el.closest(".blk.cond, .blk.loop") === el.closest(".blk")) { changed(); return; } }
-  else { const lo = +el.min, hi = +el.max; let v = el.dataset.dec ? Math.round(+el.value * 10) / 10 : Math.round(+el.value); if (!Number.isFinite(v)) v = lo; b[k] = Math.min(hi, Math.max(lo, v)); el.value = b[k]; }
+  else { const lo = +el.min, hi = +el.max, r = readNum(el.value);   // digits of any language (١٢، १२، １２ …); not a number: the old value stays
+    if (r === null) { badNum(); el.value = isRef(b[k]) ? lo : b[k]; return; }
+    const v = el.dataset.dec ? Math.round(r * 10) / 10 : Math.round(r); b[k] = Math.min(hi, Math.max(lo, v)); el.value = b[k]; }
   renderCode(); stale(); saveHash();
 });
 function closeMenus(except) {
@@ -175,13 +394,28 @@ function closeMenus(except) {
 }
 document.addEventListener("click", e => { if (!e.target.closest(".add, .cpick, .nv, .lpick")) closeMenus(); });
 // typing in a text item: the code view follows each letter (the drawing waits for «ارسم»)
-$("prog").addEventListener("input", e => { if (e.target.dataset.k !== "txt") return; ownerOf(e.target).s = cleanText(e.target.value); renderCode(); });
+$("prog").addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.k !== "txt") return; ownerOf(el).s = cleanText(el.value); renderCode(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenus(); });
 $("prog").addEventListener("click", e => {
   const open = e.target.closest("[data-open], [data-copen], [data-vopen], [data-lopen]");
   if (open) {
     const m = open.nextElementSibling; closeMenus(m); m.hidden = !m.hidden; open.setAttribute("aria-expanded", String(!m.hidden));
-    if (!m.hidden) { m.querySelector("button").focus({ preventScroll: true }); m.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    if (!m.hidden) {
+      // keep the list inside the program's width: a ＋ in a tail can be far to one side, and a list that sticks out would
+      // slide the whole program sideways (owner, 19 Dec 2026)
+      m.style.translate = ""; m.style.width = ""; m.classList.remove("fit");
+      // the part of the program that can be seen: a wide program scrolls sideways inside its panel (owner chose 8-A)
+      const pg = $("prog").getBoundingClientRect(), pan = $("prog").closest(".panel"), pv = pan ? pan.getBoundingClientRect() : pg;
+      const pl = Math.max(pg.left, pv.left + (pan ? pan.clientLeft : 0)), prr = Math.min(pg.right, pan ? pv.left + pan.clientLeft + pan.clientWidth : pg.right);
+      const pr = { left: pl, right: prr, width: prr - pl };
+      if (m.getBoundingClientRect().width > pr.width) { m.classList.add("fit"); m.style.width = Math.floor(pr.width) + "px"; }   // longer words (English) wrap inside their button
+      const r = m.getBoundingClientRect();
+      const dx = r.left < pr.left ? pr.left - r.left : r.right > pr.right ? pr.right - r.right : 0;
+      if (dx) m.style.translate = Math.round(dx) + "px 0";
+      m.querySelector("button").focus({ preventScroll: true }); m.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    }
     return;
   }
   const lset = e.target.closest("[data-lset]");
@@ -191,6 +425,7 @@ $("prog").addEventListener("click", e => {
   const tset = e.target.closest("[data-tset]");
   if (tset) {                                       // an item becomes a text: a variable gives its name («العمر» the word), a number its digits
     const it = ownerOf(tset); closeMenus();
+    if (!tset.closest("[data-item]")) { if (!isTxt(it.n)) { it.n = TX(cleanText(isRef(it.n) ? vname(it.n) : nf(it.n))); changed(); } return; }   // a question's value becomes a text
     if (it.s == null) { it.s = cleanText(isRef(it.n) ? vname(it.n) : String(nf(it.n))); delete it.n; changed(); }
     return;
   }
@@ -203,6 +438,7 @@ $("prog").addEventListener("click", e => {
   if (vset) {                                       // a number box: «رقم» or a variable
     const b = ownerOf(vset), k = vset.dataset.vk, to = vset.dataset.vset;
     if (to) b[k] = to;
+    else if (isTxt(b[k])) b[k] = toNum(b[k]);
     else if (isRef(b[k])) { const lo = +vset.dataset.lo, hi = +vset.dataset.hi; b[k] = Math.min(hi, Math.max(lo, k === "w" || k === "a" || k === "b" || k === "sec" ? 1 : k === "size" ? (b.t === "write" ? 18 : 100) : 10)); }
     changed(); return;
   }
@@ -252,31 +488,36 @@ $("prog").addEventListener("click", e => {
     changed();
   }
 });
-/* − / ＋ : tap = one step; hold = keeps stepping, faster after a moment */
+const badNum = () => toast(T("اكتب رقمًا فقط: أرقام ونقطة عشرية واحدة، مثل 2.5 أو ٢٫٥", "Type a number only: digits and one decimal point, like 2.5"));
+/* − / ＋ : tap = one step; hold = keeps stepping, faster after a moment. They live in the number window (cards.js), and step
+   the number box that window belongs to (numFor) */
 function bump(btn) {
-  const inp = btn.parentNode.querySelector("input"), lo = +inp.min, hi = +inp.max;
+  const inp = numFor(btn); if (!inp || !inp.isConnected) return false;
+  const lo = +inp.min, hi = +inp.max;
   const r = inp.dataset.dec ? x => Math.round(x * 10) / 10 : Math.round;   // seconds: one decimal
-  const v = Math.min(hi, Math.max(lo, r((r(+inp.value) || 0) + +btn.dataset.step)));
+  const v = Math.min(hi, Math.max(lo, r((r(readNum(inp.value) ?? 0) || 0) + +btn.dataset.step)));
   if (String(v) === inp.value) return false;
   inp.value = v; inp.dispatchEvent(new Event("change", { bubbles: true })); return true;
 }
 let holdT = null, held = false;
 function stopHold() { clearTimeout(holdT); holdT = null; }
-$("prog").addEventListener("pointerdown", e => {
-  const btn = e.target.closest("[data-step]"); if (!btn) return;
-  held = false; stopHold();
-  let delay = 450, n = 0;
-  const tick = () => { held = true; if (!bump(btn)) return stopHold(); n++; holdT = setTimeout(tick, n > 8 ? 40 : 110); };
-  holdT = setTimeout(tick, delay);
-});
-["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("prog").addEventListener(ev, stopHold));
-$("prog").addEventListener("click", e => {
-  const btn = e.target.closest("[data-step]"); if (!btn) return;
-  e.stopPropagation();
-  if (held) { held = false; return; }               // the hold already stepped
-  bump(btn);
-}, true);
-$("prog").addEventListener("contextmenu", e => { if (e.target.closest("[data-step]")) e.preventDefault(); });
+function stepKeys(root) {
+  root.addEventListener("pointerdown", e => {
+    const btn = e.target.closest("[data-step]"); if (!btn) return;
+    held = false; stopHold();
+    let n = 0;
+    const tick = () => { held = true; if (!bump(btn)) return stopHold(); n++; holdT = setTimeout(tick, n > 8 ? 40 : 110); };
+    holdT = setTimeout(tick, 450);
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => root.addEventListener(ev, stopHold));
+  root.addEventListener("click", e => {
+    const btn = e.target.closest("[data-step]"); if (!btn) return;
+    e.stopPropagation();
+    if (held) { held = false; return; }             // the hold already stepped
+    bump(btn);
+  }, true);
+  root.addEventListener("contextmenu", e => { if (e.target.closest("[data-step]")) e.preventDefault(); });
+}
 function countBlocks(list) { return list.reduce((n, b) => n + 1 + kidsOf(b).reduce((m, l) => m + countBlocks(l), 0), 0); }
 // a new «كرّر طالما» / «نفّذ ثم كرّر طالما» needs a question that can change: it asks about the first variable and adds
 // «X = X + 1» inside, so it ends by itself (the child changes it). No variable yet: «متغيّر جديد» first, then «X = 0» before the loop.

@@ -1,6 +1,7 @@
 /* page.js — the page around the program: language, themes, help, the size of the drawing.
    Holds: applyLang() and the AR/EN button, tips() (button names on hover), THEMES + setTheme(), the «?» window,
-   fitStage() (the biggest drawing the screen allows, with «🖥️ الشاشة» under it when the program prints).
+   fitStage() (the biggest drawing the screen allows, with «🖥️ الشاشة» under it when the program prints, and the task
+   banner of task.js above it).
    Depends on: every file before it (applyLang re-renders everything). */
 "use strict";
 
@@ -21,7 +22,7 @@ $("lang").onclick = () => {
   const ex = chosen !== null && EXAMPLES[chosen].v;   // an example's variables follow the language, unless the child renamed them
   if (ex) vars.forEach(v => { const o = ex.find(x => x.id === v.id); if (o && v.name === (L === "ar" ? o.en : o.ar)) v.name = L === "ar" ? o.ar : o.en; });
   if (chosen !== null) {                            // …and so do its texts («اطبع» / «اكتب»), unless the child changed them
-    const tr = new Map(), k = L === "ar" ? 0 : 1, walk = (list, f) => list.forEach(b => { itemsOf(b).forEach(f); kidsOf(b).forEach(l => walk(l, f)); });
+    const tr = new Map(), k = L === "ar" ? 0 : 1, walk = (list, f) => list.forEach(b => { textsOf(b).forEach(f); kidsOf(b).forEach(l => walk(l, f)); });
     walk(EXAMPLES[chosen].p, i => { if (Array.isArray(i.s)) tr.set(i.s[1 - k], i.s[k]); });
     walk(prog, i => { if (typeof i.s === "string" && tr.has(i.s)) i.s = tr.get(i.s); });
   }
@@ -66,19 +67,29 @@ $("helpDlg").addEventListener("click", e => { const r = $("helpDlg").getBounding
 // «🖥️ الشاشة» (screen.js), when the program prints: a strip under the drawing (the drawing is a little smaller), or, on a phone
 // held sideways, at the top of the button column (moved there here).
 function fitStage() {
-  const c = $("canvases"), st = c.closest(".stagecard"), side = st.querySelector(".side"), out = $("outBox");
+  const c = $("canvases"), st = c.closest(".stagecard"), side = st.querySelector(".side"), out = $("outBox"), tb = $("taskBar");
   if (!st.offsetParent) return;                                  // phone, another tab is open: fit when it comes back
   const row = getComputedStyle(st).flexDirection.startsWith("row"), cs = getComputedStyle(st);
   if (row && out.parentNode !== side) side.insertBefore(out, side.firstChild);
   else if (!row && out.parentNode !== st) st.insertBefore(out, side);
+  if (tb && row && tb.parentNode !== side) side.insertBefore(tb, side.firstChild);   // task banner (task.js): beside the paper…
+  else if (tb && !row && tb.parentNode !== st) st.insertBefore(tb, c);              // …or above it
   const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4, padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 4;
   let w = PHONE.matches ? st.clientWidth                                                     // phone: the whole screen width
     : st.parentNode.getBoundingClientRect().width - st.previousElementSibling.getBoundingClientRect().width - 32;   // computer: the grid column
   let h = st.clientHeight;
   if (row) w -= side.offsetWidth + 10; else h -= side.offsetHeight + 8 + (out.hidden ? 0 : out.offsetHeight + 8);
-  const size = Math.floor(Math.max(200, Math.min(w - padX, h - padY)));
+  let size = Math.floor(Math.max(200, Math.min(w - padX, h - padY)));
+  // the task banner (task.js) above the paper: on a phone held upright it and the buttons take the whole width (a narrow banner
+  // grows tall and pushes the paper away); on a computer it is as wide as the paper (its height depends on its width: measure twice)
+  const full = Math.floor(w - padX), wide = !!tb && !row && PHONE.matches;
+  if (wide) { tb.style.width = full + "px"; size = Math.floor(Math.max(200, Math.min(full, h - padY - tb.offsetHeight - 8))); }
+  else if (tb && !row) for (let i = 0; i < 2; i++) {
+    tb.style.width = size + "px"; size = Math.floor(Math.max(200, Math.min(w - padX, h - padY - tb.offsetHeight - 8)));
+  }
+  if (tb) tb.style.width = row ? "" : (wide ? full : size) + "px";
   c.style.width = size + "px";
-  side.style.width = row ? "" : size + "px";
+  side.style.width = row ? "" : (wide ? full : size) + "px";
   out.style.width = row ? "" : size + "px";
 }
 addEventListener("resize", fitStage);

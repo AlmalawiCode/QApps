@@ -23,6 +23,11 @@ run asg_ui   "$NODE" "$HERE/asg_ui.js"      # the whole page, AR + EN + phone (s
 run ui_small "$NODE" "$HERE/ui_small.js"    # step highlight, colour menu, pen styles, ＋ menu
 run live_ui  "$NODE" "$HERE/live_ui.js"     # time and endless loops: clock, ⏹, timer timing, while/do-while, guards, step, share, phone
 run print_ui "$NODE" "$HERE/print_ui.js"    # «اطبع», «🖥 الشاشة», «اكتب على الورقة»: output, 200-line cap, step, copy, rotation, languages, links, Python
+run task_ui  "$NODE" "$HERE/task_ui.js"     # «✅ سلّم الحل» task mode + ?ex=N: every task's check, spinner, marks, solved list, phone
+run dnd_ui   "$NODE" "$HERE/dnd_ui.js"      # drag and drop: mouse (AR, EN), finger (phone), whole loops / «إذا» with branches, refusals, variables, «↶ تراجع», > < ==
+run nest_ui  "$NODE" "$HERE/nest_ui.js"     # loops inside each other, up to 5: mouse, phone, labels, colours, i j k m n, page = real Python, links
+run cards_ui "$NODE" "$HERE/cards_ui.js"    # slim one-line cards: ▲▼✕ on the touched card, the number window, ＋ in the tail, «إذا» without empty parts, sizes
+run vars_cases "$NODE" "$HERE/vars_cases.js"  # every variable case ONE BY ONE: the page against real Python (stub turtle); texts, brackets, limits, links
 run python   bash "$HERE/py_run.sh"         # every saved Python program runs with the stub turtle
 [ "$fail" -eq 0 ] && echo "ALL TESTS PASSED" || echo "SOME TESTS FAILED (logs in $OUT)"
 exit "$fail"

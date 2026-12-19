@@ -51,9 +51,11 @@
       <h2 id="progTitle"><span data-ar>برنامجك</span><span data-en>Your program</span></h2>
       <span class="spacer"></span>
       <button class="small exbtn" id="exOpen" type="button">📚 <span data-ar>أمثلة جاهزة</span><span data-en>Ready examples</span></button>
+      <button class="small undo" id="undo" type="button" disabled title="تراجع عن آخر تغيير" aria-label="تراجع عن آخر تغيير">↶ <span data-ar>تراجع</span><span data-en>Undo</span></button>
       <button class="small" id="blank" type="button"><span data-ar>ابدأ من الصفر</span><span data-en>Start from scratch</span></button>
     </div>
     <p class="from" id="from"></p>
+    <div class="vchips" id="vchips" hidden></div>
     <div class="prog" id="prog"></div>
     <details id="codebox">
       <summary><span data-ar>اعرض الكود</span><span data-en>Show the code</span></summary>
@@ -211,13 +213,17 @@
 <script src="js/run.js"></script>
 <script src="js/step.js"></script>
 <script src="js/editor.js"></script>
+<script src="js/cards.js"></script>
 <script src="js/vars.js"></script>
+<script src="js/drag.js"></script>
 <script src="js/screen.js"></script>
 <script src="js/code.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/share.js"></script>
 <script src="js/vote.js"></script>
 <script src="js/page.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/task.js"></script>
 <script src="js/main.js"></script>
 <script src="phone.js"></script>
 </body>

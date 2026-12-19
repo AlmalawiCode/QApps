@@ -184,12 +184,12 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     ok('share: the clock link opens the same blocks and Python, and runs', (await code(q, 'py')) === py && (await q.$eval('#prog', x => x.innerText)) === blocks && await q.evaluate(() => job.live), hash.slice(0, 40));
     await q.click('#run'); await q.close();
     const bad = { p: [{ t: 'loop', lp: 'timer', sec: 1e9, body: [{ t: 'wait', sec: -5 }, { t: 'wait', sec: 'x' }, { t: 'loop', lp: 'evil', body: [] }, { t: 'fd', n: '$@sec' }, { t: 'fd', n: '$@nope' },
-      { t: 'loop', lp: 'while', k: 'lt', n: 5, on: '$v9', body: [] }, { t: 'loop', lp: 'do', k: 'gt', n: 5, on: '$@min', body: [{ t: 'loop', lp: 'forever', body: [{ t: 'loop', lp: 'forever', body: [{ t: 'clear' }] }] }] }] }], v: [] };
+      { t: 'loop', lp: 'while', k: 'lt', n: 5, on: '$v9', body: [] }, { t: 'loop', lp: 'do', k: 'gt', n: 5, on: '$@min', body: [{ t: 'loop', lp: 'forever', body: [{ t: 'loop', lp: 'forever', body: [{ t: 'loop', lp: 'forever', body: [{ t: 'loop', lp: 'forever', body: [{ t: 'clear' }] }] }] }] }] }] }], v: [] };   // 6 loops: the 6th is dropped (5 allowed since 19 Dec 2026; it was 3 in a link)
     const s = await page('ar', false, link(bad)); await sleep(300);
     const got = await s.evaluate(() => JSON.stringify(prog));
     const want = JSON.stringify([{ t: 'loop', lp: 'timer', sec: 60, body: [{ t: 'wait', sec: 0.1 }, { t: 'wait', sec: 1 }, { t: 'fd', n: '$@sec' }, { t: 'fd', n: 50 },
-      { t: 'loop', lp: 'do', k: 'gt', n: 5, lv: 0, on: '$@min', body: [{ t: 'loop', lp: 'forever', body: [{ t: 'loop', lp: 'forever', body: [] }] }] }] }]);
-    ok('share: a bad link is cleaned (seconds 0.1–60, unknown kinds and variables dropped, too deep: empty)', got === want, got);
+      { t: 'loop', lp: 'do', k: 'gt', n: 5, lv: 0, on: '$@min', body: [{ t: 'loop', lp: 'forever', body: [{ t: 'loop', lp: 'forever', body: [{ t: 'loop', lp: 'forever', body: [] }] }] }] }] }]);
+    ok('share: a bad link is cleaned (seconds 0.1–60, unknown kinds and variables dropped, a 6th loop dropped)', got === want, got);
     await s.evaluate(() => liveStop(true));
     ok('share: no page errors', !p.errs.length && !s.errs.length, p.errs.concat(s.errs).join(' | ')); await p.close(); await s.close(); }
 
@@ -201,8 +201,11 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     await (await p.$('.panel')).screenshot({ path: OUT + 'live_add_menu_ar.png' });
     await p.click('#prog > .add [data-add="timer"]'); await sleep(100);
     ok('timer added: «⏱ كل [1] ثانية، كرّر»', /⏱ كل/.test(await p.$eval('#prog .blk.loop.timer > .hd', x => x.innerText)) && (await p.$eval('#prog .blk.loop.timer input[data-k="sec"]', i => i.value)) === '1');
-    await p.click('#prog .blk.loop.timer .num button[data-step="-0.5"]'); await sleep(80);
-    await p.click('#prog .blk.loop.timer .num button[data-step="-0.5"]'); await sleep(80);
+    // the number window (owner chose 3-A, 19 Dec 2026): touch the number, then − twice
+    await p.click('#prog .blk.loop.timer input[data-k="sec"]'); await sleep(120);
+    await p.click('#numpop button[data-step="-0.5"]'); await sleep(80);
+    await p.click('#numpop button[data-step="-0.5"]'); await sleep(80);
+    await p.keyboard.press('Escape'); await sleep(60);
     ok('timer seconds: − twice from 1 gives 0.1 (lowest), one decimal', (await p.$eval('#prog .blk.loop.timer input[data-k="sec"]', i => i.value)) === '0.1');
     // the number box of «تقدّم» inside offers the real-time values
     await p.click('#prog .blk.loop.timer > .body > .add [data-open]'); await p.click('#prog .blk.loop.timer > .body > .add [data-add="fd"]'); await sleep(80);
@@ -221,7 +224,7 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     if (dlg) { await p.type('#varName', 'العدد'); await p.click('#varOk'); await sleep(150); }
     const st = await p.evaluate(() => JSON.stringify(prog));
     ok('switch to «طالما»: asks for a variable, adds «العدد = 0» before and «العدد = العدد + 1» inside, keeps the body', dlg &&
-      st === JSON.stringify([{ t: 'asg', v: 'v1', a: 0, op: null, b: 1 }, { t: 'loop', lp: 'while', k: 'lt', n: 10, lv: 0, on: '$v1', body: [{ t: 'fd', n: '$@sec' }, { t: 'asg', v: 'v1', a: '$v1', op: '+', b: 1 }] }]), st);
+      st === JSON.stringify([{ t: 'asg', v: 'v1', x: [0] }, { t: 'loop', lp: 'while', k: 'lt', n: 10, lv: 0, on: '$v1', body: [{ t: 'fd', n: '$@sec' }, { t: 'asg', v: 'v1', x: ['$v1', '+', 1] }] }]), st);
     const subj = await p.$$eval('#prog .blk.loop.while select[data-k="on"] option', x => x.map(o => o.textContent));
     ok('«طالما» asks about every variable and the real-time values', subj.join('|') === 'العدد|🕒 الثانية الآن|🕒 الدقيقة الآن|🕒 الساعة الآن', subj.join('|'));
     await p.click('#run'); await ended(p);
@@ -251,8 +254,10 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     ok('phone: the paper fits the screen (390 wide)', box[2] >= 0 && box[3] <= 390, JSON.stringify(box));
     await p.evaluate(() => document.querySelector('[data-tab="code"]').click()); await sleep(200);
     await p.screenshot({ path: OUT + 'live_phone_code.png' });
-    const over = await p.evaluate(() => [...document.querySelectorAll('#prog .blk, #prog .hd, #prog .ft')].filter(e => e.getBoundingClientRect().right > 391 || e.getBoundingClientRect().left < -1).map(e => e.className));
-    ok('phone: no block wider than the screen', over.length === 0, over.join(','));
+    // a long row (e.g. «القلم … السُمك … النوع …») stays one row and the program scrolls sideways inside its panel
+    // (owner chose 8-A, 19 Dec 2026); the page itself never scrolls sideways
+    const over = await p.evaluate(() => ({ page: document.documentElement.scrollWidth <= innerWidth + 1, inPanel: !!document.getElementById('prog').closest('.panel') }));
+    ok('phone: the page itself never scrolls sideways (a wide program scrolls inside its panel)', over.page && over.inPanel, JSON.stringify(over));
     await p.evaluate(() => document.querySelector('[data-tab="draw"]').click()); await sleep(200);
     await p.evaluate(() => document.getElementById('run').click()); await sleep(100);
     ok('phone: ⏹ stops it', await p.evaluate(() => job.ended));

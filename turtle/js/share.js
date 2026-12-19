@@ -22,17 +22,40 @@ function sanVars(list) {                           // shared links: only safe na
 }
 let known = new Set();                             // variable ids sanitize() may keep
 function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and safe numbers (shared links)
-  if (!Array.isArray(list) || depth > LIMITS.depth || nest > 8) return [];
+  if (!Array.isArray(list) || depth > LIMITS.depth || nest > LIMITS.blocks) return [];
   const num0 = (v, lo, hi, d) => { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
   // a number box may hold a known variable instead of a number (unknown variables fall back to a number)
   const num = (v, lo, hi, d) => isRef(v) ? (known.has(v.slice(1)) || isClk(v) ? v : d) : num0(v, lo, hi, d);
   const sec = v => isRef(v) ? num(v, 0, 0, 1) : Number.isFinite(+v) && v !== null && v !== "" ? secOf(+v) : 1;   // seconds: 0.1 … 60, one decimal
   const cond = c => {                                // one question; null = not allowed here
     if (!c || typeof c !== "object" || !TESTS[c.k]) return null;
-    const q = { k: c.k, n: num(c.n, c.k === "eq" || c.k === "gt" || c.k === "lt" ? -1000 : 1, 1000, 2), lv: num0(c.lv, 0, Math.max(0, depth - 1), 0) };
+    const cmp = c.k === "eq" || c.k === "gt" || c.k === "lt";   // these may ask about a text: «الاسم يساوي «سارة»»
+    const q = { k: c.k, n: cmp && c.n && typeof c.n === "object" && typeof c.n.s === "string" ? TX(cleanText(c.n.s)) : num(c.n, cmp ? -1000 : 1, 1000, 2), lv: num0(c.lv, 0, Math.max(0, depth - 1), 0) };
     if (isRef(c.on)) { if (!known.has(c.on.slice(1)) && !isClk(c.on)) return null; q.on = c.on; }
     else if (depth === 0) return null;                // a question about the lap needs a loop around it
     return q;
+  };
+  // a «=» line (19 Dec 2026): values and operations taking turns, brackets at most LIMITS.xdepth deep, at most LIMITS.xvals values.
+  // A value: a number (with a fraction too), a known variable / real-time value, a text (cleanText), or brackets. null = drop it
+  let nv = 0;
+  const xval = (t, d) => {
+    if (t && typeof t === "object" && Array.isArray(t.p)) { if (d >= LIMITS.xdepth) return null; const p = sanX(t.p, d + 1); return p ? Object.assign(PAR(...p), t.neg === true ? { neg: true } : {}) : null; }
+    if (isFl(t)) return Number.isFinite(t.f) ? { f: Math.max(-NMAX, Math.min(NMAX, t.f)) } : null;
+    if (t && typeof t === "object" && (typeof t.s === "string" || typeof t.s === "number")) return TX(cleanText(t.s));
+    if (isRef(t)) return known.has(t.slice(1)) || isClk(t) ? t : null;
+    const n = typeof t === "number" ? t : typeof t === "string" && t.trim() !== "" ? +t : NaN;
+    return Number.isFinite(n) ? Math.max(-NMAX, Math.min(NMAX, n)) : null;
+  };
+  const sanX = (x, d = 0) => {
+    if (!Array.isArray(x) || !(x.length % 2)) return null;
+    if (d === 0) nv = 0;
+    const out = [];
+    for (let i = 0; i < x.length; i++) {
+      if (i % 2) { if (!OPS[x[i]]) return null; out.push(x[i]); continue; }
+      if (++nv > LIMITS.xvals) return null;
+      const v = xval(x[i], d); if (v === null) return null; out.push(v);
+    }
+    return out.length ? out : null;
   };
   const item = i => !i || typeof i !== "object" ? null : typeof i.s === "string" || typeof i.s === "number" ? TX(cleanText(i.s))
     : "n" in i ? VL(num(i.n, -VMAX, VMAX, 0)) : null;   // an item of «اطبع» / «اكتب»: a text, or a value
@@ -45,6 +68,7 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
     else if (b.t === "turn") out.push(TURN(num(b.deg, 0, 360, 10), b.dir === "l" ? "l" : "r"));
     else if (b.t === "color" && (COLORS[b.c] || b.c === "rainbow" || isHex(b.c))) out.push(COL(b.c === "rainbow" ? "random" : isHex(b.c) ? b.c.toLowerCase() : b.c));
     else if (b.t === "pen") out.push(PEN(b.p === "down" ? "down" : "up", num(b.w, 1, 10, 1), STYLES[b.s] ? b.s : "solid"));
+    else if ((b.t === "repeat" || b.t === "loop") && depth >= LIMITS.depth) continue;   // a 6th loop inside: dropped, as the editor allows 5
     else if (b.t === "repeat") out.push(R(num(b.n, 1, LIMITS.repeat, 10), ...sanitize(b.body, depth + 1, nest + 1)));
     else if (b.t === "loop" && LOOPS[b.lp] && b.lp !== "count") {   // the new loops; one with a bad question is dropped, as «إذا»
       const body = sanitize(b.body, depth + 1, nest + 1);
@@ -56,7 +80,19 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
     else if (b.t === "clear") out.push(CLS());
     else if (b.t === "print") { const its = (Array.isArray(b.items) ? b.items.slice(0, LIMITS.items) : []).map(item).filter(Boolean); if (its.length) out.push(PRINT(...its)); }
     else if (b.t === "write") { const it = item(b.item); if (it) out.push(WRITE(it, num(b.size, LIMITS.wsMin, LIMITS.wsMax, 18), b.rot === "flat" ? "flat" : "head")); }
-    else if (b.t === "asg" && known.has(b.v)) out.push(ASG(b.v, num(b.a, -1000, 1000, 0), OPS[b.op] ? b.op : null, num(b.b, -1000, 1000, 1)));
+    else if (b.t === "asg" && known.has(b.v)) {
+      const x = sanX(Array.isArray(b.x) ? b.x : [b.a, ...(OPS[b.op] ? [b.op, b.b] : [])]), a = ASGX(b.v, ...(x || [0]));
+      // what was typed in the box: texts (cleanText, LIMITS.srcMax in all) and chosen variables only; read again here
+      if (Array.isArray(b.src) && b.src.length <= 4 * LIMITS.xvals + 8) {
+        let len = 0; const src = [];
+        for (const t of b.src) {
+          if (typeof t === "string" || typeof t === "number") { const s = cleanText(t).slice(0, Math.max(0, LIMITS.srcMax - len)); len += s.length; if (s) src.push(s); }
+          else if (t && typeof t === "object" && typeof t.v === "string" && (known.has(t.v) || CLOCKS[t.v])) src.push({ v: t.v });
+        }
+        setSrc(a, src);
+      }
+      out.push(a);
+    }
     // old links (before 19 Dec 2026): «اجعل X = n» → «X = n»; «غيّر X بمقدار n» → «X = X + n» (or «X = X − n» for a negative n)
     else if (b.t === "set" && known.has(b.v)) out.push(ASG(b.v, num(b.n, -1000, 1000, 0)));
     else if (b.t === "chg" && known.has(b.v)) { const n = num(b.n, -1000, 1000, 1); out.push(isRef(n) || n >= 0 ? ASG(b.v, "$" + b.v, "+", n) : ASG(b.v, "$" + b.v, "-", -n)); }
@@ -95,7 +131,8 @@ function rawHas(list, t, n = 0) {                  // does a link's program (not
 }
 function needsStart(list, id) {                    // the first top-level line that uses the variable does not give it a value
   const first = list.find(b => refsIn([b]).has(id)), self = x => x === "$" + id;
-  return !(first && first.t === "asg" && first.v === id && !self(first.a) && !(first.op && self(first.b)));
+  let selfRef = false; if (first && first.t === "asg") xVals(xOf(first), t => { if (self(t)) selfRef = true; });
+  return !(first && first.t === "asg" && first.v === id && !selfRef);
 }
 $("share").onclick = async () => {
   const b = $("share"); if (b.disabled) return; b.disabled = true;
