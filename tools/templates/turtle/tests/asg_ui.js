@@ -303,13 +303,14 @@ const R = []; const ok = (name, cond, info = '') => { R.push((cond ? 'PASS ' : '
   ok('phone: no block wider than the screen', over.length === 0, over.join(','));
   await ph.evaluate(() => document.querySelector('[data-tab="prog"]') && document.querySelector('[data-tab="prog"]').click()); await sleep(200);
   const pb = await ph.$eval('#prog .blk.asg .xbox', e => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.left + 12, y: r.top + r.height / 2 }; });
-  await ph.touchscreen.touchStart(pb.x, pb.y); await sleep(800); await ph.touchscreen.touchEnd(); await sleep(100);
-  ok('phone: a long press in the box opens the list of variables', await ph.evaluate(() => { const m = document.getElementById('xvmenu'); return !!m && !m.hidden && m.getBoundingClientRect().right <= 391 && m.getBoundingClientRect().left >= 0; }));
-  await ph.screenshot({ path: D + 'asg_phone_longpress.png' });
-  await ph.evaluate(() => { document.getElementById('xvmenu').querySelector('[data-mv]').click(); });  await sleep(100);
-  const over2 = await ph.evaluate(() => [...document.querySelectorAll('#prog .blk.asg .xkeys button, #prog .blk.asg .xbox')].filter(e => e.getBoundingClientRect().right > 391 || e.getBoundingClientRect().left < -1).length);
-  ok('phone: the box and its keys fit the screen', over2 === 0, over2);
-  await ph.screenshot({ path: D + 'asg_phone_keys.png' });
+  // a touch screen (owner chose 1-A, 20 Dec 2026): a tap on the «=» box opens the keypad; no typing box, no long-press menu
+  await ph.touchscreen.tap(pb.x, pb.y); await sleep(300);
+  ok('phone: a tap on the «=» box opens the keypad (no typing box)', await ph.evaluate(() => { const d = document.getElementById('xpad'), r = d.getBoundingClientRect();
+    return d.open && r.left >= 0 && r.right <= 391 && !document.querySelector('#prog .xbox[contenteditable]'); }));
+  await ph.screenshot({ path: D + 'asg_phone_keypad.png' });
+  await ph.evaluate(() => document.querySelector('#xpad [data-xpk="done"]').click()); await sleep(200);
+  const over2 = await ph.evaluate(() => [...document.querySelectorAll('#prog .blk.asg .xbox')].filter(e => e.getBoundingClientRect().right > 391 || e.getBoundingClientRect().left < -1).length);
+  ok('phone: the box fits the screen', over2 === 0, over2);
   ok('no page errors', errs.length === 0, errs.join(' | '));
   console.log(R.join('\n'));
   console.log(R.filter(x => x.startsWith('PASS')).length, 'pass /', R.length);

@@ -63,7 +63,7 @@ function xboxHTML(b) {
     clockIds().map(id => `<button type="button" class="vk clk" data-xk-v="${id}">${xvName(id)}</button>`).join("") +
     ["+", "−", "×", "÷", "%", "(", ")"].map(c => `<button type="button" class="ok" data-xk="${c}">${c}</button>`).join("") +
     `<button type="button" class="tk" data-xk-t>«${T("نص", "text")}»</button>`;
-  return `<span class="xline">${varSel(b)} <b class="eq">=</b> <span class="xbox${b.bad ? " bad" : ""}" contenteditable="true" dir="${T("rtl", "ltr")}" spellcheck="false" autocorrect="off" autocapitalize="off" ` +
+  return `<span class="xline">${varSel(b)} <b class="eq">=</b> <span class="xbox${b.bad ? " bad" : ""}" ${matchMedia("(pointer: coarse)").matches ? 'tabindex="0" data-xpad' : 'contenteditable="true"'} dir="${T("rtl", "ltr")}" spellcheck="false" autocorrect="off" autocapitalize="off" ` +
     `role="textbox" aria-label="${T("الجهة اليمنى من =: أرقام ورموز، والمتغيّر يُختار بالزر الأيمن", "The right side of =: numbers and signs; choose a variable with a right click")}" ` +
     `title="${T("اكتب أرقامًا و + − × ÷ % ( ). المتغيّر: الزر الأيمن أو ضغطة طويلة", "Type numbers and + − × ÷ % ( ). A variable: right click or long press")}">${srcHTML(srcOf(b))}</span></span>` +
     `<span class="xkeys" aria-label="${T("أزرار", "keys")}">${keys}</span><span class="xerr" role="alert"${b.bad ? "" : " hidden"}>${esc(badText(b))}</span>`;
@@ -169,6 +169,7 @@ function xClean(box) {
 }
 // what is typed is read at once (the code view follows); the red message waits for a short pause in the typing (4-A)
 function xInput(box, now) {
+  if (box.hasAttribute("data-xpad")) return;        // a touch screen: the keypad (xpad.js) writes the line, the box is only shown
   const el = box.closest(".blk"); if (!el) return;
   const b = blockAt(el.dataset.path);
   box.querySelectorAll("br").forEach(n => n.remove());   // a browser adds <br> to an emptied box
@@ -216,7 +217,7 @@ $("prog").addEventListener("contextmenu", e => {        // right click in the bo
 });
 let xLp = null, xLpDone = false;                       // long press (a phone has no right click)
 $("prog").addEventListener("touchstart", e => {
-  const box = boxOf(e.target); if (!box) return;
+  const box = boxOf(e.target); if (!box || box.hasAttribute("data-xpad")) return;   // a touch screen: a tap opens the keypad (xpad.js)
   const t = e.touches[0]; xLpDone = false; clearTimeout(xLp);
   xLp = setTimeout(() => { xLpDone = true; caretAt(box, t.clientX, t.clientY); xMenuOpen(box, t.clientX, t.clientY); }, 550);
 }, { passive: true });
@@ -501,8 +502,10 @@ $("prog").addEventListener("click", e => {
     if (countBlocks(prog) >= LIMITS.blocks) { toast(T("وصلت إلى أقصى عدد من الأوامر", "Command limit reached")); return; }
     closeMenus();
     if (kind === "asg") {                           // «متغيّر =» needs a variable: none yet → make one first (only its name)
-      if (vars.length) { list.push(KIND[kind].make(vars[0].id)); changed(); }
-      else askVar(id => { if (id) { list.push(KIND[kind].make(id)); changed(); } });
+      const pre = box.dataset.list || "";            // a touch screen: the new line opens its keypad at once (xpad.js)
+      const opened = () => { if (typeof xpOpenAt === "function") xpOpenAt(pre + (list.length - 1)); };
+      if (vars.length) { list.push(KIND[kind].make(vars[0].id)); changed(); opened(); }
+      else askVar(id => { if (id) { list.push(KIND[kind].make(id)); changed(); opened(); } });
       return;
     }
     if (kind === "while" || kind === "do") { addAsk(kind, list, list.length, +box.dataset.d); return; }

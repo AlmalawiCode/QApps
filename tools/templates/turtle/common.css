@@ -428,6 +428,39 @@
     /* the box keeps ONE direction (Arabic page: right to left) whatever it starts with; plaintext made «2 + 3» or «(5» run left to right (owner, 19 Dec 2026) */
     .xbox:focus { box-shadow:0 0 0 3px rgba(255,255,255,.75); }
     .xbox.bad { box-shadow:0 0 0 3px #b42318; }
+    /* a touch screen: the box is a button that opens the keypad (xpad.js); no iPhone keyboard, no long-press menu */
+    .xbox[data-xpad] { cursor:pointer; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+    .xbox[data-xpad]:empty::before { content:"＋"; opacity:.5; }
+    .blk:has(.xbox[data-xpad]) .xkeys { display:none !important; }
+    dialog.xpad { border:none; padding:10px 10px calc(10px + env(safe-area-inset-bottom)); margin:auto auto 0; width:100%; max-width:520px; max-height:96vh;
+      border-radius:20px 20px 0 0; background:var(--card); color:var(--ink); box-shadow:0 -10px 40px rgba(0,0,0,.35); box-sizing:border-box; overflow:auto; }
+    dialog.xpad::backdrop { background:rgba(15,27,45,.35); }
+    .xphead { display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:var(--var); border-radius:14px; padding:8px 10px; }
+    .xpvar { color:#fff; font-size:18px; } .xpeq { color:#fff; font-size:22px; }
+    .xpline { flex:1; min-width:150px; min-height:44px; background:#fff; border-radius:10px; padding:4px 6px; display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+    .xpp { border:none; font:inherit; font-weight:800; font-size:19px; border-radius:9px; padding:3px 10px; min-height:36px; cursor:pointer; }
+    .xpp.var { background:var(--var); color:#fff; } .xpp.var.clk { background:#0b7285; }
+    .xpp.num { background:#eef1f5; color:#1f2328; } .xpp.op, .xpp.par { background:#1f2a3a; color:#fff; min-width:34px; }
+    .xpp.txt { background:#3f4d8f; color:#fff; }
+    .xpp.on { outline:4px solid #ffd54a; outline-offset:1px; }
+    .xpcaret { display:inline-block; width:3px; height:28px; background:#1f6feb; border-radius:2px; animation:xpblink 1s steps(2) infinite; }
+    @keyframes xpblink { 50% { opacity:0; } }
+    .xperr { margin:6px 2px 0; color:#b3261e; font-weight:700; font-size:14px; line-height:1.45; }
+    .xpquick, .xpvars { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .xpquick button { border:2px solid var(--var); background:transparent; color:var(--ink); font:inherit; font-weight:800; font-size:15px; border-radius:999px; padding:4px 12px; cursor:pointer; }
+    .xpvars button { border:none; background:var(--var); color:#fff; font:inherit; font-weight:800; font-size:16px; border-radius:999px; padding:6px 14px; cursor:pointer; }
+    .xpvars button.clk { background:#0b7285; }
+    .xpvars:empty { display:none; }
+    .xptext { display:flex; gap:6px; margin-top:8px; } .xptext[hidden] { display:none; }
+    .xptext input { flex:1; font:inherit; font-size:16px; border:2px solid #3f4d8f; border-radius:10px; padding:8px 10px; min-height:44px; box-sizing:border-box; }
+    .xptext .ok { border:none; background:#2e7d32; color:#fff; font-size:20px; font-weight:800; border-radius:10px; min-width:54px; }
+    .xpkeys { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:10px; direction:ltr; }
+    .xpkeys button { border:none; font:inherit; font-weight:800; font-size:21px; min-height:48px; border-radius:12px; background:#eef1f5; color:#1f2328; cursor:pointer; touch-action:manipulation; }
+    .xpkeys button:active { filter:brightness(.88); }
+    .xpkeys .o { background:#1f2a3a; color:#fff; } .xpkeys .del { background:#fde3e3; color:#b3261e; }
+    .xpkeys .t { background:#3f4d8f; color:#fff; font-size:17px; } .xpkeys .mv { background:#e4e8ee; }
+    .xpkeys .done { grid-column:span 2; background:#2e7d32; color:#fff; }
+    @media (max-height: 700px) { .xpkeys button { min-height:42px; font-size:19px; } .xpkeys { gap:5px; } }
     .xbox .vp { display:inline-block; background:var(--var); color:#fff; border-radius:999px; padding:0 9px; margin:0 1px; line-height:1.55; font-weight:800; user-select:all; cursor:default; }
     .xbox .vp.clk { background:#0b7285; }
     .xkeys { display:none; flex-wrap:wrap; gap:5px; width:100%; margin-top:6px; }
