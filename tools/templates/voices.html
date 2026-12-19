@@ -98,8 +98,6 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
   </div>
   <div id="list"><div class="loading">جارٍ تحميل الأصوات…</div></div>
   <div class="more" id="more" hidden>
-    <label for="name">اسمك <span class="opt">(اختياري)</span></label>
-    <input id="name" maxlength="80" autocomplete="name">
     <label for="note">ملاحظة <span class="opt">(اختياري)</span></label>
     <textarea id="note" maxlength="1000" placeholder="مثلًا: الصوت سريع، أو حاد، أو مريح جدًا…"></textarea>
     <input id="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
@@ -262,7 +260,7 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           round: cfg.round, ratings: rating, best: best, order: order.map(function (v) { return v.id; }),
-          name: $("name").value, note: $("note").value, website: $("website").value,
+          note: $("note").value, website: $("website").value,
           t: Date.now() - started, token: tk, mobile: matchMedia("(pointer:coarse)").matches
         })
       }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })

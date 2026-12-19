@@ -131,11 +131,10 @@ select,button.b{font:inherit;border:1px solid var(--line);border-radius:10px;pad
     html += '<div class="card"><h2>كل التصويتات</h2>';
     if (!n) html += '<p class="muted">لم يصوّت أحد بعد. أرسل الرابط إلى من تريد.</p>';
     else {
-      html += '<div style="overflow-x:auto"><table class="votes"><tr><th>الوقت</th><th>الاسم</th><th>الأفضل</th><th>ملاحظة</th><th class="hide">الجهاز</th><th></th></tr>';
+      html += '<div style="overflow-x:auto"><table class="votes"><tr><th>الوقت</th><th>الأفضل</th><th>ملاحظة</th><th class="hide">الجهاز</th><th></th></tr>';
       votes.forEach(function (x) {
         var b = byId[x.best] ? byId[x.best].v.src : x.best;
-        html += "<tr><td>" + esc(new Date(x.created_at).toLocaleString("ar-SA-u-nu-latn", { dateStyle: "short", timeStyle: "short" })) + "</td><td>" + (esc(x.name) || '<span class="muted">—</span>') +
-          "</td><td>⭐ " + esc(b) + "</td><td>" + (esc(x.note) || '<span class="muted">—</span>') + '</td><td class="hide">' + (x.device === "mobile" ? "📱" : "💻") + " " + (x.seconds || 0) + " ث" +
+        html += "<tr><td>" + esc(new Date(x.created_at).toLocaleString("ar-SA-u-nu-latn", { dateStyle: "short", timeStyle: "short" })) + "</td><td>⭐ " + esc(b) + "</td><td>" + (esc(x.note) || '<span class="muted">—</span>') + '</td><td class="hide">' + (x.device === "mobile" ? "📱" : "💻") + " " + (x.seconds || 0) + " ث" +
           '</td><td><button class="del" data-id="' + x.id + '">حذف</button></td></tr>';
       });
       html += "</table></div>";
