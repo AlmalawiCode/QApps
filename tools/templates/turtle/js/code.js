@@ -92,6 +92,7 @@ function pyCode(list, ind, depth = 0) {
     if (b.t === "pen") return `${p}t.${b.p === "up" ? "penup" : "pendown"}()` + ((b.w || 1) !== 1 || (b.s && b.s !== "solid") || backToOne(b) ? `\n${p}t.pensize(${pv(b.w || 1)})` : "") +
       (penStyled ? `\n${p}dash = ${b.s && b.s !== "solid" ? STYLES[b.s].py : "None"}` : "");
     if (b.t === "turn") return `${p}t.${b.dir === "l" ? "left" : "right"}(${pv(b.deg)})`;
+    if (b.t === "color" && b.c === "paper") return `${p}t.pencolor(t.getscreen().bgcolor())   # ${T("ممحاة: لون الورقة", "eraser: the paper colour")}`;
     if (b.t === "color") return b.c === "random" ? `${p}t.pencolor(random.choice(COLORS))   # ${T("لون عشوائي واحد", "one random colour")}` : `${p}t.pencolor("${COLORS[b.c] ? (COLORS[b.c].py || COLORS[b.c].en) : colVal(b.c)}")`;
     if (b.t === "asg") return `${p}${vcode(b.v)} = ${pyX(xOf(b))}${firstNote(b.v, "   # ")}`;   // age = age + 1, as on the page (never +=)
     if (b.t === "repeat") {                         // laps count from 1, as on the page

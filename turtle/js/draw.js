@@ -10,7 +10,7 @@
 
 const BASEW = 1.6;                                  // screen pixels of a size-1 line
 function lineStyle(g, s, lw, k) {                   // thickness + dashes for one segment; the dash pattern continues along the path
-  g.lineWidth = lw * (s[7] || 1);
+  g.lineWidth = lw * (s[7] || 1) + (s[4] === ERASE ? 2 : 0);   // the eraser is a little wider: it takes the soft edge of the line too
   if (s[8] === "dash") { const w = g.lineWidth; g.setLineDash([Math.max(7, 4 * w), Math.max(5, 2.6 * w)]); g.lineDashOffset = -s[9] * k; }
   else if (s[8] === "dot") { const w = g.lineWidth; g.setLineDash([0.01, Math.max(5, 2.8 * w)]); g.lineDashOffset = -s[9] * k; }
   else g.setLineDash([]);
@@ -42,11 +42,24 @@ const TEXTFONT = `"Tajawal", "Noto Sans Arabic", "Noto Sans", "Noto Sans CJK SC"
 // one text segment on a canvas g with the zoom f = { k, ox, oy }: centred on the turtle, letters as big as `size` steps,
 // turned by its angle (0 = horizontal; facing up = reads from bottom to top), right to left when its first letter is
 // Arabic, Hebrew…, joined letters (the canvas shapes Arabic itself)
-function paintText(g, s, f, alpha) {
+// «ممحاة» (owner, 19 Dec 2026): set g up for segment s. The eraser removes ink («destination-out»), so the paper shows
+// whatever its theme; on a canvas with its own background (bg: the share picture) it paints that background instead.
+// Returns true for the eraser, which always works at full strength (a faint eraser would leave a ghost of the line).
+function penFor(g, s, bg) {
+  const e = s[4] === ERASE;
+  g.globalCompositeOperation = e && !bg ? "destination-out" : "source-over";
+  g.strokeStyle = g.fillStyle = e ? (bg || "#000") : s[4];
+  return e;
+}
+const paperCss = () => getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() || "#f7f3ea";
+const cssCol = c => c === ERASE ? paperCss() : c;   // a colour on the top layer (highlights): the eraser shows as the paper
+function paintText(g, s, f, alpha, bg) {
   const t = s[11], px = t.size * f.k; if (px < 1.5) return;
   g.save(); g.translate(f.ox + f.k * s[0], f.oy + f.k * s[1]); if (t.a) g.rotate(t.a * Math.PI / 180);
   g.font = `600 ${px}px ${TEXTFONT}`; g.direction = rtlText(t.s) ? "rtl" : "ltr"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.globalAlpha = alpha || 1; g.fillStyle = s[4]; g.fillText(t.s, 0, 0); g.restore();
+  const e = penFor(g, s, bg); g.globalAlpha = e ? 1 : alpha || 1; g.fillText(t.s, 0, 0);
+  if (e) { g.lineWidth = Math.max(2, px / 14); g.strokeText(t.s, 0, 0); }   // the eraser also takes the soft edge of the letters
+  g.restore();
 }
 // the heading of the turtle after a segment (a text segment has length 0: it keeps the turtle's own heading)
 const segHead = s => s[11] ? s[11].h : Math.atan2(s[3] - s[1], s[2] - s[0]) * 180 / Math.PI;
@@ -83,14 +96,14 @@ function clearInk() { ink.clearRect(0, 0, N, N); topCtx.clearRect(0, 0, N, N); d
 function drawSegs(from, to) {
   const { segs, fit } = job;
   const many = !job.live && segs.length > 20000;   // a live drawing grows as it runs: it keeps one line width
-  const lw = many ? 1 : BASEW; ink.lineCap = "round"; ink.globalAlpha = many ? .7 : .9;
+  const lw = many ? 1 : BASEW, a0 = many ? .7 : .9; ink.lineCap = "round";
   for (let i = from; i < to; i++) {
     const s = segs[i]; if (!s[4]) continue;
     if (s[11]) { paintText(ink, s, fit); continue; }   // a written text
-    ink.strokeStyle = s[4]; lineStyle(ink, s, lw, fit.k);
+    ink.globalAlpha = penFor(ink, s) ? 1 : a0; lineStyle(ink, s, lw, fit.k);
     ink.beginPath(); ink.moveTo(X(fit, s[0]), Y(fit, s[1])); ink.lineTo(X(fit, s[2]), Y(fit, s[3])); ink.stroke();
   }
-  ink.globalAlpha = 1; ink.setLineDash([]);
+  ink.globalAlpha = 1; ink.globalCompositeOperation = "source-over"; ink.setLineDash([]);
 }
 function drawTurtle(x, y, headDeg) {
   topCtx.save(); topCtx.translate(x, y); topCtx.rotate((headDeg + 90) * Math.PI / 180);
@@ -114,14 +127,14 @@ function drawTop() {
       topCtx.lineCap = "round"; topCtx.strokeStyle = "rgba(15,27,45,.16)"; topCtx.lineWidth = 12; topCtx.beginPath();   // a soft grey halo (not yellow: yellow made red look orange, 18 Dec 2026)…
       for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (!s[4] || s[11]) continue; topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, s[2]), Y(fit, s[3])); }
       topCtx.stroke(); topCtx.lineWidth = 5;                                                                       // …and the line in its own colour, thick
-      for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (s[11]) { textHalo(topCtx, s, fit, "rgba(15,27,45,.35)", 3); continue; } if (!s[4]) continue; topCtx.strokeStyle = s[4]; lineStyle(topCtx, s, BASEW, fit.k); topCtx.lineWidth = Math.max(5, topCtx.lineWidth); topCtx.beginPath(); topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, s[2]), Y(fit, s[3])); topCtx.stroke(); }
+      for (let i = job.cur[0]; i < job.cur[1]; i++) { const s = segs[i]; if (s[11]) { textHalo(topCtx, s, fit, "rgba(15,27,45,.35)", 3); continue; } if (!s[4]) continue; topCtx.strokeStyle = cssCol(s[4]); lineStyle(topCtx, s, BASEW, fit.k); topCtx.lineWidth = Math.max(5, topCtx.lineWidth); topCtx.beginPath(); topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, s[2]), Y(fit, s[3])); topCtx.stroke(); }
       topCtx.setLineDash([]);
     }
     drawTurtle(X(fit, job.pose.x), Y(fit, job.pose.y), job.pose.h); return;
   }
   if (job.frac && job.done < segs.length) {        // half way along a line (slow speeds)
     const s = segs[job.done], f = job.frac, px = s[0] + (s[2] - s[0]) * f, py = s[1] + (s[3] - s[1]) * f;
-    if (s[4]) { topCtx.strokeStyle = s[4]; lineStyle(topCtx, s, BASEW, fit.k); topCtx.lineCap = "round"; topCtx.beginPath(); topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, px), Y(fit, py)); topCtx.stroke(); topCtx.setLineDash([]); }
+    if (s[4]) { topCtx.strokeStyle = cssCol(s[4]); lineStyle(topCtx, s, BASEW, fit.k); topCtx.lineCap = "round"; topCtx.beginPath(); topCtx.moveTo(X(fit, s[0]), Y(fit, s[1])); topCtx.lineTo(X(fit, px), Y(fit, py)); topCtx.stroke(); topCtx.setLineDash([]); }
     drawTurtle(X(fit, px), Y(fit, py), segHead(s)); return;
   }
   if (job.done < segs.length) {

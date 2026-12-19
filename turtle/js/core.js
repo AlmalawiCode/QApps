@@ -17,7 +17,7 @@ try { const s = localStorage.getItem("qapps-lang"); if (s === "en" || s === "ar"
 try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "ar") L = q; } catch (e) {}
 const T = (ar, en) => L === "ar" ? ar : en;
 // depth: loops inside each other, at most 5 (owner, 19 Dec 2026: «allow 5 nested loops»; it was 2)
-const LIMITS = { repeat: 360, size: 400, fd: 400, depth: 5, blocks: 40, segments: 250000,
+const LIMITS = { repeat: 360, size: 400, fd: 400, depth: 5, blocks: 60, segments: 250000,
   secMin: 0.1, secMax: 60,      // «انتظر» and the timer: seconds
   laps: 10000,                  // «طالما» / «نفّذ ثم كرّر طالما»: laps with no wait before the page stops it
   ahead: 4000,                  // live runner: lines the machine may compute ahead of the drawing

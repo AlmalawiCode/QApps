@@ -157,6 +157,21 @@ The lesson pages (`/learn/programming/seed/ep-EE/`, built by `tools/learn_pages.
   ids (this device only, nothing is sent); the lesson pages read the same key to show ✓. The banner then shows «✓ حللته».
 - Add a task: write it in `tasks.js`, then add its solutions to `SOL` in `tests/task_ui.js` (one drawn another way, two wrong ones).
 
+## The eraser «ممحاة (لون الورقة)» and the clocks (owner, 19–20 Dec 2026)
+- The owner saw the clock examples flicker: every second they cleared the paper («امسح الورقة») and drew the whole face again.
+  Now the face is drawn ONCE, before «⏱ كل N ثانية»; in every lap the eraser wipes only the old hand and the new one is drawn.
+- The colour `paper` (blocks.js `COLORS`) has the value `ERASE`: draw.js `penFor()` draws it with `destination-out` (the
+  paper shows in every theme), at full strength and 2 px wider (no ghost of the line). On a canvas with its own background
+  (the share picture, vote.js) it paints that background. Python: `t.pencolor(t.getscreen().bgcolor())`; Logo:
+  `SETPENCOLOR BACKGROUND`. Its swatch (`swatchBg`) is the paper with thin stripes. Eraser lines are skipped by the tap on
+  a line (run.js) and by the task check (task.js).
+- The owner's rule for the hands: the second hand every second; the minute AND hour hands when the seconds finish a turn
+  (new second angle − old one < 0, not «= 0»: a lap can be a little late); the hour hand moves inside its 30° slot,
+  0.5° a minute (360 ÷ 12 = 30, 30 ÷ 60 = 0.5): `hour × 30 + minutes × 0.5`. All hands are drawn again every lap on top of
+  themselves, which also mends any spot the eraser cut where the second hand passed over another hand.
+- To fit these programs, `LIMITS.blocks` is 60 (it was 40). A clock that is never cleared keeps its lines: 250,000
+  (`LIMITS.segments`) is about 5 hours of «ساعة كاملة».
+
 ## Add a new block kind (for example a new loop)
 
 1. `js/blocks.js`: write a maker (like `R()`), and add the kind to `KIND` (menu name + new block) and `KICON`. If it holds blocks, keep them in `body` so `kidsOf()` finds them. A new loop kind: add it to `LOOPS` and `LOOPKINDS` too. If it needs time, make `isLive()` see it.

@@ -94,7 +94,7 @@ function taskGhost() {                                    // called by clearInk(
   const g = ghostCtx; g.clearRect(0, 0, N, N); marksCtx.clearRect(0, 0, N, N);
   const f = (job && job.fit) || fitOf([]), coloured = colourRule(TASK) && !hasRandom(TASK.target), groups = new Map();
   for (const s of TASKSEGS) {
-    if (!s[4]) continue;
+    if (!s[4] || s[4] === ERASE) continue;
     if (s[11]) { paintText(g, s, f, .3); continue; }
     const c = coloured ? s[4] : "#8a94a6"; if (!groups.has(c)) groups.set(c, []); groups.get(c).push(s);
   }
@@ -122,7 +122,7 @@ const colourWords = c => COLORS[c] ? [COLORS[c].ar, COLORS[c].en] : [c, c];
 function inkOf(segs) {
   const lines = [], texts = [];
   for (const s of segs) {
-    if (!s[4]) continue;
+    if (!s[4] || s[4] === ERASE) continue;
     if (s[11]) texts.push({ s: String(s[11].s).trim(), x: s[0], y: s[1], c: s[4] });
     else if (s[0] !== s[2] || s[1] !== s[3]) lines.push([s[0], s[1], s[2], s[3], s[4]]);
   }

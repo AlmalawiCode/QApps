@@ -46,7 +46,8 @@ function thumb(cv, p, vs) {
   const [a, b, cc, d] = segsBox(segs);              // (written texts count with their size)
   const k = (n - 16) / Math.max(cc - a, d - b, 1), ox = n / 2 - k * (a + cc) / 2, oy = n / 2 - k * (b + d) / 2;
   g.clearRect(0, 0, n, n); g.lineCap = "round"; const lw = segs.length > 5000 ? .5 : .8; g.globalAlpha = .85;
-  for (const s of segs) { if (!s[4]) continue; if (s[11]) { paintText(g, s, { k, ox, oy }, .85); continue; } g.strokeStyle = s[4]; lineStyle(g, s, lw, k); g.beginPath(); g.moveTo(ox + k * s[0], oy + k * s[1]); g.lineTo(ox + k * s[2], oy + k * s[3]); g.stroke(); }
+  for (const s of segs) { if (!s[4]) continue; if (s[11]) { paintText(g, s, { k, ox, oy }, .85); continue; } g.globalAlpha = penFor(g, s) ? 1 : .85; lineStyle(g, s, lw, k); g.beginPath(); g.moveTo(ox + k * s[0], oy + k * s[1]); g.lineTo(ox + k * s[2], oy + k * s[3]); g.stroke(); }
+  g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
 }
 function exCard(x, i) {
   VCTX = exVars(x); const sm = summary(x.p); VCTX = null;   // the example's own variable names

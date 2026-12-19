@@ -83,7 +83,7 @@ function stepShow() {
   $("stepChip").className = "stepchip " + e.kind; $("stepChip").innerHTML = stepText(e);   // texts are ours (names, numbers)
   // «لون القلم الآن»: the pen after this step (it changes before anything is drawn with it)
   const named = Object.values(COLORS).find(c => c.v === e.pen), pen = $("stepPen");
-  pen.innerHTML = `${T("لون القلم الآن:", "Pen colour now:")} <i style="background:${e.pen}"></i>` +
+  pen.innerHTML = `${T("لون القلم الآن:", "Pen colour now:")} <i style="background:${swatchBg(e.pen)}"></i>` +
     (named ? T(named.ar, named.en) + (e.rnd ? T(" · اختاره الكمبيوتر 🎲", " · picked at random 🎲") : "") : e.rnd ? T("اختاره الكمبيوتر 🎲", "picked at random 🎲") : T("لون من اختيارك", "your own colour")) + (e.up ? T(" · ✋ القلم مرفوع", " · ✋ pen up") : "");
   pen.classList.remove("changed");
   if (e.kind === "color") { void pen.offsetWidth; pen.classList.add("changed"); }

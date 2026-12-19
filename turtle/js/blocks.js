@@ -25,11 +25,17 @@ const COLORS = {
   purple: { ar: "بنفسجي", en: "purple", v: "#7c3aed" }, orange: { ar: "برتقالي", en: "orange", v: "#ff7f11" },
   yellow: { ar: "أصفر", en: "yellow", v: "#f4c20d" }, pink: { ar: "وردي", en: "pink", v: "#d6336c", py: "deep pink", logo: "[214 51 108]" },
   brown: { ar: "بني", en: "brown", v: "#8d5524", logo: "[141 85 36]" },
+  // «ممحاة»: the pen gives the paper back (owner, 19 Dec 2026: a clock erases its old hands instead of clearing the paper).
+  // Its value is ERASE, not a colour: the drawing removes ink, so the paper shows in every theme. Python: the screen's colour.
+  paper: { ar: "ممحاة (لون الورقة)", en: "eraser (paper colour)", v: "erase", logo: "BACKGROUND" },
   random: { ar: "لون عشوائي 🎲", en: "a random colour 🎲", v: null },
 };
 // a colour block holds a name from COLORS, "random", or any colour the child picks ("#rrggbb"; owner 18 Dec 2026: colour squares + a colour picker)
 const isHex = c => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
 const colVal = c => COLORS[c] ? COLORS[c].v : isHex(c) ? c.toLowerCase() : COLORS.ink.v;
+const ERASE = "erase";                                // the value of the «ممحاة» colour (draw.js: penFor)
+// a colour as a CSS background (the colour squares, the step panel): the eraser shows the paper with thin stripes
+const swatchBg = c => (c === ERASE || colVal(c) === ERASE) ? "repeating-linear-gradient(135deg,var(--paper) 0 5px,#c9c2b2 5px 7px)" : colVal(c);
 const colName = c => COLORS[c] ? T(COLORS[c].ar, COLORS[c].en) : T("لون من اختيارك", "your own colour");
 const rgbList = h => "[" + [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(" ") + "]";
 // colours for "random": clearly different from each other; two shapes in a row never share one

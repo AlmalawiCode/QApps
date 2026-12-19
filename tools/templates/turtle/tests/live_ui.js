@@ -63,13 +63,14 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     await p.evaluate(() => { const r = document.getElementById('canvases').getBoundingClientRect(), s = job.segs.filter(s => s[4]).pop(), f = job.fit;
       const x = r.left + (f.ox + f.k * (s[0] + s[2]) / 2) * r.width / 1000, y = r.top + (f.oy + f.k * (s[1] + s[3]) / 2) * r.height / 1000;
       document.getElementById('canvases').dispatchEvent(new MouseEvent('click', { clientX: x, clientY: y, bubbles: true })); });
-    ok('stop: tapping the hand names its command', /تقدّم 120/.test(await info(p)), await info(p));
+    ok('stop: tapping the hand names its command', /(تقدّم|ارجع) 120/.test(await info(p)), await info(p));
     // Python of the clock
     await p.evaluate(() => { document.querySelector('#codebox').open = true; });
     const py = await code(p, 'py'); fs.writeFileSync(PY + 'live_clock.py', py);
-    ok('clock Python: import time, while True, clear_paper(), tm_sec * 6, time.sleep(1)', /^import time$/m.test(py) && /^while True:/m.test(py) && /clear_paper\(\)/.test(py) && /time\.localtime\(\)\.tm_sec \* 6/.test(py) && /^    time\.sleep\(1\)$/m.test(py), py.split('\n').slice(-6).join(' / '));
+    // (19 Dec 2026: the clock no longer clears the paper; the eraser pen wipes the old hand: the screen's own colour)
+    ok('clock Python: import time, while True, eraser = bgcolor(), tm_sec * 6, time.sleep(1)', /^import time$/m.test(py) && /^while True:/m.test(py) && /t\.pencolor\(t\.getscreen\(\)\.bgcolor\(\)\)/.test(py) && !/clear_paper\(\)/.test(py) && /time\.localtime\(\)\.tm_sec \* 6/.test(py) && /^    time\.sleep\(1\)$/m.test(py), py.split('\n').slice(-6).join(' / '));
     const lg = await code(p, 'logo');
-    ok('clock Logo: the clock note, FOREVER, CS, WAIT 60, SECOND', /^; لا يوجد في Logo أمر قياسي للوقت/.test(lg) && /^FOREVER \[/m.test(lg) && /^  CS$/m.test(lg) && /^  WAIT 60$/m.test(lg) && /SECOND \* 6/.test(lg), lg.split('\n').slice(0, 3).join(' / '));
+    ok('clock Logo: the clock note, FOREVER, SETPENCOLOR BACKGROUND, WAIT 60, SECOND', /^; لا يوجد في Logo أمر قياسي للوقت/.test(lg) && /^FOREVER \[/m.test(lg) && /^  SETPENCOLOR BACKGROUND$/m.test(lg) && !/^  CS$/m.test(lg) && /^  WAIT 60$/m.test(lg) && /SECOND \* 6/.test(lg), lg.split('\n').slice(0, 3).join(' / '));
     await code(p, 'py'); await p.evaluate(() => document.getElementById('codebox').scrollIntoView()); await sleep(150);
     await (await p.$('#codebox')).screenshot({ path: OUT + 'live_python_clock.png' });
     ok('clock: no page errors', !p.errs.length, p.errs.join(' | ')); await p.close(); }
@@ -156,7 +157,10 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     await (await p.$('.stagecard')).screenshot({ path: OUT + 'live_step_wait.png' });
     await p.evaluate(() => document.getElementById('stepExit').click());
     // the clock: laps of the endless timer are numbered; ⏩ goes on live
-    await pick(p, CLOCK); await firstWait(p);
+    // (the clock examples no longer clear the paper (19 Dec 2026): this small program keeps the old shape — a timer whose
+    // lap clears the paper and repeats 60 marks — to test the lap numbers and «امسح الورقة» in step by step)
+    await p.goto('about:blank'); await p.goto(URL0 + '?lang=ar' + link([{ t: 'loop', lp: 'timer', sec: 1, body: [{ t: 'clear' }, { t: 'repeat', n: 60, body: [{ t: 'turn', dir: 'r', deg: 6 }, { t: 'fd', n: 10 }, { t: 'bk', n: 10 }] }] }]), { waitUntil: 'networkidle0' });
+    await firstWait(p);
     await p.click('#step'); await sleep(300);
     const first = await p.evaluate(() => [document.getElementById('stepChip').innerText, document.getElementById('stepLoops').textContent]);
     ok('step: the timer lap is numbered «اللفة 1» (no «من»)', /بداية اللفة 1/.test(first[0]) && first[1] === 'اللفة 1', JSON.stringify(first));
@@ -169,7 +173,8 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     ok('step: live again after ⏩ (a real wait starts)', await firstWait(p));
     await p.click('#run');
     // «امسح الورقة» in step by step: the paper is cleared, going back draws the old lap again
-    await pick(p, 45); await firstWait(p); await p.click('#run');
+    await p.goto('about:blank'); await p.goto(URL0 + '?lang=ar' + link([{ t: 'loop', lp: 'timer', sec: 0.2, body: [{ t: 'clear' }, { t: 'shape', shape: 'sq', size: 140 }, { t: 'turn', dir: 'r', deg: 10 }] }]), { waitUntil: 'networkidle0' });
+    await firstWait(p); await p.click('#run');
     await p.click('#step'); await sleep(200);
     for (n = 0; n < 30; n++) { if (await p.evaluate(() => /clear/.test(document.getElementById('stepChip').className) && job.c0 > 0)) break; await p.click('#stepNext'); await sleep(20); }
     const clr = await p.evaluate(() => [document.getElementById('stepChip').innerText, job.c0, job.done]);

@@ -59,6 +59,9 @@ class _Screen:
         self.cv = _Canvas()
     def getcanvas(self):
         return self.cv
+    def bgcolor(self, *a):          # «ممحاة»: t.pencolor(t.getscreen().bgcolor())
+        assert not a, a
+        return "white"
 
 
 _SCREEN = _Screen()

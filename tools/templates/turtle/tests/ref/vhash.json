@@ -363,26 +363,26 @@
   {
    "en": "Spinning square (timer)",
    "err": null,
-   "n": 4,
-   "ink": 4,
-   "h": "b4de6c7f913c",
-   "ph": "3d9f10d1c09c"
+   "n": 8,
+   "ink": 8,
+   "h": "c70005213a1a",
+   "ph": "088c043696e5"
   },
   {
    "en": "Stopwatch (variable)",
    "err": null,
-   "n": 37,
-   "ink": 13,
-   "h": "0b4ce026c5ed",
-   "ph": "8df693849299"
+   "n": 40,
+   "ink": 16,
+   "h": "d3fc0851db3e",
+   "ph": "f9c12e5930a8"
   },
   {
    "en": "A working clock",
    "err": null,
-   "n": 241,
-   "ink": 121,
-   "h": "e3de2fe1d4ed",
-   "ph": "051b4b00426c"
+   "n": 244,
+   "ink": 124,
+   "h": "a91bb4d2793b",
+   "ph": "dcb5814a9ab4"
   },
   {
    "en": "“While” spiral",
@@ -411,10 +411,10 @@
   {
    "en": "Full clock",
    "err": null,
-   "n": 245,
-   "ink": 125,
-   "h": "eaf9c7cdf50b",
-   "ph": "1141283350ca"
+   "n": 248,
+   "ink": 128,
+   "h": "5a3f6156b950",
+   "ph": "4469a55fd877"
   },
   {
    "en": "Hello, world",
@@ -546,19 +546,19 @@
   {
    "en": "Clock with numbers and hands",
    "err": null,
-   "n": 65,
-   "ink": 29,
-   "h": "d63101911228",
-   "ph": "7b2243cdd45c"
+   "n": 68,
+   "ink": 32,
+   "h": "5db2a5ce95e2",
+   "ph": "2260fd2ad562"
   },
   {
    "en": "Stopwatch that writes the time",
    "err": null,
-   "n": 5,
-   "ink": 2,
-   "out": "الثواني: 0",
-   "h": "a9adfb36ae60",
-   "ph": "bca92b42a9b5"
+   "n": 6,
+   "ink": 4,
+   "out": "الثواني: 1",
+   "h": "ac48b022ccdc",
+   "ph": "8f52dd037943"
   },
   {
    "en": "The whole times table",

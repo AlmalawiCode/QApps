@@ -40,7 +40,7 @@ async function makeCard(name, num) {
   const [a, b, cc, d] = segsBox(segs);              // (written texts count with their size)
   const k = Math.min(3 * P / N, (P - 90) / Math.max(cc - a, d - b, 1)), ox = x0 + P / 2 - k * (a + cc) / 2, oy = y0 + P / 2 - k * (b + d) / 2;
   g.lineCap = "round"; const lw = segs.length > 20000 ? 1.2 : 2.2; g.globalAlpha = segs.length > 20000 ? .75 : .92;
-  for (const s of segs) { if (!s[4]) continue; if (s[11]) { paintText(g, s, { k, ox, oy }); g.globalAlpha = segs.length > 20000 ? .75 : .92; continue; } g.strokeStyle = s[4]; lineStyle(g, s, lw, k); g.beginPath(); g.moveTo(ox + k * s[0], oy + k * s[1]); g.lineTo(ox + k * s[2], oy + k * s[3]); g.stroke(); }
+  for (const s of segs) { if (!s[4]) continue; if (s[11]) { paintText(g, s, { k, ox, oy }, 1, "#fff"); g.globalAlpha = segs.length > 20000 ? .75 : .92; continue; } g.globalAlpha = penFor(g, s, "#fff") ? 1 : segs.length > 20000 ? .75 : .92; lineStyle(g, s, lw, k); g.beginPath(); g.moveTo(ox + k * s[0], oy + k * s[1]); g.lineTo(ox + k * s[2], oy + k * s[3]); g.stroke(); }
   g.globalAlpha = 1;
   // program, way to vote, brand
   g.textAlign = "center"; g.fillStyle = "#5b6470"; g.font = F(700, 34); g.fillText(fitText(g, summary(prog), W - 140), W / 2, 1122);
