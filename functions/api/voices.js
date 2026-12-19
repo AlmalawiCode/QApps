@@ -1,5 +1,6 @@
 // functions/api/voices.js — POST /api/voices: one visitor's vote on the narrator voices of /voices/
-// (owner, 2026-12-19). Each voice gets 3 (مريح) / 2 (مقبول) / 1 (غير مريح), plus one «best» voice.
+// (owner, 2026-12-19). Each voice gets 3 (مريح) / 2 (مقبول) / 1 (غير مريح), plus one «best» voice per group
+// (men / women, since round r2: they are never compared with each other).
 // Nobody sees the results here; the owner reads them on /admin/voices/ (Cloudflare Access only).
 // Protection: same-origin, Turnstile (when configured), honeypot + minimum time, 20 votes a day per
 // connection (salted one-way fingerprint, kept 24 h), 2000 votes a day for the whole site.
@@ -32,7 +33,6 @@ export async function onRequestPost({ request, env }) {
   if (!(Number(d.t) >= 5000)) return json({ ok: true });         // too fast to have listened
 
   const round = clean(d.round, 8);
-  const best = clean(d.best, 8);
   const r = d.ratings;
   if (!ROUND_RE.test(round) || !r || typeof r !== "object" || Array.isArray(r)) return json({ ok: false, error: "bad_request" }, 400);
   const ratings = {};
@@ -40,7 +40,23 @@ export async function onRequestPost({ request, env }) {
     if (!ID_RE.test(k) || ![1, 2, 3].includes(v)) return json({ ok: false, error: "bad_request" }, 400);
     ratings[k] = v;
   }
-  if (!Object.keys(ratings).length || !(best in ratings)) return json({ ok: false, error: "bad_request" }, 400);
+  if (!Object.keys(ratings).length) return json({ ok: false, error: "bad_request" }, 400);
+  // best: one voice per group since round r2 ({"m":"v04","f":"v06"}); a plain id in round r1.
+  let best;
+  if (typeof d.best === "string") {
+    best = clean(d.best, 8);
+    if (!(best in ratings)) return json({ ok: false, error: "bad_request" }, 400);
+  } else if (d.best && typeof d.best === "object" && !Array.isArray(d.best)) {
+    const b = {};
+    for (const [g, id] of Object.entries(d.best).slice(0, 6)) {
+      if (!/^[a-z]{1,8}$/.test(g) || typeof id !== "string" || !(id in ratings)) return json({ ok: false, error: "bad_request" }, 400);
+      b[g] = id;
+    }
+    if (!Object.keys(b).length) return json({ ok: false, error: "bad_request" }, 400);
+    best = JSON.stringify(b);
+  } else {
+    return json({ ok: false, error: "bad_request" }, 400);
+  }
   const order = Array.isArray(d.order) ? d.order.filter((x) => typeof x === "string" && ID_RE.test(x)).slice(0, 100) : [];
   const name = clean(d.name, 80) || null;
   const note = clean(d.note, 1000) || null;

@@ -62,6 +62,10 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
 .rate button.on[data-v="1"]{background:var(--bad-soft);border-color:var(--bad)}
 .bestbtn{width:100%;margin-top:8px}
 .bestbtn.on{background:var(--gold);border-color:var(--gold);color:#1b1300}
+.grp{margin:18px 0 6px}
+.ghead{padding:4px 4px 0}
+.ghead h2{font-size:19px}
+.ghead p{margin:2px 0 0;color:var(--muted);font-size:15px}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 .more{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
 .more label{display:block;font-weight:600;font-size:15px;margin:6px 0 4px}
@@ -93,8 +97,8 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
 <div class="wrap" id="app">
   <div class="hero">
     <h1>ساعدنا نختار <b>الصوت الأريح</b> 🎧</h1>
-    <p>نجهّز فيديوهات تعليمية، ونريد صوتًا يرتاح له من يسمعه. استمع إلى كل صوت، ثم قل لنا رأيك. لن تظهر لك النتائج.</p>
-    <ul class="steps"><li>١. استمع</li><li>٢. قيّم كل صوت</li><li>٣. اختر الأفضل ⭐</li><li>٤. أرسل</li></ul>
+    <p>نجهّز فيديوهات تعليمية، ونريد صوتًا يرتاح له من يسمعه. الأصوات في مجموعتين: أصوات رجال وأصوات نساء، وتُقارَن أصوات كل مجموعة ببعضها فقط. استمع إلى كل صوت، ثم قل لنا رأيك. لن تظهر لك النتائج.</p>
+    <ul class="steps"><li>١. استمع</li><li>٢. قيّم كل صوت</li><li>٣. اختر الأفضل ⭐ في كل مجموعة</li><li>٤. أرسل</li></ul>
   </div>
   <div id="list"><div class="loading">جارٍ تحميل الأصوات…</div></div>
   <div class="more" id="more" hidden>
@@ -120,7 +124,7 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
   var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   var PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
   var $ = function (id) { return document.getElementById(id); };
-  var cfg, order = [], rating = {}, heard = {}, best = "", started = Date.now(), cur = null, tsWidget = null;
+  var cfg, groups = [], order = [], rating = {}, heard = {}, best = {}, started = Date.now(), cur = null, tsWidget = null;
   var audio = new Audio();
   audio.preload = "none";
   audio.setAttribute("playsinline", "");
@@ -138,19 +142,26 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
 
   function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
 
+  function groupOf(id) { for (var i = 0; i < order.length; i++) if (order[i].id === id) return order[i].group; return ""; }
+
   function render() {
     var html = "";
-    order.forEach(function (v, i) {
-      html += '<div class="card" id="c-' + v.id + '">' +
-        '<div class="top"><button class="play" data-id="' + v.id + '" aria-label="تشغيل الصوت ' + ar(i + 1) + '">' + PLAY + '</button>' +
-        '<div class="meta"><h2>الصوت ' + ar(i + 1) + '</h2><div class="bar"><i id="b-' + v.id + '"></i></div>' +
-        '<div class="time" id="t-' + v.id + '">0:00 / ' + fmt(v.dur) + '</div></div></div>' +
-        '<div class="ask" id="a-' + v.id + '">استمع أولًا، ثم: هل هذا الصوت مريح لك؟</div>' +
-        '<div class="rate">' +
-        '<button data-id="' + v.id + '" data-v="3" disabled><span class="e">😊</span>مريح</button>' +
-        '<button data-id="' + v.id + '" data-v="2" disabled><span class="e">😐</span>مقبول</button>' +
-        '<button data-id="' + v.id + '" data-v="1" disabled><span class="e">🙁</span>غير مريح</button></div>' +
-        '<button class="bestbtn" data-best="' + v.id + '" disabled>⭐ هذا الأفضل عندي</button></div>';
+    groups.forEach(function (g, gi) {
+      html += '<section class="grp"><div class="ghead"><h2>' + (gi === 0 ? "المجموعة الأولى: " : "المجموعة الثانية: ") + g.title + '</h2>' +
+        '<p>قيّم كل صوت، ثم اختر الأفضل ⭐ بين ' + g.title + ' فقط.</p></div>';
+      g.voices.forEach(function (v, i) {
+        html += '<div class="card" id="c-' + v.id + '">' +
+          '<div class="top"><button class="play" data-id="' + v.id + '" aria-label="تشغيل ' + g.one + ' ' + ar(i + 1) + '">' + PLAY + '</button>' +
+          '<div class="meta"><h2>' + g.one + ' ' + ar(i + 1) + '</h2><div class="bar"><i id="b-' + v.id + '"></i></div>' +
+          '<div class="time" id="t-' + v.id + '">0:00 / ' + fmt(v.dur) + '</div></div></div>' +
+          '<div class="ask" id="a-' + v.id + '">استمع أولًا، ثم: هل هذا الصوت مريح لك؟</div>' +
+          '<div class="rate">' +
+          '<button data-id="' + v.id + '" data-v="3" disabled><span class="e">😊</span>مريح</button>' +
+          '<button data-id="' + v.id + '" data-v="2" disabled><span class="e">😐</span>مقبول</button>' +
+          '<button data-id="' + v.id + '" data-v="1" disabled><span class="e">🙁</span>غير مريح</button></div>' +
+          '<button class="bestbtn" data-best="' + v.id + '" disabled></button></div>';
+      });
+      html += '</section>';
     });
     $("list").innerHTML = html;
     $("more").hidden = false;
@@ -161,26 +172,27 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
   function update() {
     var n = order.length, r = Object.keys(rating).length;
     order.forEach(function (v) {
-      var c = $("c-" + v.id);
+      var c = $("c-" + v.id), g = v.group, isBest = best[g] === v.id;
       c.classList.toggle("done", !!rating[v.id]);
-      c.classList.toggle("best", best === v.id);
+      c.classList.toggle("best", isBest);
       c.querySelectorAll(".rate button").forEach(function (b) {
         b.disabled = !heard[v.id];
         b.classList.toggle("on", rating[v.id] === Number(b.getAttribute("data-v")));
       });
       var bb = c.querySelector(".bestbtn");
       bb.disabled = !heard[v.id];
-      bb.classList.toggle("on", best === v.id);
-      bb.textContent = best === v.id ? "⭐ اخترته الأفضل" : "⭐ هذا الأفضل عندي";
+      bb.classList.toggle("on", isBest);
+      bb.textContent = isBest ? "⭐ اخترته الأفضل بين " + v.gtitle : "⭐ الأفضل بين " + v.gtitle;
       if (heard[v.id]) $("a-" + v.id).textContent = "هل هذا الصوت مريح لك؟";
     });
     var miss = [];
     if (r === 0) miss.push("قيّم الأصوات (" + ar(n) + ")");
     else if (r < n) miss.push("قيّمت <b>" + ar(r) + "</b> من " + ar(n));
     else miss.push("قيّمت كل الأصوات ✓");
-    miss.push(best ? "اخترت الأفضل ⭐ ✓" : "لم تختر الأفضل ⭐ بعد");
+    var allBest = true;
+    miss.push(groups.map(function (g) { if (!best[g.id]) allBest = false; return "⭐ " + g.short + (best[g.id] ? " ✓" : " —"); }).join("، "));
     $("count").innerHTML = miss.join("<br>");
-    $("send").disabled = !(r === n && best);
+    $("send").disabled = !(r === n && allBest);
   }
 
   function setBtn(id, state) {
@@ -224,7 +236,7 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
     if (!t) return;
     if (t.classList.contains("play")) { $("err").textContent = ""; playOrPause(t.getAttribute("data-id")); return; }
     if (t.hasAttribute("data-v") && !t.disabled) { rating[t.getAttribute("data-id")] = Number(t.getAttribute("data-v")); update(); return; }
-    if (t.hasAttribute("data-best") && !t.disabled) { var id = t.getAttribute("data-best"); best = best === id ? "" : id; update(); return; }
+    if (t.hasAttribute("data-best") && !t.disabled) { var id = t.getAttribute("data-best"), g = groupOf(id); best[g] = best[g] === id ? "" : id; update(); return; }
   });
 
   function token(cb) {
@@ -278,7 +290,14 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
   fetch(BASE + "voices.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (c) {
     cfg = c;
     try { if (localStorage.getItem(doneKey())) return thanks(true); } catch (e) {}
-    order = shuffle(c.voices.slice());
+    groups = shuffle((c.groups || [{ id: "all", title: "الأصوات", one: "الصوت", short: "الأفضل" }]).map(function (g) {
+      var vs = shuffle(c.voices.filter(function (v) { return (v.group || "all") === g.id; }).map(function (v) {
+        return { id: v.id, file: v.file, dur: v.dur, group: g.id, gtitle: g.title };
+      }));
+      return { id: g.id, title: g.title, one: g.one, short: g.short, voices: vs };
+    }).filter(function (g) { return g.voices.length; }));
+    order = [];
+    groups.forEach(function (g) { order = order.concat(g.voices); });
     render();
   }).catch(function () {
     $("list").innerHTML = '<div class="loading">تعذّر تحميل الأصوات. حدّث الصفحة.</div>';

@@ -81,12 +81,12 @@ select,button.b{font:inherit;border:1px solid var(--line);border-radius:10px;pad
   function load() {
     $("out").innerHTML = '<div class="card"><span class="spin"></span> جارٍ التحميل…</div>';
     $("reload").disabled = true;
-    var round = $("round").value || (cfg && cfg.round) || "r1";
-    Promise.all([
-      cfg ? Promise.resolve(cfg) : fetch("/assets/audio/voices/voices.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
-      fetch("/api/admin/voices?round=" + encodeURIComponent(round), { credentials: "same-origin" }).then(function (r) { return r.json(); })
-    ]).then(function (res) {
-      cfg = res[0]; var d = res[1];
+    (cfg ? Promise.resolve(cfg) : fetch("/assets/audio/voices/voices.json", { cache: "no-cache" }).then(function (r) { return r.json(); }))
+    .then(function (c) {
+      cfg = c;
+      var round = $("round").value || cfg.round;   // the current round first; older rounds in the list
+      return fetch("/api/admin/voices?round=" + encodeURIComponent(round), { credentials: "same-origin" }).then(function (r) { return r.json(); });
+    }).then(function (d) {
       if (!d.ok) throw new Error(d.error || "error");
       var rounds = d.rounds.map(function (x) { return x.round; });
       if (rounds.indexOf(cfg.round) < 0) rounds.push(cfg.round);
@@ -97,44 +97,59 @@ select,button.b{font:inherit;border:1px solid var(--line);border-radius:10px;pad
     }).then(function () { $("reload").disabled = false; });
   }
 
+  function bestOf(x) {          // r1: "v04"; r2+: {"m":"v04","f":"v06"}
+    if (x.best && x.best.charAt(0) === "{") { try { return JSON.parse(x.best); } catch (e) {} }
+    return { all: x.best };
+  }
+
   function show(d) {
     var votes = d.votes, n = votes.length, byId = {};
     var known = d.round === cfg.round ? cfg.voices : [];
-    known.forEach(function (v) { byId[v.id] = { v: v, c3: 0, c2: 0, c1: 0, best: 0 }; });
+    var groups = d.round === cfg.round && cfg.groups ? cfg.groups : [{ id: "all", title: "كل الأصوات" }];
+    known.forEach(function (v) { byId[v.id] = { v: v, g: v.group || "all", c3: 0, c2: 0, c1: 0, best: 0 }; });
     votes.forEach(function (x) {
       var r = {}; try { r = JSON.parse(x.ratings); } catch (e) {}
       Object.keys(r).forEach(function (k) {
-        if (!byId[k]) byId[k] = { v: { id: k, src: k }, c3: 0, c2: 0, c1: 0, best: 0 };
+        if (!byId[k]) byId[k] = { v: { id: k, src: k }, g: groups[0].id, c3: 0, c2: 0, c1: 0, best: 0 };
         byId[k]["c" + r[k]]++;
       });
-      if (byId[x.best]) byId[x.best].best++;
+      var bo = bestOf(x);
+      Object.keys(bo).forEach(function (g) { if (byId[bo[g]]) byId[bo[g]].best++; });
     });
-    var list = Object.keys(byId).map(function (k) {
+    var all = Object.keys(byId).map(function (k) {
       var s = byId[k], t = s.c3 + s.c2 + s.c1;
       s.t = t; s.avg = t ? (3 * s.c3 + 2 * s.c2 + s.c1) / t : 0; return s;
     }).sort(function (a, b) { return b.best - a.best || b.avg - a.avg || b.c3 - a.c3; });
     var mob = votes.filter(function (x) { return x.device === "mobile"; }).length;
-    var html = '<div class="kpis"><div class="kpi"><b>' + n + '</b><span>عدد المصوّتين</span></div>' +
-      '<div class="kpi"><b>' + (list[0] && list[0].best ? esc(list[0].v.src) : "—") + '</b><span>الأكثر اختيارًا ⭐</span></div>' +
-      '<div class="kpi"><b>' + pct(mob, n) + '%</b><span>من الجوال</span></div></div>';
-    html += '<div class="card"><h2>ترتيب الأصوات</h2><div class="legend"><span><i style="background:var(--good)"></i>مريح</span><span><i style="background:var(--mid)"></i>مقبول</span><span><i style="background:var(--bad)"></i>غير مريح</span><span>المتوسط من 3</span></div>';
-    list.forEach(function (s, i) {
-      html += '<div class="row"><div class="rank">' + (i + 1) + '</div><div>' +
-        '<div class="name">' + (s.v.file ? '<button class="play" data-f="' + esc(s.v.file) + '">▶</button>' : "") +
-        esc(s.v.src) + ' <small>(' + esc(s.v.id) + ')</small> <span class="star">⭐ ' + s.best + '</span></div>' +
-        '<div class="stack"><i style="width:' + pct(s.c3, s.t) + '%;background:var(--good)"></i><i style="width:' + pct(s.c2, s.t) + '%;background:var(--mid)"></i><i style="width:' + pct(s.c1, s.t) + '%;background:var(--bad)"></i></div>' +
-        '<div class="nums"><span>مريح <b>' + s.c3 + '</b> (' + pct(s.c3, s.t) + '%)</span><span>مقبول <b>' + s.c2 + '</b></span><span>غير مريح <b>' + s.c1 + '</b> (' + pct(s.c1, s.t) + '%)</span><span>المتوسط <b>' + s.avg.toFixed(2) + '</b></span></div>' +
-        '</div></div>';
+    var html = '<div class="kpis"><div class="kpi"><b>' + n + '</b><span>عدد المصوّتين</span></div>';
+    groups.forEach(function (g) {
+      var top = all.filter(function (s) { return s.g === g.id; })[0];
+      html += '<div class="kpi"><b>' + (top && top.best ? esc(top.v.src) : "—") + '</b><span>الأفضل ⭐ ' + esc(g.title) + '</span></div>';
     });
-    if (!list.length) html += '<p class="muted">لا أصوات في هذه الجولة.</p>';
-    html += "</div>";
+    html += '<div class="kpi"><b>' + pct(mob, n) + '%</b><span>من الجوال</span></div></div>';
+    groups.forEach(function (g) {
+      var list = all.filter(function (s) { return s.g === g.id; });
+      html += '<div class="card"><h2>ترتيب ' + esc(g.title) + '</h2><div class="legend"><span><i style="background:var(--good)"></i>مريح</span><span><i style="background:var(--mid)"></i>مقبول</span><span><i style="background:var(--bad)"></i>غير مريح</span><span>المتوسط من 3</span><span>⭐ = اختاره الأفضل في مجموعته</span></div>';
+      list.forEach(function (s, i) {
+        html += '<div class="row"><div class="rank">' + (i + 1) + '</div><div>' +
+          '<div class="name">' + (s.v.file ? '<button class="play" data-f="' + esc(s.v.file) + '">▶</button>' : "") +
+          'الملف ' + esc(s.v.src) + ' <span class="star">⭐ ' + s.best + '</span></div>' +
+          '<div class="stack"><i style="width:' + pct(s.c3, s.t) + '%;background:var(--good)"></i><i style="width:' + pct(s.c2, s.t) + '%;background:var(--mid)"></i><i style="width:' + pct(s.c1, s.t) + '%;background:var(--bad)"></i></div>' +
+          '<div class="nums"><span>مريح <b>' + s.c3 + '</b> (' + pct(s.c3, s.t) + '%)</span><span>مقبول <b>' + s.c2 + '</b></span><span>غير مريح <b>' + s.c1 + '</b> (' + pct(s.c1, s.t) + '%)</span><span>المتوسط <b>' + s.avg.toFixed(2) + '</b></span></div>' +
+          '</div></div>';
+      });
+      if (!list.length) html += '<p class="muted">لا أصوات في هذه المجموعة.</p>';
+      html += "</div>";
+    });
     html += '<div class="card"><h2>كل التصويتات</h2>';
     if (!n) html += '<p class="muted">لم يصوّت أحد بعد. أرسل الرابط إلى من تريد.</p>';
     else {
       html += '<div style="overflow-x:auto"><table class="votes"><tr><th>الوقت</th><th>الأفضل</th><th>ملاحظة</th><th class="hide">الجهاز</th><th></th></tr>';
       votes.forEach(function (x) {
-        var b = byId[x.best] ? byId[x.best].v.src : x.best;
-        html += "<tr><td>" + esc(new Date(x.created_at).toLocaleString("ar-SA-u-nu-latn", { dateStyle: "short", timeStyle: "short" })) + "</td><td>⭐ " + esc(b) + "</td><td>" + (esc(x.note) || '<span class="muted">—</span>') + '</td><td class="hide">' + (x.device === "mobile" ? "📱" : "💻") + " " + (x.seconds || 0) + " ث" +
+        var bo = bestOf(x), b = groups.filter(function (g) { return bo[g.id]; }).map(function (g) {
+          return esc((g.short ? g.short + ": " : "") + (byId[bo[g.id]] ? byId[bo[g.id]].v.src : bo[g.id]));
+        }).join("<br>⭐ ");
+        html += "<tr><td>" + esc(new Date(x.created_at).toLocaleString("ar-SA-u-nu-latn", { dateStyle: "short", timeStyle: "short" })) + "</td><td>⭐ " + b + "</td><td>" + (esc(x.note) || '<span class="muted">—</span>') + '</td><td class="hide">' + (x.device === "mobile" ? "📱" : "💻") + " " + (x.seconds || 0) + " ث" +
           '</td><td><button class="del" data-id="' + x.id + '">حذف</button></td></tr>';
       });
       html += "</table></div>";
