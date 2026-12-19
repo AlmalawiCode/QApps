@@ -907,7 +907,10 @@ def tutorial_page(slug, title_en, title_ar, desc_en, desc_ar, intro_en, intro_ar
   {faq(faqs)}
   <div class="callout" style="margin-top:28px">
     {p(f'Need more help? Visit <a href="/support/{slug}/">{a["name_en"]} support</a> or email us.',
-       f'تحتاج مزيدًا من المساعدة؟ تفضّل بزيارة <a href="/support/{slug}/">دعم {a["name_ar"]}</a> أو راسلنا عبر البريد.')}
+       f'تحتاج مزيدًا من المساعدة؟ تفضّل بزيارة <a href="/support/{slug}/">دعم {a["name_ar"]}</a> أو راسلنا عبر البريد.')
+     if SHOW_EMAIL else
+     p(f'Need more help? Visit <a href="/support/{slug}/">{a["name_en"]} support</a> or <a href="/suggest/">send us a message</a>.',
+       f'تحتاج مزيدًا من المساعدة؟ تفضّل بزيارة <a href="/support/{slug}/">دعم {a["name_ar"]}</a> أو <a href="/suggest/">أرسل لنا رسالة</a>.')}
   </div>
 </div></section>'''
     return render(f"/tutorials/{slug}/", title_en, title_ar, desc_en, desc_ar, body, active="tutorials")
@@ -1333,7 +1336,10 @@ def support_page(slug, title_en, title_ar, desc_en, desc_ar, faqs, trouble):
 <section class="section"><div class="container prose">
   {h(1, a['name_en'] + " Support", "دعم " + a['name_ar'])}
   {p("Find quick answers below. If you still need help, email us and we'll respond as soon as we can.",
-     "ستجد إجابات سريعة أدناه. وإن بقيت بحاجة إلى المساعدة، فراسلنا عبر البريد وسنردّ في أقرب وقت ممكن.", "lead")}
+     "ستجد إجابات سريعة أدناه. وإن بقيت بحاجة إلى المساعدة، فراسلنا عبر البريد وسنردّ في أقرب وقت ممكن.", "lead")
+   if SHOW_EMAIL else
+   p('Find quick answers below. If you still need help, <a href="/suggest/">send us a message</a> and we\'ll respond as soon as we can.',
+     'ستجد إجابات سريعة أدناه. وإن بقيت بحاجة إلى المساعدة، <a href="/suggest/">فأرسل لنا رسالة</a> وسنردّ في أقرب وقت ممكن.', "lead")}
   {h(2, "Common questions", "أسئلة شائعة")}
   {faq(faqs)}
   {h(2, "Troubleshooting", "حلّ المشكلات")}
