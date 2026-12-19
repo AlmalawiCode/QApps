@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!--
+  tools/templates/voices.html → /voices/ (owner, 2026-12-19). A vote on narrator voices: visitors listen,
+  rate each voice (مريح / مقبول / غير مريح) and pick the best one; nobody sees the results (only the owner, on
+  /admin/voices/). The list of voices is /assets/audio/voices/voices.json (add a round or a voice there).
+  Phone-first (iPhone/Android), works on computers. noindex, not in the sitemap.
+   is replaced by tools/build.py (page_voices).
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1B2D">
+<title>اختر الصوت الأريح — كيو آبز</title>
+<meta property="og:title" content="ساعدنا نختار الصوت الأريح">
+<meta property="og:description" content="استمع إلى أصوات قصيرة وقل لنا أيها أريح لك. دقائق قليلة.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<style>
+:root{--bg:#F3F5F7;--surface:#fff;--soft:#E9EDF2;--ink:#0F1B2D;--muted:#556173;--line:#DCE1E8;--accent:#FF5B2E;--accent-soft:#FFE7DE;
+  --good:#0E9F73;--good-soft:#D9F4EA;--mid:#B7791F;--mid-soft:#FFF4DC;--bad:#B3261E;--bad-soft:#FDECEA;--gold:#E0A100}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1320;--surface:#142033;--soft:#1D2B42;--ink:#EEF2F7;--muted:#9AA8BC;--line:#26364F;
+  --accent-soft:#3A2119;--good-soft:#123B2E;--mid-soft:#3A2F12;--bad-soft:#3D1715}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",-apple-system,"SF Arabic",Tahoma,sans-serif;
+  font-size:17px;line-height:1.7;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.4}
+.wrap{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
+.hero{background:var(--ink);color:#fff;border-radius:20px;padding:20px 18px;margin-bottom:14px}
+.hero h1{font-size:22px}.hero h1 b{color:var(--accent)}
+.hero p{margin:8px 0 0;color:#C9D2DE;font-size:16px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding:0;list-style:none}
+.steps li{background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;transition:border-color .2s}
+.card.done{border-color:var(--good)}
+.card.best{border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(224,161,0,.15)}
+.top{display:flex;align-items:center;gap:12px}
+.play{flex:0 0 auto;width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.play svg{width:24px;height:24px}
+.play.busy svg{display:none}
+.play.busy::after{content:"";width:22px;height:22px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.meta{flex:1;min-width:0}
+.meta h2{font-size:18px}
+.bar{height:6px;background:var(--soft);border-radius:99px;margin-top:8px;overflow:hidden;direction:ltr}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px}
+.time{font-size:13px;color:var(--muted);direction:ltr;text-align:right}
+.ask{margin:12px 0 6px;font-size:15px;color:var(--muted)}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate button,.bestbtn{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  font:inherit;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation;padding:6px 4px;line-height:1.3}
+.rate button .e{display:block;font-size:22px;line-height:1.2}
+.rate button:disabled,.bestbtn:disabled{opacity:.45;cursor:not-allowed}
+.rate button.on[data-v="3"]{background:var(--good-soft);border-color:var(--good)}
+.rate button.on[data-v="2"]{background:var(--mid-soft);border-color:var(--mid)}
+.rate button.on[data-v="1"]{background:var(--bad-soft);border-color:var(--bad)}
+.bestbtn{width:100%;margin-top:8px}
+.bestbtn.on{background:var(--gold);border-color:var(--gold);color:#1b1300}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.more{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.more label{display:block;font-weight:600;font-size:15px;margin:6px 0 4px}
+.more input,.more textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.more textarea{min-height:84px;resize:vertical}
+.opt{color:var(--muted);font-weight:400}
+.hp{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.more{position:relative}
+.ts{margin:10px 0 0;min-height:0}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));z-index:5}
+.dock .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.count{flex:1;font-size:14px;color:var(--muted);line-height:1.4}
+.count b{color:var(--ink)}
+.send{min-height:52px;min-width:140px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.send:disabled{background:var(--soft);color:var(--muted);cursor:not-allowed}
+.send .sp{display:none;width:18px;height:18px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+.send.busy .sp{display:inline-block}
+.err{color:var(--bad);font-size:14px;margin-top:4px}
+.thanks{text-align:center;padding:40px 18px}
+.thanks .big{font-size:56px}
+.thanks h1{font-size:24px;margin:8px 0}
+.thanks p{color:var(--muted)}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+@media (min-width:700px){body{font-size:17px}.hero{padding:26px 24px}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="hero">
+    <h1>ساعدنا نختار <b>الصوت الأريح</b> 🎧</h1>
+    <p>نجهّز فيديوهات تعليمية، ونريد صوتًا يرتاح له من يسمعه. استمع إلى كل صوت، ثم قل لنا رأيك. لن تظهر لك النتائج.</p>
+    <ul class="steps"><li>١. استمع</li><li>٢. قيّم كل صوت</li><li>٣. اختر الأفضل ⭐</li><li>٤. أرسل</li></ul>
+  </div>
+  <div id="list"><div class="loading">جارٍ تحميل الأصوات…</div></div>
+  <div class="more" id="more" hidden>
+    <label for="name">اسمك <span class="opt">(اختياري)</span></label>
+    <input id="name" maxlength="80" autocomplete="name">
+    <label for="note">ملاحظة <span class="opt">(اختياري)</span></label>
+    <textarea id="note" maxlength="1000" placeholder="مثلًا: الصوت سريع، أو حاد، أو مريح جدًا…"></textarea>
+    <input id="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <div class="ts" id="ts"></div>
+  </div>
+</div>
+<div class="dock" id="dock" hidden><div class="in">
+  <div class="count" id="count"></div>
+  <button class="send" id="send" disabled><span class="sp"></span><span id="sendTxt">أرسل</span></button>
+</div><div class="in"><div class="err" id="err" role="alert"></div></div></div>
+
+<script>
+(function () {
+  "use strict";
+  var TURNSTILE_KEY = "";
+  if (TURNSTILE_KEY.indexOf("__") === 0) TURNSTILE_KEY = "";
+  var BASE = "/assets/audio/voices/";
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[d]; }); }
+  var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  var PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+  var $ = function (id) { return document.getElementById(id); };
+  var cfg, order = [], rating = {}, heard = {}, best = "", started = Date.now(), cur = null, tsWidget = null;
+  var audio = new Audio();
+  audio.preload = "none";
+  audio.setAttribute("playsinline", "");
+
+  function doneKey() { return "qapps-voices-" + cfg.round; }
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function thanks(again) {
+    $("app").innerHTML = '<div class="thanks"><div class="big">🌷</div><h1>شكرًا لك!</h1><p>' +
+      (again ? "سبق أن أرسلت رأيك من هذا الجهاز. شكرًا لمساعدتك." : "وصل رأيك. مساعدتك تجعل الفيديوهات أريح لكل من يسمعها.") + "</p></div>";
+    $("dock").hidden = true;
+    try { audio.pause(); } catch (e) {}
+  }
+
+  function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+
+  function render() {
+    var html = "";
+    order.forEach(function (v, i) {
+      html += '<div class="card" id="c-' + v.id + '">' +
+        '<div class="top"><button class="play" data-id="' + v.id + '" aria-label="تشغيل الصوت ' + ar(i + 1) + '">' + PLAY + '</button>' +
+        '<div class="meta"><h2>الصوت ' + ar(i + 1) + '</h2><div class="bar"><i id="b-' + v.id + '"></i></div>' +
+        '<div class="time" id="t-' + v.id + '">0:00 / ' + fmt(v.dur) + '</div></div></div>' +
+        '<div class="ask" id="a-' + v.id + '">استمع أولًا، ثم: هل هذا الصوت مريح لك؟</div>' +
+        '<div class="rate">' +
+        '<button data-id="' + v.id + '" data-v="3" disabled><span class="e">😊</span>مريح</button>' +
+        '<button data-id="' + v.id + '" data-v="2" disabled><span class="e">😐</span>مقبول</button>' +
+        '<button data-id="' + v.id + '" data-v="1" disabled><span class="e">🙁</span>غير مريح</button></div>' +
+        '<button class="bestbtn" data-best="' + v.id + '" disabled>⭐ هذا الأفضل عندي</button></div>';
+    });
+    $("list").innerHTML = html;
+    $("more").hidden = false;
+    $("dock").hidden = false;
+    update();
+  }
+
+  function update() {
+    var n = order.length, r = Object.keys(rating).length;
+    order.forEach(function (v) {
+      var c = $("c-" + v.id);
+      c.classList.toggle("done", !!rating[v.id]);
+      c.classList.toggle("best", best === v.id);
+      c.querySelectorAll(".rate button").forEach(function (b) {
+        b.disabled = !heard[v.id];
+        b.classList.toggle("on", rating[v.id] === Number(b.getAttribute("data-v")));
+      });
+      var bb = c.querySelector(".bestbtn");
+      bb.disabled = !heard[v.id];
+      bb.classList.toggle("on", best === v.id);
+      bb.textContent = best === v.id ? "⭐ اخترته الأفضل" : "⭐ هذا الأفضل عندي";
+      if (heard[v.id]) $("a-" + v.id).textContent = "هل هذا الصوت مريح لك؟";
+    });
+    var miss = [];
+    if (r === 0) miss.push("قيّم الأصوات (" + ar(n) + ")");
+    else if (r < n) miss.push("قيّمت <b>" + ar(r) + "</b> من " + ar(n));
+    else miss.push("قيّمت كل الأصوات ✓");
+    miss.push(best ? "اخترت الأفضل ⭐ ✓" : "لم تختر الأفضل ⭐ بعد");
+    $("count").innerHTML = miss.join("<br>");
+    $("send").disabled = !(r === n && best);
+  }
+
+  function setBtn(id, state) {
+    var b = document.querySelector('.play[data-id="' + id + '"]');
+    if (!b) return;
+    b.classList.toggle("busy", state === "busy");
+    b.innerHTML = state === "playing" ? PAUSE : PLAY;
+    b.setAttribute("aria-label", state === "playing" ? "إيقاف" : "تشغيل");
+  }
+
+  function playOrPause(id) {
+    if (cur === id && !audio.paused) { audio.pause(); return; }
+    if (cur !== id) {
+      if (cur) setBtn(cur, "stopped");
+      cur = id;
+      var v = cfg.voices.filter(function (x) { return x.id === id; })[0];
+      audio.src = BASE + v.file;
+    }
+    setBtn(id, "busy");
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { setBtn(id, "stopped"); });
+  }
+
+  audio.addEventListener("playing", function () { if (cur) { setBtn(cur, "playing"); if (!heard[cur]) { heard[cur] = true; update(); } } });
+  audio.addEventListener("waiting", function () { if (cur) setBtn(cur, "busy"); });
+  audio.addEventListener("pause", function () { if (cur) setBtn(cur, "stopped"); });
+  audio.addEventListener("ended", function () {
+    if (!cur) return;
+    setBtn(cur, "stopped");
+    var b = $("b-" + cur); if (b) b.style.width = "100%";
+  });
+  audio.addEventListener("timeupdate", function () {
+    if (!cur || !audio.duration) return;
+    $("b-" + cur).style.width = (100 * audio.currentTime / audio.duration) + "%";
+    $("t-" + cur).textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+  });
+  audio.addEventListener("error", function () { if (cur) { setBtn(cur, "stopped"); $("err").textContent = "تعذّر تشغيل الصوت. تحقّق من الاتصال وحاول مرة أخرى."; } });
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("button") : null;
+    if (!t) return;
+    if (t.classList.contains("play")) { $("err").textContent = ""; playOrPause(t.getAttribute("data-id")); return; }
+    if (t.hasAttribute("data-v") && !t.disabled) { rating[t.getAttribute("data-id")] = Number(t.getAttribute("data-v")); update(); return; }
+    if (t.hasAttribute("data-best") && !t.disabled) { var id = t.getAttribute("data-best"); best = best === id ? "" : id; update(); return; }
+  });
+
+  function token(cb) {
+    if (!TURNSTILE_KEY || !window.turnstile) return cb("");
+    var done = false;
+    function finish(t) { if (!done) { done = true; cb(t || ""); } }
+    if (tsWidget === null) {
+      tsWidget = window.turnstile.render("#ts", {
+        sitekey: TURNSTILE_KEY, appearance: "interaction-only", language: "ar", size: "flexible",
+        execution: "execute", callback: finish, "error-callback": function () { finish(""); return true; },
+        "expired-callback": function () { window.turnstile.reset(tsWidget); }
+      });
+    } else {
+      window.turnstile.reset(tsWidget);
+    }
+    window.turnstile.execute(tsWidget);
+  }
+
+  var ERR = {
+    rate_limited: "أُرسلت آراء كثيرة من هذا الاتصال اليوم. شكرًا لك، حاول غدًا.",
+    bot_check: "لم يكتمل التحقق. حاول مرة أخرى.",
+    bad_request: "حدث خطأ في البيانات. حدّث الصفحة وحاول مرة أخرى.",
+    busy: "الاستقبال ممتلئ الآن. حاول بعد قليل."
+  };
+
+  $("send").addEventListener("click", function () {
+    var btn = $("send");
+    if (btn.disabled || btn.classList.contains("busy")) return;
+    btn.classList.add("busy"); btn.disabled = true; $("sendTxt").textContent = "جارٍ الإرسال…"; $("err").textContent = "";
+    try { audio.pause(); } catch (e) {}
+    token(function (tk) {
+      fetch("/api/voices", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          round: cfg.round, ratings: rating, best: best, order: order.map(function (v) { return v.id; }),
+          name: $("name").value, note: $("note").value, website: $("website").value,
+          t: Date.now() - started, token: tk, mobile: matchMedia("(pointer:coarse)").matches
+        })
+      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (d) {
+          if (d && d.ok) { try { localStorage.setItem(doneKey(), "1"); } catch (e) {} thanks(false); return; }
+          throw new Error((d && d.error) || "x");
+        })
+        .catch(function (e) {
+          btn.classList.remove("busy"); $("sendTxt").textContent = "أرسل"; update();
+          $("err").textContent = ERR[e.message] || "لم يُرسل. تحقّق من الاتصال وحاول مرة أخرى.";
+        });
+    });
+  });
+
+  fetch(BASE + "voices.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (c) {
+    cfg = c;
+    try { if (localStorage.getItem(doneKey())) return thanks(true); } catch (e) {}
+    order = shuffle(c.voices.slice());
+    render();
+  }).catch(function () {
+    $("list").innerHTML = '<div class="loading">تعذّر تحميل الأصوات. حدّث الصفحة.</div>';
+  });
+})();
+</script>
+</body>
+</html>

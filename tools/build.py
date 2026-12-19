@@ -1963,6 +1963,18 @@ def page_countdown_campaign():
         f.write(html)
 
 
+def page_voices():
+    """/voices/ — vote on narrator voices (owner, 2026-12-19): visitors rate each voice and pick the best;
+    only the owner sees the results (/admin/voices/). Hand-tuned in tools/templates/voices.html; the voices are
+    listed in assets/audio/voices/voices.json. noindex, not in the sitemap."""
+    with open(os.path.join(HERE, "templates", "voices.html"), encoding="utf-8") as f:
+        html = f.read().replace("__TURNSTILE_SITE_KEY__", TURNSTILE_SITE_KEY)
+    out_dir = os.path.join(ROOT, "voices")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
+
 def page_turtle():
     """/turtle/ — «ماذا سترسم السلحفاة؟», the Logo-style turtle playground linked (QR code) from the
     educational video of the same name (~/Tathqifi/01_turtle_blackbox). Hand-tuned in tools/templates/turtle/:
@@ -2033,6 +2045,7 @@ def main():
     page_vault_redirect()  # branded /vault redirect, not in sitemap
     page_vaultnew()  # v2 campaign frontend (staging), not in sitemap
     page_countdown_campaign()  # /countdown/ campaign page, not in sitemap
+    page_voices()  # /voices/ narrator-voice vote, not in sitemap
     urls.append(page_turtle())  # /turtle/ playground (from the educational video), in sitemap
     # «تعلّم / Learn» section (tools/learn_pages.py): Arabic + English only, in sitemap
     urls.extend(learn_pages.build(render, crumbs, esc))
