@@ -67,6 +67,7 @@ select,button.b{font:inherit;border:1px solid var(--line);border-radius:10px;pad
       <div>رابط التصويت للمشاركة: <a href="/voices/" target="_blank" dir="ltr">qeuapps.com/voices/</a></div>
       <div>الجولة: <select id="round"></select> <button class="b" id="reload">↻ تحديث</button></div>
     </div>
+    <div class="muted" id="stamp" style="margin-top:6px;font-size:13px">يتحدّث وحده كل دقيقة.</div>
   </div>
   <div id="out"><div class="card"><span class="spin"></span> جارٍ التحميل…</div></div>
 </div>
@@ -78,9 +79,13 @@ select,button.b{font:inherit;border:1px solid var(--line);border-radius:10px;pad
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function pct(a, n) { return n ? Math.round(100 * a / n) : 0; }
 
-  function load() {
-    $("out").innerHTML = '<div class="card"><span class="spin"></span> جارٍ التحميل…</div>';
-    $("reload").disabled = true;
+  // owner (20 Dec 2026): «أبي أشوف كل فترة» — the page refreshes itself every minute, quietly (no blank page), and says
+  // when it last did and how many votes arrived since the previous look. Not while a voice plays or the tab is hidden.
+  var lastN = null, busy = false, roundShown = null;
+  function load(quiet) {
+    if (busy) return; busy = true;
+    if (!quiet) $("out").innerHTML = '<div class="card"><span class="spin"></span> جارٍ التحميل…</div>';
+    $("reload").disabled = true; $("reload").innerHTML = '<span class="spin"></span> تحديث';
     (cfg ? Promise.resolve(cfg) : fetch("/assets/audio/voices/voices.json", { cache: "no-cache" }).then(function (r) { return r.json(); }))
     .then(function (c) {
       cfg = c;
@@ -91,11 +96,17 @@ select,button.b{font:inherit;border:1px solid var(--line);border-radius:10px;pad
       var rounds = d.rounds.map(function (x) { return x.round; });
       if (rounds.indexOf(cfg.round) < 0) rounds.push(cfg.round);
       $("round").innerHTML = rounds.map(function (r) { return '<option' + (r === d.round ? " selected" : "") + ">" + esc(r) + "</option>"; }).join("");
+      var n = d.votes.length, add = roundShown === d.round && lastN !== null ? n - lastN : 0;
+      lastN = n; roundShown = d.round;
+      $("stamp").innerHTML = "آخر تحديث: <b>" + new Date().toLocaleTimeString("ar-SA-u-nu-latn", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) +
+        "</b> · يتحدّث وحده كل دقيقة" + (add > 0 ? ' · <b style="color:#0e9f73">+' + add + " تصويت جديد</b>" : "");
       show(d);
     }).catch(function (e) {
       $("out").innerHTML = '<div class="card err">تعذّر تحميل النتائج (' + esc(e.message) + "). إن كانت «unauthorized» فافتح الصفحة بعد تسجيل الدخول برمز البريد.</div>";
-    }).then(function () { $("reload").disabled = false; });
+    }).then(function () { busy = false; $("reload").disabled = false; $("reload").textContent = "↻ تحديث"; });
   }
+  setInterval(function () { if (!document.hidden && audio.paused) load(true); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && audio.paused) load(true); });
 
   function bestOf(x) {          // r1: "v04"; r2+: {"m":"v04","f":"v06"}
     if (x.best && x.best.charAt(0) === "{") { try { return JSON.parse(x.best); } catch (e) {} }
@@ -178,9 +189,9 @@ select,button.b{font:inherit;border:1px solid var(--line);border-radius:10px;pad
         .catch(function () { t.disabled = false; t.textContent = "حذف"; alert("لم يُحذف. حاول مرة أخرى."); });
     }
   });
-  $("reload").addEventListener("click", load);
-  $("round").addEventListener("change", load);
-  load();
+  $("reload").addEventListener("click", function () { load(false); });
+  $("round").addEventListener("change", function () { load(false); });
+  load(false);
 })();
 </script>
 </body>
