@@ -1,81 +1,81 @@
 {
- "round": "r2",
- "title": "صوت الراوي لفيديوهات «تعلّم لغة الكمبيوتر مع السلحفاة»",
+ "round": "r3",
+ "title": "صوت الراوي: مقدمة الحلقة الأولى، النص نفسه بكل صوت",
  "voices": [
   {
    "id": "v01",
-   "file": "r1/v01.mp3",
-   "dur": 23,
+   "file": "r3/v01.mp3",
+   "dur": 26,
    "src": "01",
    "group": "m"
   },
   {
    "id": "v02",
-   "file": "r1/v02.mp3",
-   "dur": 24,
+   "file": "r3/v02.mp3",
+   "dur": 26,
    "src": "02",
    "group": "f"
   },
   {
    "id": "v03",
-   "file": "r1/v03.mp3",
-   "dur": 23,
+   "file": "r3/v03.mp3",
+   "dur": 25,
    "src": "03",
    "group": "m"
   },
   {
    "id": "v04",
-   "file": "r1/v04.mp3",
-   "dur": 27,
+   "file": "r3/v04.mp3",
+   "dur": 26,
    "src": "04",
    "group": "m"
   },
   {
    "id": "v05",
-   "file": "r1/v05.mp3",
-   "dur": 27,
+   "file": "r3/v05.mp3",
+   "dur": 25,
    "src": "05",
    "group": "m"
   },
   {
    "id": "v06",
-   "file": "r1/v06.mp3",
-   "dur": 30,
+   "file": "r3/v06.mp3",
+   "dur": 27,
    "src": "06",
    "group": "f"
   },
   {
    "id": "v07",
-   "file": "r1/v07.mp3",
-   "dur": 22,
+   "file": "r3/v07.mp3",
+   "dur": 26,
    "src": "07",
    "group": "m"
   },
   {
    "id": "v08",
-   "file": "r1/v08.mp3",
-   "dur": 23,
+   "file": "r3/v08.mp3",
+   "dur": 27,
    "src": "08",
    "group": "m"
   },
   {
    "id": "v09",
-   "file": "r1/v09.mp3",
-   "dur": 32,
+   "file": "r3/v09.mp3",
+   "dur": 27,
    "src": "09",
    "group": "f"
   },
   {
    "id": "v10",
-   "file": "r1/v10.mp3",
-   "dur": 31,
+   "file": "r3/v10.mp3",
+   "dur": 25,
    "src": "10",
    "group": "m"
   },
   {
    "id": "v11",
-   "file": "r1/v11.mp3",
-   "dur": 31,
+   "file": "r3/v11.mp3",
+   "dur": 25,
    "src": "11",
    "group": "m"
   }
