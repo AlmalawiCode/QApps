@@ -188,6 +188,8 @@
     .info { min-height:30px; margin-top:10px; font-weight:700; font-size:16px; color:var(--strong); }
     .info.warn { color:#b3261e; }
     .tip { color:var(--muted); font-size:15px; margin-top:4px; }
+    .cprt { display:block; color:var(--muted); font-size:12.5px; text-align:center; margin-top:4px; opacity:.85; }
+    .cprt a { color:inherit; font-weight:700; text-decoration:none; }
     /* phones and tablets: examples become one row you swipe, bigger touch targets, 16px fields (no iOS zoom) */
 
     @media (pointer: coarse) {
@@ -326,6 +328,7 @@
     .blk.wait, .mi.wait, .stepchip.wait, .stepchip.tick { background:var(--time); }
     .blk.clear, .mi.clear, .stepchip.clear { background:var(--clr); }
     .blk.brk, .mi.brk, .stepchip.brk { background:#c92a2a; }
+    .addmenu .mi.brk.off { background:#c9a3a3; }    /* outside a loop: shown greyed; a tap says where it goes */
     .blk.brk .brkw { opacity:.85; font-weight:normal; }
     .mi.forever, .mi.timer, .mi.while, .mi.do, .stepchip.while, .stepchip.dowhile { background:var(--rep); }
     /* the loop's first word «كرّر ▾»: a small list that changes the kind of loop */

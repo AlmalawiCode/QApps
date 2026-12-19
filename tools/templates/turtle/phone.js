@@ -19,9 +19,10 @@ document.addEventListener("turtle:drawing", () => { if (PHONE.matches) showTab("
 
 // the examples grid: its own tab on a phone, the «أمثلة جاهزة» window on a computer
 function placeExamples() {
-  const grid = $("examples");
+  const grid = $("examples"), cp = $("exCprt");    // (the © line goes with the grid, under it)
   if (PHONE.matches) { if (grid.parentNode !== $("exPanel")) $("exPanel").appendChild(grid); }
   else if (grid.parentNode !== $("exDlg")) $("exDlg").appendChild(grid);
+  if (cp) grid.after(cp);
 }
 PHONE.addEventListener("change", () => { placeExamples(); showTab(document.body.dataset.tab || "draw"); });
 placeExamples();

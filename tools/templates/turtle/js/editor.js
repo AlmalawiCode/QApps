@@ -342,10 +342,12 @@ function blockHTML(b, path, depth) {
 function addHTML(prefix, depth, label, title, inFt) {
   // «إذا» needs a loop around it, unless there is a variable to ask about. The ＋ opens a short list of the commands as
   // small coloured blocks (owner, 18 Dec 2026: "a list to choose")
-  const kinds = Object.entries(KIND).filter(([k]) => (!LOOPKINDS.has(k) || depth < LIMITS.depth) && (k !== "if" || depth > 0 || vars.length || clocksOn) && (k !== "brk" || depth > 0));   // «اكسر الحلقة»: inside a loop only
+  const kinds = Object.entries(KIND).filter(([k]) => (!LOOPKINDS.has(k) || depth < LIMITS.depth) && (k !== "if" || depth > 0 || vars.length || clocksOn));
+  // «اكسر الحلقة» works inside a loop only. Outside one it is still listed, greyed (owner, 20 Dec 2026: he could not find it
+  // on his iPhone): a tap says where it goes, instead of hiding it
   return `<div class="add${inFt ? " inft" : ""}${label ? " lab" : ""}" data-list="${prefix}" data-d="${depth}"><button type="button" class="addbtn" data-open aria-haspopup="true" aria-expanded="false" title="${title || T("أضف أمرًا", "Add a command")}">` +
     (label ? `<span class="addlab">${label}</span>` : `<span class="plus">＋</span>${depth ? "" : `<span class="addlab">${T("أضف أمرًا", "Add a command")}</span>`}`) + `</button>` +
-    `<div class="addmenu" role="menu" hidden>${kinds.map(([k, v]) => `<button type="button" role="menuitem" class="mi ${k}" data-add="${k}"><span class="ico">${KICON[k]}</span>${L === "ar" ? v.ar : v.en}</button>`).join("")}</div></div>`;
+    `<div class="addmenu" role="menu" hidden>${kinds.map(([k, v]) => `<button type="button" role="menuitem" class="mi ${k}${k === "brk" && !depth ? " off" : ""}" data-add="${k}"${k === "brk" && !depth ? ' aria-disabled="true"' : ""}><span class="ico">${KICON[k]}</span>${L === "ar" ? v.ar : v.en}</button>`).join("")}</div></div>`;
 }
 function listHTML(list, prefix, depth, emptyText, inFt) {
   const items = list.map((b, i) => blockHTML(b, prefix + i, depth)).join("");
@@ -469,6 +471,12 @@ $("prog").addEventListener("click", e => {
   const add = e.target.closest("[data-add]"), act = e.target.closest("[data-act]");
   if (add) {
     const box = add.closest(".add"), list = listAt(box.dataset.list), kind = add.dataset.add;
+    if (kind === "brk" && +box.dataset.d === 0) {   // outside a loop: say where it goes (it is not added)
+      closeMenus();                                 // (the open menu would cover the message)
+      toast(hasLoop(prog) ? T("«اكسر الحلقة» يعمل داخل حلقة فقط: افتح ＋ الذي داخل «كرّر»", "“Break the loop” works only inside a loop: open the ＋ inside your «Repeat»")
+        : T("«اكسر الحلقة» يعمل داخل حلقة فقط: أضف «كرّر» أولًا، ثم افتح ＋ الذي داخله", "“Break the loop” works only inside a loop: add a «Repeat» first, then open the ＋ inside it"));
+      return;
+    }
     if (countBlocks(prog) >= LIMITS.blocks) { toast(T("وصلت إلى أقصى عدد من الأوامر", "Command limit reached")); return; }
     closeMenus();
     if (kind === "asg") {                           // «متغيّر =» needs a variable: none yet → make one first (only its name)

@@ -26,7 +26,7 @@
   <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var th = localStorage.getItem("qapps-turtle-theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}</script>
-  <link rel="stylesheet" href="common.css?v=e0a18eda8b">
+  <link rel="stylesheet" href="common.css?v=ba789d2529">
   <link rel="stylesheet" href="desktop.css?v=06fe9b6de0" media="(min-width: 901px) and (min-height: 501px)">
   <link rel="stylesheet" href="phone.css?v=4537ef7980" media="(max-width: 900px), (max-height: 500px)">
 </head>
@@ -109,6 +109,8 @@
     <div class="info" id="info"></div>
     <div class="tip"><span data-ar>💡 أوقف الرسم ثم اضغط على أي خط، لترى الأمر الذي رسمه.</span>
       <span data-en>💡 Pause the drawing, then tap any line to see the command that drew it.</span></div>
+    <!-- owner chose 3-A (20 Dec 2026): the © notice must be SEEN (the footer is hidden in the app layout) -->
+    <div class="cprt"><span data-ar>© 2026 <a href="/">qeuapps.com</a> — جميع الحقوق محفوظة</span><span data-en>© 2026 <a href="/">qeuapps.com</a> — all rights reserved</span></div>
     </div>
   </section>
 </main>
@@ -140,6 +142,7 @@
     <li><span class="hi vote">📲</span><span data-ar>شارك رسمتك للتصويت في جروب واتساب.</span><span data-en>Share your drawing for a vote in a WhatsApp group.</span></li>
     <li><span class="hi">➡ ⬅ ⏩ ✕</span><span data-ar>في «خطوة بخطوة»: السابقة، التالية، ارسم الباقي، أغلق.</span><span data-en>In step by step: back, next, draw the rest, close.</span></li>
     <li><span class="hi">🖥️</span><span data-ar>الشاشة: تظهر تحت الرسمة عندما يكون في البرنامج «🖨️ اطبع»، وفيها ما طبعه. زر «نسخ» ينسخه.</span><span data-en>Screen: shown under the drawing when the program has “🖨️ Print”, with what it printed. “Copy” copies it.</span></li>
+    <li><span class="hi">©</span><span data-ar>هذه الصفحة وأمثلتها من qeuapps.com، وجميع الحقوق محفوظة. شارك الرابط، ولا تنسخ الصفحة إلى موقع آخر.</span><span data-en>This page and its examples are by qeuapps.com; all rights reserved. Share the link; do not copy the page to another site.</span></li>
     <li><span class="hi">💡</span><span data-ar>أوقف الرسم، ثم اضغط على أي خط لتعرف الأمر الذي رسمه.</span><span data-en>Pause, then tap any line to see the command that drew it.</span></li>
   </ul>
 </dialog>
@@ -153,6 +156,7 @@
   <p class="lead"><span data-ar>اختر مثالًا لتراه يُرسم، ثم غيّر أرقامه في «برنامجك» وانظر ماذا يتغيّر.</span>
     <span data-en>Pick an example to watch it drawn, then change its numbers in “Your program” and see what changes.</span></p>
   <div class="exsecs" id="examples"></div>
+  <div class="cprt" id="exCprt"><span data-ar>© 2026 <a href="/">qeuapps.com</a> — جميع الحقوق محفوظة</span><span data-en>© 2026 <a href="/">qeuapps.com</a> — all rights reserved</span></div>
 </dialog>
 <!-- a new variable: only its name; its value comes from a «=» line in the program (owner chose 1-A 2-A 3-A, 19 Dec 2026) -->
 <dialog class="vdlg vardlg" id="varDlg" aria-labelledby="varTitle">
@@ -213,7 +217,7 @@
 <script src="js/live.js?v=9a136b2f9b"></script>
 <script src="js/run.js?v=2e146d706e"></script>
 <script src="js/step.js?v=3dfb0a0808"></script>
-<script src="js/editor.js?v=4559c8c8fe"></script>
+<script src="js/editor.js?v=aaa5e6481f"></script>
 <script src="js/cards.js?v=7a3bc17ef4"></script>
 <script src="js/vars.js?v=8078bc611a"></script>
 <script src="js/drag.js?v=80367aa7d1"></script>
@@ -226,6 +230,6 @@
 <script src="js/tasks.js?v=431dcc4b24"></script>
 <script src="js/task.js?v=8e2b66a80e"></script>
 <script src="js/main.js?v=d036996aca"></script>
-<script src="phone.js?v=351b6dd731"></script>
+<script src="phone.js?v=91091973af"></script>
 </body>
 </html>
