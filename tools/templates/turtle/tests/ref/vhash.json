@@ -656,6 +656,49 @@
    "out": "الساعة الآن 10",
    "h": "17564960fd46",
    "ph": "58b3d59c95f5"
+  },
+  {
+   "en": "The eraser: draw, then erase",
+   "err": null,
+   "n": 11,
+   "ink": 11,
+   "h": "535504038375",
+   "ph": "d24aa19a2ba5"
+  },
+  {
+   "en": "A ball rolls, then stops",
+   "err": null,
+   "n": 2227,
+   "ink": 2196,
+   "out": "وقفت الكرة بعد خطوات: 30",
+   "h": "b31c175cdeb4",
+   "ph": "eda4ab83aaa5"
+  },
+  {
+   "en": "A stopwatch that stops at 10",
+   "err": null,
+   "n": 26,
+   "ink": 23,
+   "h": "cce54e21af76",
+   "ph": "6bf31aefd706"
+  },
+  {
+   "en": "Even or odd with %",
+   "err": null,
+   "n": 0,
+   "ink": 0,
+   "out": "1 فردي\n2 زوجي\n3 فردي\n4 زوجي\n5 فردي\n6 زوجي\n7 فردي\n8 زوجي\n9 فردي\n10 زوجي",
+   "h": "97d170e1550e",
+   "ph": "97d170e1550e"
+  },
+  {
+   "en": "The smallest number 4 and 6 both divide",
+   "err": null,
+   "n": 1,
+   "ink": 1,
+   "out": "وجدته: 12",
+   "h": "d4c01535a7db",
+   "ph": "ba9dd6440193"
   }
  ],
  "errs": []

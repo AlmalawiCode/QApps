@@ -252,6 +252,28 @@ const EXAMPLES = [
     v: [V("v1", "الساعة", "hour", "hour")],
     p: [ASG("v1", "$@hour", "%", 12), IFX(Q("eq", 0, "$v1"), [ASG("v1", 12)]), PRINT(TX2("الساعة الآن", "The hour now"), VL("$v1")),
       PEN("up"), COL("purple"), WRITE(VL("$v1"), 90, "flat")] },
+  // more for the new commands (owner, 20 Dec 2026: «add more examples regarding these new features»)
+  { ar: "الممحاة: ارسم ثم امسح", en: "The eraser: draw, then erase", cat: "time", t: ["لون «ممحاة (لون الورقة)» يرسم بلون الورقة: نرسم مربعًا، وننتظر، ثم نرسم المربع نفسه بالممحاة فيختفي", "The colour “eraser (paper colour)” draws in the paper’s colour: we draw a square, wait, then draw the same square with the eraser, and it disappears"],
+    p: [COL("blue"), PEN("down", 4), S("sq", 120), WAIT(1), COL("paper"), S("sq", 120), WAIT(1), COL("red"), S("tri", 120)] },
+  { ar: "كرة تتدحرج ثم تقف", en: "A ball rolls, then stops", cat: "brk", t: ["المؤقّت والممحاة يحرّكان الكرة: تمسح القديمة وتتقدّم وترسم الجديدة؛ وبعد 30 خطوة «⛔ اكسر الحلقة» توقف المؤقّت", "The timer and the eraser move the ball: erase the old one, move, draw the new one; after 30 steps “⛔ Break the loop” stops the timer"],
+    v: [V("v1", "الخطوات", "steps", "steps")],
+    p: [TURN(90), PEN("up"), BK(150), ASG("v1", 0), COL("red"), PEN("down", 3), S("circ", 30),
+      EVERY(0.1, COL("paper"), S("circ", 30), PEN("up"), FD(10), PEN("down", 3), COL("red"), S("circ", 30), ASG("v1", "$v1", "+", 1), IFX(Q("gt", 29, "$v1"), [BRK()])),
+      PRINT(TX2("وقفت الكرة بعد خطوات:", "The ball stopped after steps:"), VL("$v1"))] },
+  { ar: "ساعة إيقاف تقف عند 10", en: "A stopwatch that stops at 10", cat: "brk", t: ["المؤقّت يعدّ كل ثانية والممحاة تمسح الرقم القديم؛ عندما يصل إلى 10 «⛔ اكسر الحلقة» يوقفه، ويكمل البرنامج فيكتب «انتهى الوقت!»", "The timer counts every second and the eraser wipes the old number; at 10 “⛔ Break the loop” stops it, and the program goes on to write “Time is up!”"],
+    v: [V("v1", "الثواني", "seconds", "seconds")],
+    p: [PEN("up"), COL("blue"), FD(75), WRITE(TX2("الثواني", "seconds"), 28, "flat"), BK(75), ASG("v1", 0), COL("ink"), WRITE(VL("$v1"), 72, "flat"),
+      EVERY(1, COL("paper"), WRITE(VL("$v1"), 72, "flat"), ASG("v1", "$v1", "+", 1), COL("ink"), WRITE(VL("$v1"), 72, "flat"), IFX(Q("eq", 10, "$v1"), [BRK()])),
+      BK(80), COL("red"), WRITE(TX2("انتهى الوقت!", "Time is up!"), 30, "flat")] },
+  { ar: "زوجي أو فردي بـ %", en: "Even or odd with %", cat: "var", t: ["«العدد % 2» يعطي 0 للعدد الزوجي و1 للفردي، فتسأل «إذا» عن الباقي", "“number % 2” gives 0 for an even number and 1 for an odd one, so the “if” asks about the remainder"],
+    v: [V("v1", "العدد", "number", "number"), V("v2", "الباقي", "rest", "rest")],
+    p: [ASG("v1", 0), R(10, ASG("v1", "$v1", "+", 1), ASG("v2", "$v1", "%", 2),
+      IFX(Q("eq", 0, "$v2"), [PRINT(VL("$v1"), TX2("زوجي", "even"))], [], [PRINT(VL("$v1"), TX2("فردي", "odd"))]))] },
+  { ar: "أصغر عدد يقبل القسمة على 4 و6", en: "The smallest number 4 and 6 both divide", cat: "brk", t: ["يعدّ 1، 2، 3…: «إذا» داخل «إذا» تسأل عن باقيين معًا؛ أول عدد باقياه 0 و0 يُطبع، و«⛔ اكسر الحلقة» تخرج من «كرّر دائمًا»", "It counts 1, 2, 3…: an “if” inside an “if” asks about two remainders; the first number with both 0 is printed, and “⛔ Break the loop” leaves “repeat forever”"],
+    v: [V("v1", "العدد", "number", "number"), V("v2", "باقي 4", "rest4", "rest4"), V("v3", "باقي 6", "rest6", "rest6")],
+    p: [ASG("v1", 0), FOREVER(ASG("v1", "$v1", "+", 1), ASG("v2", "$v1", "%", 4), ASG("v3", "$v1", "%", 6),
+      IFX(Q("eq", 0, "$v2"), [IFX(Q("eq", 0, "$v3"), [PRINT(TX2("وجدته:", "Found it:"), VL("$v1")), BRK()])])),
+      PEN("up"), COL("orange"), WRITE(VL("$v1"), 72, "flat")] },
 ];
 // the examples' sections, in the order a child learns them (owner, 19 Dec 2026). Display only: data-ex stays the index in EXAMPLES.
 // Each section lists its cards in the order of the course (18 Dec 2026): one new idea at a time, easy before hard.
@@ -262,11 +284,11 @@ const EXCATS = [
   ["col", "الألوان والقلم", "Colours and the pen", [23, 2, 24, 27, 11, 25, 26]],      // one colour, a colour per lap, own colours, the pen
   ["if", "إذا… وإلا", "If … else", [8, 28, 9, 29, 10, 30, 31, 32]],                // even, odd, multiple, <, >, =, no else, outer lap
   ["elif", "وإلا إذا", "Else if", [14, 33]],
-  ["var", "المتغيّرات", "Variables", [12, 34, 15, 16, 42, 41, 73, 74, 71, 72, 36, 35, 38, 37, 13, 75, 77, 79]],   // + − × ÷, brackets, an average, a text, a text × 3, then a variable as a count, two variables, «إذا» (a number, a text)
+  ["var", "المتغيّرات", "Variables", [12, 34, 15, 16, 42, 41, 73, 74, 71, 72, 36, 35, 38, 37, 13, 75, 77, 83, 79]],   // + − × ÷, brackets, an average, a text, a text × 3, then a variable as a count, two variables, «إذا» (a number, a text)
   // print: a text, the word vs the variable, compute, print once after a loop, debug, print + if, print + else-if;
   // then write: flat numbers, labels, a ruler, a compass, a bar chart, a nested-loop table; then turned words, a name in a star, languages
   ["print", "اطبع واكتب", "Print and write", [52, 53, 54, 60, 55, 59, 70, 56, 62, 64, 65, 63, 69, 57, 66, 58]],
-  ["time", "الوقت والتكرار الذي لا ينتهي", "Time and endless loops", [43, 44, 45, 46, 68, 47, 48, 49, 50, 61]],   // wait, forever, timer, stopwatch, clock, while, do-while, countdown
-  ["brk", "اكسر الحلقة", "Break the loop", [76, 78]],                              // «⛔ اكسر الحلقة» (20 Dec 2026)
+  ["time", "الوقت والتكرار الذي لا ينتهي", "Time and endless loops", [43, 44, 80, 45, 46, 68, 47, 48, 49, 50, 61]],   // wait, forever, timer, stopwatch, clock, while, do-while, countdown
+  ["brk", "اكسر الحلقة", "Break the loop", [76, 78, 84, 82, 81]],                              // «⛔ اكسر الحلقة» (20 Dec 2026)
   ["proj", "مشاريع تجمع كل شيء", "Projects that combine everything", [39, 40, 51, 67]],
 ];
