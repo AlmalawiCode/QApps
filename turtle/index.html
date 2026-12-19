@@ -26,7 +26,7 @@
   <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var th = localStorage.getItem("qapps-turtle-theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}</script>
-  <link rel="stylesheet" href="common.css?v=155eef2ad9">
+  <link rel="stylesheet" href="common.css?v=45616f1a55">
   <link rel="stylesheet" href="desktop.css?v=06fe9b6de0" media="(min-width: 901px) and (min-height: 501px)">
   <link rel="stylesheet" href="phone.css?v=b3bf597b08" media="(max-width: 900px), (max-height: 500px)">
 </head>
@@ -50,7 +50,9 @@
   <section class="card panel" aria-labelledby="progTitle">
     <div class="proghead">
       <h2 id="progTitle"><span data-ar>برنامجك</span><span data-en>Your program</span></h2>
+      <button class="pname" id="pname" type="button" hidden></button>
       <span class="spacer"></span>
+      <button class="small filebtn" id="fileOpen" type="button">💾 <span data-ar>احفظ / افتح</span><span data-en>Save / Open</span></button>
       <button class="small exbtn" id="exOpen" type="button">📚 <span data-ar>أمثلة جاهزة</span><span data-en>Ready examples</span></button>
       <button class="small undo" id="undo" type="button" disabled title="تراجع عن آخر تغيير" aria-label="تراجع عن آخر تغيير">↶ <span data-ar>تراجع</span><span data-en>Undo</span></button>
       <button class="small" id="blank" type="button"><span data-ar>ابدأ من الصفر</span><span data-en>Start from scratch</span></button>
@@ -159,6 +161,23 @@
   <div class="cprt" id="exCprt"><span data-ar>© 2026 <a href="/">qeuapps.com</a> — جميع الحقوق محفوظة</span><span data-en>© 2026 <a href="/">qeuapps.com</a> — all rights reserved</span></div>
 </dialog>
 <!-- a new variable: only its name; its value comes from a «=» line in the program (owner chose 1-A 2-A 3-A, 19 Dec 2026) -->
+<!-- 💾 save the program as a file (with its name), send it, open a saved one (owner, 20 Dec 2026) -->
+<dialog class="vdlg fdlg" id="fileDlg" aria-labelledby="fileTitle">
+  <form method="dialog" id="fileForm" novalidate>
+    <h3 id="fileTitle">💾 <span data-ar>احفظ برنامجك أو افتحه</span><span data-en>Save or open your program</span></h3>
+    <label><span data-ar>اسم البرنامج</span><span data-en>The program's name</span>
+      <input id="fName" maxlength="40" autocomplete="off" placeholder="مثلًا: بيت سارة / e.g. Sara's house"></label>
+    <div class="facts">
+      <button class="btn primary" id="fSave" type="button">💾 <span data-ar>احفظ في جهازي</span><span data-en>Save on my device</span></button>
+      <button class="btn" id="fSend" type="button" hidden>📤 <span data-ar>أرسل الملف</span><span data-en>Send the file</span></button>
+      <button class="btn" id="fOpen" type="button">📂 <span data-ar>افتح برنامجًا محفوظًا</span><span data-en>Open a saved program</span></button>
+      <input type="file" id="fPick" hidden>
+    </div>
+    <p class="err" id="fErr" role="alert"></p>
+    <p class="hint"><span data-ar>يُحفظ برنامجك ملفًّا باسمه في جهازك (في «الملفات» على الآيفون، وفي «التنزيلات» على الكمبيوتر). افتحه هنا متى شئت، أو أرسله لصديق ليفتحه في هذه الصفحة.</span><span data-en>Your program is saved as a file with its name on your device (in «Files» on an iPhone, in «Downloads» on a computer). Open it here at any time, or send it to a friend to open on this page.</span></p>
+    <div class="acts"><button class="btn ghost" id="fClose" type="button"><span data-ar>إغلاق</span><span data-en>Close</span></button></div>
+  </form>
+</dialog>
 <dialog class="vdlg vardlg" id="varDlg" aria-labelledby="varTitle">
   <form method="dialog" id="varForm" novalidate>
     <h3 id="varTitle">📦 <span data-ar>متغيّر جديد</span><span data-en>New variable</span></h3>
@@ -211,7 +230,7 @@
 <script src="js/core.js?v=c209b77e11"></script>
 <script src="js/blocks.js?v=e08e9afa6a"></script>
 <script src="js/examples.js?v=adac170fe0"></script>
-<script src="js/state.js?v=427dc92a75"></script>
+<script src="js/state.js?v=d9830a5c17"></script>
 <script src="js/engine.js?v=67a360fce5"></script>
 <script src="js/draw.js?v=6c5d0d9bcb"></script>
 <script src="js/live.js?v=340b3aa538"></script>
@@ -224,7 +243,8 @@
 <script src="js/screen.js?v=e9457411f4"></script>
 <script src="js/code.js?v=01431a397a"></script>
 <script src="js/gallery.js?v=cbef04d631"></script>
-<script src="js/share.js?v=6e12170a3c"></script>
+<script src="js/share.js?v=361ab1838b"></script>
+<script src="js/file.js?v=54182b430f"></script>
 <script src="js/vote.js?v=2c6bad1f5b"></script>
 <script src="js/page.js?v=1000d532ef"></script>
 <script src="js/tasks.js?v=431dcc4b24"></script>

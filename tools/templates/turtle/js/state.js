@@ -7,6 +7,7 @@
 
 /* ---------------- program state ---------------- */
 let prog = JSON.parse(JSON.stringify(EXAMPLES[0].p));
+let progName = "";                                 // the program's name (💾 file.js); "" = no name yet
 let vars = [];                                     // the program's variables: [{ id, name, code }] (name = what the child typed)
 const MAXVARS = 6, VMAX = 1000000;
 const isRef = x => typeof x === "string" && x[0] === "$";

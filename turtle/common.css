@@ -175,6 +175,15 @@
     .vdlg .row { display:flex; gap:10px; }
     .vdlg label { display:flex; flex-direction:column; gap:4px; font-weight:700; font-size:15px; flex:1; }
     .vdlg label.num { flex:0 0 96px; }
+    /* 💾 save / open (file.js) */
+    .fdlg .facts { display:flex; flex-direction:column; gap:8px; }
+    .fdlg .facts .btn { justify-content:center; min-height:46px; font-size:16px; display:flex; align-items:center; gap:8px; }
+    .fdlg .facts .btn:not(.primary) .spin { border-color:rgba(0,0,0,.15); border-top-color:var(--ink); }
+    .fdlg .facts .btn:disabled { opacity:.7; cursor:wait; }
+    .fdlg .err:empty { display:none; }
+    .fdlg .hint { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+    .pname { border:none; background:var(--surface, #eef1f5); color:var(--ink); font:inherit; font-weight:800; font-size:14px; border-radius:999px; padding:4px 12px;
+      max-width:min(60vw, 260px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; }
     .vdlg input { color:var(--ink); background:var(--surface); font:inherit; font-size:16px; border:1.5px solid var(--line); border-radius:10px; padding:9px 10px; min-height:44px; box-sizing:border-box; width:100%; }
     .vdlg .acts { display:flex; gap:10px; }
     .vdlg .acts .btn { flex:1; justify-content:center; min-height:48px; }

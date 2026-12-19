@@ -22,6 +22,7 @@ rm -rf "$OUT/py"
 run asg_ui   "$NODE" "$HERE/asg_ui.js"      # the whole page, AR + EN + phone (saves the Python of every example)
 run ui_small "$NODE" "$HERE/ui_small.js"    # step highlight, colour menu, pen styles, ＋ menu
 run errline_ui "$NODE" "$HERE/errline_ui.js"  # the line that stopped the program: red frame + «📍 أرني السطر»
+run file_ui "$NODE" "$HERE/file_ui.js"        # 💾 save with a name / open / wrong file / spinner / undo
 run live_ui  "$NODE" "$HERE/live_ui.js"     # time and endless loops: clock, ⏹, timer timing, while/do-while, guards, step, share, phone
 run print_ui "$NODE" "$HERE/print_ui.js"    # «اطبع», «🖥 الشاشة», «اكتب على الورقة»: output, 200-line cap, step, copy, rotation, languages, links, Python
 run task_ui  "$NODE" "$HERE/task_ui.js"     # «✅ سلّم الحل» task mode + ?ex=N: every task's check, spinner, marks, solved list, phone

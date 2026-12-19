@@ -112,18 +112,23 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
 const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))));
 // the link holds the program; with variables it holds { p: program, v: variables } (old links: a plain list of blocks)
-function saveHash() { pruneVars(); history.replaceState(null, "", "#p=" + enc(vars.length ? { p: prog, v: vars } : prog)); }
+// (and its name, when it has one: { p, v, n }; file.js)
+function saveHash() { pruneVars(); history.replaceState(null, "", "#p=" + enc(vars.length || progName ? Object.assign({ p: prog, v: vars }, progName ? { n: progName } : {}) : prog)); }
 function loadHash() {
   const m = location.hash.match(/p=([A-Za-z0-9_-]+)/); if (!m) return false;
+  try { return loadData(dec(m[1])); } catch (e) { return false; }
+}
+// a program from a link or a saved file (anything may be in it: everything is checked as for a link)
+function loadData(d) {
   try {
-    const d = dec(m[1]), vs = Array.isArray(d) ? [] : sanVars(d && d.v), raw = Array.isArray(d) ? d : d && d.p;
+    const vs = Array.isArray(d) ? [] : sanVars(d && d.v), raw = Array.isArray(d) ? d : d && d.p;
     known = new Set(vs.map(v => v.id));
     const p = sanitize(raw); known = new Set();
     if (vs.length && !rawHas(raw, "asg")) {          // an old link: its variables started at 0 (or at a value from the window); a «=» line at the start keeps that
       const old = id => { const o = (d.v || []).find(x => x && x.id === id) || {}, n = Math.round(+(o.n ?? o.value ?? o.init ?? 0)); return Number.isFinite(n) ? Math.min(1000, Math.max(-1000, n)) : 0; };
       p.unshift(...vs.filter(v => needsStart(p, v.id) || old(v.id) !== 0).map(v => ASG(v.id, old(v.id))));
     }
-    if (p.length) { prog = p; vars = vs; pruneVars(); return true; }
+    if (p.length) { prog = p; vars = vs; pruneVars(); progName = cleanName(d && !Array.isArray(d) && (d.n || d.name)); return true; }   // (a link: n, a file: name)
   } catch (e) {}
   return false;
 }
