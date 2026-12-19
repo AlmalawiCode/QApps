@@ -74,7 +74,8 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
 .opt{color:var(--muted);font-weight:400}
 .hp{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 .more{position:relative}
-.ts{margin:10px 0 0;min-height:0}
+.ts{margin:0 auto;min-height:0;max-width:100%}
+.ts:not(:empty){margin-bottom:8px}
 .dock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
   padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));z-index:5}
 .dock .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
@@ -105,10 +106,9 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
     <label for="note">ملاحظة <span class="opt">(اختياري)</span></label>
     <textarea id="note" maxlength="1000" placeholder="مثلًا: الصوت سريع، أو حاد، أو مريح جدًا…"></textarea>
     <input id="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-    <div class="ts" id="ts"></div>
   </div>
 </div>
-<div class="dock" id="dock" hidden><div class="in">
+<div class="dock" id="dock" hidden><div class="in"><div class="ts" id="ts"></div></div><div class="in">
   <div class="count" id="count"></div>
   <button class="send" id="send" disabled><span class="sp"></span><span id="sendTxt">أرسل</span></button>
 </div><div class="in"><div class="err" id="err" role="alert"></div></div></div>
@@ -239,20 +239,29 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
     if (t.hasAttribute("data-best") && !t.disabled) { var id = t.getAttribute("data-best"), g = groupOf(id); best[g] = best[g] === id ? "" : id; update(); return; }
   });
 
-  function token(cb) {
-    if (!TURNSTILE_KEY || !window.turnstile) return cb("");
-    var done = false;
-    function finish(t) { if (!done) { done = true; cb(t || ""); } }
-    if (tsWidget === null) {
+  // Cloudflare Turnstile («not a robot»), started as soon as the page opens so the check is done while the visitor
+  // listens. Usually invisible; when Cloudflare wants one tap, its box shows in the bottom bar, above «أرسل».
+  var tsToken = "", tsWaiting = null;
+  function startTurnstile() {
+    if (!TURNSTILE_KEY || tsWidget !== null) return;
+    if (!window.turnstile) { setTimeout(startTurnstile, 400); return; }
+    try {
       tsWidget = window.turnstile.render("#ts", {
-        sitekey: TURNSTILE_KEY, appearance: "interaction-only", language: "ar", size: "flexible",
-        execution: "execute", callback: finish, "error-callback": function () { finish(""); return true; },
-        "expired-callback": function () { window.turnstile.reset(tsWidget); }
+        sitekey: TURNSTILE_KEY, appearance: "interaction-only", language: "ar", "refresh-expired": "auto",
+        callback: function (t) { tsToken = t || ""; if (tsWaiting) { var f = tsWaiting; tsWaiting = null; f(tsToken); } },
+        "expired-callback": function () { tsToken = ""; },
+        "error-callback": function () { tsToken = ""; }
       });
-    } else {
-      window.turnstile.reset(tsWidget);
-    }
-    window.turnstile.execute(tsWidget);
+    } catch (e) { tsWidget = null; }
+  }
+  function token(cb) {
+    if (!TURNSTILE_KEY) return cb("");
+    if (tsToken) { var t = tsToken; tsToken = ""; return cb(t); }      // a token is used once
+    startTurnstile();
+    $("err").textContent = "جارٍ التحقق… إن ظهر مربع «أنا إنسان» فوق زر الإرسال، اضغطه.";
+    var timer = setTimeout(function () { if (tsWaiting) { tsWaiting = null; cb(null); } }, 45000);
+    tsWaiting = function (t) { clearTimeout(timer); tsToken = ""; $("err").textContent = ""; cb(t); };
+    try { if (tsWidget !== null) window.turnstile.reset(tsWidget); } catch (e) {}
   }
 
   var ERR = {
@@ -268,6 +277,11 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
     btn.classList.add("busy"); btn.disabled = true; $("sendTxt").textContent = "جارٍ الإرسال…"; $("err").textContent = "";
     try { audio.pause(); } catch (e) {}
     token(function (tk) {
+      if (tk === null) {
+        btn.classList.remove("busy"); $("sendTxt").textContent = "أرسل"; update();
+        $("err").textContent = "لم يكتمل التحقق. اضغط مربع «أنا إنسان» فوق الزر إن ظهر، ثم اضغط «أرسل» مرة أخرى.";
+        return;
+      }
       fetch("/api/voices", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -283,6 +297,7 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
         .catch(function (e) {
           btn.classList.remove("busy"); $("sendTxt").textContent = "أرسل"; update();
           $("err").textContent = ERR[e.message] || "لم يُرسل. تحقّق من الاتصال وحاول مرة أخرى.";
+          tsToken = ""; try { if (tsWidget !== null) window.turnstile.reset(tsWidget); } catch (x) {}
         });
     });
   });
@@ -298,6 +313,7 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
     }).filter(function (g) { return g.voices.length; }));
     order = [];
     groups.forEach(function (g) { order = order.concat(g.voices); });
+    startTurnstile();
     render();
   }).catch(function () {
     $("list").innerHTML = '<div class="loading">تعذّر تحميل الأصوات. حدّث الصفحة.</div>';
