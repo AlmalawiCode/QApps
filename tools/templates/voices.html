@@ -83,6 +83,12 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
 .count b{color:var(--ink)}
 .send{min-height:52px;min-width:140px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .send:disabled{background:var(--soft);color:var(--muted);cursor:not-allowed}
+.send.wait{background:#8C97A8}
+.gstat{font-weight:700;font-size:15px;margin-top:4px!important;padding:6px 10px;border-radius:10px;display:inline-block}
+.gstat.need{background:var(--accent-soft);color:#B3401B}
+.gstat.ok{background:var(--good-soft);color:var(--good)}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(255,91,46,0)}50%{box-shadow:0 0 0 6px rgba(255,91,46,.55)}}
+.flash{animation:flash .7s ease 3;border-radius:18px}
 .send .sp{display:none;width:18px;height:18px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
 .send.busy .sp{display:inline-block}
 .err{color:var(--bad);font-size:14px;margin-top:4px}
@@ -99,7 +105,7 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
   <div class="hero">
     <h1>ساعدنا نختار <b>الصوت الأريح</b> 🎧</h1>
     <p>نجهّز فيديوهات تعليمية، ونريد صوتًا يرتاح له من يسمعه. الأصوات في مجموعتين: أصوات رجال وأصوات نساء، وتُقارَن أصوات كل مجموعة ببعضها فقط. استمع إلى كل صوت، ثم قل لنا رأيك. لن تظهر لك النتائج.</p>
-    <ul class="steps"><li>١. استمع</li><li>٢. قيّم كل صوت</li><li>٣. اختر الأفضل ⭐ في كل مجموعة</li><li>٤. أرسل</li></ul>
+    <ul class="steps"><li>١. استمع</li><li>٢. قيّم كل صوت</li><li>٣. اختر ⭐ أفضل صوت رجل وأفضل صوت امرأة (مطلوب)</li><li>٤. أرسل</li></ul>
   </div>
   <div id="list"><div class="loading">جارٍ تحميل الأصوات…</div></div>
   <div class="more" id="more" hidden>
@@ -148,7 +154,8 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
     var html = "";
     groups.forEach(function (g, gi) {
       html += '<section class="grp"><div class="ghead"><h2>' + (gi === 0 ? "المجموعة الأولى: " : "المجموعة الثانية: ") + g.title + '</h2>' +
-        '<p>قيّم كل صوت، ثم اختر الأفضل ⭐ بين ' + g.title + ' فقط.</p></div>';
+        '<p>قيّم كل صوت، ثم اضغط «⭐ الأفضل» تحت صوت واحد فقط من ' + g.title + '.</p>' +
+        '<p class="gstat" id="gs-' + g.id + '"></p></div>';
       g.voices.forEach(function (v, i) {
         html += '<div class="card" id="c-' + v.id + '">' +
           '<div class="top"><button class="play" data-id="' + v.id + '" aria-label="تشغيل ' + g.one + ' ' + ar(i + 1) + '">' + PLAY + '</button>' +
@@ -191,8 +198,35 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
     else miss.push("قيّمت كل الأصوات ✓");
     var allBest = true;
     miss.push(groups.map(function (g) { if (!best[g.id]) allBest = false; return "⭐ " + g.short + (best[g.id] ? " ✓" : " —"); }).join("، "));
-    $("count").innerHTML = miss.join("<br>");
-    $("send").disabled = !(r === n && allBest);
+    groups.forEach(function (g) {
+      var el = $("gs-" + g.id);
+      el.className = "gstat " + (best[g.id] ? "ok" : "need");
+      el.textContent = best[g.id] ? "✓ اخترت الأفضل في هذه المجموعة" : "⭐ مطلوب: اختر أفضل صوت واحد في هذه المجموعة";
+    });
+    var lines = [];
+    if (r < n) lines.push("باقٍ <b>" + ar(n - r) + "</b> من الأصوات بلا تقييم");
+    else lines.push("قيّمت كل الأصوات ✓");
+    var needBest = groups.filter(function (g) { return !best[g.id]; });
+    if (needBest.length) lines.push("<b>اختر ⭐ الأفضل</b> في: " + needBest.map(function (g) { return g.title; }).join(" و"));
+    else lines.push("اخترت الأفضل في المجموعتين ✓");
+    $("count").innerHTML = lines.join("<br>");
+    var ready = r === n && allBest;
+    $("send").classList.toggle("wait", !ready);
+    $("send").disabled = false;
+    if (ready && !$("send").classList.contains("busy")) $("err").textContent = "";
+  }
+
+  // What is still missing, and where it is on the page (for the «أرسل» button).
+  function missing() {
+    for (var i = 0; i < order.length; i++) {
+      var v = order[i];
+      if (!rating[v.id]) return { el: $("c-" + v.id), msg: heard[v.id] ? "قيّم هذا الصوت: مريح، أو مقبول، أو غير مريح." : "باقٍ صوت لم تستمع إليه وتقيّمه. استمع إليه ثم قيّمه." };
+    }
+    for (var j = 0; j < groups.length; j++) {
+      var g = groups[j];
+      if (!best[g.id]) return { el: $("gs-" + g.id).closest(".grp"), msg: "باقٍ شيء واحد: اضغط «⭐ الأفضل» تحت أفضل صوت في " + g.title + "." };
+    }
+    return null;
   }
 
   function setBtn(id, state) {
@@ -274,6 +308,13 @@ h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-h
   $("send").addEventListener("click", function () {
     var btn = $("send");
     if (btn.disabled || btn.classList.contains("busy")) return;
+    var m = missing();
+    if (m) {
+      $("err").textContent = m.msg;
+      m.el.scrollIntoView({ behavior: "smooth", block: "center" });
+      m.el.classList.remove("flash"); void m.el.offsetWidth; m.el.classList.add("flash");
+      return;
+    }
     btn.classList.add("busy"); btn.disabled = true; $("sendTxt").textContent = "جارٍ الإرسال…"; $("err").textContent = "";
     try { audio.pause(); } catch (e) {}
     token(function (tk) {
