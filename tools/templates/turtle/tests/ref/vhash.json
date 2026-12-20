@@ -723,6 +723,49 @@
    "ink": 75,
    "h": "9247ddaa69dc",
    "ph": "8a865718c39d"
+  },
+  {
+   "en": "Throw the dice",
+   "err": null,
+   "n": 1,
+   "ink": 1,
+   "out": "النرد: 6\nستة! 🎉",
+   "h": "17817d09d58a",
+   "ph": "e75361342c39"
+  },
+  {
+   "en": "Heads or tails?",
+   "err": null,
+   "n": 1,
+   "ink": 1,
+   "out": "كتابة ✍️",
+   "h": "c8269372c39a",
+   "ph": "39844b31bd98"
+  },
+  {
+   "en": "60 throws: how many sixes?",
+   "err": null,
+   "n": 1,
+   "ink": 1,
+   "out": "عدد الستات في 60 رمية: 12",
+   "h": "c2aaa6f4dd91",
+   "ph": "7628ea149d08"
+  },
+  {
+   "en": "A city of random heights",
+   "err": null,
+   "n": 41,
+   "ink": 40,
+   "h": "3fc49d8572e2",
+   "ph": "ed274935690d"
+  },
+  {
+   "en": "A sky of stars",
+   "err": null,
+   "n": 210,
+   "ink": 150,
+   "h": "a0d49921ce12",
+   "ph": "4e7192625c65"
   }
  ],
  "errs": []

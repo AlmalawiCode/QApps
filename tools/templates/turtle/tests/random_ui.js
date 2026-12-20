@@ -92,11 +92,11 @@ const { URL0, OUT, sleep, launch, link } = require('./lib');
     const no = await pg.evaluate(() => [".blk.cond", ".blk.loop", ".blk.print"].map(s => document.querySelectorAll(s + " [data-vset='@rnd']").length));
     ok(no.every(x => x === 0), `no 🎲 in question / timer / print (${no})`);
     // the gallery examples draw, and the screen looks right
-    for (const k of [85, 86, 87]) {
+    for (const k of [85, 86, 87, 88, 89, 90, 91, 92]) {
       await pg.evaluate(k => { const x = EXAMPLES[k]; vars = (x.v || []).map(v => ({ id: v.id, name: L === "ar" ? v.ar : v.en, code: v.code })); prog = JSON.parse(JSON.stringify(x.p)); render(); start(); }, k);
       await sleep(2500);
       const j = await pg.evaluate(() => ({ segs: job && job.segs.length, err: job && job.err }));
-      ok(j.segs > 10 && !j.err, `${dev}: example ${k} draws ${j.segs} lines, no error`);
+      ok(j.segs >= (k >= 88 && k <= 90 ? 1 : 10) && !j.err, `${dev}: example ${k} draws ${j.segs} lines, no error`);
       await pg.screenshot({ path: OUT + `random_ex${k}_${dev}.png` });
       if (mob) {                                     // the note above never covers «📦 اسحب متغيّرًا» (a wide program squeezed it, 20 Dec 2026)
         const g = await pg.evaluate(() => { const f = document.querySelector('.panel > .from'), v = $('vchips'); return !f || v.hidden ? null : [f.getBoundingClientRect().bottom, v.getBoundingClientRect().top, f.scrollHeight, f.clientHeight]; });

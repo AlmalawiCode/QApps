@@ -284,6 +284,23 @@ const EXAMPLES = [
   { ar: "نجوم في أماكن عشوائية", en: "Stars in random places", cat: "rnd", t: ["المسافة عشوائية: السلحفاة تذهب بعيدًا بمقدارها، ترسم نجمة، ثم ترجع بالمسافة نفسها", "A random distance: the turtle goes that far, draws a star, then comes back by the same distance"],
     v: [V("v1", "المسافة", "gap", "gap")],
     p: [R(15, PEN("up"), RNDSET("v1", 50, 250), FD("$v1"), PEN("down"), COL("random"), S("star", 60), PEN("up"), BK("$v1"), TURN(24))] },
+  // 🎲 more random examples (owner, 20 Dec 2026: «update the examples»): a dice and a coin with «إذا», counting throws, a city, a night sky
+  { ar: "ارمِ النرد", en: "Throw the dice", cat: "rnd", t: ["«🎲 النرد = 1 إلى 6»، ثم «اطبع» و«اكتب على الورقة»، و«إذا» تفرح بالستة. اضغط «ارسم» مرات: رقم جديد كل مرة", "«🎲 dice = 1 to 6», then print and write it, and an «if» that cheers a six. Press «Draw» again: a new number every time"],
+    v: [V("v1", "النرد", "dice", "dice")],
+    p: [RNDSET("v1", 1, 6), PRINT(TX2("النرد:", "Dice:"), VL("$v1")), COL("blue"), WRITE(VL("$v1"), 96, "flat"), IFX(Q("eq", 6, "$v1"), [PRINT(TX2("ستة! 🎉", "Six! 🎉"))])] },
+  { ar: "صورة أم كتابة؟", en: "Heads or tails?", cat: "rnd", t: ["عدد عشوائي من 1 إلى 2 يصبح رمي عملة: «إذا» العدد 1 فهي صورة، «وإلا» فهي كتابة", "A random number from 1 to 2 becomes a coin: «if» it is 1 it is heads, «else» tails"],
+    v: [V("v1", "العملة", "coin", "coin")],
+    p: [RNDSET("v1", 1, 2), IFX(Q("eq", 1, "$v1"), [COL("orange"), PRINT(TX2("صورة 🦅", "Heads 🦅")), WRITE(TX2("صورة", "Heads"), 64, "flat")], [], [COL("green"), PRINT(TX2("كتابة ✍️", "Tails ✍️")), WRITE(TX2("كتابة", "Tails"), 64, "flat")])] },
+  { ar: "60 رمية: كم مرة جاءت الستة؟", en: "60 throws: how many sixes?", cat: "rnd", t: ["«كرّر 60»: نرد جديد في كل لفة، و«إذا» جاءت 6 يزيد العدّاد 1. نتوقّع قرابة 10، لكن العدد يتغيّر في كل مرة", "Repeat 60: a new dice every lap, and «if» it is 6 the counter grows by 1. We expect about 10, but it changes every time"],
+    v: [V("v1", "النرد", "dice", "dice"), V("v2", "الستات", "sixes", "sixes")],
+    p: [ASG("v2", 0), R(60, RNDSET("v1", 1, 6), IFX(Q("eq", 6, "$v1"), [ASG("v2", "$v2", "+", 1)])), PRINT(TX2("عدد الستات في 60 رمية:", "Sixes in 60 throws:"), VL("$v2")), COL("red"), WRITE(VL("$v2"), 96, "flat")] },
+  { ar: "مدينة بأطوال عشوائية", en: "A city of random heights", cat: "rnd", t: ["كل عمارة ارتفاعها عشوائي: السلحفاة تصعد بالارتفاع، ثم تنزل به نفسه، فتبقى على الأرض", "Each building has a random height: the turtle goes up by it, then down by the same, so it stays on the ground"],
+    v: [V("v1", "الارتفاع", "height", "height")],
+    p: [PEN("up"), TURN(90, "l"), FD(200), TURN(90), PEN("down"), PEN("down", 3),
+      R(10, RNDSET("v1", 40, 200), COL("random"), FD("$v1"), TURN(90), FD(36), TURN(90), FD("$v1"), TURN(90, "l"), FD(4), TURN(90, "l"))] },
+  { ar: "سماء النجوم", en: "A sky of stars", cat: "rnd", t: ["متغيّران عشوائيان: المسافة والحجم، والاستدارة أيضًا عشوائية. لا تتكرّر السماء مرتين", "Two random variables, the distance and the size, and a random turn too. The sky never comes out the same twice"],
+    v: [V("v1", "المسافة", "gap", "gap"), V("v2", "الحجم", "size", "size2")],
+    p: [R(30, PEN("up"), RNDSET("v1", 30, 260), RNDSET("v2", 15, 60), FD("$v1"), PEN("down"), COL("random"), S("star", "$v2"), PEN("up"), BK("$v1"), TURN(RND(5, 30)))] },
 ];
 // the examples' sections, in the order a child learns them (owner, 19 Dec 2026). Display only: data-ex stays the index in EXAMPLES.
 // Each section lists its cards in the order of the course (18 Dec 2026): one new idea at a time, easy before hard.
@@ -298,7 +315,7 @@ const EXCATS = [
   // print: a text, the word vs the variable, compute, print once after a loop, debug, print + if, print + else-if;
   // then write: flat numbers, labels, a ruler, a compass, a bar chart, a nested-loop table; then turned words, a name in a star, languages
   ["print", "اطبع واكتب", "Print and write", [52, 53, 54, 60, 55, 59, 70, 56, 62, 64, 65, 63, 69, 57, 66, 58]],
-  ["rnd", "🎲 العدد العشوائي", "🎲 Random numbers", [85, 86, 87]],                        // in a box, then in a variable, then a variable used twice (20 Dec 2026)
+  ["rnd", "🎲 العدد العشوائي", "🎲 Random numbers", [88, 89, 85, 86, 90, 87, 91, 92]],                        // in a box, then in a variable, then a variable used twice (20 Dec 2026)
   ["time", "الوقت والتكرار الذي لا ينتهي", "Time and endless loops", [43, 44, 80, 45, 46, 68, 47, 48, 49, 50, 61]],   // wait, forever, timer, stopwatch, clock, while, do-while, countdown
   ["brk", "اكسر الحلقة", "Break the loop", [76, 78, 84, 82, 81]],                              // «⛔ اكسر الحلقة» (20 Dec 2026)
   ["proj", "مشاريع تجمع كل شيء", "Projects that combine everything", [39, 40, 51, 67]],
