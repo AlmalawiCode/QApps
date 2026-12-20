@@ -240,7 +240,9 @@ function machine(p, o = {}) {
         }
         env[b.v] = r; snap = Object.assign({}, env); note(b, "asg", path, it, ns, s0, { steps });
       }
-      else if (b.t === "repeat") { const n = Math.trunc(clamp(numIn(b.n, ["كرّر", "Repeat"]), 0, LIMITS.repeat));   // the count is read once, when the loop starts; a whole number ≥ 0, as Python int()
+      else if (b.t === "repeat") { const n0 = Math.trunc(numIn(b.n, ["كرّر", "Repeat"]));   // the count is read once, when the loop starts; a whole number, as Python int(); below 0 = no laps
+        if (n0 > LIMITS.repeat) throw kidErr(`«كرّر» يصل إلى ${nf(LIMITS.repeat)} مرة على الأكثر، والعدد هنا ${nf(n0)}.`, `«Repeat» goes up to ${nf(LIMITS.repeat)} times at most, and the count here is ${nf(n0)}.`);   // never cut a loop silently
+        const n = Math.max(0, n0);
         try {
           for (let k = 0; k < n && !M.over; k++) {
             note(b, "lap", path, it.concat(k + 1), ns.concat(n), M.segs.length);
