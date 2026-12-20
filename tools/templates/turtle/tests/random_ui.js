@@ -98,6 +98,10 @@ const { URL0, OUT, sleep, launch, link } = require('./lib');
       const j = await pg.evaluate(() => ({ segs: job && job.segs.length, err: job && job.err }));
       ok(j.segs > 10 && !j.err, `${dev}: example ${k} draws ${j.segs} lines, no error`);
       await pg.screenshot({ path: OUT + `random_ex${k}_${dev}.png` });
+      if (mob) {                                     // the note above never covers «📦 اسحب متغيّرًا» (a wide program squeezed it, 20 Dec 2026)
+        const g = await pg.evaluate(() => { const f = document.querySelector('.panel > .from'), v = $('vchips'); return !f || v.hidden ? null : [f.getBoundingClientRect().bottom, v.getBoundingClientRect().top, f.scrollHeight, f.clientHeight]; });
+        ok(!g || (g[0] <= g[1] + 0.5 && g[2] <= g[3] + 1), `${dev}: example ${k}: the note ends above the variable row ${JSON.stringify(g)}`);
+      }
     }
     await pg.close();
   }

@@ -35,6 +35,7 @@ body[data-tab="draw"] .stagecard, body[data-tab="code"] .panel, body[data-tab="e
 .panel { flex-direction:column; overflow-y:auto; overscroll-behavior:contain; padding:12px 12px 0; background:var(--paper); }
 #exOpen { display:none; }
 .panel .prog { flex:0 0 auto; }
+.panel > * { flex-shrink:0; }   /* nothing in the column is squeezed: a wide program made the 2-line note 22 px tall, and its 2nd line covered «📦 اسحب متغيّرًا» (20 Dec 2026) */
 .runbar { display:flex; position:sticky; bottom:0; margin:auto -12px 0; padding:10px 12px calc(10px + env(safe-area-inset-bottom) * 0); background:linear-gradient(transparent, var(--paper) 30%); }
 .runbar .btn { flex:1; justify-content:center; font-size:19px; min-height:52px; }
 
