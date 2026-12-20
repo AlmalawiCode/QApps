@@ -293,6 +293,8 @@
     .blk.asg, .mi.asg, .stepchip.asg { background:var(--var); }
     .stepchip.err { background:#b3261e; }
     .blk.asg .eq { font-size:20px; font-weight:900; margin:0 2px; }
+    .blk.rnd, .mi.rnd, .stepchip.rnd { background:#7c3aed; }   /* «🎲 الطول = عدد عشوائي من … إلى …» (20 Dec 2026) */
+    .blk.rnd .eq { font-size:20px; font-weight:900; margin:0 2px; }
     .blk .vsel, .blk .subj, .blk.cond select[data-k="k"], .blk .opsel { field-sizing:content; }   /* as wide as the chosen word (browsers that support it) */
     /* «📦 المتغيّرات»: a small label on the drawing's top corner (opposite the step header); display only, taps go to the drawing */
     .varsbox { position:absolute; top:8px; inset-inline-end:8px; z-index:2; max-width:40%; pointer-events:none; display:flex; flex-direction:column; gap:1px;
@@ -363,6 +365,11 @@
       font-size:16px; font-weight:800; color:#fff; user-select:auto; border-radius:0 0 14px 14px; border-start-end-radius:14px; }
     /* real-time values «🕒 الثانية الآن»: ready-made values, in the time colour */
     .vpill.clk, .vmenu button.clk { background:var(--time); color:#fff; }
+    /* 🎲 a random number (20 Dec 2026): a dashed frame around «🎲 [from] إلى [to]», so it clearly differs from one number */
+    .rndv { display:inline-flex; align-items:center; gap:3px; border:2px dashed rgba(255,255,255,.9); border-radius:12px; padding:0 4px; background:rgba(15,27,45,.22); white-space:nowrap; }
+    .vmenu button.rnd { background:#7c3aed; color:#fff; }
+    .rndv .to { font-style:normal; font-size:.85em; opacity:.9; }
+    .numpop .nrnd { background:#7c3aed; color:#fff; }
     .blk select option.clk { color:var(--time); font-weight:800; }
     .varsbox .vrow.clk i { color:var(--time); }
     @media (pointer: coarse) { .lbtn { min-height:36px; } .lmenu button { padding:9px 12px; } }

@@ -144,14 +144,22 @@ function xSteps(x, get) {
 function machine(p, o = {}) {
   const trace = o.trace || null, vs = o.vs, rand = o.seed == null ? Math.random : seeded(o.seed);
   const M = { segs: [], over: false, err: null, env: {}, notes: 0, waits: 0, c0: 0, inked: 0, why: null, box: o.box ? [Infinity, Infinity, -Infinity, -Infinity] : null,
-    out: { lines: [], n: 0 }, clears: 0 };
+    out: { lines: [], n: 0 }, clears: 0, rv: [] };   // rv: the random numbers picked since the last step (step by step shows them)
   let x = 0, y = 0, h = -90, color = COLORS.ink.v, penUp = false, penRnd = false, penW = 1, penS = null, dist = 0;
   M.pose = () => ({ x, y, h });
   // variables: a variable has no value until a «=» line gives it one; a number box that holds a variable is read when its block runs
   const ids = new Set((vs || []).map(v => v.id)), nm = id => { const v = (vs || []).find(o => o.id === id); return v ? v.name : "?"; };
   const env = M.env;
   let snap = ids.size ? {} : null;                 // the values now, shared by the segments drawn until the next change
+  // a random whole number from lo to hi, both ends included (Python random.randint); lo above hi stops the program, as in Python
+  const pick = (lo, hi, word) => {
+    lo = numV(lo); hi = numV(hi);
+    if (!Number.isInteger(lo) || !Number.isInteger(hi)) throw kidErr(`«${word[0]}» يحتاج عددين صحيحين، مثل 1 و 100، لا أعدادًا فيها كسر.`, `“${word[1]}” needs two whole numbers, such as 1 and 100, not numbers with a fraction.`, "TypeError");
+    if (lo > hi) throw kidErr(`«${word[0]}»: الرقم الأول (${lo}) أكبر من الثاني (${hi}). اجعل «من» أصغر من «إلى» أو مثله.`, `“${word[1]}”: the first number (${lo}) is bigger than the second (${hi}). Make «from» smaller than «to», or the same.`, "ValueError");
+    const r = lo + Math.floor(rand() * (hi - lo + 1)); if (M.rv.length < 20) M.rv.push(r); return r;
+  };
   const val = v => {                               // reading a variable before any «=» gave it a value stops the program (Python: NameError)
+    if (isRnd(v)) return pick(v.r[0], v.r[1], ["عدد عشوائي", "Random number"]);   // 🎲 in a number box: a new number each time the line runs
     if (!isRef(v)) return v;
     const id = v.slice(1);
     if (CLOCKS[id]) { const n = clockNow(id); if (env[id] !== n) { env[id] = n; snap = Object.assign({}, env); } return n; }   // «الثانية الآن»: read now
@@ -178,10 +186,11 @@ function machine(p, o = {}) {
     if (st !== nt && (c.k === "lt" || c.k === "gt")) throw kidErr("لا أستطيع أن أقارن نصًّا برقم. قارن نصًّا بنص، أو رقمًا برقم.", "I cannot compare a text with a number. Compare a text with a text, or a number with a number.", "TypeError");
   };
   const note = (b, kind, path, it, ns, s0, extra) => {
+    const rv = M.rv.length ? M.rv.splice(0) : null;   // the random numbers of this step (emptied always, so they never pile up)
     M.notes++;                                     // counted always: «ارسم الباقي» after step by step skips this many
     if (!trace) return;
     if (trace.length >= MAXTRACE) { trace.cut = true; return; }
-    trace.push(Object.assign({ b, kind, path, it, ns, s0, s1: M.segs.length, c0: M.c0, x, y, h, pen: color, rnd: penRnd, up: penUp, env: snap, o: M.out.n }, extra));
+    trace.push(Object.assign({ b, kind, rv, path, it, ns, s0, s1: M.segs.length, c0: M.c0, x, y, h, pen: color, rnd: penRnd, up: penUp, env: snap, o: M.out.n }, extra));
   };
   const walk = (n, path, it) => {
     const r = h * Math.PI / 180, nx = x + n * Math.cos(r), ny = y + n * Math.sin(r);
@@ -239,6 +248,10 @@ function machine(p, o = {}) {
             : kidErr(`لا يمكن القسمة على صفر${md}.`, `You cannot divide by zero${md}.`, "ZeroDivisionError");
         }
         env[b.v] = r; snap = Object.assign({}, env); note(b, "asg", path, it, ns, s0, { steps });
+      }
+      else if (b.t === "rnd" && ids.has(b.v)) {     // «🎲 الطول = عدد عشوائي من 1 إلى 100»: a new number each time this line runs
+        const w = ["عدد عشوائي", "Random number"];
+        env[b.v] = pick(numIn(b.lo, w), numIn(b.hi, w), w); snap = Object.assign({}, env); note(b, "rnd", path, it, ns, s0);
       }
       else if (b.t === "repeat") { const n0 = Math.trunc(numIn(b.n, ["كرّر", "Repeat"]));   // the count is read once, when the loop starts; a whole number, as Python int(); below 0 = no laps
         if (n0 > LIMITS.repeat) throw kidErr(`«كرّر» يصل إلى ${nf(LIMITS.repeat)} مرة على الأكثر، والعدد هنا ${nf(n0)}.`, `«Repeat» goes up to ${nf(LIMITS.repeat)} times at most, and the count here is ${nf(n0)}.`);   // never cut a loop silently
@@ -345,4 +358,5 @@ function condText(b, yes = true, env) {           // «اللفة 4 زوجية»
   return T(`${yes ? "" : isRef(b.on) ? "ليس " : "ليست "}${testWord(b)}${n}`, `${yes ? "is" : "is not"} ${t.en}${n}`);
 }
 const subjNow = (c, it, env) => isRef(c.on) ? `${vname(c.on)} (${dval(c.on, env)})` : T(`اللفة ${lapOf(c, it)}`, `lap ${lapOf(c, it)}`);
-const fmt = (x, env) => isRef(x) ? (env ? `${vname(x)} (${dval(x, env)})` : vname(x)) : isTxt(x) ? `«${txtOf(x)}»` : isFl(x) ? nf(new Flt(x.f)) : nf(x);   // a number, or a variable's name (and its value now)
+const rndWords = x => T(`🎲 عدد عشوائي من ${nf(x.r[0])} إلى ${nf(x.r[1])}`, `🎲 a random number from ${nf(x.r[0])} to ${nf(x.r[1])}`);
+const fmt = (x, env) => isRnd(x) ? rndWords(x) : isRef(x) ? (env ? `${vname(x)} (${dval(x, env)})` : vname(x)) : isTxt(x) ? `«${txtOf(x)}»` : isFl(x) ? nf(new Flt(x.f)) : nf(x);   // a number, or a variable's name (and its value now)

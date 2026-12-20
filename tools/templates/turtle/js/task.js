@@ -22,7 +22,7 @@ const SOLVED_KEY = "qapps-learn-tasks";
 // points are taken every (diagonal / step) steps; up to `slack` of the points may miss (rounding at line ends)
 const TOL = { rel: 0.02, min: 3, max: 8, step: 160, slack: 0.005, colour: 0.02, seed: 7 };
 const KNAME = { fd: ["تقدّم", "Forward"], bk: ["ارجع", "Back"], turn: ["استدر", "Turn"], shape: ["ارسم شكلًا", "Draw a shape"],
-  repeat: ["كرّر", "Repeat"], color: ["لون", "Colour"], pen: ["القلم", "Pen"], if: ["إذا", "If"], asg: ["=", "="],
+  repeat: ["كرّر", "Repeat"], color: ["لون", "Colour"], pen: ["القلم", "Pen"], if: ["إذا", "If"], asg: ["=", "="], rnd: ["عدد عشوائي", "Random number"],
   forever: ["كرّر دائمًا", "Repeat forever"], timer: ["كل N ثانية", "Every N seconds"], while: ["كرّر طالما", "Repeat while"],
   do: ["نفّذ ثم كرّر طالما", "Do, then repeat while"], wait: ["انتظر", "Wait"], clear: ["امسح الورقة", "Clear the paper"],
   print: ["اطبع", "Print"], write: ["اكتب على الورقة", "Write on the paper"] };

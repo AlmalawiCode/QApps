@@ -17,31 +17,46 @@
 /* ---------------- block editor ---------------- */
 const hasLoop = list => list.some(x => x.t === "repeat" || x.t === "loop" || (x.t === "if" && kidsOf(x).some(hasLoop)));
 function opts(map, cur) { return Object.entries(map).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${L === "ar" ? v.ar : v.en}</option>`).join(""); }
-const STEP = { size: 10, n: 1, deg: 1, sec: 0.5 };  // forward moves by 10, repeat and turn by 1, seconds by 0.5
+const STEP = { size: 10, n: 1, deg: 1, sec: 0.5, lo: 1, hi: 1 };  // forward moves by 10, repeat and turn by 1, seconds by 0.5
 const COARSE = matchMedia("(pointer: coarse)").matches;           // a finger: no keyboard for numbers until «⌨»
 const numW = v => `calc(${Math.max(2, String(v).length)}ch + 16px)`;   // the box is as wide as its number
 const clockIds = () => clocksOn ? Object.keys(CLOCKS) : [];   // the real-time values offered in the menus
 // item: the box is a value item of «اطبع» / «اكتب»: its ▾ menu is always there and starts with «✎ نص» (make it a text)
-function numIn(key, v, lo, hi, step, item) {
+function numIn(key, v, lo, hi, step, item, noRnd) {
   step = step || STEP[key] || 1;
+  const rok = !item && !noRnd;                       // 🎲 may go here (not in questions, items, the timer, or the range of 🎲 itself)
+  if (isRnd(v)) {                                   // «🎲 [1] إلى [100] ▾»: two small number boxes; ▾ goes back to a number or a variable
+    const one = i => `<input type="text" class="numbox" inputmode="${COARSE ? "none" : "numeric"}" data-im="numeric" autocomplete="off" spellcheck="false" data-k="${key}" data-ri="${i}" ` +
+      `data-st="${step}" value="${v.r[i]}" min="${lo}" max="${hi}" style="width:${numW(v.r[i])}" aria-label="${i ? T("إلى: أكبر رقم يمكن أن يأتي", "to: the biggest number that can come") : T("من: أصغر رقم يمكن أن يأتي", "from: the smallest number that can come")}">`;
+    return `<span class="nv"><span class="rndv" title="${T("عدد عشوائي: يتغيّر كل مرة يعمل هذا السطر", "A random number: it changes every time this line runs")}">🎲 ${one(0)} <i class="to">${T("إلى", "to")}</i> ${one(1)}</span>` +
+      `<button type="button" class="vbtn" data-vopen aria-haspopup="true" aria-expanded="false" title="${T("رقم أو متغيّر أو عدد عشوائي", "A number, a variable or a random number")}">▾</button>${valMenu(key, v, lo, hi, item, rok)}</span>`;
+  }
   const dec = key === "sec";                        // seconds keep one decimal (0.1 … 60)
   // a slim number box; touching it opens the number window (cards.js: − ＋, ready values, ⌨) — no − ＋ beside it (owner chose 3-A, 19 Dec 2026).
   // On a phone the keyboard stays closed (inputmode none) until «⌨» in that window is pressed.
   const box = isRef(v) ? "" : `<span class="num"><input type="text" class="numbox" inputmode="${COARSE ? "none" : dec ? "decimal" : "numeric"}" data-im="${dec ? "decimal" : "numeric"}" autocomplete="off" spellcheck="false" ` +
-    `data-k="${key}" data-st="${step}" value="${v}" min="${lo}" max="${hi}"${dec ? ` step="0.1" data-dec="1"` : ""} style="width:${numW(v)}" aria-label="${T("رقم: المسه لتغييره", "A number: touch it to change it")}"></span>`;
+    `data-k="${key}" data-st="${step}" value="${v}" min="${lo}" max="${hi}"${rok ? ' data-rok="1"' : ""}${dec ? ` step="0.1" data-dec="1"` : ""} style="width:${numW(v)}" aria-label="${T("رقم: المسه لتغييره", "A number: touch it to change it")}"></span>`;
   if (!vars.length && !clocksOn && !isRef(v) && !item) return box;   // no variables yet: the plain number box, as before
   // a number box may hold a variable: a small ▾ (or the variable's pill) opens «رقم» + the variables (+ the real-time values)
   const open = isRef(v) ? `<button type="button" class="vpill${isClk(v) ? " clk" : ""}" data-vopen data-vk="${key}" aria-haspopup="true" aria-expanded="false">${esc(vname(v))}<span class="caret">▾</span></button>`
     : `<button type="button" class="vbtn" data-vopen aria-haspopup="true" aria-expanded="false" title="${T("رقم أو متغيّر", "A number or a variable")}">▾</button>`;
-  const menu = valMenu(key, v, lo, hi, item);
+  const menu = valMenu(key, v, lo, hi, item, rok);
   return `<span class="nv">${box}${open}${menu}</span>`;
 }
 // the ▾ menu of a number box: «رقم», the variables, the real-time values (+ «✎ نص» first for an item; item = "text": it is a text now)
-function valMenu(key, v, lo, hi, item) {
-  return `<span class="vmenu" role="menu" hidden>${item ? textOpt(item === "text") : ""}<button type="button" role="menuitem" class="${isRef(v) || item === "text" ? "" : "on"}" data-vset="" data-vk="${key}" data-lo="${lo}" data-hi="${hi}">${T("رقم", "a number")}</button>` +
+function valMenu(key, v, lo, hi, item, rok) {
+  return `<span class="vmenu" role="menu" hidden>${item ? textOpt(item === "text") : ""}<button type="button" role="menuitem" class="${isRef(v) || isRnd(v) || item === "text" ? "" : "on"}" data-vset="" data-vk="${key}" data-lo="${lo}" data-hi="${hi}">${T("رقم", "a number")}</button>` +
     vars.map(x => `<button type="button" role="menuitem" class="v${v === "$" + x.id ? " on" : ""}" data-vset="$${x.id}" data-vk="${key}">${esc(x.name)}</button>`).join("") +
-    clockIds().map(id => `<button type="button" role="menuitem" class="clk${v === "$" + id ? " on" : ""}" data-vset="$${id}" data-vk="${key}">🕒 ${T(CLOCKS[id].ar, CLOCKS[id].en)}</button>`).join("") + `</span>`;
+    clockIds().map(id => `<button type="button" role="menuitem" class="clk${v === "$" + id ? " on" : ""}" data-vset="$${id}" data-vk="${key}">🕒 ${T(CLOCKS[id].ar, CLOCKS[id].en)}</button>`).join("") +
+    (rok ? `<button type="button" role="menuitem" class="rnd${isRnd(v) ? " on" : ""}" data-vset="@rnd" data-vk="${key}" data-lo="${lo}" data-hi="${hi}">🎲 ${T("عدد عشوائي", "a random number")}</button>` : "") + `</span>`;
 }
+// a number box becomes «🎲 from … to …»: a range that suits the box (forward 1–100, repeat 1–10, turn 1–360 …), inside its limits
+function rndFor(b, k, lo, hi) {
+  const d = k === "deg" ? [1, 360] : k === "w" ? [1, 10] : k === "sec" ? [1, 3] : k === "size" ? (b.t === "write" ? [12, 48] : [20, 150]) : b.t === "repeat" ? [1, 10] : [1, 100];
+  const c = x => Math.min(hi, Math.max(Math.ceil(lo), x));
+  return RND(c(d[0]), c(d[1]));
+}
+function toRandom(inp) { const b = ownerOf(inp), k = inp.dataset.k; b[k] = rndFor(b, k, +inp.min, +inp.max); changed(); }   // «🎲» in the number window
 const textOpt = on => `<button type="button" role="menuitem" class="txt${on ? " on" : ""}" data-tset="1">✎ ${T("نص", "text")}</button>`;   // also a question's value (owner of the menu: no [data-item])
 // one item of «اطبع» / «اكتب على الورقة» (k = its place). A text: «[typed text]» in a dotted frame, so it clearly differs from a
 // variable (the lesson of «العمر» the word vs العمر the variable); a value: the number box / variable pill of «=». del: show ✕
@@ -280,7 +295,7 @@ function askHTML(c, depth) {
   const n = !TESTS[c.k].num ? "" : isTxt(c.n)
     ? `<span class="nv"><span class="ptxt" title="${T("نص", "A text")}">«<input type="text" data-k="qtxt" maxlength="${LIMITS.text}" dir="auto" autocomplete="off" spellcheck="false" value="${esc(txtOf(c.n))}" aria-label="${T("النص", "the text")}">»</span>` +
       `<button type="button" class="vbtn" data-vopen aria-haspopup="true" aria-expanded="false">▾</button>${valMenu("n", null, lo, 1000, "text")}</span>`
-    : numIn("n", c.n, lo, 1000, null, cmp ? "q" : false);
+    : numIn("n", c.n, lo, 1000, null, cmp ? "q" : false, true);
   const ring = (v, d) => { const dd = d - 1 - v; return dd === 0 ? T("الخارجية", "outer") : v === 0 ? T("الداخلية", "inner") : d <= 3 ? T("الوسطى", "middle") : T(`رقم ${dd + 1}`, `no. ${dd + 1}`); };   // 4–5 loops: the middle ones by number, counted from the outer one
   if (!vars.length && !clocksOn) {                  // no variables: the question is about the lap (the page as before)
     const lvl = depth > 1                            // more than one loop around: which loop's lap?
@@ -335,6 +350,8 @@ function blockHTML(b, path, depth) {
       `<div class="ft">` + (fs.length < MAXELIF ? `<button type="button" class="addf" data-addf title="${T("سؤال آخر قبل «وإلا»", "Another question before «else»")}">＋ ${T("وإلا إذا", "else if")}</button>` : "") +
       (hasElse ? "" : addHTML(path + ".e.", depth, `＋ ${T("وإلا", "else")}`, T("ما يُنفَّذ إذا لم يتحقّق الشرط", "What to do when it is not true"))) + `</div>`;
   }
+  else if (b.t === "rnd") inner = `<span class="xline">${varSel(b)} <b class="eq">=</b> <span class="rndv" title="${T("عدد عشوائي: يتغيّر كل مرة يعمل هذا السطر", "A random number: it changes every time this line runs")}">🎲 ` +
+    `${numIn("lo", b.lo, -1000, 1000, 1, false, true)} <i class="to">${T("إلى", "to")}</i> ${numIn("hi", b.hi, -1000, 1000, 1, false, true)}</span></span>`;   // «🎲 الطول = عدد عشوائي من 1 إلى 100» (owner, 20 Dec 2026)
   else if (b.t === "wait") inner = `⏳ ${T("انتظر", "Wait")} ${numIn("sec", b.sec, LIMITS.secMin, LIMITS.secMax)} ${T("ثانية", "s")}`;
   else if (b.t === "clear") inner = `🧽 ${T("امسح الورقة", "Clear the paper")}`;
   else if (b.t === "brk") inner = `⛔ ${T("اكسر الحلقة", "Break the loop")} <small class="brkw">${T("اخرج من الحلقة الآن", "leave the loop now")}</small>`;
@@ -349,7 +366,7 @@ function blockHTML(b, path, depth) {
     const lctl = lvl ? ctl.replace('<span class="ctl">', `<span class="ctl"><span class="ctlw">${lw}</span>`) : ctl;   // the words, in the bar of ▲▼✕
     const head = b.t === "repeat" ? `${lpick(b, T("كرّر", "Repeat"))} ${numIn("n", b.n, 1, LIMITS.repeat)} ${T("مرة", "times")}`
       : b.lp === "forever" ? lpick(b, T("كرّر دائمًا ∞", "Repeat forever ∞"))
-      : b.lp === "timer" ? `${lpick(b, T("⏱ كل", "⏱ Every"))} ${numIn("sec", b.sec, LIMITS.secMin, LIMITS.secMax)} ${T("ثانية، كرّر", "s, repeat")}`
+      : b.lp === "timer" ? `${lpick(b, T("⏱ كل", "⏱ Every"))} ${numIn("sec", b.sec, LIMITS.secMin, LIMITS.secMax, null, false, true)} ${T("ثانية، كرّر", "s, repeat")}`
       : b.lp === "while" ? `${lpick(b, T("كرّر طالما", "Repeat while"))} ${askHTML(b, depth)}`
       : lpick(b, T("نفّذ", "Do"));
     // «نفّذ … ثم كرّر طالما»: the question sits in the FOOT, because it is asked after the body
@@ -408,6 +425,11 @@ $("prog").addEventListener("change", e => {
     if (el.value.startsWith("lap")) { delete b.on; b.lv = +el.value.slice(3); } else { b.on = el.value; b.lv = 0; }
     changed(); return;
   }
+  if (el.dataset.ri != null && isRnd(b[k])) {        // «🎲 [from] إلى [to]»: whole numbers inside the box's limits (from above to = a clear message when it runs)
+    const i = +el.dataset.ri, r = readNum(el.value);
+    if (r === null) { badNum(); el.value = b[k].r[i]; return; }
+    b[k].r[i] = Math.min(+el.max, Math.max(+el.min, Math.round(r))); el.value = b[k].r[i]; renderCode(); stale(); saveHash(); return;
+  }
   if (el.tagName === "SELECT") { b[k] = k === "lv" ? +el.value : el.value; if (el.closest(".blk.cond, .blk.loop") === el.closest(".blk")) { changed(); return; } }
   else { const lo = +el.min, hi = +el.max, r = readNum(el.value);   // digits of any language (١٢، १२، １２ …); not a number: the old value stays
     if (r === null) { badNum(); el.value = isRef(b[k]) ? lo : b[k]; return; }
@@ -462,9 +484,11 @@ $("prog").addEventListener("click", e => {
   }
   if (vset) {                                       // a number box: «رقم» or a variable
     const b = ownerOf(vset), k = vset.dataset.vk, to = vset.dataset.vset;
-    if (to) b[k] = to;
+    if (to === "@rnd") { if (!isRnd(b[k])) b[k] = rndFor(b, k, +vset.dataset.lo, +vset.dataset.hi); }
+    else if (to) b[k] = to;
+    else if (isRnd(b[k])) b[k] = b[k].r[1];          // «رقم» after 🎲: the biggest number of the range
     else if (isTxt(b[k])) b[k] = toNum(b[k]);
-    else if (isRef(b[k])) { const lo = +vset.dataset.lo, hi = +vset.dataset.hi; b[k] = Math.min(hi, Math.max(lo, k === "w" || k === "a" || k === "b" || k === "sec" ? 1 : k === "size" ? (b.t === "write" ? 18 : 100) : 10)); }
+    else if (isRef(b[k])) { const lo = +vset.dataset.lo, hi = +vset.dataset.hi; b[k] = Math.min(hi, Math.max(lo, k === "w" || k === "a" || k === "b" || k === "sec" || k === "lo" ? 1 : k === "hi" ? 100 : k === "size" ? (b.t === "write" ? 18 : 100) : 10)); }
     changed(); return;
   }
   const padd = e.target.closest("[data-padd]");
@@ -506,6 +530,11 @@ $("prog").addEventListener("click", e => {
       const opened = () => { if (typeof xpOpenAt === "function") xpOpenAt(pre + (list.length - 1)); };
       if (vars.length) { list.push(KIND[kind].make(vars[0].id)); changed(); opened(); }
       else askVar(id => { if (id) { list.push(KIND[kind].make(id)); changed(); opened(); } });
+      return;
+    }
+    if (kind === "rnd") {                           // «🎲 متغيّر = عدد عشوائي» needs a variable too: none yet → make one first
+      if (vars.length) { list.push(KIND[kind].make(vars[0].id)); changed(); }
+      else askVar(id => { if (id) { list.push(KIND[kind].make(id)); changed(); } });
       return;
     }
     if (kind === "while" || kind === "do") { addAsk(kind, list, list.length, +box.dataset.d); return; }

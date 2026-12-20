@@ -19,8 +19,13 @@ function lapUsed(list, up) {
 /* ---------------- code view ---------------- */
 let codeKind = "logo";
 const vcode = id => { if (CLOCKS[id]) return CLOCKS[id].py; const v = vars.find(x => x.id === id); return v ? v.code : "x"; };
-const pv = x => isTxt(x) ? pyStr(txtOf(x)) : isRef(x) ? vcode(x.slice(1)) : isFl(x) ? nf(new Flt(x.f)) : x;          // Python: a number, a text "سارة" or a variable's name (or time.localtime().tm_sec)
-const lg = x => isTxt(x) ? logoWord(txtOf(x)) : isClk(x) ? CLOCKS[x.slice(1)].logo : isRef(x) ? ":" + vcode(x.slice(1)) : isFl(x) ? x.f : x;    // Logo: a number, "word, or :name (or SECOND)
+const pv = x => isRnd(x) ? `random.randint(${x.r[0]}, ${x.r[1]})` : isTxt(x) ? pyStr(txtOf(x)) : isRef(x) ? vcode(x.slice(1)) : isFl(x) ? nf(new Flt(x.f)) : x;          // Python: a number, a text "سارة" or a variable's name (or time.localtime().tm_sec)
+const lg = x => isRnd(x) ? lgRnd(x.r[0], x.r[1], true) : isTxt(x) ? logoWord(txtOf(x)) : isClk(x) ? CLOCKS[x.slice(1)].logo : isRef(x) ? ":" + vcode(x.slice(1)) : isFl(x) ? x.f : x;    // Logo: a number, "word, or :name (or SECOND)
+// Logo's RANDOM n gives 0 … n−1, so «from lo to hi» is lo + RANDOM (hi − lo + 1); with two numbers the count is worked out
+function lgRnd(lo, hi, par) {
+  const r = typeof lo === "number" && typeof hi === "number" ? (lo === 0 ? `RANDOM ${hi + 1}` : `${lo} + RANDOM ${hi - lo + 1}`) : `${lg(lo)} + RANDOM (${lg(hi)} - ${lg(lo)} + 1)`;
+  return par && /\s/.test(r) ? `(${r})` : r;
+}
 // a «=» line in Python: the same values, the same operations and brackets, in the same order (never +=)
 const pyG = t => t.neg && t.p.length === 1 && !(t.p[0] && Array.isArray(t.p[0].p)) ? `-${pv(t.p[0])}` : `${t.neg ? "-" : ""}(${pyX(t.p)})`;   // -size, -(2 + 3)
 const pyX = x => x.map((t, i) => i % 2 ? t : t && typeof t === "object" && Array.isArray(t.p) ? pyG(t) : pv(t)).join(" ");
@@ -74,7 +79,8 @@ function logoCode(list, ind, depth = 0) {
       (b.s && b.s !== "solid" ? `   ; ${T(`${STYLES[b.s].word[0]}: لا يوجد أمر له في Logo، يظهر في الصفحة فقط`, `${STYLES[b.s].word[1]}: Logo has no command for it; shown on the page only`)}` : "");
     if (b.t === "turn") return `${p}${b.dir === "l" ? "LT" : "RT"} ${lg(b.deg)}`;
     if (b.t === "color") return `${p}SETPENCOLOR ${COLORS[b.c] ? (COLORS[b.c].logo || '"' + COLORS[b.c].en) : rgbList(colVal(b.c))}`;
-    if (b.t === "asg") return `${p}MAKE "${vcode(b.v)} ${lgX(xOf(b))}${firstNote(b.v, "   ; ")}`;   // MAKE "age :age + 1
+    if (b.t === "asg") return `${p}MAKE "${vcode(b.v)} ${lgX(xOf(b))}${firstNote(b.v, "   ; ")}`;
+    if (b.t === "rnd") return `${p}MAKE "${vcode(b.v)} ${lgRnd(b.lo, b.hi)}   ; ${T(`عدد عشوائي من ${fmt(b.lo)} إلى ${fmt(b.hi)}`, `a random number from ${fmt(b.lo)} to ${fmt(b.hi)}`)}`;   // MAKE "age :age + 1
     if (b.t === "repeat") return `${p}REPEAT ${isRef(b.n) && fracVars.has(b.n.slice(1)) ? "INT " : ""}${lg(b.n)} [\n${lapUsed(b.body, 0) ? `${p}  MAKE "${VARS[depth]} REPCOUNT\n` : ""}${logoCode(b.body, ind + 2, depth + 1)}\n${p}]`;
     if (b.t === "wait") return `${p}WAIT ${isRef(b.sec) ? lg(b.sec) + " * 60" : Math.round(b.sec * 60)}   ; ${T(`${isRef(b.sec) ? vname(b.sec) : nf(b.sec)} ثانية (60 = ثانية واحدة)`, `${isRef(b.sec) ? vname(b.sec) : nf(b.sec)} s (60 = one second)`)}`;
     if (b.t === "clear") return `${p}CS`;
@@ -115,7 +121,8 @@ function pyCode(list, ind, depth = 0) {
     if (b.t === "turn") return `${p}t.${b.dir === "l" ? "left" : "right"}(${pv(b.deg)})`;
     if (b.t === "color" && b.c === "paper") return `${p}t.pencolor(t.getscreen().bgcolor())   # ${T("ممحاة: لون الورقة", "eraser: the paper colour")}`;
     if (b.t === "color") return b.c === "random" ? `${p}t.pencolor(random.choice(COLORS))   # ${T("لون عشوائي واحد", "one random colour")}` : `${p}t.pencolor("${COLORS[b.c] ? (COLORS[b.c].py || COLORS[b.c].en) : colVal(b.c)}")`;
-    if (b.t === "asg") return `${p}${vcode(b.v)} = ${pyX(xOf(b))}${firstNote(b.v, "   # ")}`;   // age = age + 1, as on the page (never +=)
+    if (b.t === "asg") return `${p}${vcode(b.v)} = ${pyX(xOf(b))}${firstNote(b.v, "   # ")}`;
+    if (b.t === "rnd") return `${p}${vcode(b.v)} = random.randint(${pv(b.lo)}, ${pv(b.hi)})${firstNote(b.v, "   # ")}`;   // both ends can come, as on the page   // age = age + 1, as on the page (never +=)
     if (b.t === "repeat") {                         // laps count from 1, as on the page
       const n = isRef(b.n) && fracVars.has(b.n.slice(1)) ? `int(${pv(b.n)})` : pv(b.n);   // a variable that may hold a decimal (from ÷): range() needs a whole number
       const head = lapUsed(b.body, 0) ? `${p}for ${VARS[depth]} in range(1, ${isRef(b.n) ? n + " + 1" : b.n + 1}):` : `${p}for _ in range(${n}):`;

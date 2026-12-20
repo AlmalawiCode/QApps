@@ -24,7 +24,7 @@ const RESERVED = new Set(("False None True and as assert async await break class
 const codeOk = c => /^[A-Za-z_][A-Za-z0-9_]{0,19}$/.test(c) && !RESERVED.has(c);
 function refsIn(list, out = new Set()) {           // ids of the variables a list of blocks uses
   for (const b of list) {
-    for (const k of ["n", "size", "deg", "w", "a", "sec"]) if (isRef(b[k])) out.add(b[k].slice(1));
+    for (const k of ["n", "size", "deg", "w", "a", "sec", "lo", "hi"]) if (isRef(b[k])) out.add(b[k].slice(1));
     if (b.t === "asg") xVals(xOf(b), t => { if (isRef(t)) out.add(t.slice(1)); });   // every value of a «=» line
     if (b.t === "asg" && Array.isArray(b.src)) b.src.forEach(t => { if (t && typeof t === "object" && t.v) out.add(t.v); });   // and every piece in its box (also while it is being typed)
     if (b.v) out.add(b.v);

@@ -216,7 +216,7 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     await p.click('#prog .blk.loop.timer > .body > .add [data-open]'); await p.click('#prog .blk.loop.timer > .body > .add [data-add="fd"]'); await sleep(80);
     await p.click('#prog .blk.loop.timer .blk.fd .vbtn'); await sleep(80);
     const vm = await p.$$eval('#prog .blk.loop.timer .blk.fd .vmenu button', x => x.map(b => b.textContent));
-    ok('number ▾ offers «🕒 الثانية الآن / الدقيقة الآن / الساعة الآن»', vm.join('|') === 'رقم|🕒 الثانية الآن|🕒 الدقيقة الآن|🕒 الساعة الآن', vm.join('|'));
+    ok('number ▾ offers «🕒 الثانية الآن / الدقيقة الآن / الساعة الآن»', vm.join('|') === 'رقم|🕒 الثانية الآن|🕒 الدقيقة الآن|🕒 الساعة الآن|🎲 عدد عشوائي', vm.join('|'));   // + 🎲 (20 Dec 2026)
     await p.click('#prog .blk.loop.timer .blk.fd .vmenu [data-vset="$@sec"]'); await sleep(80);
     ok('«تقدّم الثانية الآن»: a time-coloured pill', await p.$eval('#prog .blk.fd .vpill.clk', x => /الثانية الآن/.test(x.textContent)));
     // switch the timer to «طالما»: no variable yet → the «متغيّر جديد» window

@@ -274,6 +274,15 @@ const EXAMPLES = [
     p: [ASG("v1", 0), FOREVER(ASG("v1", "$v1", "+", 1), ASG("v2", "$v1", "%", 4), ASG("v3", "$v1", "%", 6),
       IFX(Q("eq", 0, "$v2"), [IFX(Q("eq", 0, "$v3"), [PRINT(TX2("وجدته:", "Found it:"), VL("$v1")), BRK()])])),
       PEN("up"), COL("orange"), WRITE(VL("$v1"), 72, "flat")] },
+  // 🎲 the random number (owner, 20 Dec 2026): directly in a box, then kept in a variable
+  { ar: "خطوات عشوائية", en: "Random steps", cat: "rnd", t: ["🎲 في خانة الرقم: «تقدّم» و«استدر» بعدد جديد في كل لفة، فالرسمة تتغيّر مع كل «ارسم»", "🎲 in a number box: forward and turn by a new number every lap, so the drawing changes with every «Draw»"],
+    p: [COL("blue"), PEN("down", 2), R(60, FD(RND(10, 60)), TURN(RND(30, 150)))] },
+  { ar: "مربعات بأحجام عشوائية", en: "Squares of random sizes", cat: "rnd", t: ["«🎲 الطول = عدد عشوائي» داخل «كرّر»: كل لفة يختار الكمبيوتر طولًا جديدًا، ويظهر في «📦 المتغيّرات»", "«🎲 size = random number» inside repeat: every lap the computer picks a new size, shown in «📦 Variables»"],
+    v: [V("v1", "الطول", "size", "size")],
+    p: [R(20, RNDSET("v1", 20, 150), COL("random"), S("sq", "$v1"), TURN(18))] },
+  { ar: "نجوم في أماكن عشوائية", en: "Stars in random places", cat: "rnd", t: ["المسافة عشوائية: السلحفاة تذهب بعيدًا بمقدارها، ترسم نجمة، ثم ترجع بالمسافة نفسها", "A random distance: the turtle goes that far, draws a star, then comes back by the same distance"],
+    v: [V("v1", "المسافة", "gap", "gap")],
+    p: [R(15, PEN("up"), RNDSET("v1", 50, 250), FD("$v1"), PEN("down"), COL("random"), S("star", 60), PEN("up"), BK("$v1"), TURN(24))] },
 ];
 // the examples' sections, in the order a child learns them (owner, 19 Dec 2026). Display only: data-ex stays the index in EXAMPLES.
 // Each section lists its cards in the order of the course (18 Dec 2026): one new idea at a time, easy before hard.
@@ -288,6 +297,7 @@ const EXCATS = [
   // print: a text, the word vs the variable, compute, print once after a loop, debug, print + if, print + else-if;
   // then write: flat numbers, labels, a ruler, a compass, a bar chart, a nested-loop table; then turned words, a name in a star, languages
   ["print", "اطبع واكتب", "Print and write", [52, 53, 54, 60, 55, 59, 70, 56, 62, 64, 65, 63, 69, 57, 66, 58]],
+  ["rnd", "🎲 العدد العشوائي", "🎲 Random numbers", [85, 86, 87]],                        // in a box, then in a variable, then a variable used twice (20 Dec 2026)
   ["time", "الوقت والتكرار الذي لا ينتهي", "Time and endless loops", [43, 44, 80, 45, 46, 68, 47, 48, 49, 50, 61]],   // wait, forever, timer, stopwatch, clock, while, do-while, countdown
   ["brk", "اكسر الحلقة", "Break the loop", [76, 78, 84, 82, 81]],                              // «⛔ اكسر الحلقة» (20 Dec 2026)
   ["proj", "مشاريع تجمع كل شيء", "Projects that combine everything", [39, 40, 51, 67]],

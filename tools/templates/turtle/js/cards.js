@@ -70,7 +70,7 @@ function openPop(inp) {
   pop.innerHTML = `<div class="nrow">${b(-big, "−" + f(big), T(`أنقص ${big}`, `Less by ${big}`))}${b(-st, "−", T("أنقص", "Less"))}` +
     `<span class="nval" aria-live="polite">${inp.value}</span>${b(st, "＋", T("زِد", "More"))}${b(big, "＋" + f(big), T(`زِد ${big}`, `More by ${big}`))}</div>` +
     `<div class="nquick">${quickFor(inp).map(v => `<button type="button" data-pq="${v}">${v}</button>`).join("")}</div>` +
-    `<div class="nfoot">${COARSE ? `<button type="button" class="ntype" data-ptype>⌨ ${T("اكتب الرقم", "Type it")}</button>` : ""}<button type="button" class="nok" data-pok>✓ ${T("تم", "Done")}</button></div>`;
+    `<div class="nfoot">${inp.dataset.rok ? `<button type="button" class="nrnd" data-prnd title="${T("رقم يختاره الكمبيوتر كل مرة يعمل هذا السطر", "A number the computer picks every time this line runs")}">🎲 ${T("عشوائي", "Random")}</button>` : ""}${COARSE ? `<button type="button" class="ntype" data-ptype>⌨ ${T("اكتب الرقم", "Type it")}</button>` : ""}<button type="button" class="nok" data-pok>✓ ${T("تم", "Done")}</button></div>`;
   pop.hidden = false; inp.classList.add("popon"); placePop();
 }
 function closePop() {
@@ -81,6 +81,7 @@ stepKeys(pop);
 pop.addEventListener("click", e => {
   const q = e.target.closest("[data-pq]");
   if (q && popInp) { popInp.value = q.dataset.pq; popInp.dispatchEvent(new Event("change", { bubbles: true })); showVal(); return; }
+  if (e.target.closest("[data-prnd]") && popInp) { const i = popInp; closePop(); toRandom(i); return; }   // «🎲»: the box becomes «🎲 from … to …»
   if (e.target.closest("[data-pok]")) { const i = popInp; closePop(); if (i) i.blur(); return; }
   if (e.target.closest("[data-ptype]") && popInp) {   // the keyboard, only when asked
     const i = popInp; closePop();

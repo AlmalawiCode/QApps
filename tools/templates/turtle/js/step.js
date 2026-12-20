@@ -47,6 +47,11 @@ function stepText(e) {
     const calc = mid.length ? ar + mid.map(esc).join(ar) : "";
     return esc(blockText(b)) + calc + ar + esc(T(`${nmv} الآن ${shownV(env[b.v])}`, `${nmv} is now ${shownV(env[b.v])}`));   // «الآن», not «صار»: right for every name (owner, 18 Dec 2026)
   }
+  if (e.kind === "rnd") {                          // «الطول = عدد عشوائي من 1 إلى 100 ← الكمبيوتر اختار 37 ← الطول الآن 37»
+    const nmv = vname("$" + b.v), ar = T(" ← ", " → ");
+    return esc(blockText(b, env)) + ar + T(`الكمبيوتر اختار ${shownV(env[b.v])} 🎲`, `the computer picked ${shownV(env[b.v])} 🎲`) + ar + esc(T(`${nmv} الآن ${shownV(env[b.v])}`, `${nmv} is now ${shownV(env[b.v])}`)) +
+      T("<small>داخل «كرّر» يختار عددًا جديدًا في كل لفة.</small>", "<small>Inside «Repeat» it picks a new number on every lap.</small>");
+  }
   if (e.kind === "turn") return T(`استدر ${b.dir === "l" ? "يسارًا" : "يمينًا"} ${fmt(b.deg, env)} درجة`, `Turn ${b.dir === "l" ? "left" : "right"} ${fmt(b.deg, env)}°`);
   if (e.kind === "pen") return b.p === "up"
     ? T(`ارفع القلم${penExtra(b, env)}<small>السلحفاة تمشي بعده بلا رسم، حتى «أنزل القلم».</small>`, `Pen up${penExtra(b, env)}<small>The turtle moves without drawing until «pen down».</small>`)
@@ -82,14 +87,15 @@ function stepShow() {
   job.pose = { x: e.x, y: e.y, h: e.h }; job.cur = [e.s0, e.s1]; pick = null; drawTop();
   $("stepN").textContent = T(`الخطوة ${step.i + 1} من ${step.trace.length}${step.trace.cut ? "+" : ""}`, `Step ${step.i + 1} of ${step.trace.length}${step.trace.cut ? "+" : ""}`);
   $("stepLoops").textContent = loopsText(e.it, e.ns);
-  $("stepChip").className = "stepchip " + e.kind; $("stepChip").innerHTML = stepText(e);   // texts are ours (names, numbers)
+  $("stepChip").className = "stepchip " + e.kind; $("stepChip").innerHTML = stepText(e) +   // 🎲 in a number box: the number it gave this time
+    (e.rv && e.kind !== "rnd" ? T(`<small>🎲 الكمبيوتر اختار هذه المرة: ${e.rv.join("، ")}</small>`, `<small>🎲 The computer picked this time: ${e.rv.join(", ")}</small>`) : "");   // texts are ours (names, numbers)
   // «لون القلم الآن»: the pen after this step (it changes before anything is drawn with it)
   const named = Object.values(COLORS).find(c => c.v === e.pen), pen = $("stepPen");
   pen.innerHTML = `${T("لون القلم الآن:", "Pen colour now:")} <i style="background:${swatchBg(e.pen)}"></i>` +
     (named ? T(named.ar, named.en) + (e.rnd ? T(" · اختاره الكمبيوتر 🎲", " · picked at random 🎲") : "") : e.rnd ? T("اختاره الكمبيوتر 🎲", "picked at random 🎲") : T("لون من اختيارك", "your own colour")) + (e.up ? T(" · ✋ القلم مرفوع", " · ✋ pen up") : "");
   pen.classList.remove("changed");
   if (e.kind === "color") { void pen.offsetWidth; pen.classList.add("changed"); }
-  showVars(e.env, e.kind === "asg" ? e.b.v : null);   // the variables now, in the «📦» panel
+  showVars(e.env, e.kind === "asg" || e.kind === "rnd" ? e.b.v : null);   // the variables now, in the «📦» panel
   showOut();                                           // «🖥️ الشاشة» as it was at this step
   $("stepPrev").disabled = step.i === 0;
   unhighlight();

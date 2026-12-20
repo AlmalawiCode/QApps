@@ -699,6 +699,30 @@
    "out": "وجدته: 12",
    "h": "d4c01535a7db",
    "ph": "ba9dd6440193"
+  },
+  {
+   "en": "Random steps",
+   "err": null,
+   "n": 60,
+   "ink": 60,
+   "h": "770f55963893",
+   "ph": "0df860267210"
+  },
+  {
+   "en": "Squares of random sizes",
+   "err": null,
+   "n": 80,
+   "ink": 80,
+   "h": "eaf92164ca4d",
+   "ph": "59bc31a3a64c"
+  },
+  {
+   "en": "Stars in random places",
+   "err": null,
+   "n": 105,
+   "ink": 75,
+   "h": "9247ddaa69dc",
+   "ph": "8a865718c39d"
   }
  ],
  "errs": []

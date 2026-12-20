@@ -27,7 +27,9 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
   const num0 = (v, lo, hi, d) => { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
   // a number box may hold a known variable instead of a number (unknown variables fall back to a number)
   const num = (v, lo, hi, d) => isRef(v) ? (known.has(v.slice(1)) || isClk(v) ? v : d) : num0(v, lo, hi, d);
-  const sec = v => isRef(v) ? num(v, 0, 0, 1) : Number.isFinite(+v) && v !== null && v !== "" ? secOf(+v) : 1;   // seconds: 0.1 … 60, one decimal
+  // a box of a drawing command may also hold 🎲 { r: [from, to] }: two whole numbers inside the box's limits (not questions or items)
+  const numR = (v, lo, hi, d) => isRnd(v) ? RND(num0(v.r[0], Math.ceil(lo), hi, Math.ceil(lo)), num0(v.r[1], Math.ceil(lo), hi, hi)) : num(v, lo, hi, d);
+  const sec = v => isRnd(v) ? numR(v, 1, LIMITS.secMax, 1) : isRef(v) ? num(v, 0, 0, 1) : Number.isFinite(+v) && v !== null && v !== "" ? secOf(+v) : 1;   // seconds: 0.1 … 60, one decimal
   const cond = c => {                                // one question; null = not allowed here
     if (!c || typeof c !== "object" || !TESTS[c.k]) return null;
     const cmp = c.k === "eq" || c.k === "gt" || c.k === "lt";   // these may ask about a text: «الاسم يساوي «سارة»»
@@ -63,14 +65,14 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
   const out = [];
   for (const b of list.slice(0, LIMITS.blocks)) {
     if (!b || typeof b !== "object") continue;
-    if (b.t === "shape" && SHAPES[b.shape]) out.push(S(b.shape, num(b.size, 5, LIMITS.size, 100)));
-    else if (b.t === "fd") out.push(FD(num(b.n, -LIMITS.fd, LIMITS.fd, 50)));
-    else if (b.t === "bk") out.push(BK(num(b.n, 0, LIMITS.fd, 50)));
-    else if (b.t === "turn") out.push(TURN(num(b.deg, 0, 360, 10), b.dir === "l" ? "l" : "r"));
+    if (b.t === "shape" && SHAPES[b.shape]) out.push(S(b.shape, numR(b.size, 5, LIMITS.size, 100)));
+    else if (b.t === "fd") out.push(FD(numR(b.n, -LIMITS.fd, LIMITS.fd, 50)));
+    else if (b.t === "bk") out.push(BK(numR(b.n, 0, LIMITS.fd, 50)));
+    else if (b.t === "turn") out.push(TURN(numR(b.deg, 0, 360, 10), b.dir === "l" ? "l" : "r"));
     else if (b.t === "color" && (COLORS[b.c] || b.c === "rainbow" || isHex(b.c))) out.push(COL(b.c === "rainbow" ? "random" : isHex(b.c) ? b.c.toLowerCase() : b.c));
-    else if (b.t === "pen") out.push(PEN(b.p === "down" ? "down" : "up", num(b.w, 1, 10, 1), STYLES[b.s] ? b.s : "solid"));
+    else if (b.t === "pen") out.push(PEN(b.p === "down" ? "down" : "up", numR(b.w, 1, 10, 1), STYLES[b.s] ? b.s : "solid"));
     else if ((b.t === "repeat" || b.t === "loop") && depth >= LIMITS.depth) continue;   // a 6th loop inside: dropped, as the editor allows 5
-    else if (b.t === "repeat") out.push(R(num(b.n, 1, LIMITS.repeat, 10), ...sanitize(b.body, depth + 1, nest + 1)));
+    else if (b.t === "repeat") out.push(R(numR(b.n, 1, LIMITS.repeat, 10), ...sanitize(b.body, depth + 1, nest + 1)));
     else if (b.t === "loop" && LOOPS[b.lp] && b.lp !== "count") {   // the new loops; one with a bad question is dropped, as «إذا»
       const body = sanitize(b.body, depth + 1, nest + 1);
       if (b.lp === "forever") out.push(FOREVER(...body));
@@ -81,7 +83,7 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
     else if (b.t === "clear") out.push(CLS());
     else if (b.t === "brk" && depth > 0) out.push(BRK());   // «اكسر الحلقة»: only inside a loop (depth = loops around it)
     else if (b.t === "print") { const its = (Array.isArray(b.items) ? b.items.slice(0, LIMITS.items) : []).map(item).filter(Boolean); if (its.length) out.push(PRINT(...its)); }
-    else if (b.t === "write") { const it = item(b.item); if (it) out.push(WRITE(it, num(b.size, LIMITS.wsMin, LIMITS.wsMax, 18), b.rot === "flat" ? "flat" : "head")); }
+    else if (b.t === "write") { const it = item(b.item); if (it) out.push(WRITE(it, numR(b.size, LIMITS.wsMin, LIMITS.wsMax, 18), b.rot === "flat" ? "flat" : "head")); }
     else if (b.t === "asg" && known.has(b.v)) {
       const x = sanX(Array.isArray(b.x) ? b.x : [b.a, ...(OPS[b.op] ? [b.op, b.b] : [])]), a = ASGX(b.v, ...(x || [0]));
       // what was typed in the box: texts (cleanText, LIMITS.srcMax in all) and chosen variables only; read again here
@@ -95,6 +97,7 @@ function sanitize(list, depth = 0, nest = 0) {   // accept only known blocks and
       }
       out.push(a);
     }
+    else if (b.t === "rnd" && known.has(b.v)) out.push(RNDSET(b.v, num(b.lo, -1000, 1000, 1), num(b.hi, -1000, 1000, 100)));   // «🎲 X = عدد عشوائي من … إلى …»
     // old links (before 19 Dec 2026): «اجعل X = n» → «X = n»; «غيّر X بمقدار n» → «X = X + n» (or «X = X − n» for a negative n)
     else if (b.t === "set" && known.has(b.v)) out.push(ASG(b.v, num(b.n, -1000, 1000, 0)));
     else if (b.t === "chg" && known.has(b.v)) { const n = num(b.n, -1000, 1000, 1); out.push(isRef(n) || n >= 0 ? ASG(b.v, "$" + b.v, "+", n) : ASG(b.v, "$" + b.v, "-", -n)); }
@@ -124,7 +127,7 @@ function loadData(d) {
     const vs = Array.isArray(d) ? [] : sanVars(d && d.v), raw = Array.isArray(d) ? d : d && d.p;
     known = new Set(vs.map(v => v.id));
     const p = sanitize(raw); known = new Set();
-    if (vs.length && !rawHas(raw, "asg")) {          // an old link: its variables started at 0 (or at a value from the window); a «=» line at the start keeps that
+    if (vs.length && !rawHas(raw, "asg") && !rawHas(raw, "rnd")) {          // an old link: its variables started at 0 (or at a value from the window); a «=» line at the start keeps that
       const old = id => { const o = (d.v || []).find(x => x && x.id === id) || {}, n = Math.round(+(o.n ?? o.value ?? o.init ?? 0)); return Number.isFinite(n) ? Math.min(1000, Math.max(-1000, n)) : 0; };
       p.unshift(...vs.filter(v => needsStart(p, v.id) || old(v.id) !== 0).map(v => ASG(v.id, old(v.id))));
     }

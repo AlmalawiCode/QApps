@@ -25,6 +25,7 @@ run errline_ui "$NODE" "$HERE/errline_ui.js"  # the line that stopped the progra
 run file_ui "$NODE" "$HERE/file_ui.js"        # 💾 save with a name / open / wrong file / spinner / undo
 run xpad_ui "$NODE" "$HERE/xpad_ui.js"        # the «=» keypad on a touch screen (10 → 9, ready lines, keys, text, undo; pc keeps typing)
 run repeat_limit "$NODE" "$HERE/repeat_limit.js"  # «كرّر» up to 10,000 laps; more = a clear message, never a silent cut
+run random_ui "$NODE" "$HERE/random_ui.js"    # 🎲 random number: line + number box, range, seed, errors, step, Python/Logo, links, pc/phone/tablet
 run live_ui  "$NODE" "$HERE/live_ui.js"     # time and endless loops: clock, ⏹, timer timing, while/do-while, guards, step, share, phone
 run print_ui "$NODE" "$HERE/print_ui.js"    # «اطبع», «🖥 الشاشة», «اكتب على الورقة»: output, 200-line cap, step, copy, rotation, languages, links, Python
 run task_ui  "$NODE" "$HERE/task_ui.js"     # «✅ سلّم الحل» task mode + ?ex=N: every task's check, spinner, marks, solved list, phone

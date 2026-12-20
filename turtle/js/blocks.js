@@ -63,6 +63,15 @@ const IF = (k, n, then, alt = [], lv = 0) => ({ t: "if", k, n, lv, body: then, a
 const ASG = (v, a, op = null, b = 1) => ({ t: "asg", v, x: op ? [a, op, b] : [a] });
 const ASGX = (v, ...x) => ({ t: "asg", v, x });      // «الاسم = الأول + « » + الأخير»
 const PAR = (...x) => ({ p: x });                    // ( … ) inside a «=» line
+/* the random number (owner, 20 Dec 2026: «like nextInt in Java, a range such as 1 to 100 or 1 to 1000»). Two ways, both Python's
+   random.randint(lo, hi) (both ends can come):
+   - a line «🎲 [الطول] = عدد عشوائي من [lo] إلى [hi]»: { t: "rnd", v, lo, hi } (lo / hi: a number or a variable). Inside «كرّر» each lap
+     picks a new number, kept in the variable (step by step and «📦» show it).
+   - a number box that holds { r: [lo, hi] } («تقدّم 🎲 من 1 إلى 100»): a new number every time that line runs.
+   The numbers come from the run's seed (as «لون عشوائي»), so step by step shows the same numbers as the drawing. */
+const RND = (lo = 1, hi = 100) => ({ r: [lo, hi] });
+const isRnd = x => !!x && typeof x === "object" && Array.isArray(x.r) && x.r.length === 2;
+const RNDSET = (v, lo = 1, hi = 100) => ({ t: "rnd", v, lo, hi });
 const xOf = b => Array.isArray(b.x) ? b.x : b.op ? [b.a, b.op, b.b] : [b.a];
 function xVals(x, f) { x.forEach((t, i) => { if (i % 2) return; if (t && typeof t === "object" && Array.isArray(t.p)) xVals(t.p, f); else f(t); }); }   // every value, also inside brackets
 const xCount = x => { let n = 0; xVals(x, () => n++); return n; };
@@ -278,11 +287,12 @@ const KIND = {
   pen: { ar: "القلم", en: "Pen", make: () => PEN("up") },
   if: { ar: "إذا", en: "If", make: () => IF("even", 2, [], []) },
   asg: { ar: "متغيّر =", en: "Variable =", make: v => ASG(v, 1) },
+  rnd: { ar: "متغيّر = عدد عشوائي", en: "Variable = random number", make: v => RNDSET(v) },
   wait: { ar: "انتظر", en: "Wait", make: () => WAIT(1) },
   clear: { ar: "امسح الورقة", en: "Clear the paper", make: () => CLS() },
   brk: { ar: "اكسر الحلقة", en: "Break the loop", make: () => BRK() },
   print: { ar: "اطبع", en: "Print", make: () => PRINT(TX(T("مرحبًا يا عالم", "Hello, world"))) },
   write: { ar: "اكتب على الورقة", en: "Write on the paper", make: () => WRITE(TX(T("مرحبًا", "Hello"))) },
 };
-const KICON = { shape: "⬟", fd: "⬆", bk: "⬇", turn: "↪", repeat: "🔁", forever: "∞", timer: "⏱", while: "🔄", do: "🔃", color: "🎨", pen: "✏️", if: "❓", asg: "📦", wait: "⏳", clear: "🧽", print: "🖨️", write: "✍️", brk: "⛔" };
+const KICON = { shape: "⬟", fd: "⬆", bk: "⬇", turn: "↪", repeat: "🔁", forever: "∞", timer: "⏱", while: "🔄", do: "🔃", color: "🎨", pen: "✏️", if: "❓", asg: "📦", rnd: "🎲", wait: "⏳", clear: "🧽", print: "🖨️", write: "✍️", brk: "⛔" };
 const LOOPKINDS = new Set(["repeat", "forever", "timer", "while", "do"]);   // the ＋ menu items that make a loop (limited by LIMITS.depth)

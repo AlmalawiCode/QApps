@@ -58,6 +58,8 @@ The files are plain scripts, not modules. They share one global scope, as if the
 | «⏳ انتظر [N] ثانية» | `{ t: "wait", sec }` (0.1 … 60) | `time.sleep(N)` | `WAIT N*60` |
 | «🧽 امسح الورقة» | `{ t: "clear" }` | `clear_paper()` (helper: `t.clear()`, `t.home()`, `t.setheading(90)`, pen kept) | `CS` |
 | «🕒 الثانية / الدقيقة / الساعة الآن» | `"$@sec"`, `"$@min"`, `"$@hour"` in any number box or question | `time.localtime().tm_sec` … (hours 0–23) | `SECOND` … (with a comment: Logo has no standard clock) |
+| «الطول = 🎲 [1] إلى [100]» (20 Dec 2026) | `{ t: "rnd", v, lo, hi }` (lo / hi: a number or a variable, −1000 … 1000) | `size = random.randint(1, 100)` | `MAKE "size 1 + RANDOM 100` |
+| 🎲 in a number box («تقدّم 🎲 10 إلى 60») | `{ r: [lo, hi] }` in `n`, `deg`, `size`, `w`, `sec` (not questions, «اطبع», the timer) | `t.forward(random.randint(10, 60))` | `FD (10 + RANDOM 51)` |
 
 - The question of «طالما» is the one of «إذا» (`k n lv on`, `TESTS`); `lv` counts the loops AROUND the loop. «نفّذ» shows it in its foot bar.
 - Every loop is the same open box (`class="blk repeat loop <lp>"`); its first word «كرّر ▾» is a list that changes the kind.

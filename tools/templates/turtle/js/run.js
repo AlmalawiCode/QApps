@@ -129,6 +129,7 @@ function blockText(b, env) {
   if (b.t === "bk") return T(`ارجع ${fmt(b.n, env)}`, `back ${fmt(b.n, env)}`);
   if (b.t === "pen") return (b.p === "up" ? T("ارفع القلم", "pen up") : T("أنزل القلم", "pen down")) + penExtra(b, env);
   if (b.t === "asg") return `${vname("$" + b.v)} = ${xText(xOf(b), env)}`;
+  if (b.t === "rnd") return T(`${vname("$" + b.v)} = عدد عشوائي من ${fmt(b.lo, env)} إلى ${fmt(b.hi, env)}`, `${vname("$" + b.v)} = a random number from ${fmt(b.lo, env)} to ${fmt(b.hi, env)}`);
   if (b.t === "wait") return T(`انتظر ${fmt(b.sec, env)} ثانية`, `wait ${fmt(b.sec, env)} s`);
   if (b.t === "clear") return T("امسح الورقة", "clear the paper");
   if (b.t === "brk") return T("اكسر الحلقة", "break the loop");

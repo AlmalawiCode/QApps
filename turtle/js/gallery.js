@@ -16,7 +16,7 @@ function summary(list) {                          // one short line, e.g. «كر
     if (b.t === "bk") return `${T("ارجع", "back")} ${fmt(b.n)}`;
     if (b.t === "pen") return (b.p === "up" ? T("ارفع القلم", "pen up") : T("أنزل القلم", "pen down")) + penExtra(b);
     if (b.t === "turn") return T(`استدر ${fmt(b.deg)}`, `turn ${fmt(b.deg)}°`);
-    if (b.t === "asg") return blockText(b);
+    if (b.t === "asg" || b.t === "rnd") return blockText(b);
     if (b.t === "color") return `${T("لون", "colour")}: ${b.c === "random" ? T(COLORS.random.ar, COLORS.random.en) : colName(b.c)}`;
     if (b.t === "repeat") return `${T("كرّر", "repeat")} ${fmt(b.n)}: ${summary(b.body)}`;
     if (b.t === "loop") return b.lp === "do" ? `${T("نفّذ", "do")} (${summary(b.body)}) ${loopText(b).replace(/^.*?(ثم|then)/, "$1")}` : `${loopText(b)}: ${summary(b.body)}`;
