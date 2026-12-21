@@ -147,7 +147,7 @@ const SHAPE = `(function shape(l){return l.map(b=>b.t==='repeat'?'R'+b.n+'['+sha
     ok(`undo ${L}: «↶» again undoes ▲`, await json(p) === start, await shape(p));
     // undo: ＋ (a new command)
     await p.evaluate(() => { const a = document.querySelector('#prog .add[data-list=""]'); a.querySelector('.addbtn').click(); a.querySelector('[data-add="fd"]').click(); }); await sleep(80);
-    ok(`undo ${L}: ＋ added «تقدّم»`, await shape(p) === 'R8[col,R12[shape,turn],fd130,turn],fd50', await shape(p));
+    ok(`undo ${L}: ＋ added «تقدّم»`, await shape(p) === 'R8[col,R12[shape,turn],fd130,turn],fd200', await shape(p));
     await undoClick(p);
     ok(`undo ${L}: «↶» takes the new command away`, await json(p) === start);
     // undo: «ابدأ من الصفر» and an example

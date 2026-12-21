@@ -273,9 +273,9 @@ function textBox(s, size, a) {
 const usesClock = list => someBlock(list, b => condsOf(b).some(c => Object.values(c).some(isClk)) || itemsOf(b).some(i => isClk(i.n))
   || (b.t === "asg" && (() => { let k = false; xVals(xOf(b), t => { if (isClk(t)) k = true; }); return k; })()));
 const KIND = {
-  shape: { ar: "ارسم شكلًا", en: "Draw a shape", make: () => S("tri", 100) },
-  fd: { ar: "تقدّم", en: "Forward", make: () => FD(50) },
-  bk: { ar: "ارجع", en: "Back", make: () => BK(50) },
+  shape: { ar: "ارسم شكلًا", en: "Draw a shape", make: () => S("tri", 200) },
+  fd: { ar: "تقدّم", en: "Forward", make: () => FD(200) },
+  bk: { ar: "ارجع", en: "Back", make: () => BK(200) },
   turn: { ar: "استدر", en: "Turn", make: () => TURN(10) },
   repeat: { ar: "كرّر N مرة", en: "Repeat N times", make: () => R(10) },
   forever: { ar: "كرّر دائمًا", en: "Repeat forever", make: () => FOREVER() },
