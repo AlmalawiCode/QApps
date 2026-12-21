@@ -124,6 +124,7 @@ function loadHash() {
 // a program from a link or a saved file (anything may be in it: everything is checked as for a link)
 function loadData(d) {
   try {
+    autoZoom = true;                                 // a link or a saved file just opened: its first drawing chooses the zoom that shows it whole (draw.js)
     const vs = Array.isArray(d) ? [] : sanVars(d && d.v), raw = Array.isArray(d) ? d : d && d.p;
     known = new Set(vs.map(v => v.id));
     const p = sanitize(raw); known = new Set();

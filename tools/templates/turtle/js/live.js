@@ -22,9 +22,9 @@ const liveEndless = () => T("هذا البرنامج يعمل بلا نهاية.
 
 // the zoom of a live drawing: fixed for an endless program; for one that ends, fitted to a dry run (no waits, a time limit)
 function liveFit(p, seed) {
-  if (isEndless(p)) return Object.assign({}, LIVEFIT);
+  if (isEndless(p)) return homeFit();
   const M = machine(p, { seed, vs: vars, box: true }), t0 = performance.now();
-  for (let r = M.gen.next(), n = 1; !r.done; r = M.gen.next(), n++) if (n % 64 === 0 && performance.now() - t0 > 80) return Object.assign({}, LIVEFIT);
+  for (let r = M.gen.next(), n = 1; !r.done; r = M.gen.next(), n++) if (n % 64 === 0 && performance.now() - t0 > 80) return homeFit();
   const B = M.box[0] === Infinity ? [-1, -1, 1, 1] : M.box.slice(), t = taskBox();   // task mode: the target fits too
   if (t) { B[0] = Math.min(B[0], t[0]); B[1] = Math.min(B[1], t[1]); B[2] = Math.max(B[2], t[2]); B[3] = Math.max(B[3], t[3]); }
   return fitBox(B[0], B[1], B[2], B[3]);

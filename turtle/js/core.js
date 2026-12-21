@@ -19,7 +19,7 @@ try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en"
 const T = (ar, en) => L === "ar" ? ar : en;
 // depth: loops inside each other, at most 5 (owner, 19 Dec 2026: «allow 5 nested loops»; it was 2)
 // repeat: «كرّر» laps, the same as «طالما» (owner, 20 Dec 2026: «raise it to 10,000»; it was 360, from the first version)
-const LIMITS = { repeat: 10000, size: 400, fd: 400, depth: 5, blocks: 60, segments: 250000,
+const LIMITS = { repeat: 10000, size: 1000, fd: 1000, depth: 5, blocks: 60, segments: 250000,
   secMin: 0.1, secMax: 60,      // «انتظر» and the timer: seconds
   laps: 10000,                  // «طالما» / «نفّذ ثم كرّر طالما»: laps with no wait before the page stops it
   ahead: 4000,                  // live runner: lines the machine may compute ahead of the drawing

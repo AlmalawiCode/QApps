@@ -20,8 +20,7 @@ body[data-tab="draw"] .stagecard, body[data-tab="code"] .panel, body[data-tab="e
 .side .tools { justify-content:space-between; gap:4px; }
 .side .tools .spacer { display:none; }
 .side .btn { min-width:42px; padding:6px 8px; font-size:19px; }
-.side .speed input { width:76px; }
-.side .speed .ic.tiponly:last-of-type { display:none; }
+.side .tools .speed { display:none; }   /* phones and upright tablets: the speed button + its panel of numbers (21 Dec 2026) */
 .side .info { font-size:14px; }
 .side .cprt { margin-top:0; font-size:11.5px; line-height:1.3; }
 .side .stepchip-row { flex-wrap:wrap; }

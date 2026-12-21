@@ -144,3 +144,36 @@ function placeSplit() {
 addEventListener("resize", () => { const wr = document.querySelector(".panel").parentNode, v = parseFloat(wr.style.getPropertyValue("--panelw")); if (v) { const [lo, hi] = panelRoom(); wr.style.setProperty("--panelw", Math.min(hi, Math.max(lo, v)) + "px"); } fitStage(); });
 
 PHONE.addEventListener("change", fitStage);
+
+// speed: the button shows the number; a tap opens ten big numbers and a long slider (owner, 21 Dec 2026).
+// #speed stays the one real value (draw.js and live.js read it); computers keep it on the bar as well.
+(function () {
+  const sl = $("speed"), bt = $("spbtn"); if (!sl || !bt) return;
+  const pn = document.createElement("div"); pn.className = "sppanel"; pn.id = "sppanel"; pn.hidden = true;
+  pn.innerHTML = '<div class="spgrid"></div><div class="spends"><span>🐢</span><span>🐇</span></div><input type="range" id="speed2" min="1" max="10">';
+  document.body.appendChild(pn);
+  const grid = pn.firstChild, s2 = pn.querySelector("input");
+  s2.setAttribute("aria-label", T("السرعة", "Speed")); bt.title = T("السرعة: اختر رقمًا", "Speed: pick a number"); bt.setAttribute("aria-label", bt.title);
+  for (let i = 1; i <= 10; i++) { const b = document.createElement("button"); b.type = "button"; b.textContent = i; b.dataset.sp = i; grid.appendChild(b); }
+  const show = () => { const v = +sl.value; $("spn").textContent = v; s2.value = v; bt.querySelector(".ic").textContent = v > 5 ? "🐇" : "🐢";
+    grid.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.sp === v)); };
+  const set = v => { sl.value = v; sl.dispatchEvent(new Event("input", { bubbles: true })); };
+  const close = () => { pn.hidden = true; bt.setAttribute("aria-expanded", "false"); };
+  const open = () => { pn.hidden = false; show(); const r = bt.getBoundingClientRect(), w = pn.offsetWidth, h = pn.offsetHeight;
+    let y = r.top - h - 8; if (y < 8) y = Math.max(8, Math.min(innerHeight - h - 8, r.bottom + 8));
+    pn.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px"; pn.style.top = y + "px"; bt.setAttribute("aria-expanded", "true"); };
+  bt.addEventListener("click", () => pn.hidden ? open() : close());
+  grid.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { set(+b.dataset.sp); close(); } });
+  s2.addEventListener("input", () => set(+s2.value));
+  sl.addEventListener("input", show);
+  document.addEventListener("pointerdown", e => { if (!pn.hidden && !pn.contains(e.target) && !bt.contains(e.target)) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  addEventListener("resize", close);
+  show();
+})();
+
+// the grid button on the paper (draw.js: setGrid, drawGrid); the choice is remembered on this device
+(function () { const b = $("gridBtn"); if (!b) return; b.addEventListener("click", e => { e.stopPropagation(); setGrid(!gridOn); }); setGrid(gridOn); })();
+// the chip on the paper: «bigger than the paper» zooms out until it all shows; «zoomed out» goes back to the big size (draw.js: setZoom)
+(function () { const n = $("fitNote"); if (!n) return; n.addEventListener("click", e => { e.stopPropagation();
+  setZoom(n.dataset.mode === "out" ? zoomFor((job && job.fit && job.fit.reach) || 1) : STEP0); }); })();

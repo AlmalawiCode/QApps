@@ -32,8 +32,9 @@ function segsBox(segs) {
 }
 function fitOf(segs) {
   let [a, b, c, d] = segsBox(segs);
-  if (!segs.length) { a = b = -1; c = d = 1; }
   const t = taskBox();                              // task mode (task.js): the target drawn faintly must fit too
+  if (!segs.length && !t) return homeFit();         // an empty paper keeps its zoom (and does not use up autoZoom)
+  if (!segs.length) { a = b = -1; c = d = 1; }
   if (t) { a = Math.min(a, t[0]); b = Math.min(b, t[1]); c = Math.max(c, t[2]); d = Math.max(d, t[3]); }
   return fitBox(a, b, c, d);
 }
@@ -76,10 +77,51 @@ function textHit(s, f, px, py) {
   const u = dx * Math.cos(r) - dy * Math.sin(r), v = dx * Math.sin(r) + dy * Math.cos(r);
   return Math.max(0, Math.abs(u) - t.w * f.k / 2, Math.abs(v) - t.hh * f.k / 2);
 }
-function fitBox(a, b, c, d) {                       // the zoom that shows the box (a, b)–(c, d) in the middle of the paper
-  const w = Math.max(c - a, 1), hh = Math.max(d - b, 1), k = Math.min(3, (N - 120) / Math.max(w, hh));
-  return { k, ox: N / 2 - k * (a + c) / 2, oy: N / 2 - k * (b + d) / 2 };
+// One step is always the same size (owner, 21-22 Dec 2026). First every drawing was enlarged to fill the paper, so lines of 200 and
+// 400 looked the same; then a drawing that grew was made smaller by itself, so «400» changed its size while he built his program.
+// Now (owner, 22 Dec 2026: «the area has 1000, based on the unit»): the paper is 1000 steps wide, STEP0 = 1 px of the 1000 px paper
+// for one step, so 500 steps reach from the middle to the edge; the turtle always starts in
+// the middle, and NOTHING changes the size by itself. A drawing that leaves the paper is cut at the edge; the chip on the paper
+// (fitNote) zooms the paper out so it all shows, or back to the big size, and the zoom stays where the learner put it.
+// Only a ready example, a task or a link that was JUST OPENED chooses its zoom once (autoZoom), so it is seen whole.
+const STEP0 = 1, ZOOMS = [1, .5, .25, .125, .0625, .03125, .015625, .0078125];
+let paperK = STEP0, autoZoom = true;
+const homeFit = () => ({ k: paperK, ox: N / 2, oy: N / 2, reach: 0, out: false });
+const zoomFor = reach => ZOOMS.find(z => z * reach <= N / 2 - 20) || ZOOMS[ZOOMS.length - 1];
+function fitBox(a, b, c, d) {
+  const reach = Math.max(-a, c, -b, d, 1);
+  if (autoZoom) { autoZoom = false; paperK = zoomFor(reach); }
+  return { k: paperK, ox: N / 2, oy: N / 2, reach, out: paperK * reach > N / 2 + 1 };
 }
+function setZoom(k) {                                // the learner's own choice: redraw what is on the paper at the new size
+  paperK = k; autoZoom = false;
+  if (job) { job.fit = Object.assign({}, job.fit, { k, out: k * (job.fit.reach || 0) > N / 2 + 1 }); clearInk(); drawSegs(job.c0 || 0, job.done); drawTop(); }
+  else clearInk();
+}
+/* ---------------- the grid (optional, very faint) and the «made smaller» note ---------------- */
+// Squares of 50 steps with a slightly stronger line every 100 steps (10 across the 1000-step paper), through the turtle's starting
+// point. It follows the paper's zoom, so it always measures real steps; zoomed out, the squares grow to 100, 500… steps.
+const gridCtx = $("grid").getContext("2d"); let gridOn = false, gridKey = "";
+try { gridOn = localStorage.getItem("turtle.grid") === "1"; } catch (e) {}
+function gridStep(k) { for (const st of [50, 100, 500, 1000, 5000]) if (st * k >= 40) return st; return 10000; }
+function drawGrid(f) {
+  f = f || homeFit(); const key = gridOn + "|" + f.k + "|" + f.ox + "|" + f.oy + "|" + !!f.out; if (key === gridKey) return; gridKey = key;
+  const note = $("fitNote"), small = f.k < STEP0 - 1e-6;
+  if (note) { note.hidden = !(f.out || small); note.dataset.mode = f.out ? "out" : "small"; const pc = Math.round(100 * f.k / STEP0);
+    note.textContent = f.out ? T("🔍 الرسمة أكبر من الورقة: اضغط لتراها كاملة", "🔍 The drawing is bigger than the paper: tap to see it all")
+      : T("🔍 الورقة مصغّرة (" + pc + "٪): اضغط للحجم الكبير", "🔍 Paper zoomed out (" + pc + "%): tap for the big size"); }
+  gridCtx.clearRect(0, 0, N, N); if (!gridOn) return;
+  const st = gridStep(f.k), big = st < 100 ? 100 : st * 5;
+  for (const [each, alpha] of [[st, .10], [big, .20]]) {
+    gridCtx.beginPath(); gridCtx.strokeStyle = "rgba(100,116,139," + alpha + ")"; gridCtx.lineWidth = 1;
+    for (let n = Math.ceil(-f.ox / (f.k * each)); f.ox + f.k * n * each <= N; n++) { const x = Math.round(f.ox + f.k * n * each) + .5; gridCtx.moveTo(x, 0); gridCtx.lineTo(x, N); }
+    for (let n = Math.ceil(-f.oy / (f.k * each)); f.oy + f.k * n * each <= N; n++) { const y = Math.round(f.oy + f.k * n * each) + .5; gridCtx.moveTo(0, y); gridCtx.lineTo(N, y); }
+    gridCtx.stroke();
+  }
+}
+function setGrid(on) { gridOn = !!on; try { on ? localStorage.setItem("turtle.grid", "1") : localStorage.removeItem("turtle.grid"); } catch (e) {}
+  const b = $("gridBtn"); if (b) { b.setAttribute("aria-pressed", gridOn ? "true" : "false"); b.title = gridOn ? T("أخفِ الشبكة", "Hide the grid") : T("أظهر الشبكة: كل مربع 50 خطوة", "Show the grid: each square is 50 steps"); b.setAttribute("aria-label", b.title); }
+  drawGrid(job && job.fit); }
 const X = (f, v) => f.ox + f.k * v, Y = (f, v) => f.oy + f.k * v;
 
 function hueOf(hex) {                             // hue in degrees, or null for black / grey / white
@@ -93,7 +135,7 @@ function lookAlike(a, b) {                         // a new random colour must l
   const x = hueOf(a), y = hueOf(b); if (x === null || y === null) return false;
   const dd = Math.abs(x - y); return Math.min(dd, 360 - dd) < 35;
 }
-function clearInk() { ink.clearRect(0, 0, N, N); topCtx.clearRect(0, 0, N, N); drawTurtle(N / 2, N / 2, -90); taskGhost(); }   // an empty paper still shows the turtle, in the middle, facing up (18 Dec 2026); task mode: the target, faint (task.js)
+function clearInk() { ink.clearRect(0, 0, N, N); topCtx.clearRect(0, 0, N, N); drawGrid(job && job.fit); drawTurtle(N / 2, N / 2, -90); taskGhost(); }   // an empty paper still shows the turtle, in the middle, facing up (18 Dec 2026); task mode: the target, faint (task.js)
 function drawSegs(from, to) {
   const { segs, fit } = job;
   const many = !job.live && segs.length > 20000;   // a live drawing grows as it runs: it keeps one line width
@@ -115,7 +157,7 @@ function drawTurtle(x, y, headDeg) {
   topCtx.restore();
 }
 function drawTop() {
-  topCtx.clearRect(0, 0, N, N); if (!job) return;
+  topCtx.clearRect(0, 0, N, N); drawGrid(job && job.fit); if (!job) return;
   const { segs, fit } = job;
   if (pick !== null && segs[pick][11]) textHalo(topCtx, segs[pick], fit, "#FF5B2E", 4);   // a tapped text
   else if (pick !== null) {

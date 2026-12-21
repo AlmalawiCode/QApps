@@ -157,6 +157,13 @@
     .stagecard { padding:12px; position:sticky; top:12px; }
     .canvases { position:relative; width:min(100%, calc(100vh - 230px)); min-width:min(100%, 300px); margin:0 auto; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:#fff; border:1.5px solid var(--line);   /* white drawing paper (owner, 17 Dec 2026) */ cursor:crosshair; touch-action:manipulation; }
     .canvases canvas { position:absolute; inset:0; width:100%; height:100%; }
+    /* the grid button on the paper's corner, and the note shown when a drawing had to be made smaller (21 Dec 2026) */
+    .gridbtn { position:absolute; z-index:3; top:8px; inset-inline-end:8px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; padding:0; border-radius:10px; border:1.5px solid var(--line); background:rgba(255,255,255,.88); color:#64748b; cursor:pointer; }
+    .gridbtn[aria-pressed="true"] { border-color:var(--orange); color:var(--orange); background:#fff4ef; }
+    .gridbtn:focus-visible { outline:3px solid #ffd54a; outline-offset:1px; }
+    .fitnote { position:absolute; z-index:3; bottom:8px; inset-inline-start:8px; max-width:calc(100% - 16px); min-height:40px; cursor:pointer; font:inherit; background:rgba(255,255,255,.94); border:1.5px solid var(--orange); border-radius:999px; padding:4px 14px; font-size:14px; font-weight:800; color:#b3401b; }
+    .fitnote[data-mode="small"] { border-color:var(--line); color:#64748b; font-weight:700; }
+    .fitnote[hidden] { display:none; }
     .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
     .btn { border:none; border-radius:12px; padding:11px 18px; font:inherit; font-weight:800; font-size:17px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
     .btn.primary { background:var(--navy); color:#fff; min-width:150px; justify-content:center; }
@@ -194,6 +201,17 @@
     @keyframes sp { to { transform:rotate(360deg); } }
     .speed { display:flex; align-items:center; gap:8px; font-weight:700; color:var(--muted); }
     .speed input { width:120px; accent-color:var(--orange); }
+    /* speed: a button with the number; it opens ten big numbers + a long slider (owner, 21 Dec 2026: the short slider is hard under a finger) */
+    .spbtn .spn { font-weight:800; font-size:17px; min-width:1.2em; text-align:center; margin-inline-start:3px; }
+    .side .btn.spbtn { padding:6px 8px; }
+    @media (pointer:coarse) { .tools .speed { display:none; } }
+    .sppanel { position:fixed; z-index:60; width:min(330px, calc(100vw - 16px)); box-sizing:border-box; background:var(--surface); border:2px solid var(--orange); border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,.25); padding:10px; }
+    .sppanel[hidden] { display:none; }
+    .spgrid { display:grid; grid-template-columns:repeat(5, 1fr); gap:7px; }
+    .spgrid button { height:48px; border-radius:10px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; font-weight:800; font-size:20px; cursor:pointer; }
+    .spgrid button.on { background:var(--orange); border-color:var(--orange); color:#fff; }
+    .spends { display:flex; justify-content:space-between; font-size:20px; margin:6px 2px 0; }
+    .sppanel input { width:100%; height:36px; margin:2px 0 0; accent-color:var(--orange); }
     .info { min-height:30px; margin-top:10px; font-weight:700; font-size:16px; color:var(--strong); }
     .info.warn { color:#b3261e; }
     .tip { color:var(--muted); font-size:15px; margin-top:4px; }

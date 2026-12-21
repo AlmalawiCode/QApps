@@ -24,6 +24,8 @@ run ui_small "$NODE" "$HERE/ui_small.js"    # step highlight, colour menu, pen s
 run errline_ui "$NODE" "$HERE/errline_ui.js"  # the line that stopped the program: red frame + «📍 أرني السطر»
 run file_ui "$NODE" "$HERE/file_ui.js"        # 💾 save with a name / open / wrong file / spinner / undo
 run xpad_ui "$NODE" "$HERE/xpad_ui.js"        # the «=» keypad on a touch screen (10 → 9, ready lines, keys, text, undo; pc keeps typing)
+run speed_ui "$NODE" "$HERE/speed_ui.js"      # the speed button + panel of ten numbers: phone, tablets, pc; number, slider, tap outside
+run scale_ui "$NODE" "$HERE/scale_ui.js"      # paper of 1000 steps, one step = one size, the zoom chip, the faint grid and its button
 run repeat_limit "$NODE" "$HERE/repeat_limit.js"  # «كرّر» up to 10,000 laps; more = a clear message, never a silent cut
 run random_ui "$NODE" "$HERE/random_ui.js"    # 🎲 random number: line + number box, range, seed, errors, step, Python/Logo, links, pc/phone/tablet
 run live_ui  "$NODE" "$HERE/live_ui.js"     # time and endless loops: clock, ⏹, timer timing, while/do-while, guards, step, share, phone

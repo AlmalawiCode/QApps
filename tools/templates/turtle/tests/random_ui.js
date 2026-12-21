@@ -61,7 +61,7 @@ const { URL0, OUT, sleep, launch, link } = require('./lib');
       const neu = await pg.evaluate(l => { location.hash = l; loadHash(); return prog.map(b => b.t).join(","); }, link({ v: [{ id: "v1", name: "س", code: "x" }], p: [{ t: "rnd", v: "v1", lo: 1, hi: 9 }, { t: "fd", n: "$v1" }] }));
       ok(neu === "rnd,fd", `new link with 🎲: nothing added (${neu})`);
       const bad = await pg.evaluate(l => { location.hash = l; loadHash(); return JSON.stringify(prog); }, link({ p: [{ t: "fd", n: { r: [-99999, "x"] } }] }));
-      ok(bad === JSON.stringify([{ t: "fd", n: { r: [-400, 400] } }]), `a wild 🎲 in a link is made safe (forward limits ±400): ${bad}`);
+      ok(bad === JSON.stringify([{ t: "fd", n: { r: [-1000, 1000] } }]), `a wild 🎲 in a link is made safe (forward limits ±1000): ${bad}`);
     }
     // ---- the editor: start empty, add «تقدّم», turn it into 🎲 with the number window
     await pg.evaluate(() => { prog = []; vars = []; render(); }); if (mob) { await progTab(); await sleep(300); }

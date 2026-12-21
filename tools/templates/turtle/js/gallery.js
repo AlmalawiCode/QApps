@@ -71,7 +71,7 @@ function renderFrom() {
 }
 $("examples").addEventListener("click", e => {
   const b = e.target.closest("[data-ex]"); if (!b) return;
-  chosen = +b.dataset.ex; prog = exProg(EXAMPLES[chosen]); vars = exVars(EXAMPLES[chosen]);
+  chosen = +b.dataset.ex; prog = exProg(EXAMPLES[chosen]); vars = exVars(EXAMPLES[chosen]); autoZoom = true;
   document.querySelectorAll(".excard").forEach(x => x.classList.toggle("on", x === b));
   render(); renderFrom(); saveHash(); if ($("exDlg").open) $("exDlg").close();
   document.dispatchEvent(new CustomEvent("turtle:drawing"));                                     // phone: go to the 🎨 tab (phone.js)
@@ -83,7 +83,7 @@ $("exClose").onclick = () => $("exDlg").close();
 $("exDlg").addEventListener("click", e => { const r = $("exDlg").getBoundingClientRect();         // tap outside = close
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("exDlg").close(); });
 $("blank").onclick = () => {
-  chosen = null; prog = []; vars = []; document.querySelectorAll(".excard.on").forEach(x => x.classList.remove("on"));
-  render(); renderFrom(); saveHash(); stale(); clearInk(); job = null; showInfo(T("ابدأ بإضافة أمر: «ارسم شكلًا» مثلًا.", "Start by adding a command, e.g. “Draw a shape”."));
+  chosen = null; prog = []; vars = []; paperK = STEP0; autoZoom = false; document.querySelectorAll(".excard.on").forEach(x => x.classList.remove("on"));
+  render(); renderFrom(); saveHash(); stale(); job = null; clearInk(); showInfo(T("ابدأ بإضافة أمر: «ارسم شكلًا» مثلًا.", "Start by adding a command, e.g. “Draw a shape”."));
 };
 

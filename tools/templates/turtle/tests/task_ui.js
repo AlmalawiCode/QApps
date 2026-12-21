@@ -141,7 +141,7 @@ const TESTS_TAUGHT = { 8: ['even', 'odd'], 9: ['mult', 'gt', 'lt'] };
     });
     ok('ui: banner with title and request (AR)', st.title === 'وردة المربعات' && /36 مرة/.test(st.ask), st.title + ' / ' + st.ask);
     ok('ui: banner above the paper', st.above);
-    ok('ui: ghost drawn (target, faint) under the drawing', st.ghost > 3000 && st.order.startsWith('ghost,ink,top,marks'), st.ghost + ' px; ' + st.order);
+    ok('ui: ghost drawn (target, faint) under the drawing', st.ghost > 3000 && st.order.startsWith('grid,ghost,ink,top,marks'), st.ghost + ' px; ' + st.order);
     ok('ui: the program starts empty, with the task hint', st.prog === 0 && /الرسمة الباهتة/.test(st.info), st.info);
     ok('ui: «إلى الدرس» links to the lesson of episode 05', st.back === '/learn/programming/seed/ep-05/', st.back);
     await p.screenshot({ path: OUT + 'task_desktop_ar_start.png' });
