@@ -76,8 +76,13 @@ function fitStage() {
   if (tb && row && tb.parentNode !== side) side.insertBefore(tb, side.firstChild);   // task banner (task.js): beside the paper…
   else if (tb && !row && tb.parentNode !== st) st.insertBefore(tb, c);              // …or above it
   const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4, padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 4;
+  if (!PHONE.matches) { c.style.width = "1px"; side.style.width = out.style.width = ""; }   // measure the place with the paper out of the way (a wide paper would squeeze the program)
   let w = PHONE.matches ? st.clientWidth                                                     // phone: the whole screen width
     : st.parentNode.getBoundingClientRect().width - st.previousElementSibling.getBoundingClientRect().width - 32;   // computer: the grid column
+  if (!PHONE.matches) {                                                                     // computer: what is left beside the program (the bar between them can be moved)
+    const pan = document.querySelector(".panel"), wr = getComputedStyle(st.parentNode);
+    w = Math.floor(st.parentNode.clientWidth - parseFloat(wr.paddingLeft) - parseFloat(wr.paddingRight) - pan.getBoundingClientRect().width - parseFloat(wr.columnGap || 0));
+  }
   let h = st.clientHeight;
   if (row) w -= side.offsetWidth + 10; else h -= side.offsetHeight + 8 + (out.hidden ? 0 : out.offsetHeight + 8);
   let size = Math.floor(Math.max(200, Math.min(w - padX, h - padY)));
@@ -89,9 +94,53 @@ function fitStage() {
     tb.style.width = size + "px"; size = Math.floor(Math.max(200, Math.min(w - padX, h - padY - tb.offsetHeight - 8)));
   }
   if (tb) tb.style.width = row ? "" : (wide ? full : size) + "px";
-  c.style.width = size + "px";
-  side.style.width = row ? "" : (wide ? full : size) + "px";
-  out.style.width = row ? "" : size + "px";
+  const pw = !PHONE.matches && !row ? Math.max(size, full) : size;   // computer: the paper is as wide as its place (the drawing stays a square in its middle)
+  c.style.width = pw + "px"; c.style.height = size + "px";
+  if (tb && !row && !wide) tb.style.width = pw + "px";
+  side.style.width = row ? "" : (wide ? full : pw) + "px";
+  out.style.width = row ? "" : pw + "px";
+  placeSplit();
 }
-addEventListener("resize", fitStage);
+
+/* ---------------- the movable bar between the program and the drawing (computers) ----------------
+   Owner, 21 Dec 2026: «the barrier between the code and the area of drawing to be movable», so a long command gets room.
+   Drag it, or use the arrow keys on it; a double click puts it back. The width is remembered on this computer. */
+const SPLITKEY = "turtle.panelw";
+function panelRoom() { const wr = $("canvases").closest(".stagecard").parentNode; return [300, Math.max(300, wr.clientWidth - 420)]; }   // the drawing keeps 400 px at least
+function setPanelW(px, keep) {
+  const wr = $("canvases").closest(".stagecard").parentNode;
+  if (px == null) wr.style.removeProperty("--panelw");
+  else { const [lo, hi] = panelRoom(); px = Math.round(Math.min(hi, Math.max(lo, px))); wr.style.setProperty("--panelw", px + "px"); }
+  if (keep) try { px == null ? localStorage.removeItem(SPLITKEY) : localStorage.setItem(SPLITKEY, String(Math.round(px))); } catch (e) {}
+  fitStage();
+}
+function placeSplit() {
+  const sp = $("split"); if (!sp) return;
+  const pan = document.querySelector(".panel"), wr = pan.parentNode, r = pan.getBoundingClientRect(), w = wr.getBoundingClientRect();
+  if (PHONE.matches || !pan.offsetParent) { sp.hidden = true; return; }
+  sp.hidden = false; const rtl = getComputedStyle(wr).direction === "rtl", gap = parseFloat(getComputedStyle(wr).columnGap || 14);
+  sp.style.left = ((rtl ? r.left - gap / 2 : r.right + gap / 2) - w.left - 7) + "px"; sp.style.top = (r.top - w.top) + "px"; sp.style.height = r.height + "px";
+  sp.setAttribute("aria-valuenow", Math.round(r.width));
+}
+(function () {
+  const pan = document.querySelector(".panel"), wr = pan.parentNode, sp = document.createElement("div");
+  sp.id = "split"; sp.className = "split"; sp.tabIndex = 0; sp.setAttribute("role", "separator"); sp.setAttribute("aria-orientation", "vertical");
+  sp.title = sp.ariaLabel = T("اسحب لتوسيع البرنامج أو تضييقه (نقرتان: يعود كما كان)", "Drag to make the program wider or narrower (double click: back)");
+  wr.appendChild(sp);
+  const widthAt = x => { const w = wr.getBoundingClientRect(), cs = getComputedStyle(wr), gap = parseFloat(cs.columnGap || 14) / 2;
+    return cs.direction === "rtl" ? w.right - parseFloat(cs.paddingRight) - x - gap : x - w.left - parseFloat(cs.paddingLeft) - gap; };
+  let drag = false;
+  sp.addEventListener("pointerdown", e => { drag = true; sp.setPointerCapture(e.pointerId); sp.classList.add("on"); document.body.classList.add("splitting"); e.preventDefault(); });
+  sp.addEventListener("pointermove", e => { if (drag) setPanelW(widthAt(e.clientX)); });
+  const end = e => { if (!drag) return; drag = false; sp.classList.remove("on"); document.body.classList.remove("splitting"); setPanelW(widthAt(e.clientX), true); };
+  sp.addEventListener("pointerup", end); sp.addEventListener("pointercancel", end);
+  sp.addEventListener("dblclick", () => setPanelW(null, true));
+  sp.addEventListener("keydown", e => { const k = e.key; if (k !== "ArrowLeft" && k !== "ArrowRight" && k !== "Home") return; e.preventDefault();
+    if (k === "Home") return setPanelW(null, true);
+    const rtl = getComputedStyle(wr).direction === "rtl", d = (k === "ArrowLeft") === rtl ? 24 : -24; setPanelW(pan.getBoundingClientRect().width + d, true); });
+  let saved = null; try { saved = +localStorage.getItem(SPLITKEY) || null; } catch (e) {}
+  if (saved && !PHONE.matches) wr.style.setProperty("--panelw", Math.round(Math.min(panelRoom()[1], Math.max(300, saved))) + "px");
+})();
+addEventListener("resize", () => { const wr = document.querySelector(".panel").parentNode, v = parseFloat(wr.style.getPropertyValue("--panelw")); if (v) { const [lo, hi] = panelRoom(); wr.style.setProperty("--panelw", Math.min(hi, Math.max(lo, v)) + "px"); } fitStage(); });
+
 PHONE.addEventListener("change", fitStage);

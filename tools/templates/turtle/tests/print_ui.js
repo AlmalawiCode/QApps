@@ -164,11 +164,11 @@ function runPy(name, code) {
   {
     const p = await page('ar', false); await speed(p, 10);
     await pick(p, 0);
-    const w0 = (await rect(p, '#canvases')).w;
+    const r0 = await rect(p, '#canvases'), w0 = r0.w, h0 = r0.h;   // a computer's paper is as wide as its place: the screen strip makes it less TALL
     ok('hidden: example 0 has no «اطبع»: no screen', await p.$eval('#outBox', x => x.hidden));
     await pick(p, DEBUG);
     const c = await rect(p, '#canvases'), o = await rect(p, '#outBox'), t = await rect(p, '.side .tools');
-    ok('hidden: with «اطبع» the screen shows under the drawing, the drawing a little smaller', !(await p.$eval('#outBox', x => x.hidden)) && c.w < w0 && c.w > w0 * 0.7 && c.b <= o.y + 1 && o.b <= t.y + 1 && Math.abs(o.w - c.w) < 2, JSON.stringify({ w0, c, o, t }));
+    ok('hidden: with «اطبع» the screen shows under the drawing, the drawing a little smaller', !(await p.$eval('#outBox', x => x.hidden)) && c.h < h0 && c.h > h0 * 0.7 && c.b <= o.y + 1 && o.b <= t.y + 1 && Math.abs(o.w - c.w) < 2, JSON.stringify({ w0, h0, c, o, t }));
     // a message on the paper stays above the screen
     await p.evaluate(() => showInfo('اختبار رسالة طويلة قليلًا فوق الرسمة'));
     const inf = await rect(p, '#info');
@@ -181,7 +181,7 @@ function runPy(name, code) {
     const items = await p.$$eval('#prog > .add .addmenu [data-add]', x => x.map(b => b.dataset.add));
     ok('hidden: the ＋ menu has «اطبع» and «اكتب على الورقة»', items.includes('print') && items.includes('write'), items.join(','));
     await p.click('#prog > .add [data-open]'); await sleep(80); await p.click('#prog > .add [data-add="print"]'); await sleep(150);
-    ok('hidden: ＋ «اطبع»: the screen appears', !(await p.$eval('#outBox', x => x.hidden)) && (await rect(p, '#canvases')).w < w0);
+    ok('hidden: ＋ «اطبع»: the screen appears', !(await p.$eval('#outBox', x => x.hidden)) && (await rect(p, '#canvases')).h < h0);
     // ---------- items ----------
     await p.click('#prog .blk.print [data-padd]'); await sleep(80);
     await p.click('#prog .blk.print [data-padd]'); await sleep(80);

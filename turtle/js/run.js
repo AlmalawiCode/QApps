@@ -66,7 +66,7 @@ $("canvases").addEventListener("click", e => {
     if (drawingNow()) showInfo(job.endless ? T("اضغط «⏹ أوقف» أولًا، ثم اضغط على خط.", "Press “⏹ Stop” first, then tap a line.") : T("أوقف الرسم أولًا، ثم اضغط على خط.", "Pause first, then tap a line."));
     return;
   }
-  const r = $("canvases").getBoundingClientRect(), px = (e.clientX - r.left) * N / r.width, py = (e.clientY - r.top) * N / r.height;
+  const r = $("ink").getBoundingClientRect(), px = (e.clientX - r.left) * N / r.width, py = (e.clientY - r.top) * N / r.height;
   const { segs, fit } = job; let best = -1, bd = 14 * N / r.width;
   for (let i = job.done - 1; i >= (job.c0 || 0); i--) {   // (step by step after «امسح الورقة»: only the lines on the paper)
     const s = segs[i]; if (!s[4] || s[4] === ERASE) continue;   // (an eraser line is not a line you can see)
