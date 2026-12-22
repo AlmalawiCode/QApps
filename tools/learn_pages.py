@@ -459,7 +459,7 @@ def video_block(vid, title, esc):
     yt = f"https://www.youtube.com/watch?v={vid}"
     emb = f' data-embed="{vid}"' if EMBED else ""
     return (f'<a class="ln-video" href="{yt}" target="_blank" rel="noopener"{emb} aria-label="{label}">'
-            f'<img src="/assets/img/learn/{vid}.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true">▶</span></a>')
+            f'<img src="/assets/img/learn/{vid}.jpg" alt="" width="960" height="540"><span class="play" aria-hidden="true">▶</span></a>')
 
 
 def thumb_of(L):
