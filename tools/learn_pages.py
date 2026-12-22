@@ -337,7 +337,7 @@ LESSONS["qissas-ikhtibar"] = dict(track="arabic-grade-5", unit="u1", n=21, inter
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
-         units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026)
+         units=[# dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner: HIDDEN 23 Dec 2026 (owner: video private until its content is updated); put this line back to show it
                 dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
@@ -566,7 +566,9 @@ def build(render, crumbs, esc):
         f.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
                 '<meta http-equiv="refresh" content="0; url=/learn/programming/#lab"><link rel="canonical" href="' + SITE_URL + '/learn/programming/">'
                 '<title>Q Apps</title></head><body><a href="/learn/programming/#lab">مختبر السلحفاة</a></body></html>')
+    listed = {x for t in TRACKS for x in track_lessons(t)}
     for slug, L in LESSONS.items():
+        if slug not in listed: continue              # a lesson no track lists is hidden: no page (e.g. «why-teach-programming» while its video is private)
         urls.append(page_interactive(slug) if L.get("interactive") else page_lesson(slug, render, crumbs, esc))
     return urls
 
