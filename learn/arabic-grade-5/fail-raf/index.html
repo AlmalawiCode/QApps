@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="درس تفاعلي بالصوت للصف الخامس الابتدائي: مسرح الأفعال، وتيجان الرفع، وكلمات متقاطعة، وإعراب، واختبار مع شهادة.">
+<link rel="canonical" href="https://qeuapps.com/learn/arabic-grade-5/fail-raf/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="رفع الفاعل بالعلامات الفرعية: درس تفاعلي للصف الخامس"><meta property="og:description" content="درس تفاعلي بالصوت للصف الخامس الابتدائي: مسرح الأفعال، وتيجان الرفع، وكلمات متقاطعة، وإعراب، واختبار مع شهادة."><meta property="og:url" content="https://qeuapps.com/learn/arabic-grade-5/fail-raf/"><meta property="og:image" content="https://qeuapps.com/assets/img/learn/fail-raf.jpg">
+<meta name="google" content="notranslate">
+<title>رفع الفاعل بالعلامات الفرعية: درس تفاعلي للصف الخامس — Q Apps</title>
+<style>
+@font-face{font-family:"BalooL";font-weight:400 800;font-display:swap;src:url(/assets/fonts/learn/BalooL.woff2) format("woff2")}
+@font-face{font-family:"NaskhL";font-weight:400 700;font-display:swap;src:url(/assets/fonts/learn/NaskhL.woff2) format("woff2")}
+
+:root{color-scheme:light;
+ --sky:#d9eff3;--paper:#f8fdfd;--ink:#123247;--soft:#4b6a7b;--line:#a9ced7;
+ --hamza:#e5402f;--alif:#13804f;--waw:#6c42c4;--ya:#b36b00;--suk:#5d7683;
+ --alif-t:#d3f1e0;--waw-t:#e7defb;--ya-t:#ffe7ba;--suk-t:#e0e9ed;--sun:#ffc83d;
+ --ui:"BalooL","Noto Kufi Arabic",Tahoma,sans-serif;--word:"NaskhL","Noto Naskh Arabic","Traditional Arabic",serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--sky);color:var(--ink);font:500 1.15rem/1.75 var(--ui);display:flex;flex-direction:column;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--hamza);outline-offset:3px}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem;flex-wrap:wrap}
+header strong a{color:inherit}
+.load .face{position:relative}.load .face::after{content:"";position:absolute;inset:auto auto -.2rem -.3rem;width:1.7rem;height:1.7rem;border:4px solid #5d8194;border-top-color:var(--sun);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+header strong{font-weight:800;font-size:1.1rem}
+nav{display:flex;gap:.4rem;flex:1;justify-content:center}
+nav button{width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-weight:700;padding:0;line-height:1}
+nav button.done{background:var(--sun);border-color:var(--sun)}
+nav button[aria-current]{border:4px solid var(--ink)}
+.tool{border:2px solid var(--line);background:var(--paper);border-radius:1rem;padding:.2rem .9rem;font-weight:700;min-height:2.6rem}
+main{flex:1;width:100%;max-width:60rem;margin:auto;padding:.5rem 1.2rem 1.5rem;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(2.6rem,8vw,4.8rem);line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.3;margin:0 0 .3rem;font-weight:800;text-wrap:balance}
+p{margin:.3rem 0 1rem;max-width:42rem}
+.src{color:var(--soft);font-size:1rem}
+.w{font-family:var(--word);font-weight:600;line-height:2}
+.big{border:0;border-radius:1.4rem;background:var(--ink);color:#fff;font-weight:700;font-size:1.3rem;padding:.6rem 1.8rem;box-shadow:0 5px 0 #06202f}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #06202f}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.opt{border:3px solid var(--line);background:var(--paper);border-radius:1.2rem;padding:.3rem 1.3rem;min-height:3.6rem;font-size:1.6rem}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.ok{background:var(--alif-t)!important;border-color:var(--alif)!important}
+.no{background:#fde0dc!important;border-color:var(--hamza)!important;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.fb{min-height:3.6rem;margin-top:.8rem;font-size:1.15rem;max-width:44rem}
+.fb b{font-family:var(--word);font-size:1.3em}
+.count{font-weight:700;color:var(--soft)}
+/* footer: the character speaks */
+footer{position:sticky;bottom:0;background:var(--ink);color:#fff;display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem;z-index:3}
+footer .face{width:4.6rem;flex:none;margin-top:-2.2rem}
+#cap{flex:1;margin:0;max-width:none;min-height:3.6rem;display:flex;align-items:center;line-height:1.7;font-size:1.35rem}
+footer button{border:2px solid #5d8194;background:transparent;border-radius:1rem;padding:.2rem 1rem;min-height:2.9rem;font-weight:700;flex:none}
+footer #next.go{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.ham .body{fill:none;stroke:var(--hamza);stroke-width:23;stroke-linecap:round;stroke-linejoin:round}
+.talk .ham{animation:talk .45s infinite alternate ease-in-out}
+@keyframes talk{to{transform:translateY(-5px) rotate(-3deg)}}
+/* cover */
+.cover{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center}
+.chairs{display:flex;justify-content:center;align-items:flex-end;gap:clamp(.8rem,3vw,2rem);position:relative;padding-top:8.5rem;border-bottom:8px solid var(--ink)}
+.chairs i{font:700 clamp(5rem,13vw,8.5rem)/1.35 var(--word);font-style:normal;display:block;height:1.25em;overflow:visible}
+.cA{color:var(--alif)}.cW{color:var(--waw)}.cY{color:var(--ya)}
+.chairs .ham{position:absolute;top:0;width:6rem;inset-inline-start:calc(50% - 3rem);animation:hop 5s infinite ease-in-out}
+@keyframes hop{0%,20%{transform:translate(9rem,0)}35%,55%{transform:translate(0,0)}70%,90%{transform:translate(-9rem,0)}100%{transform:translate(9rem,0)}}
+/* sentences */
+.sent{font:600 clamp(1.8rem,5.4vw,3rem)/2 var(--word);display:flex;flex-wrap:wrap;gap:0 .15em;margin:.6rem 0}
+.sent button{border:0;background:none;border-radius:.8rem;padding:0 .22em;border-bottom:4px dotted var(--line)}
+.sent button:hover{background:var(--paper)}
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;align-items:end;margin:1rem 0}
+.step{border-radius:1.2rem 1.2rem 0 0;padding:.7rem .5rem;text-align:center;display:flex;flex-direction:column;border-bottom:8px solid currentColor;transition:opacity .4s}
+.step b{font-size:1.4rem}.step .w{font-size:2.6rem;line-height:1.5}
+.step .seat{margin-top:auto;font-size:1rem;font-weight:700}
+.kasra{background:var(--ya-t);color:#7d4a00}.damma{background:var(--waw-t);color:#4e2a9c}.fatha{background:var(--alif-t);color:#0c6039}.sukun{background:var(--suk-t);color:#3f5662}
+/* scale */
+.scale{width:100%;max-width:36rem;display:block;margin:0 auto}
+.scale g{transition:transform .9s cubic-bezier(.34,1.4,.64,1)}
+.scale text{text-anchor:middle;font-family:var(--ui)}
+.bench{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;align-items:center}
+.bench .w.show{font-size:3.6rem;margin:0;line-height:1.9}
+.pick{margin-bottom:.8rem}.pick span{display:block;font-weight:700}
+.pick .opt{font-size:1.15rem;padding:.1rem .9rem;min-height:2.9rem}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.8rem 0}
+.case{background:var(--paper);border:3px solid var(--line);border-radius:1.3rem;padding:.8rem 1rem;text-align:start;transition:.3s}
+.case.hot{border-color:var(--alif);background:var(--alif-t)}
+.case .w{font-size:2.2rem;display:block;line-height:1.8}
+.case ul{margin:0;padding:0;list-style:none;font:600 1.5rem/1.9 var(--word);color:var(--alif)}
+/* chairs game */
+.letters{font:600 clamp(3rem,10vw,5rem)/1.9 var(--word);letter-spacing:.12em;margin:0 auto;text-align:center}
+.letters em{font-style:normal;color:var(--hamza)}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:36rem;margin:.5rem auto;width:100%}
+.seats button{border:4px solid currentColor;border-radius:1.4rem;background:var(--paper);font:700 4rem/1.7 var(--word);padding:0}
+.seats small{display:block;font:700 1.1rem/1.6 var(--ui);padding-bottom:.5rem}
+.type{font:600 2.4rem/1.8 var(--word);width:min(100%,18rem);border:3px solid var(--ink);border-radius:1.2rem;background:#fff;text-align:center;padding:0 .5rem}
+/* certificate */
+.cert{background:var(--paper);border:10px double var(--alif);border-radius:1.6rem;padding:1.6rem;text-align:center;max-width:40rem;margin:auto}
+.cert p{margin-inline:auto}
+.cert input::placeholder{color:var(--soft);font-size:1.5rem}
+.cert input{font:800 2.4rem/1.6 var(--ui);text-align:center;border:0;border-bottom:3px dotted var(--line);background:none;width:min(100%,20rem);color:var(--hamza)}
+.cert .row{justify-content:center}
+.stars{font-size:2.6rem;letter-spacing:.2em;color:#d99500;line-height:1.3}
+@media(max-width:46rem){
+ .cover,.bench{grid-template-columns:1fr;gap:1rem}
+ .cases{grid-template-columns:1fr;gap:.6rem}
+ .ladder{gap:.35rem}.step b{font-size:1.05rem}.step .seat{font-size:.85rem}
+ header{padding:.6rem .8rem;gap:.5rem}header strong{flex:1}nav{order:3;flex-basis:100%;gap:.25rem}nav button{width:2rem;height:2rem;font-size:.95rem}
+ main{justify-content:flex-start}
+ footer{flex-wrap:wrap;padding:.5rem .8rem;gap:.5rem}footer .face{width:3.4rem;margin-top:-1.2rem}#cap{flex:1 1 70%;font-size:1.02rem}footer button{flex:1}
+}
+@media(max-width:46rem){
+ main{padding-bottom:2.5rem}
+ .bench{gap:0}.scale{max-width:14.5rem}.bench .w.show{font-size:2.6rem;line-height:1.6}.bench .count{margin:0}
+ .pick{margin-bottom:.4rem}.pick .row{gap:.4rem;flex-wrap:nowrap}.pick .opt{padding:.1rem .3rem;font-size:1.05rem;flex:1;min-width:0}
+ .case{display:grid;grid-template-columns:1fr auto;align-items:center;padding:.4rem .9rem;line-height:1.5}.case br{display:none}.case .w{grid-column:2;grid-row:1;font-size:1.8rem}.case ul{grid-column:1/-1;display:flex;gap:1rem}
+}
+:root{--damma:#1c66ad;--damma-t:#d5e8fa}
+.high{font-weight:800;background:var(--sun);border-radius:1rem;padding:.2rem .9rem;white-space:nowrap}
+.high.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.25)}}
+.S{--c:var(--damma);--t:var(--damma-t)}.A{--c:var(--alif);--t:var(--alif-t)}.W{--c:var(--waw);--t:var(--waw-t)}
+/* balloons and draggable things */
+.tray{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:1rem 0 .2rem;min-height:4rem}
+.chip{border:3px solid var(--ink);background:var(--paper);border-radius:1.2rem;padding:.3rem 1.2rem;min-height:3.4rem;font-size:1.35rem;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+.chip.sel{outline:5px solid var(--sun)}.chip.drag{z-index:9;cursor:grabbing;pointer-events:none;filter:drop-shadow(0 10px 8px #12324755)}
+.chip:disabled{opacity:.35;cursor:default}
+.bal{border:0;background:var(--c);color:#fff;border-radius:50% 50% 47% 47%/46% 46% 56% 56%;width:6.6rem;height:7.8rem;padding:.2rem;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;font-size:1.15rem}
+.bal::after{content:"";position:absolute;top:100%;left:50%;border:.45rem solid transparent;border-bottom-color:var(--c);transform:translate(-50%,-.55rem)}
+.bal .w{font-size:2.6rem;line-height:1.1}
+.sky{position:relative;height:min(21rem,40dvh);border-radius:1.6rem;background:linear-gradient(#a9dcea,#eefafb);border-bottom:12px solid #6fb36b;overflow:hidden;display:flex;justify-content:space-around;align-items:flex-end;padding:0 1rem}
+.sky::before,.sky::after{content:"";position:absolute;width:7rem;height:2.2rem;background:#fff;border-radius:2rem;top:2rem;right:12%;opacity:.85;animation:cloud 16s infinite alternate ease-in-out}.sky::after{top:5.4rem;right:65%;width:5rem;height:1.6rem;animation-duration:22s}
+@keyframes cloud{to{transform:translateX(4rem)}}
+.load{position:relative;z-index:1;border:4px dashed var(--ink);background:var(--paper);border-radius:1rem;padding:0 1.2rem;margin-bottom:.5rem;font:600 clamp(1.7rem,5vw,2.6rem)/1.9 var(--word);transition:transform 1.4s cubic-bezier(.3,.9,.4,1)}
+.load .bal{position:absolute;bottom:calc(100% + .5rem);left:50%;transform:translateX(-50%) scale(.72);transform-origin:bottom;pointer-events:none}
+.load.up{border-style:solid;border-color:var(--c);transform:translateY(calc(-1*min(8.5rem,14dvh)))}
+.load.gone{transform:translateY(-40rem)}
+.load.drop{animation:dropit .6s}@keyframes dropit{30%{transform:translateY(-2rem) rotate(-3deg)}60%{transform:translateY(0) rotate(3deg)}}
+.over{box-shadow:0 0 0 6px var(--sun)!important}
+/* tags on a sentence */
+.toks{display:flex;flex-wrap:wrap;gap:1.6rem .5rem;margin:1rem 0 1.4rem}
+.tok{border:3px dashed var(--line);background:none;border-radius:1rem;font:600 clamp(1.7rem,5vw,2.7rem)/1.8 var(--word);padding:0 .35em;position:relative}
+.tok .tag{position:absolute;top:100%;left:50%;transform:translate(-50%,-.5rem);font:700 1rem/1.6 var(--ui);background:var(--c);color:#fff;border-radius:1rem;padding:0 .8rem;white-space:nowrap}
+.tok.ok{border-style:solid}
+/* machine */
+.mach{background:var(--ink);color:#fff;border-radius:1.8rem;padding:1.2rem 1.4rem}
+.mach .out{background:var(--paper);color:var(--ink);border-radius:1.1rem;font:600 clamp(1.7rem,5vw,2.8rem)/2 var(--word);padding:.2rem 1rem;text-align:center;min-height:2.2em}
+.mach .out em{font-style:normal;color:var(--hamza)}.mach .out.roll{animation:roll .45s}@keyframes roll{50%{transform:rotateX(90deg)}}
+.mach input{width:100%;accent-color:var(--sun);height:3rem;cursor:grab;margin:0}
+.mach .lab{display:grid;grid-template-columns:repeat(3,1fr);font-weight:700}.mach .lab span:nth-child(2){text-align:center}.mach .lab span:nth-child(3){text-align:left}
+.who{height:4.4rem;display:flex;justify-content:center;gap:.3rem;margin:.6rem 0 .2rem}.who svg{height:100%;animation:popin .35s backwards}@keyframes popin{from{transform:scale(0)}}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;max-width:48rem}
+.card{aspect-ratio:1/1.05;border:0;padding:0;background:none;perspective:40rem}
+.card span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:1.1rem;font:700 1.7rem/1.5 var(--word);text-align:center;transition:transform .35s;background:var(--ink);color:var(--sun);padding:.2rem}
+.card.open span{background:var(--paper);color:var(--ink);border:4px solid var(--line);transform:rotateY(360deg)}.card.pair span{border-color:var(--waw);background:var(--waw-t)}
+.card.mean span{font:700 1.15rem/1.5 var(--ui)}
+/* map */
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.col{border:4px solid var(--c);background:var(--t);border-radius:1.4rem;padding:.6rem;text-align:center;min-height:13rem;display:flex;flex-direction:column;gap:.4rem;align-items:stretch;color:inherit}
+.col>b{color:#fff;background:var(--c);border-radius:1rem;font-size:1.25rem}.col i{font-style:normal;background:var(--paper);border-radius:.8rem;font-weight:700;padding:.1rem .3rem}
+/* train */
+.rail{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.6rem}
+.car{display:grid;grid-template-columns:1fr 1fr;border-bottom:7px dotted var(--ink);transition:transform .8s}
+.car>*{font:600 1.7rem/1.9 var(--word);text-align:center;border:3px solid var(--ink);background:var(--paper);padding:0 .3rem}.car>:first-child{border-radius:0 1rem 0 0;background:var(--sun)}.car>button{border-style:dashed;border-inline-start:0;border-radius:1rem 0 0 0;color:var(--soft)}.car.ok>button{background:var(--alif-t);border-style:solid;color:var(--ink)}
+.rail.go .car{transform:translateX(-120vw);transition:transform 1.6s ease-in}
+.chip.w{font-family:var(--word);font-size:1.6rem;line-height:1.8}
+/* i'rab */
+.irab{font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:2.5;font-weight:700;background:var(--paper);border-radius:1.3rem;padding:.8rem 1.2rem;margin:.6rem 0}
+.irab u{text-decoration:none;border-bottom:4px dotted var(--ink);padding:0 .7rem;color:var(--hamza)}.irab u.on{border:0;background:var(--alif-t);color:var(--ink);border-radius:.8rem}.irab .w{font-size:1.4em}
+.grp{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.5rem 0}.grp .chip{cursor:pointer;font-size:1.15rem;min-height:3rem}
+/* final flight */
+.flight{display:grid;grid-template-columns:7rem 1fr;gap:1.6rem;align-items:center}
+.tower{height:min(26rem,56dvh);border-radius:1.4rem;background:linear-gradient(#0d2a4a,#3f84b5 45%,#d9eff3);position:relative;overflow:hidden}
+.tower::before{content:"★  ★";color:var(--sun);position:absolute;top:.3rem;inset-inline:0;text-align:center;font-size:1.5rem}
+.tower .bal{position:absolute;left:50%;bottom:0;width:3.6rem;height:4.3rem;transform:translateX(-50%);transition:bottom 1.2s cubic-bezier(.3,1.3,.5,1)}
+.pop{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.pop i{position:absolute;bottom:-5rem;width:2.2rem;height:2.7rem;border-radius:50%;animation:fly 2.4s ease-in forwards}@keyframes fly{to{transform:translateY(-120vh)}}
+.cover2 .sky{height:min(17rem,34dvh);margin-top:.8rem}.cover2 .src{margin:.2rem 0 0}.cover2 h1{font-size:clamp(2.3rem,5vw,3.4rem)}.cover2 .tray{margin:.6rem 0 0}.cover2 .load.up{transform:translateY(-4.6rem)}
+.mach input{-webkit-appearance:none;appearance:none;background:none}
+.mach input::-webkit-slider-runnable-track{height:.9rem;border-radius:1rem;background:#5d8194}.mach input::-moz-range-track{height:.9rem;border-radius:1rem;background:#5d8194}
+.mach input::-webkit-slider-thumb{-webkit-appearance:none;width:3rem;height:3rem;margin-top:-1.05rem;border-radius:50%;background:var(--sun);border:5px solid #fff}.mach input::-moz-range-thumb{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--sun);border:5px solid #fff}
+@media(max-width:46rem){
+ .high{font-size:.95rem;padding:.2rem .6rem}.tool{padding:.2rem .6rem;font-size:.95rem}
+ .bal{width:5.2rem;height:6.2rem;font-size:1rem}.bal .w{font-size:2rem}.tray{gap:.7rem}
+ .mem{grid-template-columns:repeat(4,1fr);gap:.45rem}.card span{font-size:1.25rem}.card.mean span{font-size:.9rem}
+ .map{gap:.4rem}.col{padding:.35rem;min-height:10.5rem}.col>b{font-size:1rem}.col i{font-size:.92rem;line-height:1.5}
+ .rail{grid-template-columns:1fr;gap:.35rem}.car>*{font-size:1.35rem;line-height:1.65}.chip.w{font-size:1.3rem;min-height:2.8rem;padding:.1rem .8rem}
+ .flight{grid-template-columns:3.8rem 1fr;gap:.9rem}.tower .bal{width:2.8rem;height:3.4rem;font-size:0}
+ .irab{line-height:2.2}.grp{gap:.4rem;margin:.35rem 0}.grp .chip{padding:.1rem .7rem;font-size:1.02rem;min-height:2.7rem}
+ .cover2 h1{font-size:2.3rem}.cover2 p{margin:.1rem 0 .5rem}.sky,.cover2 .sky{height:15rem}.load.up{transform:translateY(-5rem)}
+}
+.teach,.sil{background:var(--paper);border-radius:1.3rem;padding:.8rem 1.2rem;font-size:1.2rem;line-height:1.9;text-align:start}
+.teach.miss{border:3px solid var(--sun)}.teach p{margin:0 0 .5rem}.teach .big{font-size:1.1rem;padding:.4rem 1.2rem}
+.sil .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.sil .two span{background:var(--t);border:3px solid var(--c);border-radius:1.1rem;text-align:center;padding:.1rem .4rem .4rem}.sil .two .wait{border-style:dashed}
+.sil small{display:block;color:var(--c);font-weight:700;font-size:1rem}.sil .two b{font:600 clamp(1.4rem,4vw,2rem)/1.7 var(--word)}
+.sil .ask{font-weight:700;margin:.5rem 0}.meter{position:relative;height:2.2rem;border-radius:2rem;background:#d5e2e6;overflow:hidden;margin:.4rem 0 .7rem}
+.meter i{position:absolute;inset-block:0;inset-inline-start:0;width:45%;background:var(--sun);transition:width .8s,background .8s}.meter.full i{width:100%;background:#7ed3a4}.meter em{position:relative;display:block;text-align:center;font-style:normal;font-weight:700;line-height:2.2rem}
+#demo{margin-top:.6rem}
+@media(max-width:46rem){.teach,.sil{font-size:1.08rem;line-height:1.75;padding:.6rem .8rem}.flight .teach{padding:.5rem .7rem}}
+.sky:has(+.fb .teach){height:min(11rem,22dvh)}.sky:has(+.fb .teach)+.fb .teach{font-size:1.08rem;padding:.4rem .9rem}.sky:has(+.fb .teach)+.fb .row{justify-content:center}.sky:has(+.fb .teach)~.tray{margin-top:.5rem}
+@media(max-width:46rem){.sky:has(+.fb .teach){height:8rem}}
+:root{--sky:#fbeee6}
+.stage{position:relative;height:min(17rem,34dvh);border-radius:1.6rem 1.6rem .6rem .6rem;background:radial-gradient(ellipse at 50% 75%,#ffe9a8 0,#8a3350 55%,#4b1530 100%);border-bottom:16px solid #8a5a35;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;gap:1rem;margin-top:.8rem}
+.stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:20%;background:repeating-linear-gradient(90deg,#b3203f 0 18px,#8d1631 18px 34px);transition:width 1.1s;z-index:1}.stage::before{right:0;border-radius:0 0 0 3rem}.stage::after{left:0;border-radius:0 0 3rem 0}
+.stage.open::before,.stage.open::after{width:9%}
+.spot2{min-width:9rem;border:4px dashed #ffe9a8;border-radius:1rem;background:#ffffff26;color:#fff;font:600 clamp(1.6rem,5vw,2.4rem)/1.8 var(--word);margin-bottom:1rem;z-index:2;padding:0 1rem}
+.spot2.ok{background:var(--paper);color:var(--ink);border-style:solid}
+.kid{height:8.5rem;z-index:2;margin-bottom:-.2rem}.ball{width:2.6rem;height:2.6rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffc93c 40%,#e2402f);z-index:2;animation:bounce .75s infinite alternate cubic-bezier(.3,0,.8,.6);margin-bottom:.3rem}
+@keyframes bounce{from{transform:translateY(-6.5rem)}to{transform:none}}
+.line{font:600 clamp(1.6rem,5vw,2.5rem)/1.8 var(--word);margin:.3rem 0 0}
+.tok.lit{border-style:solid;border-color:#e0a400;background:radial-gradient(ellipse,#fff3b8,#ffd84f);box-shadow:0 0 0 .5rem #ffd84f55,0 0 2.4rem #ffc93c}
+.lamp{background:var(--sun);border-color:#e0a400;border-radius:3rem;font-size:1.3rem}
+.crown{border:0;width:7.4rem;height:5.4rem;background:var(--c);color:#fff;clip-path:polygon(0 18%,25% 48%,50% 0,75% 48%,100% 18%,92% 100%,8% 100%);padding:2rem .3rem 0;font-size:1.15rem;line-height:1.15;display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:0;padding-bottom:.35rem}.crown .w{font-size:1.9rem;line-height:.9}
+.crown.sel{outline:0;filter:brightness(1.35)}
+.head{position:relative;margin-top:4.6rem;border:4px dashed var(--ink);background:var(--paper);border-radius:1rem;padding:0 1.6rem;font:600 clamp(1.9rem,6vw,3rem)/1.9 var(--word);color:var(--ink)}
+.head .crown{position:absolute;bottom:calc(100% + .1rem);left:50%;transform:translateX(-50%);animation:don .7s cubic-bezier(.3,1.5,.5,1)}@keyframes don{from{transform:translate(-50%,-7rem)}}
+.head.up{border-style:solid;border-color:var(--c)}.head.drop{animation:dropit .6s}
+.booth{display:flex;justify-content:center}
+.cw{display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start}
+.grid{display:grid;direction:ltr;grid-template-columns:repeat(9,2.7rem);grid-template-rows:repeat(9,2.7rem);gap:2px}
+.cell{border:2px solid var(--ink);background:var(--paper);border-radius:.4rem;font:700 1.6rem/2.4rem var(--word);text-align:center;padding:0;color:var(--ink)}
+.cell.on{background:#d5e8fa}.cell.now{background:var(--sun)}.cell.full{background:var(--alif-t)}
+.no2{border:0;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:1rem;width:2.3rem;height:2.3rem;align-self:center;justify-self:center;padding:0}.no2.on{background:var(--sun);color:var(--ink)}.no2.full{background:var(--alif)}
+.side{flex:1;min-width:17rem}.side .tray{justify-content:flex-start;gap:.6rem}.key{border:3px solid var(--ink);background:var(--paper);border-radius:.9rem;width:3.4rem;height:3.4rem;font:700 1.7rem/1 var(--word)}
+.show{display:grid;gap:.6rem}.sc{display:flex;align-items:center;gap:.5rem;font:600 clamp(1.25rem,3.6vw,1.7rem)/1.8 var(--word);background:var(--paper);border-radius:1rem;padding:.1rem .9rem}
+.sc button{min-width:6.5rem;border:3px dashed var(--ink);border-radius:.9rem;background:#fff;font:inherit;padding:0 .5rem;color:var(--soft)}.sc.ok button{border-style:solid;background:var(--alif-t);color:var(--ink)}
+.bulbs{display:flex;gap:.6rem;justify-content:center;background:#4b1530;border-radius:1.2rem;padding:.6rem;margin-bottom:1rem}.bulbs i{width:2rem;height:2rem;border-radius:50%;background:#7b4960;transition:.5s}.bulbs i.on{background:#ffe27a;box-shadow:0 0 1.2rem #ffd84f}
+@media(max-width:46rem){.crown{width:6.2rem;height:4.7rem;font-size:1rem}.head{margin-top:4.2rem}.grid{grid-template-columns:repeat(9,2.15rem);grid-template-rows:repeat(9,2.15rem)}.cell{font-size:1.25rem;line-height:1.8rem}.no2{width:1.8rem;height:1.8rem;font-size:.9rem}.cw{gap:.5rem;justify-content:center}.key{width:2.9rem;height:2.9rem;font-size:1.4rem}.side .tray{gap:.4rem;margin:.3rem 0;justify-content:center}.side p{margin:.2rem 0}.stage{height:13rem}.kid{height:6.5rem}.spot2{min-width:6.5rem}.bulbs i{width:1.5rem;height:1.5rem}.sc{padding:.05rem .5rem;gap:.3rem;font-size:1.15rem}.sc button{min-width:5.4rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,footer,.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+ <strong><a href="/learn/arabic-grade-5/">كل الدروس</a></strong>
+ <nav aria-label="محطات الدرس"></nav>
+ <button class="tool" id="mute" aria-pressed="false">الصوت: يعمل</button>
+</header>
+<main id="stage" aria-live="off"></main>
+<footer>
+ <div class="face" aria-hidden="true"></div>
+ <p id="cap" aria-live="polite">أهلًا بك! اضغط «ابدأ» لنسمع القصة.</p>
+ <button id="again">أعد الكلام</button>
+ <button id="next">التالي</button>
+</footer>
+<script>
+const DATA={"lines": {"p1": "أَحْسَنْت!", "p2": "إِجَابَةٌ صَحِيحَة!", "p3": "رَائِعٌ يَا بَطَل!", "p4": "مُمْتَاز!", "e2": "مَبْرُوكٌ يَا بَطَل! نَجَحْتَ فِي الاِخْتِبَار، وَهَذِهِ شَهَادَتُك.", "nn": "مُحَاوَلَةٌ جَيِّدَة! تَعَالَ نَفْهَمُهَا مَعًا.", "h2": "اِكْتَمَلَتِ الخَرِيطَة! الضَّمَّةُ هِيَ العَلَامَةُ الأَصْلِيَّة. أَمَّا الأَلِفُ وَالوَاوُ فَعَلَامَتَانِ فَرْعِيَّتَان.", "ml": "اُنْظُرْ إِلَى الحَرْفِ الأَحْمَرِ قَبْلَ النُّون. هَذَا الحَرْفُ هُوَ الَّذِي رَفَعَ الكَلِمَة.", "uS": "الضَّمَّةُ تَرْفَعُ المُفْرَد، وَجَمْعَ التَّكْسِير، وَجَمْعَ المُؤَنَّثِ السَّالِم. لَكِنَّ كَلِمَتَنَا لَيْسَتْ مِنْهَا. اُنْظُرْ: مَا الحَرْفُ الَّذِي زِيدَ فِيهَا؟", "uA": "الأَلِفُ تَرْفَعُ المُثَنَّى فَقَط، أَيِ اثْنَيْنِ أَوِ اثْنَتَيْن. اِسْأَلْ نَفْسَك: كَمْ وَاحِدًا فِي هَذِهِ الكَلِمَة؟", "uW": "الوَاوُ تَرْفَعُ جَمْعَ المُذَكَّرِ السَّالِم، وَالأَسْمَاءَ الخَمْسَة. وَكَلِمَتُنَا لَيْسَتْ مِنْهُمَا. فَهَلْ هِيَ لِاثْنَيْن، أَمْ غَيْرُ ذَلِك؟", "d1": "أَيُّهَا المُحَقِّق، بَعْضُ الجُمَلِ فِيهَا كَلِمَةٌ خَاطِئَة. اِضْغَطْ عَلَى الكَلِمَةِ الخَاطِئَة، أَوْ قُلْ إِنَّ الجُمْلَةَ سَلِيمَة.", "d2": "وَجَدْتَ الخَطَأ! الآنَ أَصْلِحْه.", "d3": "أُغْلِقَتِ القَضِيَّة! أَنْتَ مُحَقِّقٌ ذَكِيّ.", "i2": "إِعْرَابٌ كَامِلٌ وَصَحِيح! مُعَلِّمُكَ سَيَفْخَرُ بِك.", "h_0": "المُفْرَدُ وَاحِد، مِثْل: فَيْصَلٌ. اُنْظُرْ إِلَى آخِرِهِ: لَا أَلِفَ زَائِدَة، وَلَا وَاو. فَمَا الحَرَكَةُ الَّتِي تَرَاهَا؟", "h_1": "جَمْعُ التَّكْسِيرِ يَتَغَيَّرُ فِيهِ شَكْلُ الكَلِمَة، مِثْل: قَلْبٌ وَقُلُوبٌ. اِسْمَعْ آخِرَهَا: قُلُوبُ. فَمَا الَّذِي رَفَعَهَا؟", "h_2": "مِثْل: القَانِتَاتُ. الأَلِفُ وَالتَّاءُ لِلْجَمْع، لَا لِلرَّفْع. فَمَا الحَرَكَةُ الَّتِي عَلَى التَّاء؟", "h_3": "المُثَنَّى اثْنَان، مِثْل: الشَّاكِرَانِ. فَمَا الحَرْفُ الَّذِي جَاءَ قَبْلَ النُّون؟", "h_4": "مِثْل: الطَّيِّبُونَ. أَكْثَرُ مِنِ اثْنَيْن. فَمَا الحَرْفُ الَّذِي جَاءَ قَبْلَ النُّون؟", "h_5": "مِثْل: أَبُوكَ، وَأَخُوكَ. فَمَا الحَرْفُ الَّذِي جَاءَ قَبْلَ الكَاف؟", "c1": "أَهْلًا يَا بَطَل! اليَوْمَ أَنَا مُخْرِجَةُ المَسْرَح، وَأَنْتَ مُسَاعِدِي.", "c2": "يَلْعَبُ بِالكُرَة... لَكِنَّ المَسْرَحَ خَالٍ! مَنِ الَّذِي يَلْعَب؟ اِسْحَبِ المُمَثِّلَ إِلَى المَسْرَح.", "c3": "رَائِع! يَلْعَبُ الطِّفْلُ بِالكُرَة. يَلْعَبُ هُوَ الفِعْل، وَالطِّفْلُ هُوَ الفَاعِل، لِأَنَّهُ هُوَ الَّذِي لَعِب.", "c4": "هَذِهِ الكَلِمَةُ لَا تَسْتَطِيعُ أَنْ تَلْعَب! نُرِيدُ اسْمًا يَدُلُّ عَلَى مَنْ يَقُومُ بِالفِعْل.", "i0": "لِكُلِّ فِعْلٍ فَاعِل. وَلِكَيْ نَجِدَهُ نَسْأَل: مَنْ فَعَل؟ أَوْ: مَا الَّذِي فَعَل؟ اِضْغَطِ الزِّرَّ لِنُجَرِّب.", "i3": "يَطِيرُ... هَذَا فِعْل، حَدَثٌ يَحْدُث. لَكِنْ، مَا الَّذِي يَطِير؟", "i4": "يَطِيرُ العُصْفُور. العُصْفُورُ هُوَ الَّذِي قَامَ بِالطَّيَرَان، فَهُوَ الفَاعِل. وَالفَاعِلُ مَرْفُوعٌ دَائِمًا.", "f1": "الآنَ دَوْرُك. ضَعْ ضَوْءَ المَسْرَحِ عَلَى الفَاعِل.", "f2": "أَضَأْتَ المَسْرَح! وَجَدْتَ الفَاعِلَ فِي كُلِّ الجُمَل.", "s1": "يُسَبِّبُ التَّلَوُّثُ كَثِيرًا مِنَ الأَمْرَاض.", "s2": "تَكْثُرُ الضَّوْضَاءُ فِي الشَّوَارِعِ وَالمَصَانِع.", "s3": "تُمِدُّ الخَضْرَاوَاتُ الجِسْمَ بِالفِيتَامِينَات.", "s4": "يَهْتَمُّ العَامِلَانِ بِنَظَافَةِ مَصْنَعِهِمَا.", "s5": "يُحِبُّ المُسْلِمُونَ الخَيْرَ لِلنَّاسِ كَافَّة.", "s6": "يُنْفِقُ أَبُوكَ مَالَهُ بِاعْتِدَال.", "wv": "هَذِهِ الكَلِمَةُ هِيَ الفِعْل، أَيِ الحَدَثُ نَفْسُه. أَمَّا الفَاعِلُ فَهُوَ اسْمُ مَنْ قَامَ بِهَذَا الحَدَث.", "w0": "كَثِيرًا مِنَ الأَمْرَاضِ تُجِيبُ عَنْ سُؤَال: يُسَبِّبُ مَاذَا؟ فَهِيَ النَّتِيجَة، وَنَحْنُ نَبْحَثُ عَنِ السَّبَب.", "w1": "هَذِهِ الكَلِمَاتُ تُجِيبُ عَنْ سُؤَال: أَيْنَ تَكْثُر؟ فَهِيَ المَكَان، وَالمَكَانُ لَمْ يَفْعَلْ شَيْئًا.", "w2": "الجِسْمُ هُنَا يَأْخُذُ وَلَا يُعْطِي. وَنَحْنُ نَبْحَثُ عَنِ الَّذِي يُعْطِي وَيُمِدّ.", "w3": "بِالفِيتَامِينَاتِ تُجِيبُ عَنْ سُؤَال: تُمِدُّ الجِسْمَ بِمَاذَا؟ وَنَحْنُ نَبْحَثُ عَنِ الَّذِي يُمِدُّ الجِسْم.", "w4": "بِنَظَافَةِ مَصْنَعِهِمَا تُجِيبُ عَنْ سُؤَال: يَهْتَمُّ بِمَاذَا؟ وَنَحْنُ نَبْحَثُ عَمَّنْ يَهْتَمّ.", "w5": "الخَيْرُ هُنَا هُوَ الشَّيْءُ المَحْبُوب. فَهُوَ يُجِيبُ عَنْ سُؤَال: يُحِبُّ مَاذَا؟ وَنَحْنُ نَبْحَثُ عَمَّنْ يُحِبّ.", "w6": "هَذِهِ الكَلِمَةُ تُجِيبُ عَنْ سُؤَال: يُحِبُّ الخَيْرَ لِمَنْ؟ وَنَحْنُ نَبْحَثُ عَمَّنْ يُحِبّ.", "w7": "المَالُ لَا يُنْفِقُ نَفْسَه! هُوَ الشَّيْءُ الَّذِي يُنْفَق. وَنَحْنُ نَبْحَثُ عَنِ الشَّخْصِ الَّذِي يُنْفِق.", "w8": "بِاعْتِدَالٍ تُجِيبُ عَنْ سُؤَال: كَيْفَ يُنْفِقُ مَالَه؟ وَنَحْنُ نَبْحَثُ عَمَّنْ يُنْفِق.", "a4": "جَرِّبِ اخْتِبَارَ السُّؤَال، وَسَتَكْتَشِفُ الفَاعِلَ بِنَفْسِك.", "q0": "يُسَبِّبُ... مَا الَّذِي يُسَبِّبُ الأَمْرَاض؟", "q1": "تَكْثُرُ... مَا الَّذِي يَكْثُرُ فِي الشَّوَارِع؟", "q2": "تُمِدُّ... مَا الَّذِي يُمِدُّ الجِسْمَ بِالفِيتَامِينَات؟", "q3": "يَهْتَمُّ... مَنِ الَّذِي يَهْتَمُّ بِالنَّظَافَة؟", "q4": "يُحِبُّ... مَنِ الَّذِي يُحِبُّ الخَيْر؟", "q5": "يُنْفِقُ... مَنِ الَّذِي يُنْفِقُ المَال؟", "o0": "التَّلَوُّثُ هُوَ الَّذِي يُسَبِّبُ الأَمْرَاض، فَهُوَ الفَاعِل. وَهُوَ مُفْرَد، رَفَعَتْهُ الضَّمَّة.", "o1": "الضَّوْضَاءُ هِيَ الَّتِي تَكْثُر، فَهِيَ الفَاعِل. وَهِيَ مُفْرَد، رَفَعَتْهَا الضَّمَّة.", "o2": "الخَضْرَاوَاتُ هِيَ الَّتِي تُمِدُّ الجِسْم، فَهِيَ الفَاعِل. وَهِيَ جَمْعُ مُؤَنَّثٍ سَالِم، رَفَعَتْهَا الضَّمَّة.", "o3": "العَامِلَانِ هُمَا اللَّذَانِ يَهْتَمَّان، فَهُمَا الفَاعِل. وَالعَامِلَانِ مُثَنَّى، رَفَعَتْهُ الأَلِف.", "o4": "المُسْلِمُونَ هُمُ الَّذِينَ يُحِبُّونَ الخَيْر، فَهُمُ الفَاعِل. وَالمُسْلِمُونَ جَمْعُ مُذَكَّرٍ سَالِم، رَفَعَتْهُ الوَاو.", "o5": "أَبُوكَ هُوَ الَّذِي يُنْفِق، فَهُوَ الفَاعِل. وَأَبُوكَ مِنَ الأَسْمَاءِ الخَمْسَة، رَفَعَتْهُ الوَاو.", "t1": "آلَةُ المُمَثِّلِين! حَرِّكِ الذِّرَاعَ إِلَى: اثْنَان، وَرَاقِبِ الفَاعِل. مَا الحَرْفُ الَّذِي ظَهَرَ قَبْلَ النُّون؟", "t2": "صَحِيح، الأَلِف! الأَلِفُ تَرْفَعُ الفَاعِلَ إِذَا كَانَ مُثَنَّى. الآنَ حَرِّكِ الذِّرَاعَ إِلَى: جَمْع. مَا الحَرْفُ الجَدِيد؟", "t3": "نَعَم، الوَاو! الوَاوُ تَرْفَعُ الفَاعِلَ إِذَا كَانَ جَمْعَ مُذَكَّرٍ سَالِمًا. سُؤَالٌ لِلأَذْكِيَاء: هَلْ تَغَيَّرَ الفِعْلُ يَتَدَرَّب؟", "t5": "أَحْسَنْتَ المُلَاحَظَة! الفِعْلُ بَقِيَ كَمَا هُو. وَالآنَ اخْتَرِ الفِعْلَ الصَّحِيحَ لِكُلِّ فَاعِل.", "mv": "قَارِنْ مَعِي: يَتَدَرَّبُ اللَّاعِب. يَتَدَرَّبُ اللَّاعِبُون. الفِعْلُ وَاحِدٌ فِي الجُمْلَتَيْن، وَالَّذِي تَغَيَّرَ هُوَ الفَاعِل.", "g5": "إِذَا جَاءَ الفِعْلُ قَبْلَ الفَاعِلِ بَقِيَ مُفْرَدًا، حَتَّى لَوْ كَانَ الفَاعِلُ اثْنَيْنِ أَوْ جَمَاعَة.", "t4": "أَنْتَ مُدَرِّبُ مُمَثِّلِينَ بَارِع!", "v0": "يَتَدَرَّبُ اللَّاعِبُ بِنَشَاط.", "v1": "يَتَدَرَّبُ اللَّاعِبَانِ بِنَشَاط.", "v2": "يَتَدَرَّبُ اللَّاعِبُونَ بِنَشَاط.", "g0": "يُشَارِكُ المُعَلِّمُونَ فِي البَرْنَامَجِ الرِّيَاضِيّ.", "g1": "تَتَعَاوَنُ الصَّدِيقَتَانِ عَلَى فِعْلِ الخَيْر.", "g2": "يَسْتَمْتِعُ الزَّائِرُونَ بِمُشَاهَدَةِ الحَدِيقَة.", "u1": "غُرْفَةُ التِّيجَان! الفَاعِلُ مَرْفُوعٌ دَائِمًا، وَلَهُ تَاج: الضَّمَّة، أَوِ الأَلِف، أَوِ الوَاو. اِخْتَرِ التَّاجَ المُنَاسِبَ لِكُلِّ فَاعِل.", "u2": "مَا أَجْمَلَ التِّيجَان! كُلُّ فَاعِلٍ لَبِسَ تَاجَه.", "k_0": "مُبِيدَة، ثُمَّ مُبِيدَات، بِأَلِفٍ وَتَاء. هَذَا جَمْعُ مُؤَنَّثٍ سَالِم، تَرْفَعُهُ الضَّمَّة.", "k_1": "أَصْلُهَا: مُعَلِّم، ثُمَّ زِدْنَا وَاوًا وَنُونًا. هَذَا جَمْعُ مُذَكَّرٍ سَالِم، تَرْفَعُهُ الوَاو.", "k_2": "أَصْلُهَا: جَمْعِيَّة، ثُمَّ زِدْنَا أَلِفًا وَنُونًا، فَصَارَتَا اثْنَتَيْن. هَذَا مُثَنَّى، تَرْفَعُهُ الأَلِف.", "k_3": "حُكُومَة، ثُمَّ حُكُومَات، بِأَلِفٍ وَتَاء. هَذَا جَمْعُ مُؤَنَّثٍ سَالِم، تَرْفَعُهُ الضَّمَّة.", "k_4": "أَبُوكَ شَخْصٌ وَاحِد، لَكِنَّهُ مِنَ الأَسْمَاءِ الخَمْسَة. وَهَذِهِ الأَسْمَاءُ تَرْفَعُهَا الوَاو.", "k_5": "مَرْيَمُ اسْمُ فَتَاةٍ وَاحِدَة. هَذَا مُفْرَد، تَرْفَعُهُ الضَّمَّة.", "k_6": "جُرْثُومَة، وَجَرَاثِيم. تَغَيَّرَ شَكْلُ الكَلِمَةِ عِنْدَ الجَمْع، فَهَذَا جَمْعُ تَكْسِير، تَرْفَعُهُ الضَّمَّة.", "k_7": "فِي جِسْمِكَ كُلْيَتَانِ اثْنَتَانِ تُنَقِّيَانِ الدَّم. وَفِي آخِرِ الكَلِمَةِ أَلِفٌ وَنُون. هَذَا مُثَنَّى، تَرْفَعُهُ الأَلِف.", "k_8": "أَصْلُهَا: زَائِر، ثُمَّ زِدْنَا وَاوًا وَنُونًا. هَذَا جَمْعُ مُذَكَّرٍ سَالِم، تَرْفَعُهُ الوَاو.", "k_9": "الإِسْلَامُ دِينٌ وَاحِد، وَالأَلِفُ مِنْ أَصْلِ الكَلِمَة. هَذَا مُفْرَد، تَرْفَعُهُ الضَّمَّة.", "b1": "كَلِمَاتٌ مُتَقَاطِعَة! اِخْتَرْ رَقْمًا، وَاسْمَعِ السُّؤَال، ثُمَّ اكْتُبِ الجَوَابَ حَرْفًا حَرْفًا.", "b2": "اِكْتَمَلَتِ الشَّبَكَة! أَنْتَ بَطَلُ الكَلِمَاتِ المُتَقَاطِعَة.", "n_0": "مَا الفَاعِلُ فِي جُمْلَة: تَنْقُلُ الجَرَاثِيمُ الأَمْرَاض؟", "n_1": "مَا عَلَامَةُ رَفْعِ جَمْعِ المُذَكَّرِ السَّالِم؟", "n_2": "مَا الَّذِي يَدُلُّ عَلَى مَنْ فَعَلَ الفِعْل؟", "n_3": "مَا عَلَامَةُ رَفْعِ الفَاعِلِ فِي جُمْلَة: يَتَدَرَّبُ اللَّاعِبَانِ بِنَشَاط؟", "n_4": "مَا عَلَامَةُ رَفْعِ الفَاعِلِ الأَصْلِيَّة؟", "m_0": "اِسْأَلْ: مَا الَّذِي يَنْقُلُ الأَمْرَاض؟ الجَوَابُ هُوَ الكَلِمَةُ الَّتِي جَاءَتْ بَعْدَ الفِعْلِ تَنْقُل. اُكْتُبْهَا حَرْفًا حَرْفًا.", "m_1": "تَذَكَّرْ: المُعَلِّمُون، الزَّائِرُون. مَا اسْمُ الحَرْفِ الَّذِي قَبْلَ النُّون؟ اُكْتُبِ اسْمَهُ مَعَ أَل.", "m_2": "الفِعْلُ هُوَ الحَدَث. وَمَنْ قَامَ بِالحَدَثِ اسْمُهُ عَلَى وَزْنِ: كَاتِب، وَلَاعِب. اُكْتُبْهُ مَعَ أَل.", "m_3": "اللَّاعِبَانِ اثْنَان. مَا اسْمُ الحَرْفِ الَّذِي قَبْلَ النُّون؟ أَوَّلُ اسْمِهِ هَمْزَة. اُكْتُبْهُ مَعَ أَل.", "m_4": "هِيَ حَرَكَةٌ صَغِيرَةٌ فَوْقَ الحَرْف، تُشْبِهُ الوَاو. نَسْمَعُهَا فِي آخِرِ: يَلْعَبُ الطِّفْلُ. اُكْتُبْهَا مَعَ أَل.", "h1": "لِنَرْسُمِ الخَرِيطَة. ضَعْ كُلَّ نَوْعٍ تَحْتَ العَلَامَةِ الَّتِي تَرْفَعُه.", "j1": "كُلُّ مَشْهَدٍ يَنْتَظِرُ فَاعِلَه. اِقْرَأِ الجُمْلَة، وَاخْتَرِ الفَاعِلَ الَّذِي يُنَاسِبُ المَعْنَى.", "j2": "بَدَأَ العَرْض! كُلُّ فِعْلٍ وَجَدَ فَاعِلَه.", "r0a": "تَدْعُو المُنَظَّمَاتُ إِلَى المُحَافَظَةِ عَلَى البِيئَة.", "r1a": "تُسَاعِدُ الأَشْجَارُ عَلَى تَخْفِيفِ الحَرَارَة.", "r2a": "تُخْرِجُ المَصَانِعُ الغَازَاتِ الضَّارَّة.", "r2b": "تُخْرِجُ السَّيَّارَاتُ الغَازَاتِ الضَّارَّة.", "r3a": "تَنْفُثُ السَّيَّارَاتُ كَثِيرًا مِنَ الدُّخَان.", "r3b": "تَنْفُثُ المَصَانِعُ كَثِيرًا مِنَ الدُّخَان.", "r4a": "يُسَبِّبُ التَّلَوُّثُ كَثِيرًا مِنَ الأَمْرَاض.", "t_0": "الدَّعْوَةُ كَلَامٌ وَنُصْح. فَمَنْ يَنْصَحُ النَّاسَ بِحِمَايَةِ البِيئَة؟ اِبْحَثْ عَنْ جَمَاعَةٍ مِنَ النَّاسِ تَعْمَلُ مَعًا.", "t_1": "فَكِّرْ فِي يَوْمٍ حَارّ: أَيْنَ تَجْلِسُ لِتَجِدَ الظِّلَّ وَالهَوَاءَ اللَّطِيف؟", "t_2": "الغَازَاتُ الضَّارَّةُ تَخْرُجُ مِنْ شَيْءٍ يَحْرِقُ الوَقُود. فَمَا الَّذِي يَحْرِقُ الوَقُود؟", "t_3": "تَنْفُثُ مَعْنَاهَا: تُخْرِجُ الدُّخَانَ بِقُوَّة. فَكِّرْ: مَا الَّذِي لَهُ أُنْبُوبٌ أَوْ مِدْخَنَة؟", "t_4": "اُنْظُرْ إِلَى الفِعْل: يُسَبِّبُ. أَوَّلُهُ يَاء، فَالفَاعِلُ مُذَكَّر. مَا الشَّيْءُ المُذَكَّرُ الَّذِي يَضُرُّ صِحَّتَنَا؟", "x1": "يَسْعَى المُهَنْدِسُونَ لِتَقْلِيلِ الضَّجِيج.", "x2": "يَمْكُثُ البَاحِثَانِ فِي مَعْمَلِهِمَا.", "x3": "يَتَعَاوَنُ أَخُوكَ مَعَ المَرْكَزِ الوَطَنِيّ.", "x4": "يُسْهِمُ الصَّيَّادُونَ فِي تَدَهْوُرِ الحَيَاةِ الفِطْرِيَّة.", "x5": "تُزَوِّدُ الرِّئَتَانِ الجِسْمَ بِالأُكْسُجِين.", "x6": "يَسْقِي الفَلَّاحُونَ الزَّرْع.", "d_0": "اِسْأَلْ: مَنِ الَّذِي يَسْعَى؟ هَذَا هُوَ الفَاعِل، وَهُوَ جَمَاعَة. اُنْظُرْ قَبْلَ النُّون: هَلْ تَرَى الوَاوَ الَّتِي تَرْفَعُه، أَمْ تَرَى اليَاء؟", "d_1": "مَنِ الَّذِي يَمْكُث؟ البَاحِثَان. وَهُمَا اثْنَان، وَقَبْلَ النُّونِ أَلِف. وَالأَلِفُ تَرْفَعُ المُثَنَّى. فَمَاذَا تَقُولُ عَنِ الجُمْلَة؟", "d_2": "اِسْأَلْ: مَنِ الَّذِي يَتَعَاوَن؟ هَذَا الفَاعِلُ مِنَ الأَسْمَاءِ الخَمْسَة. اُنْظُرْ قَبْلَ الكَاف: هَلْ تَرَى الوَاو؟", "d_3": "مَنِ الَّذِي يُسْهِم؟ الصَّيَّادُون. وَهُمْ جَمَاعَة، وَقَبْلَ النُّونِ وَاو. فَمَاذَا تَقُولُ عَنِ الجُمْلَة؟", "d_4": "اِسْأَلْ: مَا الَّذِي يُزَوِّدُ الجِسْمَ بِالأُكْسُجِين؟ هَذَا الفَاعِلُ مُثَنَّى. اُنْظُرْ قَبْلَ النُّون: هَلْ تَرَى الأَلِف، أَمْ تَرَى اليَاء؟", "d_5": "اِسْأَلْ: مَنِ الَّذِي يَسْقِي؟ هَذَا الفَاعِلُ جَمَاعَة. وَالجَمَاعَةُ تَرْفَعُهَا الوَاو. اُنْظُرْ: هَلْ تَرَى الوَاوَ قَبْلَ النُّون؟", "x_0": "المُهَنْدِسَاتُ جَمْعُ مُؤَنَّث، وَالفِعْلُ يَسْعَى أَوَّلُهُ يَاءُ المُذَكَّر. نُرِيدُ جَمْعَ مُذَكَّرٍ مَرْفُوعًا بِالوَاو.", "x_2": "فِي هَذِهِ الكَلِمَةِ يَاء، وَاليَاءُ عَلَامَةُ جَرّ، وَلَيْسَتْ عَلَامَةَ رَفْع. الأَسْمَاءُ الخَمْسَةُ تَرْفَعُهَا الوَاو.", "x_4": "كَمْ رِئَةً فِي جِسْمِك؟ اثْنَتَان. وَهَذِهِ الكَلِمَةُ لِجَمَاعَة. نُرِيدُ المُثَنَّى بِالأَلِفِ وَالنُّون.", "x_5": "هَذِهِ الكَلِمَةُ لِجَمَاعَةٍ مِنَ النِّسَاء، وَالفِعْلُ يَسْقِي أَوَّلُهُ يَاءُ المُذَكَّر. نُرِيدُ جَمْعَ المُذَكَّرِ بِالوَاو.", "i1": "حَانَ وَقْتُ الإِعْرَاب. اِخْتَرِ القِطَعَ الصَّحِيحَةَ لِتَكْتَمِلَ العِبَارَة.", "y1": "يُشَارِكُ أَخُوكَ فِي الرِّيَاضَة.", "y2": "يَهْتَمُّ العَامِلَانِ بِالنَّظَافَة.", "y3": "يَسْقِي الفَلَّاحُونَ الزَّرْع.", "y4": "تُشَاهِدُ مَرْيَمُ بَرْنَامَجًا.", "y_v": "هَذِهِ الكَلِمَةُ تَدُلُّ عَلَى حَدَثٍ يَحْدُثُ الآن، وَأَوَّلُهَا يَاءُ المُضَارَعَة. فَمَا نَوْعُهَا؟", "y_f": "اِسْأَل: مَنْ قَامَ بِالفِعْل؟ إِذَا كَانَ الجَوَابُ هَذِهِ الكَلِمَة، فَأَنْتَ تَعْرِفُ مَاذَا نُسَمِّيهَا.", "y_o": "الزَّرْعُ لَمْ يَسْقِ أَحَدًا، بَلْ وَقَعَ عَلَيْهِ السَّقْي. اِسْأَل: يَسْقِي الفَلَّاحُونَ مَاذَا؟", "y_z": "اُنْظُرْ إِلَى الحَرَكَةِ فَوْقَ آخِرِ حَرْف: الزَّرْعَ. المَفْعُولُ بِهِ مَنْصُوب، وَلَيْسَ مَرْفُوعًا.", "y_s0": "لَيْسَ فِي آخِرِهَا أَلِفٌ زَائِدَةٌ وَلَا وَاو. اُنْظُرْ إِلَى الحَرَكَةِ عَلَى آخِرِ حَرْف.", "y_s1": "العَلَامَةُ هِيَ الحَرْفُ الَّذِي زِدْنَاهُ قَبْلَ النُّون. اُنْظُرْ إِلَيْهِ جَيِّدًا.", "y_s3": "العَلَامَةُ هُنَا حَرْفٌ لَا حَرَكَة. اُنْظُرْ إِلَى الحَرْفِ الَّذِي قَبْلَ الكَاف.", "y_r0": "عُدَّ مَعِي: كَمْ شَخْصًا؟ وَاحِدٌ فَقَط، وَلَيْسَتْ مِنَ الأَسْمَاءِ الخَمْسَة.", "y_r1": "عُدَّ مَعِي: كَمْ شَخْصًا؟ وَاحِد، اثْنَان. وَفِي آخِرِهَا أَلِفٌ وَنُون.", "y_r2": "عُدَّ مَعِي: كَمْ شَخْصًا؟ أَكْثَرُ مِنِ اثْنَيْن. وَفِي آخِرِهَا وَاوٌ وَنُون.", "y_r3": "تَذَكَّرِ الأَسْمَاءَ الخَمْسَة: أَبُوك، أَخُوك، حَمُوك، فُوك، ذُو. هَلْ تَجِدُ الكَلِمَةَ بَيْنَهَا؟", "e1": "العَرْضُ الكَبِير! كُلُّ إِجَابَةٍ صَحِيحَةٍ تُضِيءُ مِصْبَاحًا. هَلْ تُضِيءُ المَسْرَحَ كُلَّه؟", "e3": "عَرْضٌ جَيِّد! اُنْظُرْ إِلَى خَرِيطَةِ العَلَامَات، ثُمَّ أَعِدِ العَرْض.", "z0": "الفَاعِلُ اسْمٌ يَدُلُّ عَلَى مَنْ فَعَلَ الفِعْل. فِي جُمْلَة: يَلْعَبُ الطِّفْل، مَنْ لَعِب؟ الطِّفْل. فَهُوَ الفَاعِل.", "z1": "الفَاعِلُ مَرْفُوعٌ دَائِمًا. قَدْ تَتَغَيَّرُ العَلَامَة: ضَمَّة، أَوْ أَلِف، أَوْ وَاو، لَكِنَّهُ يَبْقَى مَرْفُوعًا.", "z2": "الكُلْيَتَانِ مُثَنَّى، أَيِ اثْنَتَان. وَالمُثَنَّى تَرْفَعُهُ الأَلِف. اِسْمَعِ الأَلِفَ قَبْلَ النُّون: الكُلْيَتَان.", "z3": "المُصَابُونَ جَمْعُ مُذَكَّرٍ سَالِم، تَرْفَعُهُ الوَاو. اِسْمَعِ الوَاوَ قَبْلَ النُّون: المُصَابُون.", "z4": "اِسْأَل: مَا الَّذِي يَنْطِقُ بِالصِّدْق؟ فُوك، أَيْ فَمُك. فَهُوَ الفَاعِل، وَالصِّدْقُ هُوَ مَا نَنْطِقُ بِه.", "z5": "ذُو البُنْيَةِ الضَّعِيفَة، أَيْ صَاحِبُ الجِسْمِ الضَّعِيف. وَذُو مِنَ الأَسْمَاءِ الخَمْسَة، تَرْفَعُهَا الوَاو.", "z6": "الفَاعِلُ مَرْفُوع، وَحَمُوكَ مِنَ الأَسْمَاءِ الخَمْسَة، تَرْفَعُهَا الوَاو. فَلَا نَقُولُ هُنَا: حَمَاكَ، وَلَا حَمِيك.", "z7": "جُرْثُومَة، وَجَرَاثِيم. تَغَيَّرَ شَكْلُ الكَلِمَة، فَهِيَ جَمْعُ تَكْسِير، تَرْفَعُهُ الضَّمَّة.", "z8": "اِسْأَلْ: مَنْ تَعَلَّم؟ أَخُوك. أَمَّا الفَوَائِدُ فَهِيَ الشَّيْءُ الَّذِي تَعَلَّمَه، فَهِيَ مَفْعُولٌ بِه.", "z9": "الفِعْلُ قَبْلَ الفَاعِلِ يَبْقَى مُفْرَدًا. نَقُول: يُشَارِكُ المُعَلِّمُون، وَلَا نَقُول: يُشَارِكُونَ المُعَلِّمُون.", "z10": "الأَشْجَارُ جَمْعُ تَكْسِير، تَرْفَعُهُ الضَّمَّة. أَمَّا العَامِلَانِ فَبِالأَلِف، وَالزَّائِرُونَ وَأَخُوكَ فَبِالوَاو.", "z11": "الضَّمَّةُ هِيَ العَلَامَةُ الأَصْلِيَّة. أَمَّا الأَلِفُ وَالوَاوُ فَفَرْعِيَّتَان، تَأْتِيَانِ مَكَانَ الضَّمَّة."}, "words": ["المُبِيدَاتُ", "المُعَلِّمُونَ", "الجَمْعِيَّتَانِ", "الحُكُومَاتُ", "أَبُوكَ", "مَرْيَمُ", "الجَرَاثِيمُ", "الكُلْيَتَانِ", "الزَّائِرُونَ", "الإِسْلَامُ"]}, SND={"p1": "/assets/audio/learn/arabic-grade-5/fail-raf/p1.mp3?v=9f4eae49", "p2": "/assets/audio/learn/arabic-grade-5/fail-raf/p2.mp3?v=b17d6f57", "p3": "/assets/audio/learn/arabic-grade-5/fail-raf/p3.mp3?v=f149c180", "p4": "/assets/audio/learn/arabic-grade-5/fail-raf/p4.mp3?v=8502b7bd", "e2": "/assets/audio/learn/arabic-grade-5/fail-raf/e2.mp3?v=46d459e3", "nn": "/assets/audio/learn/arabic-grade-5/fail-raf/nn.mp3?v=3f212d24", "h2": "/assets/audio/learn/arabic-grade-5/fail-raf/h2.mp3?v=b0587970", "ml": "/assets/audio/learn/arabic-grade-5/fail-raf/ml.mp3?v=9d621576", "uS": "/assets/audio/learn/arabic-grade-5/fail-raf/uS.mp3?v=b06c6984", "uA": "/assets/audio/learn/arabic-grade-5/fail-raf/uA.mp3?v=02b01c3b", "uW": "/assets/audio/learn/arabic-grade-5/fail-raf/uW.mp3?v=39b54460", "d1": "/assets/audio/learn/arabic-grade-5/fail-raf/d1.mp3?v=5d07b901", "d2": "/assets/audio/learn/arabic-grade-5/fail-raf/d2.mp3?v=5d4694be", "d3": "/assets/audio/learn/arabic-grade-5/fail-raf/d3.mp3?v=563658e9", "i2": "/assets/audio/learn/arabic-grade-5/fail-raf/i2.mp3?v=d6e2d24f", "h_0": "/assets/audio/learn/arabic-grade-5/fail-raf/h_0.mp3?v=3b806a2c", "h_1": "/assets/audio/learn/arabic-grade-5/fail-raf/h_1.mp3?v=566d3032", "h_2": "/assets/audio/learn/arabic-grade-5/fail-raf/h_2.mp3?v=c260a19b", "h_3": "/assets/audio/learn/arabic-grade-5/fail-raf/h_3.mp3?v=f5349470", "h_4": "/assets/audio/learn/arabic-grade-5/fail-raf/h_4.mp3?v=701d77aa", "h_5": "/assets/audio/learn/arabic-grade-5/fail-raf/h_5.mp3?v=5d96c164", "c1": "/assets/audio/learn/arabic-grade-5/fail-raf/c1.mp3?v=b330532e", "c2": "/assets/audio/learn/arabic-grade-5/fail-raf/c2.mp3?v=730f8882", "c3": "/assets/audio/learn/arabic-grade-5/fail-raf/c3.mp3?v=e6f834fe", "c4": "/assets/audio/learn/arabic-grade-5/fail-raf/c4.mp3?v=2257d123", "i0": "/assets/audio/learn/arabic-grade-5/fail-raf/i0.mp3?v=81915c47", "i3": "/assets/audio/learn/arabic-grade-5/fail-raf/i3.mp3?v=25899916", "i4": "/assets/audio/learn/arabic-grade-5/fail-raf/i4.mp3?v=e81f3d37", "f1": "/assets/audio/learn/arabic-grade-5/fail-raf/f1.mp3?v=775700bb", "f2": "/assets/audio/learn/arabic-grade-5/fail-raf/f2.mp3?v=f1405911", "s1": "/assets/audio/learn/arabic-grade-5/fail-raf/s1.mp3?v=9f1ddd55", "s2": "/assets/audio/learn/arabic-grade-5/fail-raf/s2.mp3?v=4c2966c8", "s3": "/assets/audio/learn/arabic-grade-5/fail-raf/s3.mp3?v=c03f93cf", "s4": "/assets/audio/learn/arabic-grade-5/fail-raf/s4.mp3?v=475d5b87", "s5": "/assets/audio/learn/arabic-grade-5/fail-raf/s5.mp3?v=31002e5d", "s6": "/assets/audio/learn/arabic-grade-5/fail-raf/s6.mp3?v=7945a349", "wv": "/assets/audio/learn/arabic-grade-5/fail-raf/wv.mp3?v=22bead2b", "w0": "/assets/audio/learn/arabic-grade-5/fail-raf/w0.mp3?v=1d9e104f", "w1": "/assets/audio/learn/arabic-grade-5/fail-raf/w1.mp3?v=a7e41fc0", "w2": "/assets/audio/learn/arabic-grade-5/fail-raf/w2.mp3?v=83c265f3", "w3": "/assets/audio/learn/arabic-grade-5/fail-raf/w3.mp3?v=43e07f13", "w4": "/assets/audio/learn/arabic-grade-5/fail-raf/w4.mp3?v=2f2f98a2", "w5": "/assets/audio/learn/arabic-grade-5/fail-raf/w5.mp3?v=c3b1d039", "w6": "/assets/audio/learn/arabic-grade-5/fail-raf/w6.mp3?v=2f258d84", "w7": "/assets/audio/learn/arabic-grade-5/fail-raf/w7.mp3?v=1cd39c9b", "w8": "/assets/audio/learn/arabic-grade-5/fail-raf/w8.mp3?v=901191df", "a4": "/assets/audio/learn/arabic-grade-5/fail-raf/a4.mp3?v=f34230dd", "q0": "/assets/audio/learn/arabic-grade-5/fail-raf/q0.mp3?v=55a5b41a", "q1": "/assets/audio/learn/arabic-grade-5/fail-raf/q1.mp3?v=a6679b4b", "q2": "/assets/audio/learn/arabic-grade-5/fail-raf/q2.mp3?v=65628f5b", "q3": "/assets/audio/learn/arabic-grade-5/fail-raf/q3.mp3?v=282929bb", "q4": "/assets/audio/learn/arabic-grade-5/fail-raf/q4.mp3?v=2f6aa405", "q5": "/assets/audio/learn/arabic-grade-5/fail-raf/q5.mp3?v=e435dcaa", "o0": "/assets/audio/learn/arabic-grade-5/fail-raf/o0.mp3?v=fdd4c721", "o1": "/assets/audio/learn/arabic-grade-5/fail-raf/o1.mp3?v=f7312e2f", "o2": "/assets/audio/learn/arabic-grade-5/fail-raf/o2.mp3?v=ed76902d", "o3": "/assets/audio/learn/arabic-grade-5/fail-raf/o3.mp3?v=99b12f1d", "o4": "/assets/audio/learn/arabic-grade-5/fail-raf/o4.mp3?v=0ef29c82", "o5": "/assets/audio/learn/arabic-grade-5/fail-raf/o5.mp3?v=65ca4578", "t1": "/assets/audio/learn/arabic-grade-5/fail-raf/t1.mp3?v=3824c5cb", "t2": "/assets/audio/learn/arabic-grade-5/fail-raf/t2.mp3?v=4e6d6df8", "t3": "/assets/audio/learn/arabic-grade-5/fail-raf/t3.mp3?v=f96a3bd0", "t5": "/assets/audio/learn/arabic-grade-5/fail-raf/t5.mp3?v=507eb1f4", "mv": "/assets/audio/learn/arabic-grade-5/fail-raf/mv.mp3?v=3e7134ab", "g5": "/assets/audio/learn/arabic-grade-5/fail-raf/g5.mp3?v=428d7ef1", "t4": "/assets/audio/learn/arabic-grade-5/fail-raf/t4.mp3?v=3c771aaa", "v0": "/assets/audio/learn/arabic-grade-5/fail-raf/v0.mp3?v=17800ba8", "v1": "/assets/audio/learn/arabic-grade-5/fail-raf/v1.mp3?v=249f5c3d", "v2": "/assets/audio/learn/arabic-grade-5/fail-raf/v2.mp3?v=f12c9b0e", "g0": "/assets/audio/learn/arabic-grade-5/fail-raf/g0.mp3?v=5d186db8", "g1": "/assets/audio/learn/arabic-grade-5/fail-raf/g1.mp3?v=264a7e7f", "g2": "/assets/audio/learn/arabic-grade-5/fail-raf/g2.mp3?v=23165805", "u1": "/assets/audio/learn/arabic-grade-5/fail-raf/u1.mp3?v=614b2439", "u2": "/assets/audio/learn/arabic-grade-5/fail-raf/u2.mp3?v=86bd3e03", "k_0": "/assets/audio/learn/arabic-grade-5/fail-raf/k_0.mp3?v=4265007b", "k_1": "/assets/audio/learn/arabic-grade-5/fail-raf/k_1.mp3?v=fa9d36d7", "k_2": "/assets/audio/learn/arabic-grade-5/fail-raf/k_2.mp3?v=2ceeb135", "k_3": "/assets/audio/learn/arabic-grade-5/fail-raf/k_3.mp3?v=26601945", "k_4": "/assets/audio/learn/arabic-grade-5/fail-raf/k_4.mp3?v=d19ab0be", "k_5": "/assets/audio/learn/arabic-grade-5/fail-raf/k_5.mp3?v=04920ac5", "k_6": "/assets/audio/learn/arabic-grade-5/fail-raf/k_6.mp3?v=ef48f6ad", "k_7": "/assets/audio/learn/arabic-grade-5/fail-raf/k_7.mp3?v=d39d9693", "k_8": "/assets/audio/learn/arabic-grade-5/fail-raf/k_8.mp3?v=e5ce0512", "k_9": "/assets/audio/learn/arabic-grade-5/fail-raf/k_9.mp3?v=22b4f457", "b1": "/assets/audio/learn/arabic-grade-5/fail-raf/b1.mp3?v=8f00d709", "b2": "/assets/audio/learn/arabic-grade-5/fail-raf/b2.mp3?v=cd1754f2", "n_0": "/assets/audio/learn/arabic-grade-5/fail-raf/n_0.mp3?v=528dc013", "n_1": "/assets/audio/learn/arabic-grade-5/fail-raf/n_1.mp3?v=8ca78e45", "n_2": "/assets/audio/learn/arabic-grade-5/fail-raf/n_2.mp3?v=c2befa8a", "n_3": "/assets/audio/learn/arabic-grade-5/fail-raf/n_3.mp3?v=7fbdfaf5", "n_4": "/assets/audio/learn/arabic-grade-5/fail-raf/n_4.mp3?v=39fc749f", "m_0": "/assets/audio/learn/arabic-grade-5/fail-raf/m_0.mp3?v=2b74d13d", "m_1": "/assets/audio/learn/arabic-grade-5/fail-raf/m_1.mp3?v=a22f853b", "m_2": "/assets/audio/learn/arabic-grade-5/fail-raf/m_2.mp3?v=4cfe9af8", "m_3": "/assets/audio/learn/arabic-grade-5/fail-raf/m_3.mp3?v=ec14cb56", "m_4": "/assets/audio/learn/arabic-grade-5/fail-raf/m_4.mp3?v=8e63b5ff", "h1": "/assets/audio/learn/arabic-grade-5/fail-raf/h1.mp3?v=ae7ec42c", "j1": "/assets/audio/learn/arabic-grade-5/fail-raf/j1.mp3?v=12109411", "j2": "/assets/audio/learn/arabic-grade-5/fail-raf/j2.mp3?v=c295f482", "r0a": "/assets/audio/learn/arabic-grade-5/fail-raf/r0a.mp3?v=85473625", "r1a": "/assets/audio/learn/arabic-grade-5/fail-raf/r1a.mp3?v=117a8918", "r2a": "/assets/audio/learn/arabic-grade-5/fail-raf/r2a.mp3?v=af6ef128", "r2b": "/assets/audio/learn/arabic-grade-5/fail-raf/r2b.mp3?v=0155fc1e", "r3a": "/assets/audio/learn/arabic-grade-5/fail-raf/r3a.mp3?v=2e2a278a", "r3b": "/assets/audio/learn/arabic-grade-5/fail-raf/r3b.mp3?v=ae07bf53", "r4a": "/assets/audio/learn/arabic-grade-5/fail-raf/r4a.mp3?v=38ea3c39", "t_0": "/assets/audio/learn/arabic-grade-5/fail-raf/t_0.mp3?v=12d98859", "t_1": "/assets/audio/learn/arabic-grade-5/fail-raf/t_1.mp3?v=310c50e5", "t_2": "/assets/audio/learn/arabic-grade-5/fail-raf/t_2.mp3?v=745dd599", "t_3": "/assets/audio/learn/arabic-grade-5/fail-raf/t_3.mp3?v=35a97aa3", "t_4": "/assets/audio/learn/arabic-grade-5/fail-raf/t_4.mp3?v=391dfa7b", "x1": "/assets/audio/learn/arabic-grade-5/fail-raf/x1.mp3?v=b3a172b8", "x2": "/assets/audio/learn/arabic-grade-5/fail-raf/x2.mp3?v=ae79b5b2", "x3": "/assets/audio/learn/arabic-grade-5/fail-raf/x3.mp3?v=588a20e0", "x4": "/assets/audio/learn/arabic-grade-5/fail-raf/x4.mp3?v=74a4489c", "x5": "/assets/audio/learn/arabic-grade-5/fail-raf/x5.mp3?v=5b61eafe", "x6": "/assets/audio/learn/arabic-grade-5/fail-raf/x6.mp3?v=4eac5fcf", "d_0": "/assets/audio/learn/arabic-grade-5/fail-raf/d_0.mp3?v=994590b8", "d_1": "/assets/audio/learn/arabic-grade-5/fail-raf/d_1.mp3?v=767fc859", "d_2": "/assets/audio/learn/arabic-grade-5/fail-raf/d_2.mp3?v=6aadc6f4", "d_3": "/assets/audio/learn/arabic-grade-5/fail-raf/d_3.mp3?v=91ef58d2", "d_4": "/assets/audio/learn/arabic-grade-5/fail-raf/d_4.mp3?v=69a20ebd", "d_5": "/assets/audio/learn/arabic-grade-5/fail-raf/d_5.mp3?v=28bb4a28", "x_0": "/assets/audio/learn/arabic-grade-5/fail-raf/x_0.mp3?v=743bd50f", "x_2": "/assets/audio/learn/arabic-grade-5/fail-raf/x_2.mp3?v=8b496b95", "x_4": "/assets/audio/learn/arabic-grade-5/fail-raf/x_4.mp3?v=7a0509f6", "x_5": "/assets/audio/learn/arabic-grade-5/fail-raf/x_5.mp3?v=082daf13", "i1": "/assets/audio/learn/arabic-grade-5/fail-raf/i1.mp3?v=a24cbee2", "y1": "/assets/audio/learn/arabic-grade-5/fail-raf/y1.mp3?v=0461466a", "y2": "/assets/audio/learn/arabic-grade-5/fail-raf/y2.mp3?v=ef1c7ea8", "y3": "/assets/audio/learn/arabic-grade-5/fail-raf/y3.mp3?v=a277c416", "y4": "/assets/audio/learn/arabic-grade-5/fail-raf/y4.mp3?v=46ca1451", "y_v": "/assets/audio/learn/arabic-grade-5/fail-raf/y_v.mp3?v=b04fa33d", "y_f": "/assets/audio/learn/arabic-grade-5/fail-raf/y_f.mp3?v=c34f7356", "y_o": "/assets/audio/learn/arabic-grade-5/fail-raf/y_o.mp3?v=31c37bf4", "y_z": "/assets/audio/learn/arabic-grade-5/fail-raf/y_z.mp3?v=c1d54cff", "y_s0": "/assets/audio/learn/arabic-grade-5/fail-raf/y_s0.mp3?v=9cb5a594", "y_s1": "/assets/audio/learn/arabic-grade-5/fail-raf/y_s1.mp3?v=b0f4688a", "y_s3": "/assets/audio/learn/arabic-grade-5/fail-raf/y_s3.mp3?v=506c1550", "y_r0": "/assets/audio/learn/arabic-grade-5/fail-raf/y_r0.mp3?v=cfd09754", "y_r1": "/assets/audio/learn/arabic-grade-5/fail-raf/y_r1.mp3?v=16ebcaf5", "y_r2": "/assets/audio/learn/arabic-grade-5/fail-raf/y_r2.mp3?v=fdaf3bc9", "y_r3": "/assets/audio/learn/arabic-grade-5/fail-raf/y_r3.mp3?v=4002c210", "e1": "/assets/audio/learn/arabic-grade-5/fail-raf/e1.mp3?v=765f125f", "e3": "/assets/audio/learn/arabic-grade-5/fail-raf/e3.mp3?v=914e4538", "z0": "/assets/audio/learn/arabic-grade-5/fail-raf/z0.mp3?v=0222ce4e", "z1": "/assets/audio/learn/arabic-grade-5/fail-raf/z1.mp3?v=4fe236f4", "z2": "/assets/audio/learn/arabic-grade-5/fail-raf/z2.mp3?v=ac18c1a8", "z3": "/assets/audio/learn/arabic-grade-5/fail-raf/z3.mp3?v=3b3aa5c1", "z4": "/assets/audio/learn/arabic-grade-5/fail-raf/z4.mp3?v=765424b8", "z5": "/assets/audio/learn/arabic-grade-5/fail-raf/z5.mp3?v=929063b3", "z6": "/assets/audio/learn/arabic-grade-5/fail-raf/z6.mp3?v=a24f7e94", "z7": "/assets/audio/learn/arabic-grade-5/fail-raf/z7.mp3?v=45ad2b4b", "z8": "/assets/audio/learn/arabic-grade-5/fail-raf/z8.mp3?v=d9a03352", "z9": "/assets/audio/learn/arabic-grade-5/fail-raf/z9.mp3?v=a62646fb", "z10": "/assets/audio/learn/arabic-grade-5/fail-raf/z10.mp3?v=215a01ab", "z11": "/assets/audio/learn/arabic-grade-5/fail-raf/z11.mp3?v=6f9d3f52", "word0": "/assets/audio/learn/arabic-grade-5/fail-raf/word0.mp3?v=8b778579", "word1": "/assets/audio/learn/arabic-grade-5/fail-raf/word1.mp3?v=b8d06eff", "word2": "/assets/audio/learn/arabic-grade-5/fail-raf/word2.mp3?v=cc8af138", "word3": "/assets/audio/learn/arabic-grade-5/fail-raf/word3.mp3?v=1e966be5", "word4": "/assets/audio/learn/arabic-grade-5/fail-raf/word4.mp3?v=f64144b7", "word5": "/assets/audio/learn/arabic-grade-5/fail-raf/word5.mp3?v=fd5226e6", "word6": "/assets/audio/learn/arabic-grade-5/fail-raf/word6.mp3?v=f2c0690c", "word7": "/assets/audio/learn/arabic-grade-5/fail-raf/word7.mp3?v=2b6bb5d5", "word8": "/assets/audio/learn/arabic-grade-5/fail-raf/word8.mp3?v=25fef4d8", "word9": "/assets/audio/learn/arabic-grade-5/fail-raf/word9.mp3?v=f9622e44"};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const bare=s=>s.replace(/[\u064b-\u0652\u0670\u0640]/g,'').trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const any=a=>a[Math.random()*a.length|0];
+const HAM=`<svg class="ham" viewBox="0 0 120 140" role="img" aria-label="الهمزة"><path class="body" d="M84 28C62 10 27 24 31 52C34 76 62 80 88 70M24 112L98 88"/><circle cx="46" cy="38" r="9" fill="#fff"/><circle cx="69" cy="32" r="9" fill="#fff"/><circle cx="45" cy="40" r="4.5" fill="#123247"/><circle cx="68" cy="34" r="4.5" fill="#123247"/><path d="M42 57Q54 66 66 56" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
+$('.face').innerHTML=HAM;
+
+/* ---------- voice ---------- */
+/* Chrome shows a media button beside the address bar while an <audio> longer than 5 s plays, and hides it after: the page seems to jump.
+   So the voice is played with Web Audio. iPhone and iPad keep <audio>, because Web Audio is silent there when the ring switch is off. */
+function webPlayer(){let cx,node=null,tok=0,t0=0,dur=0;const buf=new Map();
+  const load=u=>{if(!buf.has(u))buf.set(u,fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>cx.decodeAudioData(b)).catch(e=>{buf.delete(u);throw e}));return buf.get(u)};
+  return {src:'',paused:true,onended:null,onerror:null,onplaying:null,onwaiting:null,get currentTime(){return this.paused?0:cx.currentTime-t0},get duration(){return dur},
+    pause(){tok++;this.paused=true;if(node){try{node.stop()}catch(e){}node=null}},
+    async play(){this.pause();const me=tok;cx=cx||new (window.AudioContext||window.webkitAudioContext)();
+      if(cx.state!=='running'){await Promise.race([cx.resume(),new Promise(r=>setTimeout(r,400))]);if(me!==tok)return;if(cx.state!=='running')throw Error('blocked')}
+      let b;try{b=await load(this.src)}catch(e){if(me===tok&&this.onerror)this.onerror();return}
+      if(me!==tok)return;node=cx.createBufferSource();node.buffer=b;node.connect(cx.destination);dur=b.duration;t0=cx.currentTime;this.paused=false;
+      node.onended=()=>{if(me===tok){this.paused=true;node=null;this.onended&&this.onended()}};node.start();this.onplaying&&this.onplaying()}}}
+const APPLE=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const player=APPLE||!(window.AudioContext||window.webkitAudioContext)?new Audio():webPlayer();let muted=false,turn=0,lastSay=[],stopWait=()=>{};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function clip(key,text){return new Promise(res=>{
+  let t;const L=on=>document.body.classList.toggle('load',on);const end=()=>{clearTimeout(t);L(false);player.onended=player.onerror=player.onplaying=player.onwaiting=null;stopWait=()=>{};res()};
+  stopWait=()=>{player.pause();end()};
+  const byTime=()=>{clearTimeout(t);L(false);t=setTimeout(end,900+text.length*45)};
+  if(muted||!SND[key])return byTime();
+  player.onended=end;player.onerror=byTime;player.onplaying=()=>L(false);player.onwaiting=()=>L(true);L(true);player.src=SND[key];
+  player.play().catch(()=>{if(player.onended)byTime()});
+})}
+const warm=k=>{if(k&&SND[k]&&!muted&&!SND[k].startsWith('data:'))fetch(SND[k]).catch(()=>{})}; // load the next clip early
+const wordKey=w=>'word'+DATA.words.indexOf(w);
+/* items: line ids, or [line id, action to run when it starts] */
+async function say(...items){
+  const me=++turn;stopWait();lastSay=items;document.body.classList.add('talk');
+  for(const [n,it] of items.entries()){const [k,act]=Array.isArray(it)?it:[it];const nx=items[n+1];warm(Array.isArray(nx)?nx[0]:nx);
+    if(me!==turn)return;act&&act();
+    const isW=k.startsWith('word');
+    if(!isW)$('#cap').textContent=DATA.lines[k];
+    await clip(k,isW?DATA.words[+k.slice(4)]:DATA.lines[k]);
+    if(me!==turn)return;await wait(180)}
+  if(me===turn)document.body.classList.remove('talk')}
+function hush(){turn++;stopWait();document.body.classList.remove('talk')}
+/* a soft note for a right answer, only when no speech follows it (before speech it sounded like a browser alert) */
+let ac;function chime(){if(muted)return;setTimeout(()=>{if(muted||document.body.classList.contains('talk'))return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();window._notes=(window._notes||0)+1;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.02;o.frequency.value=523;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.03,t+.05);g.gain.exponentialRampToValueAtTime(.0005,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.45)}catch(e){}},40)}
+const good=(...after)=>{chime();say(any(['p1','p2','p3','p4']),...after)};
+const bad=()=>say(any(['n1','n2','n3']));
+$('#mute').onclick=e=>{muted=!muted;e.target.setAttribute('aria-pressed',muted);e.target.textContent=muted?'الصوت: مغلق':'الصوت: يعمل';if(muted)hush()};
+$('#again').onclick=()=>say(...lastSay.map(i=>Array.isArray(i)?i[0]:i));
+
+/* ---------- navigation ---------- */
+const store={get:()=>{try{return JSON.parse(localStorage.nahwFail||'{}')}catch(e){return{}}},set:o=>{try{localStorage.nahwFail=JSON.stringify(o)}catch(e){}}};
+let done=store.get(),cur=0;
+const names=['المسرح','كاشف الفاعل','آلة الممثلين','غرفة التيجان','الكلمات المتقاطعة','الخريطة','اختر الممثل','المحقق','الإعراب','العرض الكبير'];
+$('nav').innerHTML=names.map((n,i)=>`<button aria-label="${ar(i+1)}: ${n}" title="${n}">${ar(i+1)}</button>`).join('');
+$$('nav button').forEach((b,i)=>b.onclick=()=>go(i));
+function paint(){$$('nav button').forEach((b,i)=>{b.classList.toggle('done',!!done[i]);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+  $('#next').hidden=cur===names.length-1;$('#next').classList.toggle('go',!!done[cur])}
+function finish(){done[cur]=1;store.set(done);paint()}
+function go(i){hush();cur=i;paint();const st=$('#stage');st.innerHTML='';scenes[i](st);scrollTo(0,0)}
+$('#next').onclick=()=>{if(cur===0)finish();go(cur+1)};
+const put=(st,h)=>{st.innerHTML=h};
+
+/* ---------- signs ---------- */
+const SG={S:['الضمة','ـُ'],A:['الألف','ا'],W:['الواو','و']};
+const bal=(s,tag='button')=>`<${tag} class="chip bal ${s}" data-v="${s}"><span class="w">${SG[s][1]}</span>${SG[s][0]}</${tag}>`;
+let height=0;try{height=+localStorage.masrahClap||0}catch(e){}
+$('#mute').insertAdjacentHTML('beforebegin','<span class="high" id="high"></span>');
+const showH=()=>$('#high').textContent=`التصفيق ${ar(height)}`;showH();
+function climb(n=5){height+=n;try{localStorage.masrahClap=height}catch(e){}showH();const h=$('#high');h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump')}
+const yes=(...a)=>{climb();good(...a)};
+function party(){const p=document.createElement('div');p.className='pop';p.setAttribute('aria-hidden','true');p.innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${Math.random()*96}%;animation-delay:${Math.random()*.7}s;background:var(--${any(['damma','alif','waw','hamza','sun'])})"></i>`).join('');document.body.append(p);setTimeout(()=>p.remove(),3400)}
+function win(...lines){climb(10);chime();finish();party();say(...lines)}
+
+/* explain a mistake: a card with the reason, read aloud. The first mistake in a station begins with a kind word. */
+let kind=-1;
+function card(...k){const f=$('#stage .fb');f.innerHTML=`<div class="teach"><p>${k.map(x=>DATA.lines[x]).join(' ')}</p><div class="row"><button class="tool" data-say>اسمع الشرح مرة ثانية</button></div></div>`;$('[data-say]',f).onclick=()=>say(...k);return $('.teach',f)}
+function explain(...k){const c=card(...k);c.classList.add('miss');const first=kind!==cur;kind=cur;say(...(first?['nn']:[]),...k);c.scrollIntoView({block:'nearest',behavior:'smooth'});return c}
+
+/* drag with finger or mouse; or tap a chip and then its place (keyboard works the same way) */
+function dnd(root,onDrop){let sel=null;const slots=()=>$$('.slot',root).filter(s=>!s.disabled);
+ const pick=c=>{$$('.chip',root).forEach(x=>x.classList.toggle('sel',x===c));sel=c};
+ root.onclick=e=>{const c=e.target.closest('.chip:not(.fixed)'),s=e.target.closest('.slot');
+  if(c&&root.contains(c)&&!c.disabled&&!c.closest('.slot')){if(c._moved){c._moved=false;return}const o=slots();if(o.length===1){pick(null);onDrop(c,o[0])}else pick(sel===c?null:c)}
+  else if(s&&sel){const x=sel;pick(null);onDrop(x,s)}else if(s&&!s.disabled)$('#cap').textContent='اختر قطعة من الأسفل أولًا، ثم اضغط مكانها.'};
+ root.onpointerdown=e=>{const c=e.target.closest('.chip:not(.fixed)');if(!c||c.disabled||c.closest('.slot'))return;const x0=e.clientX,y0=e.clientY;let on=false,hit=null;c._moved=false;
+  const find=(x,y)=>slots().find(s=>{const r=s.getBoundingClientRect();return x>r.left-14&&x<r.right+14&&y>r.top-26&&y<r.bottom+26});
+  const mv=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;if(!on&&Math.hypot(dx,dy)<8)return;on=true;c.classList.add('drag');c.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`;const h=find(ev.clientX,ev.clientY);if(h!==hit){hit&&hit.classList.remove('over');h&&h.classList.add('over');hit=h}};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);c.classList.remove('drag');c.style.transform='';hit&&hit.classList.remove('over');if(on){c._moved=true;setTimeout(()=>c._moved=false,60);if(hit&&ev.type==='pointerup'){pick(null);onDrop(c,hit)}}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}}
+const shake=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),700)};
+function lift(load,s){load.classList.remove('S','A','W');load.classList.add(s,'up');load.disabled=true;load.insertAdjacentHTML('beforeend',bal(s,'span').replace('chip ',''))}
+const drop=load=>{load.classList.remove('drop');void load.offsetWidth;load.classList.add('drop')};
+
+const TYPES=[['المفرد','S'],['جمع التكسير','S'],['جمع المؤنث السالم','S'],['المثنى','A'],['جمع المذكر السالم','W'],['الأسماء الخمسة','W']];
+function map(st){let n=0;put(st,`<h2>خريطة العلامات</h2><div class="map">${['S','A','W'].map(s=>`<button class="col slot ${s}" data-v="${s}"><b>${SG[s][0]}</b></button>`).join('')}</div><div class="tray">${shuffle(TYPES).map(([t,s])=>`<button class="chip" data-v="${s}">${t}</button>`).join('')}</div><div class="fb"></div>`);
+ dnd(st,(c,s)=>{if(c.dataset.v===s.dataset.v){s.insertAdjacentHTML('beforeend',`<i>${c.textContent}</i>`);c.remove();$('.fb').textContent='';if(++n===6){$('.fb').textContent='الضمة علامة أصلية. الألف والواو علامتان فرعيتان.';win('h2')}else yes()}
+  else{shake(s);explain('h_'+TYPES.findIndex(x=>x[0]===c.textContent))}});say('h1')}
+
+const crown=(s,tag='button')=>`<${tag} class="chip crown ${s}" data-v="${s}"><span class="w">${SG[s][1]}</span>${SG[s][0]}</${tag}>`;
+const man=(c,cl='')=>`<svg class="${cl}" viewBox="0 0 40 70" aria-hidden="true"><circle cx="20" cy="14" r="11" fill="#f3c9a0"/><path d="M8 12Q20-6 32 12" fill="${c}"/><circle cx="16" cy="14" r="1.6" fill="#123247"/><circle cx="24" cy="14" r="1.6" fill="#123247"/><path d="M15 19Q20 23 25 19" fill="none" stroke="#123247" stroke-width="1.6"/><path d="M6 66V42Q6 28 20 28T34 42V66Z" fill="${c}"/></svg>`;
+
+/* 1 */
+function cover(st){put(st,`<section class="cover2"><h1>مسرح الأفعال</h1><p>الكرة تتحرك وحدها! من الذي يلعب؟ اسحب الممثل إلى المسرح.</p><button class="big" id="start">ابدأ بالصوت</button>
+ <div class="stage"><button class="spot2 slot">؟</button><span class="ball"></span></div><p class="line">يَلْعَبُ <span id="who">…</span> بِالكُرَةِ</p><div class="tray">${shuffle(['الطِّفْلُ','فَوْقَ','أَمْسِ']).map(x=>`<button class="chip w">${x}</button>`).join('')}</div><div class="fb" style="min-height:0"></div><p class="src">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ٩٠ إلى ٩٧. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.</p></section>`);
+ dnd(st,(c,s)=>{if(c.textContent==='الطِّفْلُ'){s.disabled=true;s.textContent=c.textContent;s.classList.add('ok');s.insertAdjacentHTML('beforebegin',man('#1c66ad','kid'));$('.stage').classList.add('open');$('#who').textContent='الطِّفْلُ';$('.tray').hidden=true;$('.fb').textContent='';win('c3')}else{shake(s);explain('c4')}});$('#start').onclick=()=>say('c1','c2')}
+
+/* 2: words, index of the doer, explanation for each other word */
+const FIND=[[['يُسَبِّبُ','التَّلَوُّثُ','كَثِيرًا','مِنَ','الأَمْرَاضِ'],1,['wv','','w0','w0','w0'],'ما الذي يسبّب؟'],[['تَكْثُرُ','الضَّوْضَاءُ','فِي','الشَّوَارِعِ','وَالمَصَانِعِ'],1,['wv','','w1','w1','w1'],'ما الذي يكثر؟'],[['تُمِدُّ','الخَضْرَاوَاتُ','الجِسْمَ','بِالفِيتَامِينَاتِ'],1,['wv','','w2','w3'],'ما الذي يمدّ الجسم؟'],
+[['يَهْتَمُّ','العَامِلَانِ','بِنَظَافَةِ','مَصْنَعِهِمَا'],1,['wv','','w4','w4'],'من الذي يهتم؟'],[['يُحِبُّ','المُسْلِمُونَ','الخَيْرَ','لِلنَّاسِ','كَافَّةً'],1,['wv','','w5','w6','w6'],'من الذي يحب؟'],[['يُنْفِقُ','أَبُوكَ','مَالَهُ','بِاعْتِدَالٍ'],1,['wv','','w7','w8'],'من الذي ينفق؟']];
+/* question test: say the verb, ask who did it, then answer */
+function ask(box,[verb,doer,q],k1,k2,then){box.innerHTML=`<div class="sil"><div class="two"><span class="S"><small>الفعل: ماذا حدث؟</small><b>${verb} …</b></span><span class="W wait"><small>الفاعل: من فعل؟</small><b>؟</b></span></div><p class="ask">${q}</p><div class="meter"><i></i><em>نبحث عن الفاعل</em></div><button class="big" data-go>أجب عن السؤال</button></div>`;
+ const g=$('[data-go]',box);say(k1);g.scrollIntoView({block:'nearest',behavior:'smooth'});
+ g.onclick=()=>{$('.two .S b',box).textContent=verb;const w=$('.two .W',box);w.classList.remove('wait');$('b',w).textContent=doer;$('.meter',box).classList.add('full');$('.meter em',box).textContent='وجدنا الفاعل!';g.remove();climb(2);chime();say(k2);then&&then()}}
+function find(st){let i=0;const test=()=>ask($('.fb'),[FIND[i][0][0],FIND[i][0][1],FIND[i][3]],'q'+i,'o'+i);
+ const show=()=>{put(st,`<h2>كاشف الفاعل</h2><p class="count">المشهد ${ar(i+1)} من ${ar(FIND.length)}</p><div class="toks">${FIND[i][0].map((x,k)=>`<button class="tok slot" data-i="${k}">${x}</button>`).join('')}</div><div class="tray"><button class="chip lamp">ضوء الفاعل</button></div><div class="row"><button class="tool" id="hear">اسمع الجملة</button><button class="tool" id="sil">اختبار السؤال</button><button class="big" id="nx" hidden>المشهد التالي</button></div><div class="fb"></div>`);
+  $('#hear').onclick=()=>say('s'+(i+1));$('#sil').onclick=test;$('#nx').onclick=()=>{i++;show();say('s'+(i+1))}};
+ const start=()=>{show();dnd(st,(c,s)=>{const at=+s.dataset.i;if(at===FIND[i][1]){s.classList.add('ok','lit');$$('.tok').forEach(b=>b.disabled=true);c.disabled=true;s.insertAdjacentHTML('beforeend','<span class="tag S">فاعل</span>');card('o'+i);if(i<FIND.length-1){$('#nx').hidden=false;yes('s'+(i+1),'o'+i)}else win('s'+(i+1),'o'+i,'f2')}
+  else{shake(s);const box=explain(FIND[i][2][at],'a4'),b=document.createElement('button');b.className='big';b.textContent='جرّب اختبار السؤال';b.onclick=test;$('.row',box).prepend(b)}})};
+ put(st,`<h2>كاشف الفاعل</h2><p>الجملة الفعلية تبدأ بفعل. ولكي نجد الفاعل نسأل: <b>من فعل؟</b> أو <b>ما الذي فعل؟</b></p><div id="demo"><button class="big" id="try">جرّب اختبار السؤال</button></div><div class="row" style="margin-top:1rem"><button class="big" id="mine" hidden>الآن دوري</button></div>`);
+ $('#try').onclick=()=>ask($('#demo'),['يَطِيرُ','العُصْفُورُ','ما الذي يطير؟'],'i3','i4',()=>{$('#mine').hidden=false});$('#mine').onclick=()=>{start();say('f1','s1')};say('i0')}
+
+/* 3 */
+const FORMS=['اللَّاعِبُ','اللَّاعِبَ<em>ا</em>نِ','اللَّاعِبُ<em>و</em>نَ'];
+const MATCH=[['المُعَلِّمُونَ فِي البَرْنَامَجِ الرِّيَاضِيِّ',['يُشَارِكُ','يُشَارِكُونَ'],2],['الصَّدِيقَتَانِ عَلَى فِعْلِ الخَيْرِ',['تَتَعَاوَنُ','تَتَعَاوَنَانِ'],1],['الزَّائِرُونَ بِمُشَاهَدَةِ الحَدِيقَةِ',['يَسْتَمْتِعُ','يَسْتَمْتِعُونَ'],2]];
+function machine(st){let step=0,i=0;put(st,`<h2>آلة الممثلين</h2><div class="mach"><div class="who"></div><div class="out" aria-live="polite"></div><input type="range" min="0" max="2" step="1" value="0" aria-label="ذراع التحويل"><div class="lab"><span>واحد</span><span>اثنان</span><span>جمع</span></div></div><p class="count" id="ask" style="margin-top:1rem;color:var(--ink)">حرّك الذراع إلى «اثنان».</p><div class="row" id="opts"></div><div class="fb"></div>`);
+ const rg=$('input',st),col=['#1c66ad','#13804f','#6c42c4','#b36b00'],crowd=v=>$('.who').innerHTML=col.slice(0,[1,2,4][v]).map(c=>man(c)).join('');
+ const draw=()=>{const v=+rg.value;crowd(v);const o=$('.out');o.innerHTML=`يَتَدَرَّبُ ${FORMS[v]} بِنَشَاطٍ`;o.classList.remove('roll');void o.offsetWidth;o.classList.add('roll')};
+ const letters=right=>{$('#ask').textContent='ما الحرف الذي ظهر قبل النون؟';$('#opts').innerHTML=['A','W'].map(s=>crown(s)).join('');$$('#opts button').forEach(b=>b.onclick=()=>{if(b.dataset.v===right){$('#opts').innerHTML='';$('.fb').textContent='';climb();chime();if(right==='A'){step=2;$('#ask').textContent='الألف علامة رفع المثنى. الآن حرّك الذراع إلى «جمع».';say('t2')}else{step=4;say('t3');same()}}else{shake(b);explain('ml')}})};
+ const same=()=>{$('#ask').textContent='حرّك الذراع كما تشاء، وراقب الفعل: هل تغيّر «يَتَدَرَّبُ»؟';$('#opts').innerHTML='<button class="opt" data-n="1">نعم، تغيّر</button><button class="opt" data-n="0">لا، بقي كما هو</button>';$$('#opts button').forEach(b=>b.onclick=()=>{if(b.dataset.n==='0'){$('.fb').textContent='';climb();chime();say('t5');match()}else{shake(b);explain('mv')}})};
+ rg.oninput=()=>{draw();if(step===0&&rg.value==='1'){$('.fb').textContent='';step=1;letters('A');say('v1')}else if(step===2&&rg.value==='2'){$('.fb').textContent='';step=3;letters('W');say('v2')}else say('v'+rg.value)};
+ const match=()=>{const [m,o,k]=MATCH[i];rg.disabled=true;rg.value=k;crowd(k);$('.out').textContent='… '+m;$('.fb').textContent='';$('#ask').textContent=`اختر الفعل الصحيح (${ar(i+1)} من ${ar(MATCH.length)})`;$('#opts').innerHTML=shuffle(o).map(x=>`<button class="opt w">${x}</button>`).join('');
+  $$('#opts button').forEach(b=>b.onclick=()=>{if(b.textContent===o[0]){$('.out').textContent=o[0]+' '+m;b.classList.add('ok');$$('#opts button').forEach(z=>z.disabled=true);$('.fb').textContent='';if(++i<MATCH.length){yes('g'+(i-1));setTimeout(()=>{if(cur===2&&st.contains(b))match()},3600)}else win('g2','t4')}else{shake(b);explain('g5')}})};
+ draw();say('t1')}
+
+/* 4 */
+const LIFT=[['المُبِيدَاتُ','S','جمع مؤنث سالم'],['المُعَلِّمُونَ','W','جمع مذكر سالم'],['الجَمْعِيَّتَانِ','A','مثنى'],['الحُكُومَاتُ','S','جمع مؤنث سالم'],['أَبُوكَ','W','اسم من الأسماء الخمسة'],['مَرْيَمُ','S','مفرد'],['الجَرَاثِيمُ','S','جمع تكسير'],['الكُلْيَتَانِ','A','مثنى'],['الزَّائِرُونَ','W','جمع مذكر سالم'],['الإِسْلَامُ','S','مفرد']];
+function crowns(st){const q=shuffle(LIFT);let i=0,busy=false,miss=0;put(st,`<h2>غرفة التيجان</h2><p class="count"></p><div class="booth"></div><div class="tray">${crown('S')}${crown('A')}${crown('W')}</div><div class="fb" style="margin:.8rem auto 0"></div>`);
+ const show=()=>{busy=false;miss=0;$('.count').textContent=`الفاعل ${ar(i+1)} من ${ar(10)}`;$('.booth').innerHTML=`<button class="head slot">${q[i][0]}</button>`;$('.fb').textContent='أي تاج يناسب هذا الفاعل؟'};
+ dnd(st,(c,s)=>{if(busy)return;const [w,g,why]=q[i];if(c.dataset.v===g){busy=true;s.classList.add('up',g);s.disabled=true;s.insertAdjacentHTML('beforeend',crown(g,'span').replace('chip ',''));$('.fb').textContent=`${why}، وعلامة رفعه ${SG[g][0]}.`;if(++i<10){yes(wordKey(w));setTimeout(()=>{if(s.isConnected)show()},3700)}else win(wordKey(w),'u2')}
+  else{drop(s);explain(miss++?'k_'+LIFT.indexOf(q[i]):'u'+c.dataset.v)}});show();say('u1')}
+
+/* 5: the crossword of page 96, with the same places and directions as the book. [answer, first cell, step, clue, place of its number] */
+const CW=[['الجراثيم',[0,3],[1,0],'الفاعل في جملة: تنقل الجراثيمُ الأمراضَ.',[0,2]],['الواو',[1,4],[0,-1],'علامة رفع جمع المذكر السالم.',[1,5]],['الفاعل',[4,3],[0,1],'يدل على من فعل الفعل.',[4,2]],['الألف',[8,5],[-1,0],'علامة رفع الفاعل في جملة: يتدرب اللاعبانِ بنشاط.',[8,6]],['الضمة',[7,6],[0,-1],'علامة رفع الفاعل الأصلية.',[7,7]]];
+const GIVEN={'1,3':'ل','4,3':'ا','4,5':'ف','7,5':'ل'};
+function cross(st){const cellsOf=w=>[...w[0]].map((ch,k)=>[w[1][0]+w[2][0]*k,w[1][1]+w[2][1]*k,ch]);const sol={};CW.forEach(w=>cellsOf(w).forEach(([r,c,ch])=>sol[r+','+c]=ch));const have={...GIVEN};let now=0;
+ put(st,`<h2>الكلمات المتقاطعة</h2><div class="cw"><div class="grid">${Object.keys(sol).map(k=>{const [r,c]=k.split(',');return `<span class="cell" data-c="${k}" style="grid-area:${+r+1}/${+c+1}">${have[k]||''}</span>`}).join('')}${CW.map((w,i)=>`<button class="no2" data-i="${i}" aria-label="السؤال ${ar(i+1)}" style="grid-area:${w[4][0]+1}/${w[4][1]+1}">${ar(i+1)}</button>`).join('')}</div><div class="side"><p id="clue" style="font-weight:700"></p><div class="row"><button class="tool" id="hear">اسمع السؤال</button></div><div class="tray" id="keys"></div><div class="fb"></div></div></div>`);
+ const left=w=>cellsOf(w).filter(([r,c])=>!have[r+','+c]),full=w=>!left(w).length;
+ const paintW=()=>{$$('.cell').forEach(e=>{e.className='cell';e.textContent=have[e.dataset.c]||''});CW.forEach((w,i)=>{if(full(w)){cellsOf(w).forEach(([r,c])=>$(`[data-c="${r},${c}"]`).classList.add('full'));$(`.no2[data-i="${i}"]`).classList.add('full')}$(`.no2[data-i="${i}"]`).classList.toggle('on',i===now)});if(!full(CW[now])){cellsOf(CW[now]).forEach(([r,c])=>$(`[data-c="${r},${c}"]`).classList.add('on'));const n=left(CW[now])[0];$(`[data-c="${n[0]},${n[1]}"]`).classList.add('now')}};
+ const pick=(i,voice=true)=>{now=i;const w=CW[i];$('#clue').textContent=`${ar(i+1)}. ${w[3]}`;$('.fb').textContent='';paintW();const need=left(w).map(x=>x[2]);$('#keys').innerHTML=need.length?shuffle([...need,...shuffle([...'نبسقده'].filter(x=>!w[0].includes(x))).slice(0,2)]).map(x=>`<button class="key">${x}</button>`).join(''):'';
+  $$('.key').forEach(b=>b.onclick=()=>{const n=left(w)[0];if(b.textContent===n[2]){have[n[0]+','+n[1]]=n[2];b.remove();$('.fb').textContent='';paintW();if(full(w)){$('#keys').innerHTML='';const nx=CW.findIndex(x=>!full(x));if(nx<0)win('b2');else{yes();setTimeout(()=>{if(st.contains(b)||(cur===4&&$('.cw')&&now===i))pick(nx)},1700)}}else chime()}else{shake(b);explain('m_'+i)}});if(voice)say('n_'+i)};
+ $$('.no2').forEach(b=>b.onclick=()=>pick(+b.dataset.i));$('#hear').onclick=()=>say('n_'+now);pick(0,false);say('b1','n_0')}
+
+/* 7 */
+const CARS=[['تَدْعُو',['المُنَظَّمَاتُ'],'إِلَى المُحَافَظَةِ عَلَى البِيئَةِ'],['تُسَاعِدُ',['الأَشْجَارُ'],'عَلَى تَخْفِيفِ الحَرَارَةِ'],['تُخْرِجُ',['المَصَانِعُ','السَّيَّارَاتُ'],'الغَازَاتِ الضَّارَّةَ'],['تَنْفُثُ',['السَّيَّارَاتُ','المَصَانِعُ'],'كَثِيرًا مِنَ الدُّخَانِ'],['يُسَبِّبُ',['التَّلَوُّثُ'],'كَثِيرًا مِنَ الأَمْرَاضِ']];
+function actors(st){let n=0;put(st,`<h2>اختر الممثل</h2><div class="show">${CARS.map(([v,,r],i)=>`<div class="sc"><span>${v}</span><button class="slot" data-i="${i}">؟</button><span>${r}</span></div>`).join('')}</div><div class="tray">${shuffle(['المَصَانِعُ','المُنَظَّمَاتُ','التَّلَوُّثُ','السَّيَّارَاتُ','الأَشْجَارُ']).map(x=>`<button class="chip w">${x}</button>`).join('')}</div><div class="fb"></div>`);
+ dnd(st,(c,s)=>{const i=+s.dataset.i,at=CARS[i][1].indexOf(c.textContent);if(at>=0){s.textContent=c.textContent;s.disabled=true;s.parentNode.classList.add('ok');c.remove();$('.fb').textContent='';const k='r'+i+'ab'[at];if(++n===5)win(k,'j2');else yes(k)}else{shake(s);explain('t_'+i)}});say('j1')}
+
+/* 8: words, index of the wrong word (-1 = correct), choices (first = right), why, clip */
+const CASE=[[['يَسْعَى','المُهَنْدِسِينَ','لِتَقْلِيلِ','الضَّجِيجِ'],1,['المُهَنْدِسُونَ','المُهَنْدِسَاتُ'],'المهندسون فاعل مرفوع بالواو، لأنه جمع مذكر سالم.','x1'],
+[['يَمْكُثُ','البَاحِثَانِ','فِي','مَعْمَلِهِمَا'],-1,[],'الباحثان فاعل مرفوع بالألف، لأنه مثنى.','x2'],
+[['يَتَعَاوَنُ','أَخَاكَ','مَعَ','المَرْكَزِ','الوَطَنِيِّ'],1,['أَخُوكَ','أَخِيكَ'],'أخوك فاعل مرفوع بالواو، لأنه من الأسماء الخمسة.','x3'],
+[['يُسْهِمُ','الصَّيَّادُونَ','فِي','تَدَهْوُرِ','الحَيَاةِ','الفِطْرِيَّةِ'],-1,[],'الصيادون فاعل مرفوع بالواو، لأنه جمع مذكر سالم.','x4'],
+[['تُزَوِّدُ','الرِّئَتَيْنِ','الجِسْمَ','بِالأُكْسُجِينِ'],1,['الرِّئَتَانِ','الرِّئَاتُ'],'الرئتان فاعل مرفوع بالألف، لأنه مثنى.','x5'],
+[['يَسْقِي','الفَلَّاحِينَ','الزَّرْعَ'],1,['الفَلَّاحُونَ','الفَلَّاحَاتُ'],'الفلاحون فاعل مرفوع بالواو، لأنه جمع مذكر سالم.','x6']];
+function detective(st){let i=0;const show=()=>{const [w,e,o,why,x]=CASE[i];put(st,`<h2>المحقق</h2><p class="count">القضية ${ar(i+1)} من ${ar(CASE.length)}</p><div class="sent">${w.map((t,k)=>`<button data-i="${k}">${t}</button>`).join('')}</div><div class="row" id="opts"><button class="opt" id="fine" style="font-size:1.25rem">الجملة سليمة</button></div><div class="fb"></div><button class="big" id="nx" hidden style="align-self:flex-start">القضية التالية</button>`);
+  const solved=()=>{$$('.sent button').forEach(b=>b.disabled=true);$('.fb').textContent=why;if(i<CASE.length-1){$('#nx').hidden=false;yes(x)}else win(x,'d3')};
+  $('#nx').onclick=()=>{i++;hush();show()};
+  $('#fine').onclick=()=>{if(e<0){$('#fine').classList.add('ok');$('#fine').disabled=true;solved()}else{shake($('#fine'));explain('d_'+i)}};
+  $$('.sent button').forEach(b=>b.onclick=()=>{if(+b.dataset.i===e){b.classList.add('no');$$('.sent button').forEach(z=>z.disabled=true);climb();chime();say('d2');$('.fb').textContent='';$('#opts').innerHTML=shuffle(o).map(t=>`<button class="opt w">${t}</button>`).join('');
+     $$('#opts button').forEach(z=>z.onclick=()=>{if(z.textContent===o[0]){b.classList.remove('no');b.classList.add('ok');b.textContent=o[0];z.classList.add('ok');$$('#opts button').forEach(q=>q.disabled=true);solved()}else{shake(z);explain('x_'+i)}})}
+    else{shake(b);explain('d_'+i)}})};show();say('d1')}
+
+
+
+/* 9: sentence, word, clip, text around the gaps, [choices, right, hint] for each gap */
+const ROLE=['فعل مضارع','فاعل','مفعول به'],SIGN=['الضمة','الألف','الواو'],KIND=['مفرد','مثنى','جمع مذكر سالم','اسم من الأسماء الخمسة'];
+const RF=['','مرفوع، وعلامة رفعه','، لأنه','.'];
+const IR=[['يُشَارِكُ أَخُوكَ فِي الرِّيَاضَةِ','يُشَارِكُ','y1',['','','وعلامة رفعه','الظاهرة على آخره.'],[[ROLE,'فعل مضارع','y_v'],[['مرفوع','منصوب'],'مرفوع','y_s0'],[SIGN,'الضمة','y_s0']]],
+['يُشَارِكُ أَخُوكَ فِي الرِّيَاضَةِ','أَخُوكَ','y1',RF,[[ROLE,'فاعل','y_f'],[SIGN,'الواو','y_s3'],[KIND,KIND[3],'y_r3']]],
+['يَهْتَمُّ العَامِلَانِ بِالنَّظَافَةِ','العَامِلَانِ','y2',RF,[[ROLE,'فاعل','y_f'],[SIGN,'الألف','y_s1'],[KIND,'مثنى','y_r1']]],
+['يَسْقِي الفَلَّاحُونَ الزَّرْعَ','الفَلَّاحُونَ','y3',RF,[[ROLE,'فاعل','y_f'],[SIGN,'الواو','y_s1'],[KIND,KIND[2],'y_r2']]],
+['يَسْقِي الفَلَّاحُونَ الزَّرْعَ','الزَّرْعَ','y3',['','','وعلامة نصبه','الظاهرة على آخره.'],[[ROLE,'مفعول به','y_o'],[['مرفوع','منصوب'],'منصوب','y_z'],[['الضمة','الفتحة'],'الفتحة','y_z']]],
+['تُشَاهِدُ مَرْيَمُ بَرْنَامَجًا','مَرْيَمُ','y4',RF,[[ROLE,'فاعل','y_f'],[SIGN,'الضمة','y_s0'],[KIND,'مفرد','y_r0']]]];
+function irab(st){let i=0;const show=()=>{const it=IR[i],G=it[4];let n=0;put(st,`<h2>مصنع الإعراب</h2><p class="count">الكلمة ${ar(i+1)} من ${ar(IR.length)}</p><p class="w" style="font-size:1.9rem;margin:0">${it[0].replace(it[1],`<span style="color:var(--hamza)">${it[1]}</span>`)}</p><div class="irab"><span class="w">${it[1]}</span>: ${it[3].map((t,k)=>t+(k<3?' <u>؟</u> ':'')).join('')}</div>${G.map((g,k)=>`<div class="grp" data-k="${k}">${g[0].map(x=>`<button class="chip fixed">${x}</button>`).join('')}</div>`).join('')}<div class="row"><button class="tool" id="hear">اسمع الجملة</button><button class="big" id="nx" hidden>الكلمة التالية</button></div><div class="fb" style="min-height:2.2rem"></div>`);
+  $('#hear').onclick=()=>say(it[2]);$$('.grp').forEach(g=>{const k=+g.dataset.k;$$('button',g).forEach(b=>b.onclick=()=>{if(b.textContent===G[k][1]){const u=$$('.irab u')[k];u.textContent=b.textContent;u.classList.add('on');b.classList.add('ok');$$('button',g).forEach(z=>z.disabled=z!==b);b.onclick=null;$('.fb').textContent='';if(++n===3){if(i<IR.length-1){$('#nx').hidden=false;yes()}else win('i2')}else chime()}else{shake(b);explain(G[k][2])}})});
+  $('#nx').onclick=()=>{i++;show();say(IR[i][2])}};show();say('i1','y1')}
+
+/* 10 */
+const EXAM=[['ما الفاعل؟','اسم يدل على من فعل الفعل',['الحدث نفسه','المكان الذي حدث فيه الفعل'],'مثل: يلعب الطفل. الطفل هو الذي لعب.'],['الفاعل دائمًا …','مرفوع',['منصوب','مجرور'],'وقد تكون علامته الضمة أو الألف أو الواو.'],['ما علامة رفع الفاعل في: تَقُومُ الكُلْيَتَانِ بِتَنْقِيَةِ الدَّمِ؟','الألف',['الضمة','الواو'],'الكليتان مثنى.'],['ما علامة رفع الفاعل في: يَكْثُرُ المُصَابُونَ بِالكُولِيرَا فِي المَنَاطِقِ المُلَوَّثَةِ؟','الواو',['الضمة','الألف'],'المصابون جمع مذكر سالم.'],
+['ما الفاعل في: يَنْطِقُ فُوكَ بِالصِّدْقِ؟','فُوكَ',['يَنْطِقُ','الصِّدْقِ'],'فوك هو الذي ينطق، وعلامة رفعه الواو.'],['لماذا رُفعت «ذُو» بالواو في: يَشْكُو ذُو البُنْيَةِ الضَّعِيفَةِ مِنْ قِلَّةِ الشَّهِيَّةِ؟','لأنها من الأسماء الخمسة',['لأنها جمع مذكر سالم','لأنها مثنى'],'ذو معناها: صاحب.'],['أكمل: يُمَارِسُ … رِيَاضَةَ المَشْيِ.','حَمُوكَ',['حَمَاكَ','حَمِيكَ'],'حموك فاعل مرفوع بالواو.'],['ما نوع الفاعل في: تَعِيشُ الجَرَاثِيمُ فِي كُلِّ مَكَانٍ؟','جمع تكسير',['مثنى','جمع مذكر سالم'],'جرثومة، وجراثيم: تغيّر شكل الكلمة.'],
+['ما الفاعل في: تَعَلَّمَ أَخُوكَ فَوَائِدَ الادِّخَارِ؟','أَخُوكَ',['فَوَائِدَ','تَعَلَّمَ'],'أخوك هو الذي تعلّم.'],['أي جملة صحيحة؟','يُشَارِكُ المُعَلِّمُونَ',['يُشَارِكُونَ المُعَلِّمُونَ','يُشَارِكُ المُعَلِّمِينَ'],'الفعل قبل الفاعل يبقى مفردًا، والفاعل مرفوع.'],['أي فاعل علامة رفعه الضمة؟','الأَشْجَارُ',['العَامِلَانِ','الزَّائِرُونَ','أَخُوكَ'],'الأشجار جمع تكسير.'],['ما علامة الرفع الأصلية؟','الضمة',['الألف','الواو'],'أما الألف والواو فعلامتان فرعيتان.']];
+function exam(st){const q=shuffle(EXAM).slice(0,8);let i=0,s=0;
+ put(st,`<h2>العرض الكبير</h2><div class="bulbs">${'<i></i>'.repeat(8)}</div><div id="qz"><p>ثمانية أسئلة، ولكل سؤال محاولة واحدة. أضئ ستة مصابيح لتحصل على الشهادة.</p><button class="big" id="b">ابدأ العرض</button></div>`);
+ const z=$('#qz');
+ const show=()=>{const [t,a,w,ex]=q[i];put(z,`<p class="count">السؤال ${ar(i+1)} من ${ar(8)}</p><h2 class="w" style="font-size:clamp(1.4rem,4vw,2.1rem);line-height:1.8">${t}</h2><div class="row" id="opts">${shuffle([a,...w]).map(x=>`<button class="opt w">${x}</button>`).join('')}</div><div class="fb"></div><button class="big" id="nx" hidden>${i<7?'السؤال التالي':'أظهر النتيجة'}</button>`);
+  $$('#opts button').forEach(b=>b.onclick=()=>{const ok=b.textContent===a;$$('#opts button').forEach(y=>{y.disabled=true;if(y.textContent===a)y.classList.add('ok')});if(ok){$$('.bulbs i')[s++].classList.add('on');climb();chime();$('.fb').textContent='صحيح. '+ex}else{b.classList.add('no');explain('z'+EXAM.indexOf(q[i]))}$('#nx').hidden=false;$('#nx').focus({preventScroll:true})});
+  $('#nx').onclick=()=>{i++;hush();i<8?show():result()}};
+ const result=()=>{if(s>=6){finish();party();const stars=s===8?3:s===7?2:1;put(st,`<div class="cert"><div class="stars" aria-label="${ar(stars)} من ٣ نجوم">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><h2>شهادة نجم المسرح</h2><p>يُشهد بأن البطل</p><input id="nm" aria-label="اسم الطالب" placeholder="اكتب اسمك هنا" autocomplete="off"><p>أتقن درس «رفع الفاعل بالعلامات الفرعية»<br>ونتيجته <strong>${ar(s)} من ٨</strong></p><div class="row noprint"><button class="big" id="pr">اطبع الشهادة</button><button class="tool" id="re">أعد العرض</button></div></div><p class="noprint" style="margin:1rem auto;text-align:center">بقي الواجب المنزلي في كتابك، صفحتا ٩٦ و٩٧. أنت جاهز له الآن.</p>`);{const nm=$('#nm');try{nm.value=localStorage.hamzaName||''}catch(e){}nm.value=nm.value||/*NAME*/'';nm.oninput=()=>{try{localStorage.hamzaName=nm.value}catch(e){}}}try{const K='qapps-learn-done',a=JSON.parse(localStorage.getItem(K)||'[]'),k='arabic-grade-5/fail-raf';if(!a.includes(k)){a.push(k);localStorage.setItem(K,JSON.stringify(a))}}catch(e){}$('#pr').onclick=()=>print();say('e2')}
+  else{put(st,`<h2>أجبت عن ${ar(s)} من ٨</h2><p>تحتاج إلى ستة مصابيح. راجع الخريطة، ثم أعد العرض.</p><div class="row"><button class="big" id="bk">إلى الخريطة</button><button class="tool" id="re">أعد العرض</button></div>`);$('#bk').onclick=()=>go(5);say('e3')}$('#re').onclick=()=>go(9)};
+ $('#b').onclick=()=>{hush();show()};say('e1')}
+
+const scenes=[cover,find,machine,crowns,cross,map,actors,detective,irab,exam];
+go(0);
+</script>
+</body>
+</html>

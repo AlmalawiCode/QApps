@@ -240,6 +240,11 @@ LESSONS["mubtada-khabar"] = dict(
     title=("Subject and predicate: the secondary signs", "رفع المبتدأ والخبر بالعلامات الفرعية"),
     short=("Subject and predicate: the secondary signs (interactive, in Arabic)", "رفع المبتدأ والخبر بالعلامات الفرعية (درس تفاعلي بالصوت)"),
     level=("Grade 5", "الصف الخامس"))
+LESSONS["fail-raf"] = dict(
+    track="arabic-grade-5", unit="u1", n=4, interactive=True, img="fail-raf", minutes=25,
+    title=("The doer of the verb: the secondary signs", "رفع الفاعل بالعلامات الفرعية"),
+    short=("The doer of the verb: the secondary signs (interactive, in Arabic)", "رفع الفاعل بالعلامات الفرعية (درس تفاعلي بالصوت)"),
+    level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
     dict(slug="programming", icon="💻", name=("Programming", "البرمجة"),
@@ -258,7 +263,7 @@ TRACKS = [
     dict(slug="arabic-grade-5", icon="📖", name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
                 "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
-         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar"])],
+         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf"])],
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
     dict(slug="labs", icon="🧪", name=("Interactive labs", "المختبرات التفاعلية"),
          blurb=("Try it with your own hands: draw with commands and watch the program run.", "جرّب بيدك: ارسم بالأوامر وشاهد البرنامج يعمل."),

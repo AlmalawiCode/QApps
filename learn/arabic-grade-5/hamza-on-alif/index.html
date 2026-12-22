@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="درس تفاعلي بالصوت للصف الخامس الابتدائي: قصة، وميزان الحركات، وألعاب، وإملاء، واختبار مع شهادة.">
 <link rel="canonical" href="https://qeuapps.com/learn/arabic-grade-5/hamza-on-alif/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="الهمزة المتوسطة على الألف: درس تفاعلي للصف الخامس"><meta property="og:description" content="درس تفاعلي بالصوت للصف الخامس الابتدائي: قصة، وميزان الحركات، وألعاب، وإملاء، واختبار مع شهادة."><meta property="og:url" content="https://qeuapps.com/learn/arabic-grade-5/hamza-on-alif/"><meta property="og:image" content="https://qeuapps.com/assets/img/learn/hamza-on-alif.jpg">
+<meta name="google" content="notranslate">
 <title>الهمزة المتوسطة على الألف: درس تفاعلي للصف الخامس — Q Apps</title>
 <style>
 @font-face{font-family:"BalooL";font-weight:400 800;font-display:swap;src:url(/assets/fonts/learn/BalooL.woff2) format("woff2")}
@@ -147,7 +148,19 @@ const HAM=`<svg class="ham" viewBox="0 0 120 140" role="img" aria-label="اله�
 $('.face').innerHTML=HAM;
 
 /* ---------- voice ---------- */
-const player=new Audio();let muted=false,turn=0,lastSay=[],stopWait=()=>{};
+/* Chrome shows a media button beside the address bar while an <audio> longer than 5 s plays, and hides it after: the page seems to jump.
+   So the voice is played with Web Audio. iPhone and iPad keep <audio>, because Web Audio is silent there when the ring switch is off. */
+function webPlayer(){let cx,node=null,tok=0,t0=0,dur=0;const buf=new Map();
+  const load=u=>{if(!buf.has(u))buf.set(u,fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>cx.decodeAudioData(b)).catch(e=>{buf.delete(u);throw e}));return buf.get(u)};
+  return {src:'',paused:true,onended:null,onerror:null,onplaying:null,onwaiting:null,get currentTime(){return this.paused?0:cx.currentTime-t0},get duration(){return dur},
+    pause(){tok++;this.paused=true;if(node){try{node.stop()}catch(e){}node=null}},
+    async play(){this.pause();const me=tok;cx=cx||new (window.AudioContext||window.webkitAudioContext)();
+      if(cx.state!=='running'){await Promise.race([cx.resume(),new Promise(r=>setTimeout(r,400))]);if(me!==tok)return;if(cx.state!=='running')throw Error('blocked')}
+      let b;try{b=await load(this.src)}catch(e){if(me===tok&&this.onerror)this.onerror();return}
+      if(me!==tok)return;node=cx.createBufferSource();node.buffer=b;node.connect(cx.destination);dur=b.duration;t0=cx.currentTime;this.paused=false;
+      node.onended=()=>{if(me===tok){this.paused=true;node=null;this.onended&&this.onended()}};node.start();this.onplaying&&this.onplaying()}}}
+const APPLE=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const player=APPLE||!(window.AudioContext||window.webkitAudioContext)?new Audio():webPlayer();let muted=false,turn=0,lastSay=[],stopWait=()=>{};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function clip(key,text){return new Promise(res=>{
   let t;const L=on=>document.body.classList.toggle('load',on);const end=()=>{clearTimeout(t);L(false);player.onended=player.onerror=player.onplaying=player.onwaiting=null;stopWait=()=>{};res()};
@@ -170,8 +183,9 @@ async function say(...items){
     if(me!==turn)return;await wait(180)}
   if(me===turn)document.body.classList.remove('talk')}
 function hush(){turn++;stopWait();document.body.classList.remove('talk')}
-let ac;function chime(){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-  [660,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+/* a soft note for a right answer, only when no speech follows it (before speech it sounded like a browser alert) */
+let ac;function chime(){if(muted)return;setTimeout(()=>{if(muted||document.body.classList.contains('talk'))return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();window._notes=(window._notes||0)+1;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.02;o.frequency.value=523;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.03,t+.05);g.gain.exponentialRampToValueAtTime(.0005,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.45)}catch(e){}},40)}
 const good=(...after)=>{chime();say(any(['p1','p2','p3','p4']),...after)};
 const bad=()=>say(any(['n1','n2','n3']));
 $('#mute').onclick=e=>{muted=!muted;e.target.setAttribute('aria-pressed',muted);e.target.textContent=muted?'الصوت: مغلق':'الصوت: يعمل';if(muted)hush()};
