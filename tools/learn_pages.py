@@ -179,6 +179,14 @@ LESSONS = {
     ),
 }
 
+# interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
+# /mnt/Research/Moaaz/Lughati5_Interactive/src/build.py --site <this repo>; its voice is in assets/audio/learn/.
+LESSONS["hamza-on-alif"] = dict(
+    track="arabic-grade-5", unit="u1", n=1, interactive=True, img="hamza-on-alif", minutes=25,
+    title=("The medial hamza on alif", "الهمزة المتوسطة على الألف"),
+    short=("The medial hamza on alif (interactive, in Arabic)", "الهمزة المتوسطة على الألف (درس تفاعلي بالصوت)"),
+    level=("Grade 5", "الصف الخامس"))
+
 TRACKS = [
     dict(slug="programming", icon="💻", name=("Programming", "البرمجة"),
          blurb=("From your first line of Python to conditions and loops.", "من أول سطر Python إلى الشروط والحلقات."),
@@ -191,6 +199,11 @@ TRACKS = [
     dict(slug="teach-me", icon="💡", name=("Teach me", "ثقّفني"),
          blurb=("Big ideas in short stories: artificial intelligence and more.", "أفكار كبيرة بحكايات قصيرة: الذكاء الاصطناعي وغيره."),
          units=[dict(key="tm", name=None, lessons=["turtle-black-box", "claude-usage-limits"])]),
+    dict(slug="arabic-grade-5", icon="📖", name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
+         blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
+                "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
+         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif"])],
+         more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
     dict(slug="labs", icon="🧪", name=("Interactive labs", "المختبرات التفاعلية"),
          blurb=("Try it with your own hands: draw with commands and watch the program run.", "جرّب بيدك: ارسم بالأوامر وشاهد البرنامج يعمل."),
          units=[], labs=True),
@@ -356,8 +369,8 @@ def build(render, crumbs, esc):
     urls = [page_hub(render, crumbs, esc)]
     for t in TRACKS:
         urls.append(page_track(t, render, crumbs, esc))
-    for slug in LESSONS:
-        urls.append(page_lesson(slug, render, crumbs, esc))
+    for slug, L in LESSONS.items():
+        urls.append(page_interactive(slug) if L.get("interactive") else page_lesson(slug, render, crumbs, esc))
     return urls
 
 
@@ -384,14 +397,14 @@ def page_hub(render, crumbs, esc):
   <div class="ln-tracks">{"".join(cards)}</div>
 </div></section>{LEARN_JS}'''
     return render("/learn/", "Learn — Q Apps", "تعلّم — كيو آبز",
-                  "Free lessons from Q Apps: programming, data structures, short explainers and interactive labs. In Arabic and English, no sign-up.",
-                  "دروس مجانية من كيو آبز: البرمجة، وهياكل البيانات، وشروحات تثقيفية، ومختبرات تفاعلية. بالعربي والإنجليزي، بلا تسجيل.",
+                  "Free lessons from Q Apps: programming, data structures, Grade 5 Arabic, short explainers and interactive labs. In Arabic and English, no sign-up.",
+                  "دروس مجانية من كيو آبز: البرمجة، وهياكل البيانات، ولغتي للصف الخامس، وشروحات تثقيفية، ومختبرات تفاعلية. بالعربي والإنجليزي، بلا تسجيل.",
                   body, active="learn", head_extra=LEARN_CSS)
 
 
 def lesson_row(slug, esc):
     L = LESSONS[slug]
-    vid = L["video"].get("ar") or L["video"].get("en")
+    vid = L.get("img") or L["video"].get("ar") or L["video"].get("en")
     num = f'{L["n"]}. ' if L.get("unit") else ""
     return f'''<li><a class="ln-item" href="{lesson_url(slug)}"><img src="/assets/img/learn/{vid}.jpg" alt="" width="960" height="540" loading="lazy">
   <span class="tx"><b>{num}{_t(esc(L["short"][0]), esc(L["short"][1]))}</b><small>⏱ {L["minutes"]} {_t("min", "دقيقة")} · {_t(*L["level"])}</small></span>
@@ -434,6 +447,18 @@ def page_track(t, render, crumbs, esc):
     return render(f"/learn/{t['slug']}/", f"{name_en} — Learn — Q Apps", f"{name_ar} — تعلّم — كيو آبز",
                   f"{name_en}: free lessons from Q Apps. {t['blurb'][0]}", f"{name_ar}: دروس مجانية من كيو آبز. {t['blurb'][1]}",
                   body, active="learn", head_extra=LEARN_CSS)
+
+
+def page_interactive(slug):
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    track = LESSONS[slug]["track"]
+    with open(os.path.join(root, "tools", "templates", "learn", track, slug + ".html"), encoding="utf-8") as f:
+        html = f.read()
+    out = os.path.join(root, "learn", track, slug)
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    return SITE_URL + lesson_url(slug)
 
 
 def page_lesson(slug, render, crumbs, esc):
