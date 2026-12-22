@@ -17,6 +17,7 @@ off on the channel (EMBED = False) the button opens the video on YouTube instead
 """
 import json
 import os
+import re
 
 EMBED = True           # turn on after the owner allows embedding on the channel's education videos
 SITE_URL = "https://qeuapps.com"
@@ -331,7 +332,7 @@ TRACKS = [
     dict(slug="teach-me", group="misc", icon="💡", name=("Teach me", "ثقّفني"),
          blurb=("Big ideas in short stories: artificial intelligence and more.", "أفكار كبيرة بحكايات قصيرة: الذكاء الاصطناعي وغيره."),
          units=[dict(key="tm", name=None, lessons=["turtle-black-box", "claude-usage-limits"])]),
-    dict(slug="arabic-grade-5", group="school", icon="📖", name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
+    dict(slug="arabic-grade-5", group="school", icon="📖", arabic_only=True, name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
                 "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
          units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf", "man-usadiq", "anasir-qissa", "nass-ielani", "murajaat-wahda1", "tawasul-shafahi", "anwa-jumua", "nida-tafdil", "afaal-khamsa", "khamas-khutuwat", "akhlaq-muminin", "murajaat-sabiqa", "akhlaq-fadail", "adl-malik", "qasaid-wahda", "warshat-katib"])],
@@ -554,7 +555,7 @@ def page_hub(render, crumbs, esc):
     for t in TRACKS:
         soon = not track_lessons(t)
         cards[t["group"]].append(f'''<a class="ln-track" href="/learn/{t["slug"]}/"><span class="ic" aria-hidden="true">{t["icon"]}</span>
-  <b>{_t(*t["name"])}</b><small>{_t(*t["blurb"])}</small><span class="cnt{' soon' if soon else ''}">{track_count(t)}</span></a>''')
+  {f'<b lang="ar" dir="rtl" translate="no">{t["name"][1]}</b><small lang="ar" dir="rtl" translate="no">{t["blurb"][1]}</small>' if t.get("arabic_only") else f'<b>{_t(*t["name"])}</b><small>{_t(*t["blurb"])}</small>'}<span class="cnt{' soon' if soon else ''}">{track_count(t)}</span></a>''')
     sections = "".join(f'''<section class="ln-group" id="{key}" aria-labelledby="h-{key}"><h2 id="h-{key}"><span aria-hidden="true">{icon}</span> {_t(*name)}</h2><p>{_t(*sub)}</p>
   <div class="ln-tracks">{"".join(cards[key])}</div></section>''' for key, icon, name, sub in GROUPS)
     body = f'''{crumbs([("Home", "الرئيسية", "/"), ("Learn", "تعلّم", None)])}
@@ -617,9 +618,46 @@ def page_track(t, render, crumbs, esc):
   {f'<aside class="ln-note">{_t(*t["notice"])}</aside>' if t.get("notice") else ""}
   {inner}
 </div></section>{LEARN_JS}'''
-    return render(f"/learn/{t['slug']}/", f"{name_en} — Learn — Q Apps", f"{name_ar} — تعلّم — كيو آبز",
+    url = render(f"/learn/{t['slug']}/", f"{name_en} — Learn — Q Apps", f"{name_ar} — تعلّم — كيو آبز",
                   f"{name_en}: free lessons from Q Apps. {t['blurb'][0]}", f"{name_ar}: دروس مجانية من كيو آبز. {t['blurb'][1]}",
                   body, active="learn", head_extra=LEARN_CSS)
+    if t.get("arabic_only"):
+        arabic_only(t, esc)
+    return url
+
+
+def arabic_only(t, esc):
+    """Owner, 23 Dec 2026: the Arabic track is in Arabic only, never translated (page, menu, title, search text)."""
+    f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "learn", t["slug"], "index.html")
+    with open(f, encoding="utf-8") as h:
+        s = h.read()
+    title = f"{t['name'][1]} — تعلّم — كيو آبز"
+    desc = f"{t['name'][1]}: دروس مجانية من كيو آبز. {t['blurb'][1]}"
+    s, n = re.subn(r"<html [^>]*>", f'<html lang="ar" dir="rtl" data-lang="ar" data-fixed-lang translate="no" data-title-ar="{esc(title)}">', s, count=1)
+    assert n == 1
+    s, n = re.subn(r"<script>\(function\(\)\{try\{var S=.*?</script>", "", s, count=1, flags=re.S)   # no language switch or redirect here
+    assert n == 1
+    s, n = re.subn(r'<details class="lang-menu">.*?</details>', "", s, flags=re.S)
+    assert n >= 1
+    s = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", s, count=1)
+    s = re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*', lambda m: m[1] + esc(title), s)
+    s = re.sub(r'(<meta (?:property|name)="(?:description|og:description|twitter:description)" content=")[^"]*', lambda m: m[1] + esc(desc), s)
+    out, k = [], 0   # drop every English part, with whatever tags are inside it
+    for m in re.finditer(r"<(\w+)[^>]*\sdata-en(?=[\s>])[^>]*>", s):
+        if m.start() < k:
+            continue
+        depth, e = 1, m.end()
+        for x in re.finditer(rf"<(/?){m[1]}\b[^>]*>", s[m.end():]):
+            depth += -1 if x[1] else 1
+            if not depth:
+                e = m.end() + x.end()
+                break
+        assert not depth, "unclosed English part"
+        out.append(s[k:m.start()])
+        k = e
+    s = "".join(out) + s[k:]
+    with open(f, "w", encoding="utf-8") as h:
+        h.write(s)
 
 
 def page_interactive(slug):
