@@ -222,6 +222,17 @@ LESSONS.update({
                ("With the step-by-step button we find the mistake and fix it. This is called debugging", "بزر «خطوة بخطوة» نجد الخطأ ونصلحه، وهذا اسمه debugging")],
         challenge=("A rectangle with two long sides and two short sides, like a door. Hint: forward 400, turn 90, forward 200, turn 90… then once more.",
                    "مستطيل له ضلعان طويلان وضلعان قصيران، مثل الباب. تلميح: تقدّم 400، استدر 90، تقدّم 200، استدر 90… ثم مرة أخرى.")),
+    "why-teach-programming": dict(
+        track="programming", n=0,
+        title=("Why do we teach our children programming?", "لماذا نعلّم أبناءنا البرمجة؟"),
+        short=("Why do we teach our children programming?", "لماذا نعلّم أبناءنا البرمجة؟"),
+        desc=("A short talk for parents and teachers: the aim is not that children write code, but that they learn how to think.",
+              "مقطع قصير للآباء والأمهات والمعلمين: الهدف ليس أن يكتب أبناؤنا الأكواد، بل أن يتعلّموا كيف يفكّرون."),
+        video={"ar": "zBMvNSpR3pI"}, minutes=6, level=("Parents and teachers", "للآباء والأمهات والمعلمين"), note=AR_ONLY,
+        learn=[("Programming trains analysis, abstraction, logical thinking and problem solving", "البرمجة تدرّب على التحليل والتجريد والتفكير المنطقي وحل المشكلات"),
+               ("The idea is old: Seymour Papert and the Logo language (1980), then Jeannette Wing and “computational thinking” (2006)", "الفكرة قديمة: سيمور بابرت ولغة LOGO (1980)، ثم جانيت وينغ و«التفكير الحاسوبي» (2006)"),
+               ("Teaching programming is more than memorising commands and rules", "تعليم البرمجة أكبر من حفظ الأوامر والقواعد"),
+               ("In the age of AI writing code got easier, and thinking matters even more", "في عصر الذكاء الاصطناعي صارت كتابة الكود أسهل، وصار التفكير أهم")]),
     "turtle-ep4": dict(
         track="programming", unit="turtle", n=4,
         title=("Episode 4: the long code problem… and the answer: repeat", "الحلقة 4: مشكلة الكود الطويل… والحل: كرّر"),
@@ -326,7 +337,8 @@ LESSONS["qissas-ikhtibar"] = dict(track="arabic-grade-5", unit="u1", n=21, inter
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
-         units=[dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5"])],
+         units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026)
+                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
@@ -364,6 +376,16 @@ LEARN_CSS = """<style>
 .ln-track .ic{font-size:32px;line-height:1}.ln-track b{font-size:20px}.ln-track small{color:var(--muted);font-size:15px;line-height:1.6}
 .ln-track .cnt{margin-top:auto;padding-top:8px;font-weight:800;font-size:14px;color:var(--accent)}
 .ln-track .cnt.soon{color:var(--muted)}
+.ln-feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:center;margin-top:22px;text-decoration:none;color:#fff;background:#0F1B2D;border-radius:var(--radius-sm);padding:14px;box-shadow:var(--shadow-sm);border:2px solid transparent}
+.ln-feature:hover{color:#fff;border-color:var(--accent)}
+.ln-feature img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.ln-feature .tx{display:flex;flex-direction:column;gap:8px;min-width:0;align-items:flex-start}
+.ln-feature small{font-size:14px;font-weight:800;color:#7fe0c8}
+.ln-feature b{font-size:clamp(24px,4.2vw,36px);font-weight:900;line-height:1.3}
+.ln-feature .ds{font-size:16px;color:#d6dbe6}
+.ln-feature .go{font-weight:800;background:var(--accent);color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center}
+.ln-feature .done{font-size:13px;font-weight:800;color:#0F1B2D;background:#7fe0c8;border-radius:999px;padding:2px 10px}.ln-feature .done[hidden]{display:none}
+@media (max-width:640px){.ln-feature{grid-template-columns:1fr}}
 .ln-unit{margin-top:26px}.ln-unit h2{font-size:22px;margin:0 0 10px}
 .ln-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .ln-item{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px;box-shadow:var(--shadow-sm)}
@@ -586,6 +608,16 @@ def lesson_row(slug, esc):
   <span class="done" data-done-key="{lesson_key(slug)}" hidden>✓ {_t("Done", "أنهيته")}</span></a></li>'''
 
 
+def feature_box(slug, esc):
+    """A wide «start here» banner on a track page: big picture, bold wide title (owner, 23 Dec 2026)."""
+    L = LESSONS[slug]
+    return f'''<a class="ln-feature" href="{lesson_url(slug)}"><img src="/assets/img/learn/{thumb_of(L)}.jpg" alt="" width="960" height="540">
+  <span class="tx"><small>{_t("Start here", "ابدأ من هنا")} · {_t(*L["level"])}</small><b>{_t(esc(L["title"][0]), esc(L["title"][1]))}</b>
+  <span class="ds">{_t(esc(L["desc"][0]), esc(L["desc"][1]))}</span>
+  <span class="go">▶ {_t("Watch", "شاهد المقطع")} · {L["minutes"]} {_t("min", "دقائق")}</span>
+  <span class="done" data-done-key="{lesson_key(slug)}" hidden>✓ {_t("Done", "أنهيته")}</span></span></a>'''
+
+
 def lab_box():
     return f'''<div class="ln-box ln-lab">
   <a href="/turtle/"><img src="/assets/img/learn/aBvdmqzGauU.jpg" alt="" width="960" height="540" loading="lazy"></a>
@@ -608,6 +640,8 @@ def page_track(t, render, crumbs, esc):
         keys = " ".join(lesson_key(s) for s in track_lessons(t))
         units = []
         for u in t["units"]:
+            if u.get("feature"):
+                units.append("".join(feature_box(x, esc) for x in u["lessons"])); continue
             head = f'<h2>{_t("Unit", "الوحدة")}: {_t(*u["name"])}</h2>' if u["name"] else ""
             units.append(f'<div class="ln-unit">{head}<ol class="ln-list">{"".join(lesson_row(s, esc) for s in u["lessons"])}</ol></div>')
         more = f'<p class="ln-soon" style="margin-top:18px">{_t(*t["more"])}</p>' if t.get("more") else ""
