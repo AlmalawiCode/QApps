@@ -418,7 +418,7 @@ const RIDE={n:()=>road(man2(92,108,1,DAD,{old:1})+man2(150,124,.78,BOY)+donkey(2
 const PART=['فِي الصَّبَاحِ','طِفْلٌ','إِلَى الحَدِيقَةِ'];
 function cover(st){let n=0;put(st,`<section class="cover2"><h1>سينما القصص</h1><p>الفيلم ناقص! اسحب كل قطعة إلى مكانها.</p><button class="big" id="start">ابدأ بالصوت</button>
  <div class="screen"><div id="show">${road('<text x="200" y="120" text-anchor="middle" font-size="86" font-weight="800" fill="#fff">؟</text>')}</div><div class="gap" style="margin-top:.6rem">${['متى؟','من خرج؟','إلى أين؟'].map((q,i)=>`<div><b>${q}</b><button class="slot" data-i="${i}" aria-label="${q}">…</button></div>`).join('')}</div></div>
- <div class="tray">${shuffle([0,1,2]).map(i=>`<button class="chip w" data-i="${i}">${PART[i]}</button>`).join('')}</div><div class="fb" style="min-height:0"></div><p class="src">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ١٠٥ إلى ١١٤. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.</p></section>`);
+ <div class="tray">${shuffle([0,1,2]).map(i=>`<button class="chip w" data-i="${i}">${PART[i]}</button>`).join('')}</div><div class="fb" style="min-height:0"></div><p class="src">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ١٠٥ إلى ١١٤. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.<br><span class="ours">القواعد والنصوص من الكتاب، والألعاب والمواقف والأمثلة من إعدادنا.</span></p></section>`);
  dnd(st,(c,s)=>{const i=s.dataset.i;if(c.dataset.i===i){s.textContent=c.textContent;s.disabled=true;s.classList.add('ok');c.remove();$('.fb').textContent='';if(++n===3){$('#show').innerHTML=road('<circle cx="205" cy="34" r="17" fill="#ffc83d"/>'+man2(200,108,1,BOY));win('c3')}else yes()}else{shake(s);explain('cp'+i)}});$('#start').onclick=()=>say('c1','c2')}
 
 /* 2 */

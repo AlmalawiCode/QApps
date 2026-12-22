@@ -430,7 +430,7 @@ const later=(b,f)=>quiet().then(()=>{if(b.isConnected)f()});
 
 /* 1 */
 function cover(st){put(st,`<section class="cover2"><h1>وكالة الإعلانات</h1><p>سقطت كلمات الإعلان! أعد كل كلمة إلى مكانها.</p><button class="big" id="start">ابدأ بالصوت</button>
- <div class="ad sale">${BIKE}<div>${['العنوان','ماذا نبيع؟','بكم؟'].map((x,i)=>`<small>${x}</small><button class="slot" data-i="${i}" aria-label="${x}">…</button>`).join('')}</div></div>${chips(['للبيع','دراجة بحالة ممتازة','١٠٠ ريال'])}<div class="fb" style="min-height:0"></div><p class="src">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ١١٥ إلى ١٢٦. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.</p></section>`);
+ <div class="ad sale">${BIKE}<div>${['العنوان','ماذا نبيع؟','بكم؟'].map((x,i)=>`<small>${x}</small><button class="slot" data-i="${i}" aria-label="${x}">…</button>`).join('')}</div></div>${chips(['للبيع','دراجة بحالة ممتازة','١٠٠ ريال'])}<div class="fb" style="min-height:0"></div><p class="src">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ١١٥ إلى ١٢٦. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.<br><span class="ours">القواعد والنصوص من الكتاب، والألعاب والمواقف والأمثلة من إعدادنا.</span></p></section>`);
  drops(st,3,(c,s)=>'cp'+s,()=>win('c3'));$('#start').onclick=()=>say('c1','c2')}
 
 /* 2 */

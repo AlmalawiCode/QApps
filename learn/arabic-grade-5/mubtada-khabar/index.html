@@ -383,7 +383,7 @@ const drop=load=>{load.classList.remove('drop');void load.offsetWidth;load.class
 function cover(st){put(st,`<section class="cover2"><h1>ارفع الكلمات!</h1><p>في مطار الكلمات، كل مبتدأ وكل خبر يجب أن يكون مرفوعًا. اسحب منطاد الضمة إلى كل كلمة.</p>
  <button class="big" id="start">ابدأ بالصوت</button>
  <div class="sky"><button class="load slot">الصِّدْقُ</button><button class="load slot">مَنْجَاةٌ</button></div><div class="tray">${bal('S')}</div>
-<p class="src">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ٨٣ إلى ٨٩. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.</p></section>`);
+<p class="src">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ٨٣ إلى ٨٩. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.<br><span class="ours">القواعد والنصوص من الكتاب، والألعاب والمواقف والأمثلة من إعدادنا.</span></p></section>`);
  let n=0;dnd(st,(c,s)=>{lift(s,'S');if(++n===2){$('.tray').hidden=true;win('c3')}else yes()});$('#start').onclick=()=>say('c1','c2')}
 
 /* 2 */

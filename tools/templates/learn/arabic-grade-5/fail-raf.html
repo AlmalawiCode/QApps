@@ -416,7 +416,7 @@ const man=(c,cl='')=>`<svg class="${cl}" viewBox="0 0 40 70" aria-hidden="true">
 
 /* 1 */
 function cover(st){put(st,`<section class="cover2"><h1>مسرح الأفعال</h1><p>الكرة تتحرك وحدها! من الذي يلعب؟ اسحب الممثل إلى المسرح.</p><button class="big" id="start">ابدأ بالصوت</button>
- <div class="stage"><button class="spot2 slot">؟</button><span class="ball"></span></div><p class="line">يَلْعَبُ <span id="who">…</span> بِالكُرَةِ</p><div class="tray">${shuffle(['الطِّفْلُ','فَوْقَ','أَمْسِ']).map(x=>`<button class="chip w">${x}</button>`).join('')}</div><div class="fb" style="min-height:0"></div><p class="src">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ٩٠ إلى ٩٧. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.</p></section>`);
+ <div class="stage"><button class="spot2 slot">؟</button><span class="ball"></span></div><p class="line">يَلْعَبُ <span id="who">…</span> بِالكُرَةِ</p><div class="tray">${shuffle(['الطِّفْلُ','فَوْقَ','أَمْسِ']).map(x=>`<button class="chip w">${x}</button>`).join('')}</div><div class="fb" style="min-height:0"></div><p class="src">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ٩٠ إلى ٩٧. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.<br><span class="ours">القواعد والنصوص من الكتاب، والألعاب والمواقف والأمثلة من إعدادنا.</span></p></section>`);
  dnd(st,(c,s)=>{if(c.textContent==='الطِّفْلُ'){s.disabled=true;s.textContent=c.textContent;s.classList.add('ok');s.insertAdjacentHTML('beforebegin',man('#1c66ad','kid'));$('.stage').classList.add('open');$('#who').textContent='الطِّفْلُ';$('.tray').hidden=true;$('.fb').textContent='';win('c3')}else{shake(s);explain('c4')}});$('#start').onclick=()=>say('c1','c2')}
 
 /* 2: words, index of the doer, explanation for each other word */

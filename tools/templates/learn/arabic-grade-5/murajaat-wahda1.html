@@ -450,7 +450,7 @@ const later=(b,f)=>quiet().then(()=>{if(b.isConnected)f()});
 /* 1 */
 function cover(st){put(st,`<section class="cover2"><h1>جزيرة الكنز</h1><p>رسالة ممزقة! أعد كل قطعة إلى مكانها، ثم نبحر.</p><button class="big" id="start">ابدأ بالصوت</button>
  <div class="isle">${sea(150,`<path d="M210 104Q300 50 390 104Z" fill="#edcf92"/>`+palm(318,84,.62)+chest(268,92,.45,'#b5762f')+ship(92,98,.85,'#d3402f'))}</div>
- <div class="torn">${[0,1,2].map(i=>`<button class="slot" data-i="${i}" aria-label="القطعة ${ar(i+1)}">؟</button>`).join('')}</div>${chips(['من يراجعْ','يجدِ','الكنزَ'])}<div class="fb" style="min-height:0"></div><p class="src">مراجعة الوحدة الأولى من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ٦٩ إلى ١٣٦. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.</p></section>`);
+ <div class="torn">${[0,1,2].map(i=>`<button class="slot" data-i="${i}" aria-label="القطعة ${ar(i+1)}">؟</button>`).join('')}</div>${chips(['من يراجعْ','يجدِ','الكنزَ'])}<div class="fb" style="min-height:0"></div><p class="src">مراجعة الوحدة الأولى من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ٦٩ إلى ١٣٦. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.<br><span class="ours">القواعد والمهارات من الكتاب، والنصوص والألعاب والمواقف والأمثلة من إعدادنا.</span></p></section>`);
  drops(st,3,(c,s)=>'cp'+s,()=>win('c3'));$('#start').onclick=()=>say('c1','c2')}
 
 /* 2 */
