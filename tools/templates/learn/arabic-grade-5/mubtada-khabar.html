@@ -491,7 +491,7 @@ function exam(st){const q=shuffle(EXAM).slice(0,8);let i=0,s=0;
 
 const scenes=[cover,find,machine,workshop,memory,map,train,detective,irab,exam];
 /* ---------- the certificate (shared by all lessons): choose a boy or a girl first, then every word follows the choice ---------- */
-const GIRL=[['شهادة خبير ','شهادة خبيرة '],['شهادة بطل ','شهادة بطلة '],['شهادة قائد ','شهادة قائدة '],['شهادة نجم ','شهادة نجمة '],['شهادة مخرج ','شهادة مخرجة '],['شهادة الصديق الحكيم','شهادة الصديقة الحكيمة']];
+const GIRL=[['شهادة خبير ','شهادة خبيرة '],['شهادة بطل ','شهادة بطلة '],['شهادة الراوي الصغير','شهادة الراوية الصغيرة'],['شهادة قائد ','شهادة قائدة '],['شهادة نجم ','شهادة نجمة '],['شهادة مخرج ','شهادة مخرجة '],['شهادة الصديق الحكيم','شهادة الصديقة الحكيمة']];
 function certify(){const h=$('.cert h2'),p=$('.cert input').nextElementSibling,title=h.textContent,done=p.innerHTML;let g=/*GENDER*/'';try{g=localStorage.hamzaGender||g}catch(e){}
  const draw=()=>{const f=g==='f',to=GIRL.find(x=>title.startsWith(x[0]));$('#cg').textContent='يُشهد بأن '+(f?'البطلة':g?'البطل':'…');
   h.textContent=f&&to?title.replace(to[0],to[1]):title;p.innerHTML=f?done.replace('أتقن ','أتقنت ').replace('ونتيجته','ونتيجتها'):done;$$('.who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g))};
