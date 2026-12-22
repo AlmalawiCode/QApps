@@ -24,7 +24,8 @@
 <style>
 .ln-hero{background:linear-gradient(135deg,var(--night),#23395b);color:var(--on-night);border-radius:var(--radius);padding:clamp(22px,4vw,40px)}
 .ln-hero h1{color:#fff;margin:0 0 8px}.ln-hero p{color:var(--on-night-muted);margin:0;font-size:clamp(16px,1.6vw,19px);max-width:42em}
-.ln-tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+.ln-group{padding:0;margin-top:40px}.ln-group h2{margin:0;font-size:clamp(23px,3vw,29px)}.ln-group>p{margin:2px 0 0;color:var(--muted);font-size:16px}
+.ln-tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:14px}
 .ln-track{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
 .ln-track:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);color:var(--ink)}
 .ln-track .ic{font-size:32px;line-height:1}.ln-track b{font-size:20px}.ln-track small{color:var(--muted);font-size:15px;line-height:1.6}

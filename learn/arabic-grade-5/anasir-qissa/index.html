@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="description" content="عناصر القصة للصف الخامس الابتدائي: درس تفاعلي بالصوت، فيه قصص مصوّرة يرتّب الطفل مشاهدها، وخريطة القصة، وصانع قصص، واختبار مع شهادة.">
+<link rel="canonical" href="https://qeuapps.com/learn/arabic-grade-5/anasir-qissa/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="عناصر القصة: درس تفاعلي للصف الخامس"><meta property="og:description" content="عناصر القصة للصف الخامس الابتدائي: درس تفاعلي بالصوت، فيه قصص مصوّرة يرتّب الطفل مشاهدها، وخريطة القصة، وصانع قصص، واختبار مع شهادة."><meta property="og:url" content="https://qeuapps.com/learn/arabic-grade-5/anasir-qissa/"><meta property="og:image" content="https://qeuapps.com/assets/img/learn/anasir-qissa.jpg">
+<meta name="google" content="notranslate">
+<title>عناصر القصة: درس تفاعلي للصف الخامس — Q Apps</title>
+<style>
+@font-face{font-family:"BalooL";font-weight:400 800;font-display:swap;src:url(/assets/fonts/learn/BalooL.woff2) format("woff2")}
+@font-face{font-family:"NaskhL";font-weight:400 700;font-display:swap;src:url(/assets/fonts/learn/NaskhL.woff2) format("woff2")}
+
+:root{color-scheme:light;
+ --sky:#d9eff3;--paper:#f8fdfd;--ink:#123247;--soft:#4b6a7b;--line:#a9ced7;
+ --hamza:#e5402f;--alif:#13804f;--waw:#6c42c4;--ya:#b36b00;--suk:#5d7683;
+ --alif-t:#d3f1e0;--waw-t:#e7defb;--ya-t:#ffe7ba;--suk-t:#e0e9ed;--sun:#ffc83d;
+ --ui:"BalooL","Noto Kufi Arabic",Tahoma,sans-serif;--word:"NaskhL","Noto Naskh Arabic","Traditional Arabic",serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--sky);color:var(--ink);font:500 1.15rem/1.75 var(--ui);display:flex;flex-direction:column;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--hamza);outline-offset:3px}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem;flex-wrap:wrap}
+header strong a{color:inherit}
+.load .face{position:relative}.load .face::after{content:"";position:absolute;inset:auto auto -.2rem -.3rem;width:1.7rem;height:1.7rem;border:4px solid #5d8194;border-top-color:var(--sun);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+header strong{font-weight:800;font-size:1.1rem}
+nav{display:flex;gap:.4rem;flex:1;justify-content:center}
+nav button{width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-weight:700;padding:0;line-height:1}
+nav button.done{background:var(--sun);border-color:var(--sun)}
+nav button[aria-current]{border:4px solid var(--ink)}
+.tool{border:2px solid var(--line);background:var(--paper);border-radius:1rem;padding:.2rem .9rem;font-weight:700;min-height:2.6rem}
+main{flex:1;width:100%;max-width:60rem;margin:auto;padding:.5rem 1.2rem 1.5rem;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(2.6rem,8vw,4.8rem);line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.3;margin:0 0 .3rem;font-weight:800;text-wrap:balance}
+p{margin:.3rem 0 1rem;max-width:42rem}
+.src{color:var(--soft);font-size:1rem}
+.w{font-family:var(--word);font-weight:600;line-height:2}
+.big{border:0;border-radius:1.4rem;background:var(--ink);color:#fff;font-weight:700;font-size:1.3rem;padding:.6rem 1.8rem;box-shadow:0 5px 0 #06202f}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #06202f}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.opt{border:3px solid var(--line);background:var(--paper);border-radius:1.2rem;padding:.3rem 1.3rem;min-height:3.6rem;font-size:1.6rem}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.ok{background:var(--alif-t)!important;border-color:var(--alif)!important}
+.no{background:#fde0dc!important;border-color:var(--hamza)!important;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.fb{min-height:3.6rem;margin-top:.8rem;font-size:1.15rem;max-width:44rem}
+.fb b{font-family:var(--word);font-size:1.3em}
+.count{font-weight:700;color:var(--soft)}
+/* footer: the character speaks */
+footer{position:sticky;bottom:0;background:var(--ink);color:#fff;display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem;z-index:3}
+footer .face{width:4.6rem;flex:none;margin-top:-2.2rem}
+#cap{flex:1;margin:0;max-width:none;min-height:3.6rem;display:flex;align-items:center;line-height:1.7;font-size:1.35rem}
+footer button{border:2px solid #5d8194;background:transparent;border-radius:1rem;padding:.2rem 1rem;min-height:2.9rem;font-weight:700;flex:none}
+footer #next.go{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.ham .body{fill:none;stroke:var(--hamza);stroke-width:23;stroke-linecap:round;stroke-linejoin:round}
+.talk .ham{animation:talk .45s infinite alternate ease-in-out}
+@keyframes talk{to{transform:translateY(-5px) rotate(-3deg)}}
+/* cover */
+.cover{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center}
+.chairs{display:flex;justify-content:center;align-items:flex-end;gap:clamp(.8rem,3vw,2rem);position:relative;padding-top:8.5rem;border-bottom:8px solid var(--ink)}
+.chairs i{font:700 clamp(5rem,13vw,8.5rem)/1.35 var(--word);font-style:normal;display:block;height:1.25em;overflow:visible}
+.cA{color:var(--alif)}.cW{color:var(--waw)}.cY{color:var(--ya)}
+.chairs .ham{position:absolute;top:0;width:6rem;inset-inline-start:calc(50% - 3rem);animation:hop 5s infinite ease-in-out}
+@keyframes hop{0%,20%{transform:translate(9rem,0)}35%,55%{transform:translate(0,0)}70%,90%{transform:translate(-9rem,0)}100%{transform:translate(9rem,0)}}
+/* sentences */
+.sent{font:600 clamp(1.8rem,5.4vw,3rem)/2 var(--word);display:flex;flex-wrap:wrap;gap:0 .15em;margin:.6rem 0}
+.sent button{border:0;background:none;border-radius:.8rem;padding:0 .22em;border-bottom:4px dotted var(--line)}
+.sent button:hover{background:var(--paper)}
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;align-items:end;margin:1rem 0}
+.step{border-radius:1.2rem 1.2rem 0 0;padding:.7rem .5rem;text-align:center;display:flex;flex-direction:column;border-bottom:8px solid currentColor;transition:opacity .4s}
+.step b{font-size:1.4rem}.step .w{font-size:2.6rem;line-height:1.5}
+.step .seat{margin-top:auto;font-size:1rem;font-weight:700}
+.kasra{background:var(--ya-t);color:#7d4a00}.damma{background:var(--waw-t);color:#4e2a9c}.fatha{background:var(--alif-t);color:#0c6039}.sukun{background:var(--suk-t);color:#3f5662}
+/* scale */
+.scale{width:100%;max-width:36rem;display:block;margin:0 auto}
+.scale g{transition:transform .9s cubic-bezier(.34,1.4,.64,1)}
+.scale text{text-anchor:middle;font-family:var(--ui)}
+.bench{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;align-items:center}
+.bench .w.show{font-size:3.6rem;margin:0;line-height:1.9}
+.pick{margin-bottom:.8rem}.pick span{display:block;font-weight:700}
+.pick .opt{font-size:1.15rem;padding:.1rem .9rem;min-height:2.9rem}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.8rem 0}
+.case{background:var(--paper);border:3px solid var(--line);border-radius:1.3rem;padding:.8rem 1rem;text-align:start;transition:.3s}
+.case.hot{border-color:var(--alif);background:var(--alif-t)}
+.case .w{font-size:2.2rem;display:block;line-height:1.8}
+.case ul{margin:0;padding:0;list-style:none;font:600 1.5rem/1.9 var(--word);color:var(--alif)}
+/* chairs game */
+.letters{font:600 clamp(3rem,10vw,5rem)/1.9 var(--word);letter-spacing:.12em;margin:0 auto;text-align:center}
+.letters em{font-style:normal;color:var(--hamza)}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:36rem;margin:.5rem auto;width:100%}
+.seats button{border:4px solid currentColor;border-radius:1.4rem;background:var(--paper);font:700 4rem/1.7 var(--word);padding:0}
+.seats small{display:block;font:700 1.1rem/1.6 var(--ui);padding-bottom:.5rem}
+.type{font:600 2.4rem/1.8 var(--word);width:min(100%,18rem);border:3px solid var(--ink);border-radius:1.2rem;background:#fff;text-align:center;padding:0 .5rem}
+/* certificate */
+.cert{background:var(--paper);border:10px double var(--alif);border-radius:1.6rem;padding:1.6rem;text-align:center;max-width:40rem;margin:auto}
+.cert p{margin-inline:auto}
+.cert input::placeholder{color:var(--soft);font-size:1.5rem}
+.cert input{font:800 2.4rem/1.6 var(--ui);text-align:center;border:0;border-bottom:3px dotted var(--line);background:none;width:min(100%,20rem);color:var(--hamza)}
+.cert .row{justify-content:center}
+.stars{font-size:2.6rem;letter-spacing:.2em;color:#d99500;line-height:1.3}
+@media(max-width:46rem){
+ .cover,.bench{grid-template-columns:1fr;gap:1rem}
+ .cases{grid-template-columns:1fr;gap:.6rem}
+ .ladder{gap:.35rem}.step b{font-size:1.05rem}.step .seat{font-size:.85rem}
+ header{padding:.6rem .8rem;gap:.5rem}header strong{flex:1}nav{order:3;flex-basis:100%;gap:.25rem}nav button{width:2rem;height:2rem;font-size:.95rem}
+ main{justify-content:flex-start}
+ footer{flex-wrap:wrap;padding:.5rem .8rem;gap:.5rem}footer .face{width:3.4rem;margin-top:-1.2rem}#cap{flex:1 1 70%;font-size:1.02rem}footer button{flex:1}
+}
+@media(max-width:46rem){
+ main{padding-bottom:2.5rem}
+ .bench{gap:0}.scale{max-width:14.5rem}.bench .w.show{font-size:2.6rem;line-height:1.6}.bench .count{margin:0}
+ .pick{margin-bottom:.4rem}.pick .row{gap:.4rem;flex-wrap:nowrap}.pick .opt{padding:.1rem .3rem;font-size:1.05rem;flex:1;min-width:0}
+ .case{display:grid;grid-template-columns:1fr auto;align-items:center;padding:.4rem .9rem;line-height:1.5}.case br{display:none}.case .w{grid-column:2;grid-row:1;font-size:1.8rem}.case ul{grid-column:1/-1;display:flex;gap:1rem}
+}
+:root{--damma:#1c66ad;--damma-t:#d5e8fa}
+.high{font-weight:800;background:var(--sun);border-radius:1rem;padding:.2rem .9rem;white-space:nowrap}
+.high.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.25)}}
+.S{--c:var(--damma);--t:var(--damma-t)}.A{--c:var(--alif);--t:var(--alif-t)}.W{--c:var(--waw);--t:var(--waw-t)}
+/* balloons and draggable things */
+.tray{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:1rem 0 .2rem;min-height:4rem}
+.chip{border:3px solid var(--ink);background:var(--paper);border-radius:1.2rem;padding:.3rem 1.2rem;min-height:3.4rem;font-size:1.35rem;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+.chip.sel{outline:5px solid var(--sun)}.chip.drag{z-index:9;cursor:grabbing;pointer-events:none;filter:drop-shadow(0 10px 8px #12324755)}
+.chip:disabled{opacity:.35;cursor:default}
+.bal{border:0;background:var(--c);color:#fff;border-radius:50% 50% 47% 47%/46% 46% 56% 56%;width:6.6rem;height:7.8rem;padding:.2rem;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;font-size:1.15rem}
+.bal::after{content:"";position:absolute;top:100%;left:50%;border:.45rem solid transparent;border-bottom-color:var(--c);transform:translate(-50%,-.55rem)}
+.bal .w{font-size:2.6rem;line-height:1.1}
+.sky{position:relative;height:min(21rem,40dvh);border-radius:1.6rem;background:linear-gradient(#a9dcea,#eefafb);border-bottom:12px solid #6fb36b;overflow:hidden;display:flex;justify-content:space-around;align-items:flex-end;padding:0 1rem}
+.sky::before,.sky::after{content:"";position:absolute;width:7rem;height:2.2rem;background:#fff;border-radius:2rem;top:2rem;right:12%;opacity:.85;animation:cloud 16s infinite alternate ease-in-out}.sky::after{top:5.4rem;right:65%;width:5rem;height:1.6rem;animation-duration:22s}
+@keyframes cloud{to{transform:translateX(4rem)}}
+.load{position:relative;z-index:1;border:4px dashed var(--ink);background:var(--paper);border-radius:1rem;padding:0 1.2rem;margin-bottom:.5rem;font:600 clamp(1.7rem,5vw,2.6rem)/1.9 var(--word);transition:transform 1.4s cubic-bezier(.3,.9,.4,1)}
+.load .bal{position:absolute;bottom:calc(100% + .5rem);left:50%;transform:translateX(-50%) scale(.72);transform-origin:bottom;pointer-events:none}
+.load.up{border-style:solid;border-color:var(--c);transform:translateY(calc(-1*min(8.5rem,14dvh)))}
+.load.gone{transform:translateY(-40rem)}
+.load.drop{animation:dropit .6s}@keyframes dropit{30%{transform:translateY(-2rem) rotate(-3deg)}60%{transform:translateY(0) rotate(3deg)}}
+.over{box-shadow:0 0 0 6px var(--sun)!important}
+/* tags on a sentence */
+.toks{display:flex;flex-wrap:wrap;gap:1.6rem .5rem;margin:1rem 0 1.4rem}
+.tok{border:3px dashed var(--line);background:none;border-radius:1rem;font:600 clamp(1.7rem,5vw,2.7rem)/1.8 var(--word);padding:0 .35em;position:relative}
+.tok .tag{position:absolute;top:100%;left:50%;transform:translate(-50%,-.5rem);font:700 1rem/1.6 var(--ui);background:var(--c);color:#fff;border-radius:1rem;padding:0 .8rem;white-space:nowrap}
+.tok.ok{border-style:solid}
+/* machine */
+.mach{background:var(--ink);color:#fff;border-radius:1.8rem;padding:1.2rem 1.4rem}
+.mach .out{background:var(--paper);color:var(--ink);border-radius:1.1rem;font:600 clamp(1.7rem,5vw,2.8rem)/2 var(--word);padding:.2rem 1rem;text-align:center;min-height:2.2em}
+.mach .out em{font-style:normal;color:var(--hamza)}.mach .out.roll{animation:roll .45s}@keyframes roll{50%{transform:rotateX(90deg)}}
+.mach input{width:100%;accent-color:var(--sun);height:3rem;cursor:grab;margin:0}
+.mach .lab{display:grid;grid-template-columns:repeat(3,1fr);font-weight:700}.mach .lab span:nth-child(2){text-align:center}.mach .lab span:nth-child(3){text-align:left}
+.who{height:4.4rem;display:flex;justify-content:center;gap:.3rem;margin:.6rem 0 .2rem}.who svg{height:100%;animation:popin .35s backwards}@keyframes popin{from{transform:scale(0)}}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;max-width:48rem}
+.card{aspect-ratio:1/1.05;border:0;padding:0;background:none;perspective:40rem}
+.card span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:1.1rem;font:700 1.7rem/1.5 var(--word);text-align:center;transition:transform .35s;background:var(--ink);color:var(--sun);padding:.2rem}
+.card.open span{background:var(--paper);color:var(--ink);border:4px solid var(--line);transform:rotateY(360deg)}.card.pair span{border-color:var(--waw);background:var(--waw-t)}
+.card.mean span{font:700 1.15rem/1.5 var(--ui)}
+/* map */
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.col{border:4px solid var(--c);background:var(--t);border-radius:1.4rem;padding:.6rem;text-align:center;min-height:13rem;display:flex;flex-direction:column;gap:.4rem;align-items:stretch;color:inherit}
+.col>b{color:#fff;background:var(--c);border-radius:1rem;font-size:1.25rem}.col i{font-style:normal;background:var(--paper);border-radius:.8rem;font-weight:700;padding:.1rem .3rem}
+/* train */
+.rail{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.6rem}
+.car{display:grid;grid-template-columns:1fr 1fr;border-bottom:7px dotted var(--ink);transition:transform .8s}
+.car>*{font:600 1.7rem/1.9 var(--word);text-align:center;border:3px solid var(--ink);background:var(--paper);padding:0 .3rem}.car>:first-child{border-radius:0 1rem 0 0;background:var(--sun)}.car>button{border-style:dashed;border-inline-start:0;border-radius:1rem 0 0 0;color:var(--soft)}.car.ok>button{background:var(--alif-t);border-style:solid;color:var(--ink)}
+.rail.go .car{transform:translateX(-120vw);transition:transform 1.6s ease-in}
+.chip.w{font-family:var(--word);font-size:1.6rem;line-height:1.8}
+/* i'rab */
+.irab{font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:2.5;font-weight:700;background:var(--paper);border-radius:1.3rem;padding:.8rem 1.2rem;margin:.6rem 0}
+.irab u{text-decoration:none;border-bottom:4px dotted var(--ink);padding:0 .7rem;color:var(--hamza)}.irab u.on{border:0;background:var(--alif-t);color:var(--ink);border-radius:.8rem}.irab .w{font-size:1.4em}
+.grp{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.5rem 0}.grp .chip{cursor:pointer;font-size:1.15rem;min-height:3rem}
+/* final flight */
+.flight{display:grid;grid-template-columns:7rem 1fr;gap:1.6rem;align-items:center}
+.tower{height:min(26rem,56dvh);border-radius:1.4rem;background:linear-gradient(#0d2a4a,#3f84b5 45%,#d9eff3);position:relative;overflow:hidden}
+.tower::before{content:"★  ★";color:var(--sun);position:absolute;top:.3rem;inset-inline:0;text-align:center;font-size:1.5rem}
+.tower .bal{position:absolute;left:50%;bottom:0;width:3.6rem;height:4.3rem;transform:translateX(-50%);transition:bottom 1.2s cubic-bezier(.3,1.3,.5,1)}
+.pop{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.pop i{position:absolute;bottom:-5rem;width:2.2rem;height:2.7rem;border-radius:50%;animation:fly 2.4s ease-in forwards}@keyframes fly{to{transform:translateY(-120vh)}}
+.cover2 .sky{height:min(17rem,34dvh);margin-top:.8rem}.cover2 .src{margin:.2rem 0 0}.cover2 h1{font-size:clamp(2.3rem,5vw,3.4rem)}.cover2 .tray{margin:.6rem 0 0}.cover2 .load.up{transform:translateY(-4.6rem)}
+.mach input{-webkit-appearance:none;appearance:none;background:none}
+.mach input::-webkit-slider-runnable-track{height:.9rem;border-radius:1rem;background:#5d8194}.mach input::-moz-range-track{height:.9rem;border-radius:1rem;background:#5d8194}
+.mach input::-webkit-slider-thumb{-webkit-appearance:none;width:3rem;height:3rem;margin-top:-1.05rem;border-radius:50%;background:var(--sun);border:5px solid #fff}.mach input::-moz-range-thumb{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--sun);border:5px solid #fff}
+@media(max-width:46rem){
+ .high{font-size:.95rem;padding:.2rem .6rem}.tool{padding:.2rem .6rem;font-size:.95rem}
+ .bal{width:5.2rem;height:6.2rem;font-size:1rem}.bal .w{font-size:2rem}.tray{gap:.7rem}
+ .mem{grid-template-columns:repeat(4,1fr);gap:.45rem}.card span{font-size:1.25rem}.card.mean span{font-size:.9rem}
+ .map{gap:.4rem}.col{padding:.35rem;min-height:10.5rem}.col>b{font-size:1rem}.col i{font-size:.92rem;line-height:1.5}
+ .rail{grid-template-columns:1fr;gap:.35rem}.car>*{font-size:1.35rem;line-height:1.65}.chip.w{font-size:1.3rem;min-height:2.8rem;padding:.1rem .8rem}
+ .flight{grid-template-columns:3.8rem 1fr;gap:.9rem}.tower .bal{width:2.8rem;height:3.4rem;font-size:0}
+ .irab{line-height:2.2}.grp{gap:.4rem;margin:.35rem 0}.grp .chip{padding:.1rem .7rem;font-size:1.02rem;min-height:2.7rem}
+ .cover2 h1{font-size:2.3rem}.cover2 p{margin:.1rem 0 .5rem}.sky,.cover2 .sky{height:15rem}.load.up{transform:translateY(-5rem)}
+}
+.teach,.sil{background:var(--paper);border-radius:1.3rem;padding:.8rem 1.2rem;font-size:1.2rem;line-height:1.9;text-align:start}
+.teach.miss{border:3px solid var(--sun)}.teach p{margin:0 0 .5rem}.teach .big{font-size:1.1rem;padding:.4rem 1.2rem}
+.sil .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.sil .two span{background:var(--t);border:3px solid var(--c);border-radius:1.1rem;text-align:center;padding:.1rem .4rem .4rem}.sil .two .wait{border-style:dashed}
+.sil small{display:block;color:var(--c);font-weight:700;font-size:1rem}.sil .two b{font:600 clamp(1.4rem,4vw,2rem)/1.7 var(--word)}
+.sil .ask{font-weight:700;margin:.5rem 0}.meter{position:relative;height:2.2rem;border-radius:2rem;background:#d5e2e6;overflow:hidden;margin:.4rem 0 .7rem}
+.meter i{position:absolute;inset-block:0;inset-inline-start:0;width:45%;background:var(--sun);transition:width .8s,background .8s}.meter.full i{width:100%;background:#7ed3a4}.meter em{position:relative;display:block;text-align:center;font-style:normal;font-weight:700;line-height:2.2rem}
+#demo{margin-top:.6rem}
+@media(max-width:46rem){.teach,.sil{font-size:1.08rem;line-height:1.75;padding:.6rem .8rem}.flight .teach{padding:.5rem .7rem}}
+.sky:has(+.fb .teach){height:min(11rem,22dvh)}.sky:has(+.fb .teach)+.fb .teach{font-size:1.08rem;padding:.4rem .9rem}.sky:has(+.fb .teach)+.fb .row{justify-content:center}.sky:has(+.fb .teach)~.tray{margin-top:.5rem}
+@media(max-width:46rem){.sky:has(+.fb .teach){height:8rem}}
+:root{--sky:#ebe7fa}
+.slot{border:3px dashed var(--ink);background:#fff9;border-radius:1rem;min-height:3.2rem;padding:.2rem .8rem;font:inherit;color:inherit}.slot.ok{border-style:solid}.slot.over{background:#fff3b8}
+.screen{background:#1b1436;border-radius:1.6rem;padding:.8rem;color:#fff}.film{display:block;width:min(100%,calc(1.905*min(19rem,36dvh)));aspect-ratio:400/210;height:auto;margin-inline:auto;border-radius:1rem;background:#bfe6f5}
+.tale{background:var(--paper);color:var(--ink);border-radius:1rem;padding:.4rem 1rem;margin:.6rem 0 0;font-size:1.3rem;line-height:1.75;font-weight:600;max-width:none}
+.gap{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.gap label,.gap div{display:grid;gap:.2rem;text-align:center}.gap b{color:var(--sun)}.gap .slot{color:var(--ink);background:var(--paper);font-size:1.2rem;font-weight:700}
+.keys{display:grid;gap:.5rem}.key5{display:grid;grid-template-columns:8rem 1fr;gap:.7rem;align-items:center;background:var(--paper);border-radius:1.1rem;padding:.35rem .8rem;font-size:1.15rem}.key5 .slot{font-weight:800;font-size:1.3rem;padding:0}.key5 b{font-size:1.25rem}.key5 small{color:var(--soft);font-size:1rem}
+.keychip{background:var(--sun);border-radius:2rem}
+.mapq{display:grid;gap:.45rem}.mapq div{display:grid;grid-template-columns:8.5rem 1fr;gap:.6rem;align-items:center}.mapq b{background:var(--waw);color:#fff;border-radius:1rem;text-align:center;padding:.3rem;font-size:1.15rem}.mapq .slot{width:100%;font-weight:700;font-size:1.15rem}
+.act{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:.7rem 0 0}.act .opt{font-size:1.2rem;font-weight:700;padding:.2rem 1.1rem;min-height:3rem}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;background:#1b1436;border-radius:1rem;padding:.6rem .5rem;min-height:6.2rem}.strip div{background:#fff2;border-radius:.6rem;color:#fff;display:grid;place-items:center;text-align:center;font-size:.98rem;font-weight:700;line-height:1.5;padding:.2rem}.strip .on{background:var(--paper);color:var(--ink)}
+.evs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}.evs .opt{font-size:1.15rem;font-weight:700;padding:.3rem .8rem;min-height:3.1rem}
+.verdict{font-size:1.4rem;font-weight:700;background:var(--paper);border-radius:1.3rem;padding:1rem 1.3rem;text-align:center;margin:.6rem 0;position:relative;max-width:none}.stamp{position:absolute;inset-inline-end:1rem;top:-.9rem;border:4px solid currentColor;border-radius:.8rem;padding:0 .8rem;background:#fff;transform:rotate(-7deg);font-weight:800;font-size:1.1rem;animation:stampin .35s}@keyframes stampin{from{transform:scale(2.2) rotate(-7deg);opacity:0}}
+.sea{position:relative;height:min(10rem,20dvh);border-radius:1.4rem;overflow:hidden;background:linear-gradient(#cdeaf6 45%,#2f8fc0 45%,#1c6b98)}.shore{position:absolute;left:0;bottom:0;width:19%;height:66%;background:#e9c98a;border-radius:0 3rem 0 0}.wood{position:absolute;top:44%;width:6.4rem;transition:left 1.2s;animation:bobs 2s infinite alternate ease-in-out}@keyframes bobs{to{transform:translateY(.5rem) rotate(3deg)}}
+.book{background:var(--paper);border:3px dashed var(--ya);border-radius:1.3rem;padding:1rem 1.3rem;margin:.8rem 0}
+.postcard{background:var(--paper);border-radius:1.4rem;padding:1rem 1.3rem;font:600 1.45rem/2 var(--word);min-height:5.6rem;border-inline-start:10px solid var(--waw)}.postcard i{font-style:normal;color:#a9b7c0}.postcard span.now{background:#fff3b8;border-radius:.5rem}
+.stars8{display:flex;gap:.5rem;justify-content:center;background:#1b1436;border-radius:1.2rem;padding:.7rem;font-size:2rem;line-height:1.2;color:#574d80}.stars8 .on{color:#ffc83d}
+@media(max-width:46rem){.film{width:min(100%,calc(1.905*min(12rem,24dvh)))}.tale{font-size:1.04rem;padding:.3rem .7rem;line-height:1.65}.screen{padding:.5rem}.gap{gap:.35rem}.gap .slot{font-size:1.02rem;padding:.1rem}.key5{grid-template-columns:5.2rem 1fr;padding:.25rem .5rem}.key5 .slot{min-height:2.8rem}.key5 small{display:block;font-size:.9rem;line-height:1.4}.mapq div{grid-template-columns:5.8rem 1fr;gap:.35rem}.mapq b{font-size:1rem}.mapq .slot{font-size:1rem;min-height:2.8rem}
+ .act{gap:.4rem}.act .opt{font-size:1.02rem;padding:.1rem .7rem;min-height:2.8rem}.strip{gap:.2rem;padding:.4rem .25rem;min-height:5.4rem}.strip div{font-size:.72rem}.evs{gap:.4rem}.evs .opt{font-size:1rem;padding:.2rem .4rem}.verdict{font-size:1.2rem;padding:.8rem}.postcard{font-size:1.2rem;padding:.6rem .9rem}.tray .chip{font-size:1.05rem;padding:.2rem .8rem;min-height:2.8rem}.tray{gap:.5rem;margin-top:.6rem}.stars8{font-size:1.6rem;gap:.3rem}}
+.opt.ok.no,.slot.ok.no{border-color:var(--alif);background:#d5f2e0}
+@media(min-width:46.01rem){.mapq .slot{min-height:3.05rem}}
+@media(min-width:900px) and (orientation:landscape){.screen{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;align-items:center}.film{width:min(100%,calc(1.905*min(20rem,40dvh)))}.screen .tale{margin:0;font-size:1.4rem;line-height:1.95}.screen .gap{margin:0!important;grid-template-columns:1fr}.screen .gap div{grid-template-columns:6.5rem 1fr;align-items:center}}
+@media(max-width:46rem){.film{width:min(100%,calc(1.905*min(10.5rem,22dvh)))}.film~*{margin-top:.4rem}#opts:has([data-k=b]){display:grid;grid-template-columns:1fr 1fr}}
+/* ---------- tablet and phone (added to every lesson by build.py, together with fit.js) ---------- */
+/* the two bars keep one size (--u) in all stations; only the station itself is made larger or smaller by fit.js */
+:root{--u:16px}
+@media(pointer:coarse) and (min-width:46.01rem) and (orientation:portrait){:root{--u:18px}}
+@media(max-width:46rem){:root{--u:15px}}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none;scroll-padding:.5rem 0 calc(var(--foot,6rem) + .8rem)}
+header,footer{font-size:calc(1.15*var(--u))}
+header{gap:calc(.6*var(--u));padding:max(calc(.5*var(--u)),env(safe-area-inset-top)) max(calc(.9*var(--u)),env(safe-area-inset-right)) calc(.4*var(--u)) max(calc(.9*var(--u)),env(safe-area-inset-left))}
+header strong{font-size:calc(1.1*var(--u))}
+.high,#mute,header strong{white-space:nowrap}
+header .high,header .tool{font-size:calc(1.05*var(--u));padding:calc(.15*var(--u)) calc(.8*var(--u));border-radius:calc(1*var(--u))}
+header .tool,footer button{min-height:44px}
+nav{gap:calc(.35*var(--u))}nav button{width:calc(2.4*var(--u));height:calc(2.4*var(--u));font-size:calc(1.1*var(--u))}
+footer{gap:calc(.9*var(--u));padding:calc(.5*var(--u)) max(calc(1*var(--u)),env(safe-area-inset-right)) max(calc(.5*var(--u)),env(safe-area-inset-bottom)) max(calc(1*var(--u)),env(safe-area-inset-left))}
+footer .face{width:calc(4.4*var(--u));margin-top:calc(-2*var(--u))}
+footer button{font-size:calc(1.1*var(--u));padding:calc(.2*var(--u)) calc(1*var(--u));border-radius:calc(1*var(--u))}
+#cap{font-size:calc(1.3*var(--u));min-height:calc(3.4*var(--u));line-height:1.65}
+@media(pointer:coarse){
+ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input{-webkit-user-select:text;user-select:text}
+ nav button{width:max(44px,calc(2.4*var(--u)));height:max(44px,calc(2.4*var(--u)))}
+ #stage .chip,#stage .opt,#stage .pickk,#stage .tool{min-height:44px}
+}
+@media(pointer:coarse) and (min-width:46.01rem){header{flex-wrap:nowrap}#cap{min-height:calc(4.3*var(--u))}}
+@media(pointer:coarse) and (min-width:46.01rem) and (orientation:portrait){header{flex-wrap:wrap}header strong{flex:1}nav{order:3;flex-basis:100%;gap:calc(.8*var(--u))}}
+@media(max-width:46rem){nav{justify-content:space-between}nav button{flex:1;width:auto;min-width:0;height:42px;border-radius:14px}
+ footer .face{width:calc(3.2*var(--u));margin-top:calc(-1.1*var(--u))}#cap{font-size:calc(1.08*var(--u));min-height:calc(3.4*var(--u));line-height:1.6}footer{gap:calc(.4*var(--u));padding-top:calc(.35*var(--u))}}
+#full{display:inline-flex;align-items:center;justify-content:center;gap:calc(.4*var(--u));white-space:nowrap;min-width:44px}#full svg{width:calc(1.35*var(--u));height:calc(1.35*var(--u));flex:none}
+@media(max-width:46rem),(max-width:72rem) and (orientation:landscape){#full span{display:none}header #full{padding-inline:0}}
+@media(max-width:46rem) and (orientation:portrait){header{gap:calc(.4*var(--u))}header .high,header .tool{font-size:calc(.95*var(--u));padding-inline:calc(.55*var(--u))}header strong{font-size:calc(1*var(--u))}#cap{flex:1 1 calc(100% - 4.4*var(--u))}footer button{padding-inline:.2rem;flex:1 1 0;white-space:nowrap}}
+@media(max-width:24rem){header{gap:calc(.25*var(--u))}header strong{font-size:calc(.88*var(--u))}header .high,header .tool{font-size:calc(.82*var(--u));padding-inline:calc(.4*var(--u))}}
+/* wide and low (a tablet held sideways): the start button sits beside the title, so the game fits under it */
+@media(orientation:landscape) and (max-height:47rem) and (min-width:40rem){.cover2{display:grid;grid-template-columns:1fr auto;column-gap:1.2rem;align-items:center}.cover2>*{grid-column:1/-1}.cover2>h1,.cover2>h1+p{grid-column:1}.cover2>#start{grid-column:2;grid-row:1/3}.cover2>h1+p{margin-bottom:.6rem}.cover2>.src{margin:.3rem 0 0;font-size:.85rem}}
+@media(orientation:landscape) and (max-height:47rem){.sky{height:min(15rem,33dvh)}}
+@media(max-width:46rem) and (orientation:portrait){.cover2 #start{font-size:1.15rem;padding:.35rem 1.3rem}.cover2>h1{font-size:2.3rem}.cover2>h1+p{margin-bottom:.5rem;line-height:1.55}.stage{height:min(12rem,24dvh)}.sky,.flight{max-height:28dvh}
+ .grid{grid-template-columns:repeat(9,1.85rem);grid-template-rows:repeat(9,1.85rem)}#clue{margin:.2rem 0 .4rem}.side .tray{margin-top:.4rem}}
+/* a phone held sideways: thin bars, so the game keeps the screen */
+@media(max-height:30rem) and (orientation:landscape){:root{--u:13px}header{flex-wrap:nowrap}nav{order:0;flex-basis:auto;gap:3px}nav button{width:34px;flex:none;height:36px}header .tool,footer button{min-height:36px}
+ footer{flex-wrap:nowrap}footer .face{width:calc(2.6*var(--u));margin-top:0}footer button{flex:none}#cap{min-height:calc(3*var(--u));font-size:calc(1.15*var(--u));line-height:1.3}main{padding-block:.2rem .6rem}h1{font-size:2rem}h2{font-size:1.4rem}}
+@media print{html{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,footer,.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+ <strong><a href="/learn/arabic-grade-5/">كل الدروس</a></strong>
+ <nav aria-label="محطات الدرس"></nav>
+ <button class="tool" id="mute" aria-pressed="false">الصوت: يعمل</button>
+</header>
+<main id="stage" aria-live="off"></main>
+<footer>
+ <div class="face" aria-hidden="true"></div>
+ <p id="cap" aria-live="polite">أهلًا بك! اضغط «ابدأ» لنسمع القصة.</p>
+ <button id="again">أعد الكلام</button>
+ <button id="next">التالي</button>
+</footer>
+<script>
+const DATA={"lines": {"p1": "أَحْسَنْت!", "p2": "إِجَابَةٌ صَحِيحَة!", "p3": "رَائِعٌ يَا بَطَل!", "p4": "مُمْتَاز!", "e2": "مَبْرُوكٌ يَا بَطَل! نَجَحْتَ فِي الاِخْتِبَار، وَهَذِهِ شَهَادَتُك.", "nn": "مُحَاوَلَةٌ جَيِّدَة! تَعَالَ نَفْهَمُهَا مَعًا.", "c1": "أَهْلًا يَا بَطَل! هَذِهِ سِينِمَا القِصَص. لَكِنَّ الفِيلْمَ نَاقِص!", "c2": "اِسْحَبْ كُلَّ قِطْعَةٍ إِلَى مَكَانِهَا، لِتَكْتَمِلَ القِصَّة.", "c3": "الآنَ صَارَتْ قِصَّة! فَالقِصَّةُ تَحْتَاجُ إِلَى شَخْصِيَّة، وَزَمَان، وَمَكَان.", "cp0": "هَذِهِ الخَانَةُ تَسْأَل: مَتَى؟ فَابْحَثْ عَنْ كَلِمَةٍ تَدُلُّ عَلَى الوَقْت.", "cp1": "هَذِهِ الخَانَةُ تَسْأَل: مَنْ خَرَج؟ فَابْحَثْ عَنْ شَخْصٍ يَسْتَطِيعُ أَنْ يَخْرُج.", "cp2": "هَذِهِ الخَانَةُ تَسْأَل: إِلَى أَيْنَ خَرَج؟ فَابْحَثْ عَنْ مَكَانٍ يَذْهَبُ إِلَيْه.", "k1": "لِكُلِّ قِصَّةٍ خَمْسَةُ مَفَاتِيح، وَكُلُّ مِفْتَاحٍ سُؤَال. ضَعْ كُلَّ سُؤَالٍ عَلَى العُنْصُرِ الَّذِي يَكْشِفُه.", "k2": "مَعَكَ الآنَ خَمْسَةُ مَفَاتِيحَ تَفْتَحُ أَيَّ قِصَّة!", "kq0": "مَاذَا تَسْأَلُ عَمَّا حَدَث. فَهِيَ مِفْتَاحُ الأَحْدَاث، وَمِنْهَا المُشْكِلَةُ وَالحَلّ.", "kq1": "مَنْ تَسْأَلُ عَنْ أَشْخَاص. فَفِي أَيِّ خَانَةٍ نَجِدُ أَبْطَالَ القِصَّة؟", "kq2": "مَتَى تَسْأَلُ عَنِ الوَقْت، مِثْل: فِي الصَّبَاح. فَأَيُّ عُنْصُرٍ يُخْبِرُنَا بِالوَقْت؟", "kq3": "أَيْنَ تَسْأَلُ عَنِ المَوْضِع، مِثْل: فِي الغَابَة. فَأَيُّ عُنْصُرٍ يُخْبِرُنَا بِه؟", "kq4": "لِمَاذَا تَسْأَلُ عَنِ الفَائِدَة: لِمَاذَا حُكِيَتْ لَنَا هَذِهِ القِصَّة؟ فَابْحَثْ عَنِ الدَّرْسِ الَّذِي نَتَعَلَّمُه.", "f1": "أَنْتَ المُخْرِج! اِسْمَعِ المَشْهَد، ثُمَّ رَتِّبِ المُمَثِّلِينَ كَمَا فِي القِصَّة.", "f_0": "ذَهَبَ الطَّحَّانُ وَوَلَدُهُ فِي صَبَاحِ أَحَدِ الأَيَّامِ بِحِمَارِهِمَا إِلَى السُّوق. فَضَحِكَتْ مِنْهُمَا فَتَيَات؛ لِأَنَّ الحِمَارَ لَا يَرْكَبُهُ أَحَد. فَأَرْكَبَ الطَّحَّانُ ابْنَه، وَسَارَ إِلَى جِوَارِه.", "f_1": "قَالَ لَهُ أَصْدِقَاؤُه: أَنْتَ تُفْسِدُ وَلَدَك! دَعْ هَذَا الصَّغِيرَ يَمْشِي. فَأَخَذَ الطَّحَّانُ مَكَانَ ابْنِه، وَالوَلَدُ يَمْشِي خَلْفَه.", "f_2": "قَالَتِ النِّسَاء: وَاعَجَبَاهُ لِهَذَا الشَّيْخ! يَرْكَبُ وَيَسْتَرِيح، وَيُرْهِقُ ابْنَهُ الصَّغِير! فَأَرْدَفَ الطَّحَّانُ ابْنَهُ خَلْفَه.", "f_3": "قَالَ مُسَافِر: سَيَصِلُ الحِمَارُ إِلَى السُّوقِ مُتْعَبًا، فَالأَفْضَلُ أَنْ تَحْمِلَاه. فَشَدَّا قَوَائِمَ الحِمَارِ مَعًا، ثُمَّ حَمَلَاهُ مُعَلَّقًا.", "f_4": "وَفَوْقَ الجِسْرِ صَاحَ النَّاس، فَفَزِعَ الحِمَار، وَقَفَزَ فِي النَّهْرِ ثُمَّ غَرِق. وَرَجَعَ الطَّحَّانُ إِلَى بَيْتِهِ خَجْلَانَ آسِفًا.", "f2": "لَقَدْ حَاوَلَ أَنْ يُرْضِيَ الجَمِيع، لَكِنَّهُ لَمْ يُرْضِ أَحَدًا، وَفَقَدَ حِمَارَه.", "m0d": "لَوْ رَكِبَ الطَّحَّانُ لَمَشَى وَلَدُه. لَكِنَّنَا سَمِعْنَا: فَأَرْكَبَ الطَّحَّانُ ابْنَه. فَمَنْ عَلَى الحِمَار؟", "m0t": "لَمْ يَرْكَبَا مَعًا فِي هَذَا المَشْهَد؛ لِأَنَّ الطَّحَّانَ سَارَ إِلَى جِوَارِ ابْنِه. فَمَنْ بَقِيَ عَلَى الحِمَار؟", "m0c": "حَمْلُ الحِمَارِ فِكْرَةُ المُسَافِر، وَهُوَ لَمْ يَظْهَرْ بَعْد. اِسْمَعْ مَنْ أَرْكَبَهُ الطَّحَّان.", "m1b": "الأَصْدِقَاءُ قَالُوا: دَعْ هَذَا الصَّغِيرَ يَمْشِي. فَالوَلَدُ نَزَلَ عَنِ الحِمَار. فَمَنْ أَخَذَ مَكَانَه؟", "m1t": "لَوْ رَكِبَا مَعًا لَمَا مَشَى الوَلَد. لَكِنَّنَا سَمِعْنَا: وَالوَلَدُ يَمْشِي خَلْفَه.", "m1c": "لَا أَحَدَ يَحْمِلُ الحِمَارَ هُنَا. الطَّحَّانُ أَخَذَ مَكَانَ ابْنِه، أَيْ جَلَسَ حَيْثُ كَانَ ابْنُهُ يَجْلِس.", "m2b": "كَلِمَةُ أَرْدَفَ مَعْنَاهَا: أَرْكَبَهُ خَلْفَه. فَالوَلَدُ لَيْسَ وَحْدَه، بَلْ أَمَامَهُ شَخْصٌ آخَر.", "m2d": "كَانَ الطَّحَّانُ وَحْدَهُ قَبْلَ كَلَامِ النِّسَاء. ثُمَّ أَرْدَفَ ابْنَه، أَيْ أَرْكَبَهُ خَلْفَه. فَكَمْ رَاكِبًا الآن؟", "m2c": "النِّسَاءُ أَشْفَقْنَ عَلَى الوَلَد، لَا عَلَى الحِمَار. فَأَرْدَفَهُ أَبُوه، أَيْ أَرْكَبَهُ خَلْفَه.", "m3b": "المُسَافِرُ لَا يُرِيدُ أَنْ يَتْعَبَ الحِمَار. فَلَنْ يَرْكَبَهُ أَحَد. اِسْمَعْ: ثُمَّ حَمَلَاهُ مُعَلَّقًا.", "m3d": "لَوْ رَكِبَ الطَّحَّانُ لَتَعِبَ الحِمَار، وَالمُسَافِرُ يُرِيدُ أَنْ يَرْتَاح. فَمَاذَا فَعَلَا بِالحِمَار؟", "m3t": "رَكِبَا مَعًا قَبْلَ أَنْ يَتَكَلَّمَ المُسَافِر. أَمَّا الآنَ فَقَدْ شَدَّا قَوَائِمَ الحِمَار، أَيْ أَرْجُلَه. لِمَاذَا شَدَّاهَا؟", "o1": "اِخْتَلَطَتْ مَشَاهِدُ الفِيلْم! اِضْغَطْ عَلَى الأَحْدَاثِ بِالتَّرْتِيب، مِنَ الأَوَّلِ إِلَى الأَخِير.", "o2": "عَادَ الفِيلْمُ كَامِلًا! تَرْتِيبُ الأَحْدَاثِ يَجْعَلُ القِصَّةَ مَفْهُومَة.", "ev1": "رُكُوبُ الوَلَدِ كَانَ بَعْدَ ضَحِكِ الفَتَيَات.", "ev2": "رَكِبَ الطَّحَّانُ وَحْدَهُ بَعْدَ أَنْ تَكَلَّمَ أَصْدِقَاؤُه.", "ev3": "رُكُوبُهُمَا مَعًا كَانَ بَعْدَ كَلَامِ النِّسَاء.", "ev4": "حَمْلُ الحِمَارِ كَانَ بَعْدَ كَلَامِ المُسَافِر.", "ev5": "القَفْزُ فِي النَّهْرِ هُوَ آخِرُ مَا حَدَثَ لِلْحِمَار.", "nx0": "وَنَحْنُ نَبْحَثُ عَنْ بِدَايَةِ القِصَّة: كَيْفَ بَدَأَتِ الرِّحْلَة؟", "nx1": "وَنَحْنُ نَبْحَثُ عَنْ أَوَّلِ مَا فَعَلَهُ الطَّحَّانُ بَعْدَ أَنْ ضَحِكَتِ الفَتَيَات.", "nx2": "وَنَحْنُ نَبْحَثُ عَمَّا فَعَلَهُ حِينَ قَالُوا: دَعِ الصَّغِيرَ يَمْشِي.", "nx3": "وَنَحْنُ نَبْحَثُ عَمَّا فَعَلَهُ حِينَ أَشْفَقَتِ النِّسَاءُ عَلَى الوَلَد.", "nx4": "وَنَحْنُ نَبْحَثُ عَمَّا حَدَثَ قَبْلَ الوُصُولِ إِلَى الجِسْر.", "s1": "هَذِهِ خَرِيطَةُ القِصَّة. ضَعْ كُلَّ بِطَاقَةٍ عِنْدَ العُنْصُرِ الَّذِي تُنَاسِبُه.", "s2": "اكْتَمَلَتِ الخَرِيطَة! وَالدَّرْس: مَنْ حَاوَلَ إِرْضَاءَ كُلِّ النَّاس، لَمْ يُرْضِ أَحَدًا.", "mc0": "هَذِهِ البِطَاقَةُ تُخْبِرُنَا أَيْنَ حَدَثَتِ القِصَّة.", "mc1": "هَذِهِ البِطَاقَةُ تُخْبِرُنَا مَتَى حَدَثَتِ القِصَّة.", "mc2": "هَذِهِ البِطَاقَةُ تُخْبِرُنَا مَنْ شَارَكَ فِي القِصَّة.", "mc3": "هَذِهِ البِطَاقَةُ تُخْبِرُنَا بِالأَمْرِ الصَّعْبِ الَّذِي أَتْعَبَ البَطَل.", "mc4": "هَذِهِ البِطَاقَةُ تُخْبِرُنَا كَيْفَ انْتَهَتِ القِصَّة.", "ms0": "أَمَّا خَانَةُ المَكَانِ فَتُرِيدُ مَوْضِعًا نَذْهَبُ إِلَيْه.", "ms1": "أَمَّا خَانَةُ الزَّمَانِ فَتُرِيدُ وَقْتًا.", "ms2": "أَمَّا خَانَةُ الشَّخْصِيَّاتِ فَتُرِيدُ أَبْطَالَ القِصَّة.", "ms3": "أَمَّا خَانَةُ المُشْكِلَةِ فَتُرِيدُ شَيْئًا يُحَيِّرُ البَطَلَ أَوْ يُتْعِبُه.", "ms4": "أَمَّا خَانَةُ الحَلِّ فَتُرِيدُ مَا حَدَثَ فِي النِّهَايَة.", "g1": "الفِيلْمُ الثَّانِي: دَرْسٌ فِي الصَّدَاقَة. اِسْمَع، ثُمَّ ضَعِ الشَّمْسَ فِي مَكَانِهَا.", "g_0": "فِي صَبَاحِ يَوْمٍ رَبِيعِيٍّ جَمِيل، سَافَرَ عُمَرُ وَصَدِيقُهُ خَالِدٌ إِلَى غَابَةٍ قَرِيبَةٍ مِنْ مَدِينَتِهِمَا.", "g_1": "وَبَعْدَ صَلَاةِ الظُّهْر، جَلَسَ الصَّدِيقَانِ لِتَنَاوُلِ الغَدَاء.", "g_2": "وَأَوْشَكَتِ الشَّمْسُ عَلَى المَغِيب، فَقَرَّرَا العَوْدَة. وَفِي الطَّرِيقِ صَاحَ خَالِد: أَرَى كَائِنًا غَرِيبًا! فَقَالَ عُمَر: إِنَّهُ دُبّ!", "g_3": "جَرَى خَالِدٌ نَحْوَ شَجَرَةٍ وَتَسَلَّقَهَا. أَمَّا عُمَرُ فَتَمَدَّدَ عَلَى الأَرْضِ وَحَبَسَ أَنْفَاسَه. ضَعْ كُلَّ وَاحِدٍ فِي مَكَانِه.", "g_4": "شَمَّ الدُّبُّ عُمَر، ثُمَّ تَرَكَه. فَنَزَلَ خَالِدٌ وَقَال: رَأَيْتُ الدُّبَّ يَهْمِسُ فِي أُذُنِك، فَمَاذَا قَالَ لَك؟", "g_5": "أَجَابَهُ عُمَرُ ضَاحِكًا: قَالَ لِيَ الدُّبّ: إِيَّاكَ أَنْ تُسَافِرَ مَعَ صَدِيقٍ يَتْرُكُكَ عِنْدَ الخَطَر.", "g2": "هَذِهِ قِصَّة. أَمَّا فِي الحَقِيقَةِ فَابْتَعِدْ عَنِ الحَيَوَانَاتِ الخَطِرَة، وَلَا تَدْخُلِ الغَابَةَ إِلَّا مَعَ الكِبَار.", "gt0": "سَمِعْنَا فِي أَوَّلِ المَشْهَد: فِي صَبَاحِ يَوْمٍ رَبِيعِيّ. فَأَيْنَ تَكُونُ الشَّمْسُ فِي أَوَّلِ النَّهَار؟", "gt1": "سَمِعْنَا: بَعْدَ صَلَاةِ الظُّهْر. وَالشَّمْسُ وَقْتَ الظُّهْرِ تَكُونُ فِي أَعْلَى السَّمَاء.", "gt2": "سَمِعْنَا: أَوْشَكَتِ الشَّمْسُ عَلَى المَغِيب، أَيِ اقْتَرَبَ غُرُوبُهَا. فَأَيُّ وَقْتٍ هَذَا؟", "gp0": "خَالِدٌ جَرَى نَحْوَ الشَّجَرَةِ وَتَسَلَّقَهَا، أَيْ صَعِدَ فَوْقَهَا. فَهُوَ لَيْسَ عَلَى الأَرْض.", "gp1": "عُمَرُ تَمَدَّدَ، أَيْ نَامَ عَلَى ظَهْرِهِ دُونَ حَرَكَة. فَهَلْ يَكُونُ هَذَا فَوْقَ شَجَرَة؟", "ga1": "الدُّبُّ لَمْ يَأْكُلْ مَعَهُمَا. فَكِّر: مَاذَا فَعَلَ خَالِدٌ بِصَدِيقِهِ لَمَّا ظَهَرَ الدُّبّ؟ عُمَرُ يُرِيدُ أَنْ يُنَبِّهَهُ إِلَى ذَلِك.", "ga2": "جَمَالُ الغَابَةِ لَيْسَ دَرْسَ القِصَّة. عُنْوَانُهَا: دَرْسٌ فِي الصَّدَاقَة. فَابْحَثْ عَنْ جَوَابٍ يَتَحَدَّثُ عَنِ الصَّدِيق.", "j1": "أَنْتَ الآنَ النَّاقِد! اِقْرَأْ كُلَّ مَوْقِف: هَلْ هُوَ تَصَرُّفٌ جَمِيل، أَمْ يَحْتَاجُ إِلَى تَصْحِيح؟", "j2": "رَأْيُكَ لَهُ سَبَب، وَهَذَا هُوَ النَّاقِدُ الجَيِّد!", "j_0": "الصَّدِيقُ لَا يَنْجُو وَحْدَهُ وَيَنْسَى صَاحِبَه. كَانَ يُمْكِنُهُ أَنْ يُنَادِيَهُ أَوْ يُسَاعِدَه.", "j_1": "التَّفْكِيرُ بِهُدُوءٍ وَقْتَ الخَطَرِ تَصَرُّفٌ جَمِيل، وَقَدِ اسْتَفَادَ عُمَرُ مِنْ مَعْلُومَاتِه.", "j_2": "نَبَّهَ عُمَرُ صَدِيقَهُ إِلَى خَطَئِهِ بِكَلَامٍ لَطِيف، وَلَمْ يَشْتُمْه. وَهَذَا أَجْمَلُ العِتَاب.", "j_3": "نَسْمَعُ النَّصِيحَة، ثُمَّ نُفَكِّر. أَمَّا الطَّحَّانُ فَكَانَ يُغَيِّرُ رَأْيَهُ مَعَ كُلِّ كَلِمَة، فَخَسِرَ حِمَارَه.", "j_4": "مَنْ وَقَعَ يَحْتَاجُ إِلَى يَدٍ تُسَاعِدُه، لَا إِلَى مَنْ يَضْحَكُ عَلَيْه.", "j_5": "الاِعْتِذَارُ يُصْلِحُ مَا بَيْنَ الأَصْدِقَاء، وَهُوَ شَجَاعَةٌ وَلَيْسَ ضَعْفًا.", "h1": "الفِيلْمُ الثَّالِثُ فِي كِتَابِك! اِفْتَحْ صَفْحَةَ مِئَةٍ وَسِتَّة، وَاقْرَأْ قِصَّة: خَشَبَةُ المُقْتَرِضِ الأَمِين. ثُمَّ عُدْ إِلَيّ.", "h2": "كُلُّ إِجَابَةٍ صَحِيحَةٍ تُقَرِّبُ الخَشَبَةَ مِنَ الشَّاطِئ. مَا العُنْصُرُ المَكْتُوبُ عَلَى البِطَاقَة؟", "h3": "وَصَلَتِ الأَمَانَةُ إِلَى صَاحِبِهَا! مَنْ كَانَ أَمِينًا، أَعَانَهُ اللهُ عَلَى أَدَاءِ الأَمَانَة.", "hx0": "سَاحِلُ البَحْرِ مَوْضِعٌ نَسْتَطِيعُ أَنْ نَذْهَبَ إِلَيْه. فَهُوَ جَوَابُ سُؤَال: أَيْنَ؟", "hx1": "كَلِمَةُ زَمَنٍ تَدُلُّ عَلَى الوَقْتِ الَّذِي حَدَثَتْ فِيهِ القِصَّة. فَهِيَ جَوَابُ سُؤَال: مَتَى؟", "hx2": "هُمَا رَجُلَانِ تَدُورُ القِصَّةُ حَوْلَهُمَا. وَهَذَا جَوَابُ سُؤَال: مَنْ؟", "hx3": "هُوَ يُرِيدُ أَنْ يُسَدِّدَ المَالَ فِي مَوْعِدِه، لَكِنَّهُ لَا يَجِدُ مَا يَرْكَبُه. هَذَا أَمْرٌ صَعْبٌ يُحَيِّرُه.", "hx4": "بِهَذِهِ الفِكْرَةِ خَرَجَ مِنْ حَيْرَتِه، وَأَرْسَلَ المَالَ إِلَى صَاحِبِه. فَهِيَ مَا أَنْهَى المُشْكِلَة.", "y1": "حَانَ دَوْرُك! اِصْنَعْ قِصَّتَكَ أَنْت. اِخْتَرِ الزَّمَانَ أَوَّلًا.", "y2": "يَا لَهَا مِنْ قِصَّة! أَنْتَ كَاتِبٌ بَارِع.", "y00": "فِي صَبَاحٍ مُشْمِس،", "y01": "فِي لَيْلَةٍ مُقْمِرَة،", "y02": "فِي يَوْمٍ مَاطِر،", "y10": "خَرَجَ وَلَدٌ شُجَاعٌ", "y11": "خَرَجَ أَرْنَبٌ صَغِيرٌ", "y12": "خَرَجَ رَائِدُ فَضَاءٍ", "y20": "إِلَى غَابَةٍ بَعِيدَة.", "y21": "إِلَى شَاطِئِ البَحْر.", "y22": "إِلَى قِمَّةِ جَبَل.", "y30": "وَفَجْأَةً، ضَاعَ مِنْهُ الطَّرِيق!", "y31": "وَفَجْأَةً، سَمِعَ صَوْتًا غَرِيبًا!", "y32": "وَفَجْأَةً، وَجَدَ صُنْدُوقًا مُغْلَقًا!", "y40": "فَسَأَلَ رَجُلًا حَكِيمًا، فَدَلَّهُ عَلَى طَرِيقِ البَيْت.", "y41": "فَاقْتَرَبَ بِهُدُوء، فَوَجَدَ قِطَّةً صَغِيرَةً، فَسَاعَدَهَا.", "y42": "فَبَحَثَ عَنِ المِفْتَاح، فَوَجَدَهُ تَحْتَ حَجَر، وَفَتَحَه.", "yx0": "الحَلُّ يَجِبُ أَنْ يُنَاسِبَ المُشْكِلَة. بَطَلُكَ لَا يَعْرِفُ الطَّرِيق. فَمَنْ يَدُلُّهُ عَلَيْه؟", "yx1": "الحَلُّ يَجِبُ أَنْ يُنَاسِبَ المُشْكِلَة. بَطَلُكَ سَمِعَ صَوْتًا. فَكَيْفَ يَعْرِفُ مَنْ صَاحِبُ الصَّوْت؟", "yx2": "الحَلُّ يَجِبُ أَنْ يُنَاسِبَ المُشْكِلَة. الصُّنْدُوقُ مُغْلَق. فَمَاذَا يَحْتَاجُ البَطَلُ لِيَفْتَحَه؟", "e1": "لَيْلَةُ العَرْضِ الكَبِير! كُلُّ إِجَابَةٍ صَحِيحَةٍ تُضِيءُ نَجْمَةً عَلَى الشَّاشَة.", "e3": "كِدْتَ تَصِل! رَاجِعْ مَفَاتِيحَ القِصَّةِ الخَمْسَة، ثُمَّ عُدْ إِلَى العَرْض.", "z0": "مَتَى تَسْأَلُ عَنِ الوَقْت. وَالعُنْصُرُ الَّذِي يُخْبِرُنَا بِالوَقْتِ هُوَ الزَّمَان.", "z1": "العُقْدَةُ هِيَ المُشْكِلَةُ الَّتِي تُحَيِّرُ البَطَل، ثُمَّ يَأْتِي بَعْدَهَا الحَلّ.", "z2": "ذَهَبَ الطَّحَّانُ وَوَلَدُهُ بِالحِمَارِ إِلَى السُّوقِ لِيَجِدَا مَنْ يَشْتَرِيه.", "z3": "فَزِعَ الحِمَارُ مِنْ صِيَاحِ النَّاس، فَقَفَزَ مِنَ الجِسْرِ إِلَى النَّهْرِ وَغَرِق.", "z4": "الطَّحَّانُ غَيَّرَ رَأْيَهُ مَعَ كُلِّ كَلَام، فَلَمْ يَرْضَ أَحَد. فَالدَّرْسُ أَنَّ إِرْضَاءَ كُلِّ النَّاسِ لَا يُمْكِن.", "z5": "كَلِمَةُ أَرْدَفَ مَعْنَاهَا: أَرْكَبَهُ خَلْفَهُ عَلَى الدَّابَّة.", "z6": "نَعْرِفُ مِنَ القِصَّة: بَعْدَ صَلَاةِ الظُّهْر، جَلَسَ الصَّدِيقَانِ لِتَنَاوُلِ الغَدَاء.", "z7": "تَرَكَ خَالِدٌ صَدِيقَهُ وَقْتَ الخَطَر. فَالدَّرْسُ أَنَّ الصَّدِيقَ الحَقِيقِيَّ لَا يَتْرُكُ صَاحِبَه.", "z8": "الغَابَةُ مَوْضِعٌ حَدَثَتْ فِيهِ القِصَّة. فَهِيَ جَوَابُ سُؤَال: أَيْنَ؟ وَهَذَا هُوَ المَكَان.", "z9": "مُشْكِلَتُهُ أَنَّهُ أَرَادَ أَنْ يُسَدِّدَ المَالَ فِي مَوْعِدِه، فَلَمْ يَجِدْ مَرْكَبًا يَرْكَبُه.", "z10": "تَجِدُ فِي المُعْجَمِ المُسَاعِد: أَجَلٍ مُسَمًّى، أَيْ وَقْتٍ مُحَدَّد.", "z11": "لِمَاذَا تَسْأَلُ عَنِ الدَّرْسِ الَّذِي نَتَعَلَّمُهُ مِنَ القِصَّة، وَهُوَ العِبْرَةُ أَوِ المَغْزَى."}, "words": []}, SND={"p1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/p1.mp3?v=9f4eae49", "p2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/p2.mp3?v=b17d6f57", "p3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/p3.mp3?v=f149c180", "p4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/p4.mp3?v=8502b7bd", "e2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/e2.mp3?v=46d459e3", "nn": "/assets/audio/learn/arabic-grade-5/anasir-qissa/nn.mp3?v=3f212d24", "c1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/c1.mp3?v=0dae2e6c", "c2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/c2.mp3?v=961ea784", "c3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/c3.mp3?v=070c6ba2", "cp0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/cp0.mp3?v=1abbe14e", "cp1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/cp1.mp3?v=03bdab97", "cp2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/cp2.mp3?v=4c008f94", "k1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/k1.mp3?v=b6dde35a", "k2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/k2.mp3?v=aad728ed", "kq0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/kq0.mp3?v=7f50b810", "kq1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/kq1.mp3?v=ecd507a4", "kq2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/kq2.mp3?v=9f19a535", "kq3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/kq3.mp3?v=e8badd53", "kq4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/kq4.mp3?v=6161e302", "f1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/f1.mp3?v=54598551", "f_0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/f_0.mp3?v=0ab50655", "f_1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/f_1.mp3?v=b5e873c5", "f_2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/f_2.mp3?v=33eca518", "f_3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/f_3.mp3?v=079f8990", "f_4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/f_4.mp3?v=66f0a290", "f2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/f2.mp3?v=8ab3626f", "m0d": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m0d.mp3?v=133b5f5e", "m0t": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m0t.mp3?v=5218bb10", "m0c": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m0c.mp3?v=0c54eb1e", "m1b": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m1b.mp3?v=e92f1182", "m1t": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m1t.mp3?v=9438146f", "m1c": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m1c.mp3?v=c89384c5", "m2b": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m2b.mp3?v=0fd3122f", "m2d": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m2d.mp3?v=433c2c5c", "m2c": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m2c.mp3?v=3f2b4c90", "m3b": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m3b.mp3?v=57fb10ca", "m3d": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m3d.mp3?v=9967a85d", "m3t": "/assets/audio/learn/arabic-grade-5/anasir-qissa/m3t.mp3?v=e7d91edf", "o1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/o1.mp3?v=b7ec5fa2", "o2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/o2.mp3?v=babee838", "ev1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ev1.mp3?v=29b0a090", "ev2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ev2.mp3?v=bbf3a25f", "ev3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ev3.mp3?v=c721cfdb", "ev4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ev4.mp3?v=3da60859", "ev5": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ev5.mp3?v=4a5c81c3", "nx0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/nx0.mp3?v=60a80553", "nx1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/nx1.mp3?v=1e326b2a", "nx2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/nx2.mp3?v=32099cb5", "nx3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/nx3.mp3?v=728e743c", "nx4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/nx4.mp3?v=f8a77148", "s1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/s1.mp3?v=c62bb852", "s2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/s2.mp3?v=b0f9e220", "mc0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/mc0.mp3?v=5d58ed58", "mc1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/mc1.mp3?v=bd879baf", "mc2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/mc2.mp3?v=2bc8f594", "mc3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/mc3.mp3?v=0e1f669d", "mc4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/mc4.mp3?v=2b085950", "ms0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ms0.mp3?v=833e221f", "ms1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ms1.mp3?v=ece6d83a", "ms2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ms2.mp3?v=c5cf098c", "ms3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ms3.mp3?v=fa8a7dc2", "ms4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ms4.mp3?v=0abd0a3d", "g1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/g1.mp3?v=a35b2793", "g_0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/g_0.mp3?v=fddf1833", "g_1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/g_1.mp3?v=2cc198b0", "g_2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/g_2.mp3?v=e5b3c0ac", "g_3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/g_3.mp3?v=21ee563b", "g_4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/g_4.mp3?v=ca02b864", "g_5": "/assets/audio/learn/arabic-grade-5/anasir-qissa/g_5.mp3?v=299e6753", "g2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/g2.mp3?v=c5b2fc34", "gt0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/gt0.mp3?v=74da5459", "gt1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/gt1.mp3?v=d1636801", "gt2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/gt2.mp3?v=4a777fd8", "gp0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/gp0.mp3?v=2da485c1", "gp1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/gp1.mp3?v=5d66192e", "ga1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ga1.mp3?v=5225f6e6", "ga2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/ga2.mp3?v=73fddecb", "j1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/j1.mp3?v=99a72f5f", "j2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/j2.mp3?v=feb8b5ad", "j_0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/j_0.mp3?v=426fab28", "j_1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/j_1.mp3?v=75021a03", "j_2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/j_2.mp3?v=84405633", "j_3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/j_3.mp3?v=38da393a", "j_4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/j_4.mp3?v=a7ed8a76", "j_5": "/assets/audio/learn/arabic-grade-5/anasir-qissa/j_5.mp3?v=217b777d", "h1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/h1.mp3?v=cd8d6650", "h2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/h2.mp3?v=57da33e9", "h3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/h3.mp3?v=99c371cb", "hx0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/hx0.mp3?v=4744674d", "hx1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/hx1.mp3?v=2b6b5d79", "hx2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/hx2.mp3?v=bfe8b662", "hx3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/hx3.mp3?v=a6c729f0", "hx4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/hx4.mp3?v=2767eb67", "y1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y1.mp3?v=c9e3a5c4", "y2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y2.mp3?v=d12714fd", "y00": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y00.mp3?v=c81ac388", "y01": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y01.mp3?v=1361d472", "y02": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y02.mp3?v=d99d9943", "y10": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y10.mp3?v=042e5bd4", "y11": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y11.mp3?v=ddde002b", "y12": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y12.mp3?v=cc72585f", "y20": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y20.mp3?v=99f037d5", "y21": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y21.mp3?v=55df1c45", "y22": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y22.mp3?v=6fb84e28", "y30": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y30.mp3?v=5c70bda9", "y31": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y31.mp3?v=a611ac7d", "y32": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y32.mp3?v=56862e8c", "y40": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y40.mp3?v=ea2ee740", "y41": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y41.mp3?v=e96185ca", "y42": "/assets/audio/learn/arabic-grade-5/anasir-qissa/y42.mp3?v=57fc0c7d", "yx0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/yx0.mp3?v=beb40be7", "yx1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/yx1.mp3?v=7bececc4", "yx2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/yx2.mp3?v=4ba7bc53", "e1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/e1.mp3?v=4f638215", "e3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/e3.mp3?v=c3802219", "z0": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z0.mp3?v=da6684ea", "z1": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z1.mp3?v=f67385f4", "z2": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z2.mp3?v=a90acf39", "z3": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z3.mp3?v=e569a123", "z4": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z4.mp3?v=3b7c2c9b", "z5": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z5.mp3?v=da2ebeb8", "z6": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z6.mp3?v=f2f06d21", "z7": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z7.mp3?v=dc1e3165", "z8": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z8.mp3?v=791ceef4", "z9": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z9.mp3?v=38989aca", "z10": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z10.mp3?v=96c2c5e7", "z11": "/assets/audio/learn/arabic-grade-5/anasir-qissa/z11.mp3?v=4c5a17ea"};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const bare=s=>s.replace(/[\u064b-\u0652\u0670\u0640]/g,'').trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const any=a=>a[Math.random()*a.length|0];
+const HAM=`<svg class="ham" viewBox="0 0 120 140" role="img" aria-label="الهمزة"><path class="body" d="M84 28C62 10 27 24 31 52C34 76 62 80 88 70M24 112L98 88"/><circle cx="46" cy="38" r="9" fill="#fff"/><circle cx="69" cy="32" r="9" fill="#fff"/><circle cx="45" cy="40" r="4.5" fill="#123247"/><circle cx="68" cy="34" r="4.5" fill="#123247"/><path d="M42 57Q54 66 66 56" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
+$('.face').innerHTML=HAM;
+
+/* ---------- voice ---------- */
+/* Chrome shows a media button beside the address bar while an <audio> longer than 5 s plays, and hides it after: the page seems to jump.
+   So the voice is played with Web Audio. iPhone and iPad keep <audio>, because Web Audio is silent there when the ring switch is off. */
+function webPlayer(){let cx,node=null,tok=0,t0=0,dur=0;const buf=new Map();
+  const load=u=>{if(!buf.has(u))buf.set(u,fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>cx.decodeAudioData(b)).catch(e=>{buf.delete(u);throw e}));return buf.get(u)};
+  return {src:'',paused:true,onended:null,onerror:null,onplaying:null,onwaiting:null,get currentTime(){return this.paused?0:cx.currentTime-t0},get duration(){return dur},
+    pause(){tok++;this.paused=true;if(node){try{node.stop()}catch(e){}node=null}},
+    async play(){this.pause();const me=tok;cx=cx||new (window.AudioContext||window.webkitAudioContext)();
+      if(cx.state!=='running'){await Promise.race([cx.resume(),new Promise(r=>setTimeout(r,400))]);if(me!==tok)return;if(cx.state!=='running')throw Error('blocked')}
+      let b;try{b=await load(this.src)}catch(e){if(me===tok&&this.onerror)this.onerror();return}
+      if(me!==tok)return;node=cx.createBufferSource();node.buffer=b;node.connect(cx.destination);dur=b.duration;t0=cx.currentTime;this.paused=false;
+      node.onended=()=>{if(me===tok){this.paused=true;node=null;this.onended&&this.onended()}};node.start();this.onplaying&&this.onplaying()}}}
+const APPLE=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const player=APPLE||!(window.AudioContext||window.webkitAudioContext)?new Audio():webPlayer();let muted=false,turn=0,lastSay=[],stopWait=()=>{};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* the screen moves on only after the voice has finished, so what is heard is always what is written */
+const quiet=async(min=1500)=>{const t=Date.now();await wait(min);while(document.body.classList.contains('talk')&&Date.now()-t<30000)await wait(120);await wait(450)};
+function clip(key,text){return new Promise(res=>{
+  let t;const L=on=>document.body.classList.toggle('load',on);const end=()=>{clearTimeout(t);L(false);player.onended=player.onerror=player.onplaying=player.onwaiting=null;stopWait=()=>{};res()};
+  stopWait=()=>{player.pause();end()};
+  const byTime=()=>{clearTimeout(t);L(false);t=setTimeout(end,900+text.length*45)};
+  if(muted||!SND[key])return byTime();
+  player.onended=end;player.onerror=byTime;player.onplaying=()=>L(false);player.onwaiting=()=>L(true);L(true);player.src=SND[key];
+  player.play().catch(()=>{if(player.onended)byTime()});
+})}
+const warm=k=>{if(k&&SND[k]&&!muted&&!SND[k].startsWith('data:'))fetch(SND[k]).catch(()=>{})}; // load the next clip early
+const wordKey=w=>'word'+DATA.words.indexOf(w);
+/* items: line ids, or [line id, action to run when it starts] */
+async function say(...items){
+  const me=++turn;stopWait();lastSay=items;document.body.classList.add('talk');
+  for(const [n,it] of items.entries()){const [k,act]=Array.isArray(it)?it:[it];const nx=items[n+1];warm(Array.isArray(nx)?nx[0]:nx);
+    if(me!==turn)return;act&&act();
+    const isW=k.startsWith('word');
+    if(!isW)$('#cap').textContent=DATA.lines[k];else if(window.showWords)$('#cap').textContent='الكَلِمَةُ هِيَ: '+DATA.words[+k.slice(4)]+'.';
+    await clip(k,isW?DATA.words[+k.slice(4)]:DATA.lines[k]);
+    if(me!==turn)return;await wait(180)}
+  if(me===turn)document.body.classList.remove('talk')}
+function hush(){turn++;stopWait();document.body.classList.remove('talk')}
+/* a soft note for a right answer, only when no speech follows it (before speech it sounded like a browser alert) */
+let ac;function chime(){if(muted)return;setTimeout(()=>{if(muted||document.body.classList.contains('talk'))return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();window._notes=(window._notes||0)+1;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.02;o.frequency.value=523;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.03,t+.05);g.gain.exponentialRampToValueAtTime(.0005,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.45)}catch(e){}},40)}
+const good=(...after)=>{chime();say(any(['p1','p2','p3','p4']),...after)};
+const bad=()=>say(any(['n1','n2','n3']));
+$('#mute').onclick=e=>{muted=!muted;e.target.setAttribute('aria-pressed',muted);e.target.textContent=muted?'الصوت: مغلق':'الصوت: يعمل';if(muted)hush()};
+$('#again').onclick=()=>say(...lastSay.map(i=>Array.isArray(i)?i[0]:i));
+
+/* ---------- navigation ---------- */
+const store={get:()=>{try{return JSON.parse(localStorage.storyParts||'{}')}catch(e){return{}}},set:o=>{try{localStorage.storyParts=JSON.stringify(o)}catch(e){}}};
+let done=store.get(),cur=0;
+const names=['سينما القصص','مفاتيح القصة','الطحّان وحماره','رتّب المشاهد','خريطة القصة','درس في الصداقة','كرسي الناقد','المقترض الأمين','اصنع قصتك','ليلة العرض'];
+$('nav').innerHTML=names.map((n,i)=>`<button aria-label="${ar(i+1)}: ${n}" title="${n}">${ar(i+1)}</button>`).join('');
+$$('nav button').forEach((b,i)=>b.onclick=()=>go(i));
+function paint(){$$('nav button').forEach((b,i)=>{b.classList.toggle('done',!!done[i]);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+  $('#next').hidden=cur===names.length-1;$('#next').classList.toggle('go',!!done[cur])}
+function finish(){done[cur]=1;store.set(done);paint()}
+function go(i){hush();cur=i;paint();const st=$('#stage');st.innerHTML='';scenes[i](st);scrollTo(0,0)}
+$('#next').onclick=()=>{if(cur===0)finish();go(cur+1)};
+const put=(st,h)=>{st.innerHTML=h};
+
+/* ---------- signs ---------- */
+const SG={S:['الضمة','ـُ'],A:['الألف','ا'],W:['الواو','و']};
+const bal=(s,tag='button')=>`<${tag} class="chip bal ${s}" data-v="${s}"><span class="w">${SG[s][1]}</span>${SG[s][0]}</${tag}>`;
+let height=0;try{height=+localStorage.cinemaTickets||0}catch(e){}
+$('#mute').insertAdjacentHTML('beforebegin','<span class="high" id="high"></span>');
+const showH=()=>$('#high').textContent=`تذاكرك ${ar(height)}`;showH();
+function climb(n=5){height+=n;try{localStorage.cinemaTickets=height}catch(e){}showH();const h=$('#high');h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump')}
+const yes=(...a)=>{climb();good(...a)};
+function party(){const p=document.createElement('div');p.className='pop';p.setAttribute('aria-hidden','true');p.innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${Math.random()*96}%;animation-delay:${Math.random()*.7}s;background:var(--${any(['damma','alif','waw','hamza','sun'])})"></i>`).join('');document.body.append(p);setTimeout(()=>p.remove(),3400)}
+function win(...lines){climb(10);chime();finish();party();say(...lines)}
+
+/* explain a mistake: a card with the reason, read aloud. The first mistake in a station begins with a kind word. */
+let kind=-1;
+function card(...k){const f=$('#stage .fb');f.innerHTML=`<div class="teach"><p>${k.map(x=>DATA.lines[x]).join(' ')}</p><div class="row"><button class="tool" data-say>اسمع الشرح مرة ثانية</button></div></div>`;$('[data-say]',f).onclick=()=>say(...k);return $('.teach',f)}
+function explain(...k){const c=card(...k);c.classList.add('miss');const first=kind!==cur;kind=cur;say(...(first?['nn']:[]),...k);c.scrollIntoView({block:'nearest',behavior:'smooth'});return c}
+
+/* drag with finger or mouse; or tap a chip and then its place (keyboard works the same way) */
+function dnd(root,onDrop){let sel=null;const slots=()=>$$('.slot',root).filter(s=>!s.disabled);
+ const pick=c=>{$$('.chip',root).forEach(x=>x.classList.toggle('sel',x===c));sel=c};
+ root.onclick=e=>{const c=e.target.closest('.chip:not(.fixed)'),s=e.target.closest('.slot');
+  if(c&&root.contains(c)&&!c.disabled&&!c.closest('.slot')){if(c._moved){c._moved=false;return}const o=slots();if(o.length===1){pick(null);onDrop(c,o[0])}else pick(sel===c?null:c)}
+  else if(s&&sel){const x=sel;pick(null);onDrop(x,s)}else if(s&&!s.disabled)$('#cap').textContent='اختر قطعة من الأسفل أولًا، ثم اضغط مكانها.'};
+ root.onpointerdown=e=>{const c=e.target.closest('.chip:not(.fixed)');if(!c||c.disabled||c.closest('.slot'))return;const x0=e.clientX,y0=e.clientY;let on=false,hit=null;c._moved=false;
+  const find=(x,y)=>slots().find(s=>{const r=s.getBoundingClientRect();return x>r.left-14&&x<r.right+14&&y>r.top-26&&y<r.bottom+26});
+  const mv=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;if(!on&&Math.hypot(dx,dy)<8)return;on=true;c.classList.add('drag');c.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`;const h=find(ev.clientX,ev.clientY);if(h!==hit){hit&&hit.classList.remove('over');h&&h.classList.add('over');hit=h}};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);c.classList.remove('drag');c.style.transform='';hit&&hit.classList.remove('over');if(on){c._moved=true;setTimeout(()=>c._moved=false,60);if(hit&&ev.type==='pointerup'){pick(null);onDrop(c,hit)}}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}}
+const shake=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),700)};
+function lift(load,s){load.classList.remove('S','A','W');load.classList.add(s,'up');load.disabled=true;load.insertAdjacentHTML('beforeend',bal(s,'span').replace('chip ',''))}
+const drop=load=>{load.classList.remove('drop');void load.offsetWidth;load.classList.add('drop')};
+
+/* ---- drawing ---- */
+const man2=(x,y,s,c,o={})=>`<g transform="translate(${x} ${y}) scale(${s})${o.lie?' rotate(90)':''}"><path d="M-13 62V34Q-13 20 0 20T13 34V62Z" fill="${c}"/>${o.sit?'':'<path d="M-7 62V74M7 62V74" stroke="#6b4a2f" stroke-width="5" stroke-linecap="round"/>'}<circle cy="9" r="11" fill="#f0c49a"/>${o.old?'<path d="M-12 5Q0-13 12 5Q0 0-12 5Z" fill="#fff" stroke="#cbb98f"/><path d="M-9 12Q0 27 9 12Q0 17-9 12Z" fill="#6d6a66"/>':'<path d="M-11 6Q0-11 11 6Q0-1-11 6Z" fill="#3b2a1e"/>'}<circle cx="-4" cy="9" r="1.5" fill="#123247"/><circle cx="4" cy="9" r="1.5" fill="#123247"/></g>`;
+const donkey=(x,y,f=1)=>`<g transform="translate(${x} ${y}) scale(1 ${f})"><path d="M-30 18V52M-16 18V52M22 18V52M36 18V52" stroke="#6f7885" stroke-width="8" stroke-linecap="round"/><rect x="-40" y="-8" width="86" height="36" rx="17" fill="#8a94a2"/><path d="M-30 6L-56-22" stroke="#8a94a2" stroke-width="19" stroke-linecap="round"/><ellipse cx="-66" cy="-20" rx="17" ry="10" fill="#8a94a2"/><ellipse cx="-78" cy="-17" rx="7" ry="7" fill="#d9dde2"/><path d="M-52-30L-47-54M-60-30L-60-54" stroke="#6f7885" stroke-width="7" stroke-linecap="round"/><circle cx="-64" cy="-24" r="2.6" fill="#123247"/><path d="M46 4Q60 14 54 32" stroke="#6f7885" stroke-width="5" fill="none"/><rect x="-14" y="-11" width="34" height="17" rx="5" fill="#c4553b"/></g>`;
+const trees=`<g fill="#5aa65b"><circle cx="52" cy="62" r="34"/><circle cx="352" cy="56" r="38"/></g><path d="M52 84V140M352 84V140" stroke="#87592f" stroke-width="12"/>`;
+const road=in_=>`<svg class="film" viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="210" fill="#bfe6f5"/>${trees}<rect y="136" width="400" height="74" fill="#eccb86"/>${in_}</svg>`;
+const DAD='#fff8e8',BOY='#4f9ed6';
+const RIDE={n:()=>road(man2(92,108,1,DAD,{old:1})+man2(150,124,.78,BOY)+donkey(262,136)),
+ b:()=>road(man2(110,108,1,DAD,{old:1})+man2(234,86,.72,BOY,{sit:1})+donkey(230,136)),
+ d:()=>road(man2(234,71,.95,DAD,{old:1,sit:1})+donkey(230,136)+man2(336,124,.78,BOY)),
+ t:()=>road(man2(256,88,.7,BOY,{sit:1})+man2(224,71,.95,DAD,{old:1,sit:1})+donkey(230,136)),
+ c:()=>road(donkey(206,142,-1)+`<path d="M96 96H330" stroke="#87592f" stroke-width="7" stroke-linecap="round"/>`+man2(92,96,1,DAD,{old:1})+man2(334,94,.9,BOY)),
+ r:()=>`<svg class="film" viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="210" fill="#bfe6f5"/><rect y="140" width="400" height="70" fill="#2f8fc0"/><path d="M0 118H400" stroke="#87592f" stroke-width="14"/><path d="M40 118V175M200 118V175M360 118V175" stroke="#6b4a2f" stroke-width="10"/>${man2(80,42,.95,DAD,{old:1})}${man2(130,56,.76,BOY)}<path d="M255 172Q262 138 272 168M282 172Q292 130 300 170M312 174Q322 146 330 174" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="292" cy="182" rx="56" ry="9" fill="#7fc3e3"/></svg>`};
+
+/* 1 */
+const PART=['فِي الصَّبَاحِ','طِفْلٌ','إِلَى الحَدِيقَةِ'];
+function cover(st){let n=0;put(st,`<section class="cover2"><h1>سينما القصص</h1><p>الفيلم ناقص! اسحب كل قطعة إلى مكانها.</p><button class="big" id="start">ابدأ بالصوت</button>
+ <div class="screen"><div id="show">${road('<text x="200" y="120" text-anchor="middle" font-size="86" font-weight="800" fill="#fff">؟</text>')}</div><div class="gap" style="margin-top:.6rem">${['متى؟','من خرج؟','إلى أين؟'].map((q,i)=>`<div><b>${q}</b><button class="slot" data-i="${i}" aria-label="${q}">…</button></div>`).join('')}</div></div>
+ <div class="tray">${shuffle([0,1,2]).map(i=>`<button class="chip w" data-i="${i}">${PART[i]}</button>`).join('')}</div><div class="fb" style="min-height:0"></div><p class="src">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ١٠٥ إلى ١١٤. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.</p></section>`);
+ dnd(st,(c,s)=>{const i=s.dataset.i;if(c.dataset.i===i){s.textContent=c.textContent;s.disabled=true;s.classList.add('ok');c.remove();$('.fb').textContent='';if(++n===3){$('#show').innerHTML=road('<circle cx="205" cy="34" r="17" fill="#ffc83d"/>'+man2(200,108,1,BOY));win('c3')}else yes()}else{shake(s);explain('cp'+i)}});$('#start').onclick=()=>say('c1','c2')}
+
+/* 2 */
+const KEYS=[['ماذا؟','الأحداث','ومنها المشكلة والحل'],['من؟','الشخصيات','أبطال القصة'],['متى؟','الزمان','وقت القصة'],['أين؟','المكان','موضع القصة'],['لماذا؟','العبرة','الدرس الذي نتعلمه']];
+function keysGame(st){let n=0;put(st,`<h2>مفاتيح القصة الخمسة</h2><div class="keys">${shuffle([0,1,2,3,4]).map(i=>`<div class="key5"><button class="slot" data-i="${i}" aria-label="مفتاح ${KEYS[i][1]}">؟</button><span><b>${KEYS[i][1]}</b> <small>${KEYS[i][2]}</small></span></div>`).join('')}</div><div class="tray">${shuffle([0,1,2,3,4]).map(i=>`<button class="chip keychip" data-i="${i}">${KEYS[i][0]}</button>`).join('')}</div><div class="fb"></div>`);
+ dnd(st,(c,s)=>{if(c.dataset.i===s.dataset.i){s.textContent=c.textContent;s.disabled=true;s.classList.add('ok');c.remove();$('.fb').textContent='';if(++n===5)win('k2');else yes()}else{shake(s);explain('kq'+c.dataset.i)}});say('k1')}
+
+/* 3: the child sets each shot as the story tells it */
+const WHO={b:'الولد يركب، وأبوه يمشي',d:'الطحّان يركب، والولد يمشي',t:'يركبان معًا',c:'يحملان الحمار'},SHOT=['b','d','t','c'];
+function film(st){let i=0;const show=()=>{const end=i===4;put(st,`<h2>الطحّان وولده وحمارهما</h2><p class="count">المشهد ${ar(i+1)} من ٥</p><div class="screen"><div id="show">${end?RIDE.r():RIDE[i?SHOT[i-1]:'n']()}</div><p class="tale">${DATA.lines['f_'+i]}</p></div><div class="act" id="opts">${end?'':shuffle(Object.keys(WHO)).map(k=>`<button class="opt" data-k="${k}">${WHO[k]}</button>`).join('')}</div><div class="act"><button class="tool" id="hear">اسمع المشهد</button><button class="big" id="nx" hidden>المشهد التالي</button></div><div class="fb" style="margin-inline:auto"></div>`);
+  $('#hear').onclick=()=>say('f_'+i);$('#nx').onclick=()=>{i++;show();i<4?say('f_'+i):win('f_4','f2')};
+  $$('#opts .opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k===SHOT[i]){$('#show').innerHTML=RIDE[k]();$$('#opts .opt').forEach(z=>z.disabled=true);b.classList.add('ok');$('.fb').textContent='';$('#nx').hidden=false;yes()}else{shake(b);explain('m'+i+k)}})};show();say('f1','f_0')}
+
+/* 4 */
+const EV=['ذهبا إلى السوق ليبيعا الحمار','ركب الولد ومشى أبوه','ركب الطحّان ومشى ولده','ركبا معًا','حملا الحمار معلّقًا','قفز الحمار في النهر'];
+function order(st){let n=0;put(st,`<h2>رتّب مشاهد الفيلم</h2><div class="strip">${EV.map((_,i)=>`<div>${ar(i+1)}</div>`).join('')}</div><div class="evs">${shuffle([0,1,2,3,4,5]).map(i=>`<button class="opt" data-i="${i}">${EV[i]}</button>`).join('')}</div><div class="fb"></div>`);
+ $$('.evs .opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===n){const d=$$('.strip div')[n];d.textContent=EV[i];d.classList.add('on');b.disabled=true;b.classList.add('ok');$('.fb').textContent='';if(++n===6)win('o2');else{climb(2);chime()}}else{shake(b);explain('ev'+i,'nx'+n)}});say('o1')}
+
+/* 5 */
+const FIVE=['المكان','الزمان','الشخصيات','المشكلة','الحل'],MAP=['الطريق إلى السوق','صباح أحد الأيام','الطحّان وولده','يريد أن يرضي كل الناس','رجع خجلان، وفقد حماره'];
+function storyMap(st){let n=0;put(st,`<h2>خريطة القصة</h2><p>قصة: الطحّان وولده وحمارهما</p><div class="mapq">${FIVE.map((x,i)=>`<div><b>${x}</b><button class="slot" data-i="${i}" aria-label="خانة ${x}">؟</button></div>`).join('')}</div><div class="tray">${shuffle([0,1,2,3,4]).map(i=>`<button class="chip" data-i="${i}">${MAP[i]}</button>`).join('')}</div><div class="fb"></div>`);
+ dnd(st,(c,s)=>{if(c.dataset.i===s.dataset.i){s.textContent=c.textContent;s.disabled=true;s.classList.add('ok');c.remove();$('.fb').textContent='';if(++n===5)win('s2');else yes()}else{shake(s);explain('mc'+c.dataset.i,'ms'+s.dataset.i)}});say('s1')}
+
+/* 6: sun and bear */
+const SUN=[['الصباح',272,84,'#cfeefb'],['الظهر',200,24,'#9fdcf5'],['المساء',62,112,'#f8b27a']],OMAR='#2f9e6a',KHALED='#d9822b';
+const bear=(x,y)=>`<g transform="translate(${x} ${y})" fill="#6a4a35"><ellipse cx="0" cy="22" rx="36" ry="24"/><circle cx="-34" cy="2" r="18"/><circle cx="-46" cy="-13" r="7"/><circle cx="-24" cy="-15" r="7"/><path d="M-22 40V56M22 40V56" stroke="#6a4a35" stroke-width="14" stroke-linecap="round"/><ellipse cx="-46" cy="7" rx="8" ry="6" fill="#d8b48f"/><circle cx="-37" cy="-2" r="2.5" fill="#fff"/><circle cx="-49" cy="4" r="2.4" fill="#123247"/></g>`;
+const wood=(sun,in_)=>`<svg class="film" viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="210" fill="${sun<0?'#dfe6ea':SUN[sun][3]}"/>${sun<0?'':`<circle cx="${SUN[sun][1]}" cy="${SUN[sun][2]}" r="19" fill="#ffc83d"/>`}<rect y="140" width="400" height="70" fill="#7cc06d"/><path d="M340 60V160" stroke="#87592f" stroke-width="20"/><g fill="#4d9a55"><circle cx="340" cy="42" r="36"/><circle cx="368" cy="66" r="24"/></g>${in_}</svg>`;
+const ANS=['قال لي: إياك أن تسافر مع صديق يتركك عند الخطر.','قال لي: شكرًا على الغداء.','قال لي: الغابة مكان جميل.'];
+function bearFilm(st){let i=0;const two=man2(150,112,.9,OMAR)+man2(205,112,.9,KHALED);
+ const frame=(sun,in_,below)=>{put(st,`<h2>درس في الصداقة</h2><p class="count">المشهد ${ar(i+1)} من ٥</p><div class="screen"><div id="show">${wood(sun,in_)}</div><p class="tale">${DATA.lines['g_'+i]}</p></div>${below}<div class="act"><button class="tool" id="hear">اسمع المشهد</button><button class="big" id="nx" hidden>المشهد التالي</button></div><div class="fb" style="margin-inline:auto"></div>`);$('#hear').onclick=()=>say('g_'+i);$('#nx').onclick=()=>{i++;step();say('g_'+i)}};
+ const step=()=>{st.onclick=st.onpointerdown=null;
+  if(i<3){frame(-1,two,`<div class="act" id="opts">${SUN.map((x,k)=>`<button class="opt" data-k="${k}">${x[0]}</button>`).join('')}</div>`);$$('#opts .opt').forEach(b=>b.onclick=()=>{if(+b.dataset.k===i){$('#show').innerHTML=wood(i,two+(i===2?bear(60,132):''));$$('#opts .opt').forEach(z=>z.disabled=true);b.classList.add('ok');$('.fb').textContent='';$('#nx').hidden=false;yes()}else{shake(b);explain('gt'+i)}})}
+  else if(i===3){const done=[0,0];const pic=()=>bear(60,132)+(done[0]?man2(318,64,.7,KHALED):'')+(done[1]?man2(250,176,.85,OMAR,{lie:1}):'');
+   frame(2,pic(),`<div class="gap" style="grid-template-columns:1fr 1fr;margin-top:.6rem">${['فوق الشجرة','على الأرض'].map((x,k)=>`<button class="slot" data-i="${k}" style="border-color:var(--ink)">${x}: ؟</button>`).join('')}</div><div class="tray"><button class="chip" data-i="1">عُمَر</button><button class="chip" data-i="0">خالد</button></div>`);
+   dnd(st,(c,s)=>{const k=+c.dataset.i;if(+s.dataset.i===k){done[k]=1;s.textContent=s.textContent.replace('؟',c.textContent);s.disabled=true;s.classList.add('ok');c.remove();$('#show').innerHTML=wood(2,pic());$('.fb').textContent='';if(done[0]&&done[1])$('#nx').hidden=false;yes()}else{shake(s);explain('gp'+k)}})}
+  else{frame(2,man2(150,112,.9,OMAR)+man2(230,112,.9,KHALED),`<p style="margin:.5rem 0 0;font-weight:700">بماذا أجاب عمر؟</p><div class="act" id="opts">${shuffle([0,1,2]).map(k=>`<button class="opt" data-k="${k}">${ANS[k]}</button>`).join('')}</div>`);$$('#opts .opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(!k){$$('#opts .opt').forEach(z=>z.disabled=true);b.classList.add('ok');card('g2');win('g_5','g2')}else{shake(b);explain('ga'+k)}})}};
+ step();say('g1','g_0')}
+
+/* 7 */
+const CASES=[['خالد تسلّق الشجرة، وترك صديقه وحده.',0],['عمر بقي هادئًا، وفكّر قبل أن يتصرّف.',1],['عمر عاتب صديقه بكلام لطيف.',1],['الطحّان غيّر رأيه مع كل كلام سمعه.',0],['وقع زميلك في الساحة، فضحكت ومشيت.',0],['أخطأت في حق صديقك، فاعتذرت له.',1]];
+function judge(st){const q=shuffle([0,1,2,3,4,5]);let i=0;const show=()=>{const k=q[i];put(st,`<h2>كرسي الناقد</h2><p class="count">الموقف ${ar(i+1)} من ٦</p><p class="verdict">${CASES[k][0]}</p><div class="act"><button class="opt" data-v="1" style="border-color:var(--alif)">تصرّف جميل</button><button class="opt" data-v="0" style="border-color:var(--hamza)">يحتاج إلى تصحيح</button></div><div class="fb" style="margin-inline:auto"></div><button class="big" id="nx" hidden style="align-self:center">الموقف التالي</button>`);
+  $('#nx').onclick=()=>{i++;hush();show()};
+  $$('.act .opt').forEach(b=>b.onclick=()=>{if(+b.dataset.v===CASES[k][1]){$$('.act .opt').forEach(z=>z.disabled=true);b.classList.add('ok');$('.verdict').insertAdjacentHTML('beforeend',`<span class="stamp" style="color:var(--${CASES[k][1]?'alif':'hamza'})">${CASES[k][1]?'أحسنت!':'صحّح'}</span>`);card('j_'+k);if(i<5){$('#nx').hidden=false;yes('j_'+k)}else win('j_'+k,'j2')}else{shake(b);explain('j_'+k)}})};show();say('j1')}
+
+/* 8: the hadith is read in the book, never by the machine voice */
+const CLUE=[['بلد على ساحل البحر',0],['زمن بني إسرائيل',1],['المقترض، وصاحب المال',2],['جاء موعد السداد، ولم يجد مركبًا',3],['وضع الدنانير ورسالة في خشبة، ورماها في البحر',4]];
+function honest(st){const q=shuffle([0,1,2,3,4]);let i=0;const at=()=>74-i*13;
+ put(st,`<h2>خشبة المقترض الأمين</h2><div class="book"><p style="margin:0 0 .4rem"><b>افتح كتابك على صفحة ١٠٦</b>، واقرأ القصة بنفسك أو مع أحد والديك. رواها البخاري.</p><p style="margin:0;font-size:1.05rem">من معجم الكتاب: <b>زَجَّجَ مَوْضِعَهَا</b>: سدّه. <b>أَجَلٍ مُسَمًّى</b>: وقت محدّد.</p></div><button class="big" id="read" style="align-self:flex-start">قرأتها، هيا نلعب</button><div class="fb"></div>`);
+ const show=()=>{const k=q[i];put(st,`<h2>خشبة المقترض الأمين</h2><p class="count">البطاقة ${ar(i+1)} من ٥</p><div class="sea"><span class="shore"></span><svg class="wood" style="left:${at()}%" viewBox="0 0 100 44" aria-hidden="true"><rect x="2" y="10" width="96" height="26" rx="12" fill="#9a6535"/><ellipse cx="90" cy="23" rx="8" ry="13" fill="#d9a872"/><path d="M14 18H60M20 28H70" stroke="#6b4a2f" stroke-width="3"/></svg></div><p class="verdict">${CLUE[k][0]}</p><div class="act">${FIVE.map((x,j)=>`<button class="opt" data-k="${j}">${x}</button>`).join('')}</div><div class="fb" style="margin-inline:auto"></div>`);
+  $$('.act .opt').forEach(b=>b.onclick=()=>{if(+b.dataset.k===CLUE[k][1]){$$('.act .opt').forEach(z=>z.disabled=true);b.classList.add('ok');$('.fb').textContent='';i++;$('.wood').style.left=(i===5?6:at())+'%';if(i<5){yes();quiet().then(()=>{if(b.isConnected)show()})}else win('h3')}else{shake(b);explain('hx'+k)}})};
+ $('#read').onclick=()=>{show();say('h2')};say('h1')}
+
+/* 9 */
+const MAKE=[['متى حدثت قصتك؟',['صباح مشمس','ليلة مقمرة','يوم ماطر']],['من بطل قصتك؟',['ولد شجاع','أرنب صغير','رائد فضاء']],['إلى أين خرج؟',['غابة بعيدة','شاطئ البحر','قمة جبل']],['ما المشكلة؟',['ضاع منه الطريق','سمع صوتًا غريبًا','وجد صندوقًا مغلقًا']],['ما الحل المناسب؟',['سأل رجلًا حكيمًا','اقترب بهدوء','بحث عن المفتاح']]];
+function maker(st){let p=[];const show=()=>{const s=p.length,end=s===5;put(st,`<h2>${end?'قصتك جاهزة!':'اصنع قصتك'}</h2><p class="count">${end?'من تأليفك أنت':`الخطوة ${ar(s+1)} من ٥: ${FIVE[[1,2,0,3,4][s]]}`}</p><div class="postcard">${p.map((k,i)=>`<span data-p="${i}">${DATA.lines['y'+i+k]}</span> `).join('')}${end?'':'<i>…</i>'}</div>${end?`<div class="act"><button class="big" id="play">اسمع قصتك</button><button class="tool" id="more">اصنع قصة أخرى</button></div>`:`<p style="margin:.7rem 0 0;font-weight:700">${MAKE[s][0]}</p><div class="act" id="opts">${MAKE[s][1].map((x,k)=>`<button class="opt" data-k="${k}">${x}</button>`).join('')}</div>`}<div class="fb"></div>`);
+  if(end){const tell=()=>p.map((k,i)=>['y'+i+k,()=>$$('.postcard span').forEach((x,j)=>x.classList.toggle('now',j===i))]);const off=['y2',()=>$$('.postcard span').forEach(x=>x.classList.remove('now'))];$('#play').onclick=()=>say(...tell());$('#more').onclick=()=>{p=[];hush();show();say('y1')};win(...tell(),off);return}
+  $$('#opts .opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(s===4&&k!==p[3]){shake(b);explain('yx'+p[3]);return}p.push(k);climb(2);show();if(p.length<5)say('y'+s+k)})};show();say('y1')}
+
+/* 10 */
+const EXAM=[['أي عنصر يجيب عن سؤال: متى؟','الزمان',['المكان','الشخصيات'],'متى تسأل عن الوقت.'],['ما العقدة في القصة؟','المشكلة التي تواجه البطل',['اسم الكاتب','صورة الغلاف'],'وبعدها يأتي الحل.'],['لماذا ذهب الطحّان وولده إلى السوق؟','ليبيعا الحمار',['ليشتريا الطعام','ليزورا المسافر'],'لعلهما يجدان من يشتريه.'],['ما سبب غرق الحمار؟','فزع من صياح الناس، فقفز في النهر',['كان مريضًا','نام في الطريق'],'وكان ذلك فوق الجسر.'],['ما العبرة من قصة الطحّان؟','إرضاء كل الناس لا يمكن',['السوق بعيد','الحمار لا يحب النهر'],'حاول أن يرضي الجميع، فلم يرضِ أحدًا.'],['ما معنى: أَرْدَفَ ابْنَهُ؟','أركبه خلفه',['حمله على كتفه','أنزله إلى الأرض'],'فصارا راكبين معًا.'],
+['متى تناول عمر وخالد الغداء؟','بعد صلاة الظهر',['قبل الفجر','عند المغيب'],'أدّيا الصلاة، ثم جلسا للغداء.'],['ما العبرة من قصة «درس في الصداقة»؟','الصديق الحقيقي لا يترك صاحبه',['الدببة تتكلم','تسلّق الأشجار سهل'],'وهذا ما نبّه إليه عمر.'],['«الغابة» في قصة عمر وخالد هي:','المكان',['الزمان','الحل'],'وتجيب عن سؤال: أين؟'],['ما مشكلة المقترض الأمين؟','لم يجد مركبًا يوم السداد',['نسي المال في بيته','لم يعرف صاحب المال'],'ثم أرسل المال في الخشبة.'],['ما معنى: أَجَلٍ مُسَمًّى؟','وقت محدّد',['اسم جميل','مكان بعيد'],'كما في المعجم المساعد.'],['بأي سؤال نعرف العبرة من القصة؟','لماذا؟',['أين؟','متى؟'],'لماذا حُكيت لنا القصة؟']];
+function exam(st){const q=shuffle(EXAM).slice(0,8);let i=0,s=0;
+ put(st,`<h2>ليلة العرض</h2><div class="stars8">${'<span>★</span>'.repeat(8)}</div><div id="qz" style="margin-top:.8rem"><p>ثمانية أسئلة، ولكل سؤال محاولة واحدة. ست نجوم تكفي لتحصل على الشهادة.</p><button class="big" id="b">ابدأ العرض</button></div>`);
+ const z=$('#qz');const show=()=>{const [t,a,w,ex]=q[i];put(z,`<p class="count">السؤال ${ar(i+1)} من ${ar(8)}</p><h2 style="font-size:clamp(1.3rem,3.6vw,1.9rem);line-height:1.6">${t}</h2><div class="row" id="opts">${shuffle([a,...w]).map(x=>`<button class="opt" style="font-size:1.25rem">${x}</button>`).join('')}</div><div class="fb"></div><button class="big" id="nx" hidden>${i<7?'السؤال التالي':'أظهر النتيجة'}</button>`);
+  $$('#opts button').forEach(b=>b.onclick=()=>{const ok=b.textContent===a;$$('#opts button').forEach(y=>{y.disabled=true;if(y.textContent===a)y.classList.add('ok')});if(ok){$$('.stars8 span')[s++].classList.add('on');climb();chime();$('.fb').textContent='صحيح. '+ex}else{b.classList.add('no');explain('z'+EXAM.indexOf(q[i]))}$('#nx').hidden=false;$('#nx').focus({preventScroll:true})});
+  $('#nx').onclick=()=>{i++;hush();i<8?show():result()}};
+ const result=()=>{if(s>=6){finish();party();const stars=s===8?3:s===7?2:1;put(st,`<div class="cert"><div class="stars" aria-label="${ar(stars)} من ٣ نجوم">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><h2>شهادة مخرج القصص</h2><p>يُشهد بأن البطل</p><input id="nm" aria-label="اسم الطالب" placeholder="اكتب اسمك هنا" autocomplete="off"><p>أتقن درس «عناصر القصة»<br>ونتيجته <strong>${ar(s)} من ٨</strong></p><div class="row noprint"><button class="big" id="pr">اطبع الشهادة</button><button class="tool" id="re">أعد الاختبار</button></div></div><p class="noprint" style="margin:1rem auto;text-align:center">بقي لك في كتابك: املأ خرائط القصص بخطك في الصفحات ١٠٧ و١١٠ و١١٤، ثم احكِ لعائلتك القصة التي أعجبتك.</p>`);{const nm=$('#nm');try{nm.value=localStorage.hamzaName||''}catch(e){}nm.value=nm.value||/*NAME*/'';nm.oninput=()=>{try{localStorage.hamzaName=nm.value}catch(e){}}}try{const K='qapps-learn-done',a=JSON.parse(localStorage.getItem(K)||'[]'),k='arabic-grade-5/anasir-qissa';if(!a.includes(k)){a.push(k);localStorage.setItem(K,JSON.stringify(a))}}catch(e){}$('#pr').onclick=()=>print();say('e2')}
+  else{put(st,`<h2>أجبت عن ${ar(s)} من ٨</h2><p>تحتاج إلى ست نجوم. راجع مفاتيح القصة، ثم عد إلى العرض.</p><div class="row"><button class="big" id="bk">إلى المفاتيح</button><button class="tool" id="re">أعد الاختبار</button></div>`);$('#bk').onclick=()=>go(1);say('e3')}$('#re').onclick=()=>go(9)};
+ $('#b').onclick=()=>{hush();show()};say('e1')}
+
+const scenes=[cover,keysGame,film,order,storyMap,bearFilm,judge,honest,maker,exam];
+/* ---------- the station fills the screen ----------
+   All sizes are in rem, so one number (the root size) makes a station larger or smaller. It is chosen when a station opens
+   and when the tablet is turned; the station is not drawn again, so the child keeps the place. During a game it never grows. */
+/* back button: the station before this one */
+$('#next').insertAdjacentHTML('beforebegin','<button id="prev">السابق</button>');
+$('#prev').onclick=()=>{if(cur>0)go(cur-1)};
+/* full screen: the same button opens and closes it. iPhone does not allow it for web pages, so there the button is not shown */
+{const el=document.documentElement,ask=el.requestFullscreen||el.webkitRequestFullscreen,leave=document.exitFullscreen||document.webkitExitFullscreen,on=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ if(ask&&leave&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){
+  $('#mute').insertAdjacentHTML('afterend','<button class="tool" id="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>');
+  const b=$('#full'),draw=()=>{const f=on();$('path',b).setAttribute('d',f?'M9 4V9H4M15 4V9H20M9 20V15H4M15 20V15H20':'M4 9V4H9M20 9V4H15M4 15V20H9M20 15V20H15');$('span',b).textContent=f?'تصغير الشاشة':'ملء الشاشة';b.setAttribute('aria-label',f?'الخروج من ملء الشاشة':'ملء الشاشة');b.title=b.getAttribute('aria-label')};
+  b.onclick=()=>{const p=on()?leave.call(document):ask.call(el);p&&p.catch&&p.catch(()=>{})};
+  for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{draw();for(const ms of [60,450])setTimeout(()=>dispatchEvent(new Event('refit')),ms)});draw()}}
+
+{const root=document.documentElement,touch=matchMedia('(pointer:coarse)').matches;let px=16,at=-1,w0=0,h0=0;
+ const over=room=>{const s=$('#stage');s.style.paddingBottom=room?`calc(1.5rem + ${room}px)`:'';const r=root.scrollHeight>innerHeight+1||root.scrollWidth>root.clientWidth+1||$('header').scrollWidth>root.clientWidth+1;s.style.paddingBottom='';return r};
+ const best=(lo,hi,room)=>{for(let p=hi;p>=lo;p-=.5){root.style.fontSize=p+'px';if(!over(room))return p}return 0};
+ const fit=again=>{const m=Math.min(innerWidth,innerHeight),sideways=innerWidth>innerHeight&&innerHeight<480,low=sideways?12:innerWidth<600?14:13.5;
+  let hi=sideways?14:touch?Math.max(16,Math.min(23,m/33)):16;if(again)hi=Math.min(hi,px);const y=scrollY;
+  px=best(Math.min(16,hi),hi,again?0:80)||best(low,Math.min(16,hi),0)||(sideways?13:Math.min(hi,15));root.style.fontSize=px+'px';
+  root.style.setProperty('--foot',$('footer').offsetHeight+'px');if(again)scrollTo(0,y);w0=innerWidth;h0=innerHeight};
+ new MutationObserver(()=>{const same=at===cur;at=cur;$('#prev').hidden=cur===0;fit(same)}).observe($('#stage'),{childList:true});
+ /* the keyboard and the browser's own bars also change the height: only a real turn or a new window size counts */
+ addEventListener('resize',()=>{if(innerWidth===w0&&(Math.abs(innerHeight-h0)<130||document.activeElement?.tagName==='INPUT'))return;fit(false);if($('.teach'))$('.teach').scrollIntoView({block:'nearest'})});
+ addEventListener('refit',()=>{if(innerWidth!==w0||innerHeight!==h0)fit(false)});
+ document.fonts&&document.fonts.ready.then(()=>fit(false))}
+go(0);
+</script>
+</body>
+</html>

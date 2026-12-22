@@ -250,39 +250,48 @@ LESSONS["man-usadiq"] = dict(
     title=("The poem: Whom shall I befriend?", "قصيدة: من أصادق؟"),
     short=("The poem: Whom shall I befriend? (interactive, in Arabic)", "قصيدة: من أصادق؟ (درس تفاعلي بالصوت)"),
     level=("Grade 5", "الصف الخامس"))
+LESSONS["anasir-qissa"] = dict(track="arabic-grade-5", unit="u1", n=6, interactive=True, img="anasir-qissa", minutes=25,
+    title=("The elements of a story", "عناصر القصة"),
+    short=("The elements of a story (interactive, in Arabic)", "عناصر القصة (درس تفاعلي بالصوت)"), level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
-    dict(slug="programming", icon="💻", name=("Programming", "البرمجة"),
+    dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
          units=[dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3"])],
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
-    dict(slug="data-structures", icon="🧱", name=("Data structures", "Data Structures (هياكل البيانات)"),
+    dict(slug="data-structures", group="uni", icon="🧱", name=("Data structures", "Data Structures (هياكل البيانات)"),
          blurb=("How data is stored so a program can reach it fast.", "كيف تُخزَّن البيانات ليصل إليها البرنامج بسرعة."),
          units=[dict(key="hash", name=("Hash tables", "Hash Tables"),
                      lessons=["hash-tables-1", "hash-tables-2", "hash-tables-3"])],
          more=("More units are coming: stacks, queues, linked lists, trees…", "وحدات قادمة: Stack، Queue، Linked List، Tree…")),
-    dict(slug="teach-me", icon="💡", name=("Teach me", "ثقّفني"),
+    dict(slug="teach-me", group="misc", icon="💡", name=("Teach me", "ثقّفني"),
          blurb=("Big ideas in short stories: artificial intelligence and more.", "أفكار كبيرة بحكايات قصيرة: الذكاء الاصطناعي وغيره."),
          units=[dict(key="tm", name=None, lessons=["turtle-black-box", "claude-usage-limits"])]),
-    dict(slug="arabic-grade-5", icon="📖", name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
+    dict(slug="arabic-grade-5", group="school", icon="📖", name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
                 "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
-         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf", "man-usadiq"])],
+         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf", "man-usadiq", "anasir-qissa"])],
          gift=("These lessons are a gift to my dear son, <b>Moaaz Abdulmohsen Almalawi</b>", "هذه الدروس هدية لابني الغالي <b>معاذ عبدالمحسن الملعوي</b>"),
          notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI), based on the textbook “Lughati Al-Jamilah”. The idea began when my son Moaaz asked me for lessons to help him study, so I made these for him and shared them here in the hope that they help other children too. Arabic is not my field, so mistakes are possible: please keep the textbook and the teacher as the reference. If you find a mistake or have a comment, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI)، بالاستناد إلى كتاب «لغتي الجميلة». بدأت الفكرة حين طلب مني ابني معاذ دروسًا تساعده على المذاكرة، فأعددتها له، ونشرتها هنا لعلها تفيد أبناءكم أيضًا. واللغة العربية ليست مجال تخصصي، فقد يقع فيها خطأ؛ لذلك نرجو الانتباه، ويبقى الكتاب والمعلم هما المرجع. وإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>، ولكم الشكر."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
-    dict(slug="labs", icon="🧪", name=("Interactive labs", "المختبرات التفاعلية"),
+    dict(slug="labs", group="misc", icon="🧪", name=("Interactive labs", "المختبرات التفاعلية"),
          blurb=("Try it with your own hands: draw with commands and watch the program run.", "جرّب بيدك: ارسم بالأوامر وشاهد البرنامج يعمل."),
          units=[], labs=True),
 ]
 TRACK = {t["slug"]: t for t in TRACKS}
+# the Learn page shows the tracks in three sections (every track needs one of these groups)
+GROUPS = [("school", "🎒", ("Before university", "ما قبل الجامعة"), ("For school pupils", "دروس لطلاب المدارس")),
+          ("uni", "🎓", ("University", "المرحلة الجامعية"), ("For university students, such as data structures", "دروس لطلاب الجامعة، مثل هياكل البيانات")),
+          ("misc", "✨", ("Miscellaneous", "منوعات"), ("General knowledge, explainers and experiments for everyone", "تثقيف وشروحات وتجارب للجميع"))]
+assert all(t["group"] in [g[0] for g in GROUPS] for t in TRACKS)
 
 LEARN_CSS = """<style>
 .ln-hero{background:linear-gradient(135deg,var(--night),#23395b);color:var(--on-night);border-radius:var(--radius);padding:clamp(22px,4vw,40px)}
 .ln-hero h1{color:#fff;margin:0 0 8px}.ln-hero p{color:var(--on-night-muted);margin:0;font-size:clamp(16px,1.6vw,19px);max-width:42em}
-.ln-tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+.ln-group{padding:0;margin-top:40px}.ln-group h2{margin:0;font-size:clamp(23px,3vw,29px)}.ln-group>p{margin:2px 0 0;color:var(--muted);font-size:16px}
+.ln-tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:14px}
 .ln-track{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
 .ln-track:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);color:var(--ink)}
 .ln-track .ic{font-size:32px;line-height:1}.ln-track b{font-size:20px}.ln-track small{color:var(--muted);font-size:15px;line-height:1.6}
@@ -477,17 +486,19 @@ def track_count(t):
 
 
 def page_hub(render, crumbs, esc):
-    cards = []
+    cards = {g[0]: [] for g in GROUPS}
     for t in TRACKS:
         soon = not t.get("labs") and not track_lessons(t)
-        cards.append(f'''<a class="ln-track" href="/learn/{t["slug"]}/"><span class="ic" aria-hidden="true">{t["icon"]}</span>
+        cards[t["group"]].append(f'''<a class="ln-track" href="/learn/{t["slug"]}/"><span class="ic" aria-hidden="true">{t["icon"]}</span>
   <b>{_t(*t["name"])}</b><small>{_t(*t["blurb"])}</small><span class="cnt{' soon' if soon else ''}">{track_count(t)}</span></a>''')
+    sections = "".join(f'''<section class="ln-group" id="{key}" aria-labelledby="h-{key}"><h2 id="h-{key}"><span aria-hidden="true">{icon}</span> {_t(*name)}</h2><p>{_t(*sub)}</p>
+  <div class="ln-tracks">{"".join(cards[key])}</div></section>''' for key, icon, name, sub in GROUPS)
     body = f'''{crumbs([("Home", "الرئيسية", "/"), ("Learn", "تعلّم", None)])}
 <section class="section"><div class="container">
   <div class="ln-hero"><h1>{_t("Learn for free, step by step", "تعلّم مجانًا، خطوة بخطوة")}</h1>
   <p>{_t("Short video lessons and hands-on labs that work on your phone. No sign-up, no ads.",
          "دروس قصيرة بالفيديو، وتجارب تفاعلية تعمل في الجوال. بلا تسجيل، وبلا إعلانات.")}</p></div>
-  <div class="ln-tracks">{"".join(cards)}</div>
+  {sections}
 </div></section>{LEARN_JS}'''
     return render("/learn/", "Learn — Q Apps", "تعلّم — كيو آبز",
                   "Free lessons from Q Apps: programming, data structures, Grade 5 Arabic, short explainers and interactive labs. In Arabic and English, no sign-up.",
