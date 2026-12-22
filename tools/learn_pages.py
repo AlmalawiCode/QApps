@@ -221,6 +221,18 @@ LESSONS.update({
                ("With the step-by-step button we find the mistake and fix it. This is called debugging", "بزر «خطوة بخطوة» نجد الخطأ ونصلحه، وهذا اسمه debugging")],
         challenge=("A rectangle with two long sides and two short sides, like a door. Hint: forward 400, turn 90, forward 200, turn 90… then once more.",
                    "مستطيل له ضلعان طويلان وضلعان قصيران، مثل الباب. تلميح: تقدّم 400، استدر 90، تقدّم 200، استدر 90… ثم مرة أخرى.")),
+    "turtle-ep4": dict(
+        track="programming", unit="turtle", n=4,
+        title=("Episode 4: the long code problem… and the answer: repeat", "الحلقة 4: مشكلة الكود الطويل… والحل: كرّر"),
+        short=("The long code problem, and the answer: repeat", "مشكلة الكود الطويل… والحل: كرّر"),
+        desc=("Eight commands for one square is long and tiring. This episode shows the “repeat” command: the same square from three commands only.",
+              "ثمانية أوامر لمربع واحد كود طويل ومتعب. في هذه الحلقة نتعرّف على الأمر «كرّر»: المربع نفسه بثلاثة أوامر فقط."),
+        video={"boys": "XBXPDqw2rXU", "girls": "WBnumtjOZXo"}, minutes=9, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("Long code is boring, and it is easy to make a mistake in it", "الكود الطويل مملّ، وسهل أن نخطئ فيه"),
+               ("The “repeat” command, the loop, repeats what is inside it as many times as we write", "الأمر «كرّر»، أي الحلقة، يكرّر ما في داخله بالعدد الذي نكتبه"),
+               ("The same idea lives in other languages: REPEAT in Logo, and for in Python", "الفكرة نفسها في لغات أخرى: REPEAT في لوغو، و for في بايثون")],
+        challenge=("A pentagon, a shape with five sides, with the repeat command. Hint: repeat five times. And how many degrees to turn? Divide 360 by 5.",
+                   "شكل خماسي له خمسة أضلاع، بالأمر «كرّر». تلميح: كرّر خمس مرات. وكم درجة تستدير؟ اقسم 360 على 5.")),
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
@@ -266,7 +278,7 @@ LESSONS["tawasul-shafahi"] = dict(track="arabic-grade-5", unit="u1", n=9, intera
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
-         units=[dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3"])],
+         units=[dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
