@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="درس تفاعلي بالصوت للصف الخامس الابتدائي: قصة، وميزان الحركات، وألعاب، وإملاء، واختبار مع شهادة.">
+<link rel="canonical" href="https://qeuapps.com/learn/arabic-grade-5/hamza-on-waw/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="الهمزة المتوسطة على الواو: درس تفاعلي للصف الخامس"><meta property="og:description" content="درس تفاعلي بالصوت للصف الخامس الابتدائي: قصة، وميزان الحركات، وألعاب، وإملاء، واختبار مع شهادة."><meta property="og:url" content="https://qeuapps.com/learn/arabic-grade-5/hamza-on-waw/"><meta property="og:image" content="https://qeuapps.com/assets/img/learn/hamza-on-waw.jpg">
+<title>الهمزة المتوسطة على الواو: درس تفاعلي للصف الخامس — Q Apps</title>
+<style>
+@font-face{font-family:"BalooL";font-weight:400 800;font-display:swap;src:url(/assets/fonts/learn/BalooL.woff2) format("woff2")}
+@font-face{font-family:"NaskhL";font-weight:400 700;font-display:swap;src:url(/assets/fonts/learn/NaskhL.woff2) format("woff2")}
+
+:root{color-scheme:light;
+ --sky:#d9eff3;--paper:#f8fdfd;--ink:#123247;--soft:#4b6a7b;--line:#a9ced7;
+ --hamza:#e5402f;--alif:#13804f;--waw:#6c42c4;--ya:#b36b00;--suk:#5d7683;
+ --alif-t:#d3f1e0;--waw-t:#e7defb;--ya-t:#ffe7ba;--suk-t:#e0e9ed;--sun:#ffc83d;
+ --ui:"BalooL","Noto Kufi Arabic",Tahoma,sans-serif;--word:"NaskhL","Noto Naskh Arabic","Traditional Arabic",serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--sky);color:var(--ink);font:500 1.15rem/1.75 var(--ui);display:flex;flex-direction:column;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--hamza);outline-offset:3px}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem;flex-wrap:wrap}
+header strong a{color:inherit}
+.load .face{position:relative}.load .face::after{content:"";position:absolute;inset:auto auto -.2rem -.3rem;width:1.7rem;height:1.7rem;border:4px solid #5d8194;border-top-color:var(--sun);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+header strong{font-weight:800;font-size:1.1rem}
+nav{display:flex;gap:.4rem;flex:1;justify-content:center}
+nav button{width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-weight:700;padding:0;line-height:1}
+nav button.done{background:var(--sun);border-color:var(--sun)}
+nav button[aria-current]{border:4px solid var(--ink)}
+.tool{border:2px solid var(--line);background:var(--paper);border-radius:1rem;padding:.2rem .9rem;font-weight:700;min-height:2.6rem}
+main{flex:1;width:100%;max-width:60rem;margin:auto;padding:.5rem 1.2rem 1.5rem;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(2.6rem,8vw,4.8rem);line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.3;margin:0 0 .3rem;font-weight:800;text-wrap:balance}
+p{margin:.3rem 0 1rem;max-width:42rem}
+.src{color:var(--soft);font-size:1rem}
+.w{font-family:var(--word);font-weight:600;line-height:2}
+.big{border:0;border-radius:1.4rem;background:var(--ink);color:#fff;font-weight:700;font-size:1.3rem;padding:.6rem 1.8rem;box-shadow:0 5px 0 #06202f}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #06202f}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.opt{border:3px solid var(--line);background:var(--paper);border-radius:1.2rem;padding:.3rem 1.3rem;min-height:3.6rem;font-size:1.6rem}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.ok{background:var(--alif-t)!important;border-color:var(--alif)!important}
+.no{background:#fde0dc!important;border-color:var(--hamza)!important;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.fb{min-height:3.6rem;margin-top:.8rem;font-size:1.15rem;max-width:44rem}
+.fb b{font-family:var(--word);font-size:1.3em}
+.count{font-weight:700;color:var(--soft)}
+/* footer: the character speaks */
+footer{position:sticky;bottom:0;background:var(--ink);color:#fff;display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem;z-index:3}
+footer .face{width:4.6rem;flex:none;margin-top:-2.2rem}
+#cap{flex:1;margin:0;max-width:none;min-height:3.6rem;display:flex;align-items:center;line-height:1.7;font-size:1.35rem}
+footer button{border:2px solid #5d8194;background:transparent;border-radius:1rem;padding:.2rem 1rem;min-height:2.9rem;font-weight:700;flex:none}
+footer #next.go{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.ham .body{fill:none;stroke:var(--hamza);stroke-width:23;stroke-linecap:round;stroke-linejoin:round}
+.talk .ham{animation:talk .45s infinite alternate ease-in-out}
+@keyframes talk{to{transform:translateY(-5px) rotate(-3deg)}}
+/* cover */
+.cover{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center}
+.chairs{display:flex;justify-content:center;align-items:flex-end;gap:clamp(.8rem,3vw,2rem);position:relative;padding-top:8.5rem;border-bottom:8px solid var(--ink)}
+.chairs i{font:700 clamp(5rem,13vw,8.5rem)/1.35 var(--word);font-style:normal;display:block;height:1.25em;overflow:visible}
+.cA{color:var(--alif)}.cW{color:var(--waw)}.cY{color:var(--ya)}
+.chairs .ham{position:absolute;top:0;width:6rem;inset-inline-start:calc(50% - 3rem);animation:hop 5s infinite ease-in-out}
+@keyframes hop{0%,15%{transform:translate(9rem,0)}35%,85%{transform:translate(0,2.2rem)}100%{transform:translate(9rem,0)}}
+/* sentences */
+.sent{font:600 clamp(1.8rem,5.4vw,3rem)/2 var(--word);display:flex;flex-wrap:wrap;gap:0 .15em;margin:.6rem 0}
+.sent button{border:0;background:none;border-radius:.8rem;padding:0 .22em;border-bottom:4px dotted var(--line)}
+.sent button:hover{background:var(--paper)}
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;align-items:end;margin:1rem 0}
+.step{border-radius:1.2rem 1.2rem 0 0;padding:.7rem .5rem;text-align:center;display:flex;flex-direction:column;border-bottom:8px solid currentColor;transition:opacity .4s}
+.step b{font-size:1.4rem}.step .w{font-size:2.6rem;line-height:1.5}
+.step .seat{margin-top:auto;font-size:1rem;font-weight:700}
+.kasra{background:var(--ya-t);color:#7d4a00}.damma{background:var(--waw-t);color:#4e2a9c}.fatha{background:var(--alif-t);color:#0c6039}.sukun{background:var(--suk-t);color:#3f5662}
+/* scale */
+.scale{width:100%;max-width:36rem;display:block;margin:0 auto}
+.scale g{transition:transform .9s cubic-bezier(.34,1.4,.64,1)}
+.scale text{text-anchor:middle;font-family:var(--ui)}
+.bench{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;align-items:center}
+.bench .w.show{font-size:3.6rem;margin:0;line-height:1.9}
+.pick{margin-bottom:.8rem}.pick span{display:block;font-weight:700}
+.pick .opt{font-size:1.15rem;padding:.1rem .9rem;min-height:2.9rem}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin:.8rem 0}
+.case{background:var(--paper);border:3px solid var(--line);border-radius:1.3rem;padding:.8rem 1rem;text-align:start;transition:.3s}
+.case.hot{border-color:var(--waw);background:var(--waw-t)}
+.case .w{font-size:2.2rem;display:block;line-height:1.8}
+.case ul{margin:0;padding:0;list-style:none;font:600 1.5rem/1.9 var(--word);color:var(--waw)}
+/* chairs game */
+.letters{font:600 clamp(3rem,10vw,5rem)/1.9 var(--word);letter-spacing:.12em;margin:0 auto;text-align:center}
+.letters em{font-style:normal;color:var(--hamza)}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:36rem;margin:.5rem auto;width:100%}
+.seats button{border:4px solid currentColor;border-radius:1.4rem;background:var(--paper);font:700 4rem/1.7 var(--word);padding:0}
+.seats small{display:block;font:700 1.1rem/1.6 var(--ui);padding-bottom:.5rem}
+.type{font:600 2.4rem/1.8 var(--word);width:min(100%,18rem);border:3px solid var(--ink);border-radius:1.2rem;background:#fff;text-align:center;padding:0 .5rem}
+/* certificate */
+.cert{background:var(--paper);border:10px double var(--waw);border-radius:1.6rem;padding:1.6rem;text-align:center;max-width:40rem;margin:auto}
+.cert p{margin-inline:auto}
+.cert input::placeholder{color:var(--soft);font-size:1.5rem}
+.cert input{font:800 2.4rem/1.6 var(--ui);text-align:center;border:0;border-bottom:3px dotted var(--line);background:none;width:min(100%,20rem);color:var(--hamza)}
+.cert .row{justify-content:center}
+.stars{font-size:2.6rem;letter-spacing:.2em;color:#d99500;line-height:1.3}
+@media(max-width:46rem){
+ .cover,.bench{grid-template-columns:1fr;gap:1rem}
+ .cases{grid-template-columns:1fr;gap:.6rem}
+ .ladder{gap:.35rem}.step b{font-size:1.05rem}.step .seat{font-size:.85rem}
+ header{padding:.6rem .8rem;gap:.5rem}header strong{flex:1}nav{order:3;flex-basis:100%;gap:.25rem}nav button{width:2rem;height:2rem;font-size:.95rem}
+ main{justify-content:flex-start}
+ footer{flex-wrap:wrap;padding:.5rem .8rem;gap:.5rem}footer .face{width:3.4rem;margin-top:-1.2rem}#cap{flex:1 1 70%;font-size:1.02rem}footer button{flex:1}
+}
+@media(max-width:46rem){
+ main{padding-bottom:2.5rem}
+ .bench{gap:0}.scale{max-width:14.5rem}.bench .w.show{font-size:2.6rem;line-height:1.6}.bench .count{margin:0}
+ .pick{margin-bottom:.4rem}.pick .row{gap:.4rem;flex-wrap:nowrap}.pick .opt{padding:.1rem .3rem;font-size:1.05rem;flex:1;min-width:0}
+ .case{display:grid;grid-template-columns:1fr auto;align-items:center;padding:.4rem .9rem;line-height:1.5}.case br{display:none}.case{padding:0 .9rem}.cases{gap:.35rem;margin:.3rem 0}#sw{font-size:2.1rem!important;line-height:1.5!important}.case .w{grid-column:2;grid-row:1;font-size:1.5rem;line-height:1.7}.case ul{line-height:1.5;font-size:1.3rem}.case ul{grid-column:1/-1;display:flex;gap:1rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,footer,.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+ <strong><a href="/learn/arabic-grade-5/">كل الدروس</a></strong>
+ <nav aria-label="محطات الدرس"></nav>
+ <button class="tool" id="mute" aria-pressed="false">الصوت: يعمل</button>
+</header>
+<main id="stage" aria-live="off"></main>
+<footer>
+ <div class="face" aria-hidden="true"></div>
+ <p id="cap" aria-live="polite">أهلًا بك! اضغط «ابدأ» لنسمع القصة.</p>
+ <button id="again">أعد الكلام</button>
+ <button id="next">التالي</button>
+</footer>
+<script>
+const DATA={"lines": {"c1": "أَهْلًا بِكَ مِنْ جَدِيدٍ يَا بَطَل! أَنَا الهَمْزَة، هَلْ تَذْكُرُنِي؟", "c2": "فِي الدَّرْسِ المَاضِي جَلَسْتُ عَلَى الأَلِف، لِأَنَّ الفَتْحَةَ كَانَتْ هِيَ الأَقْوَى.", "c3": "وَاليَوْمَ عِنْدِي كُرْسِيٌّ جَدِيد: كُرْسِيُّ الوَاو. هَيَّا نَعْرِفُ مَتَى أَجْلِسُ عَلَيْه.", "m1": "اِسْمَعْ هَذِهِ الجُمْلَة: يُؤْجَرُ المُسْلِمُ عَلَى إِمَاطَةِ الأَذَى عَنِ الطَّرِيق.", "m2": "فِي الجُمْلَةِ كَلِمَةٌ وَاحِدَةٌ أَجْلِسُ فِيهَا عَلَى وَاوٍ فِي وَسَطِ الكَلِمَة. هَلْ تَجِدُهَا؟ اِضْغَطْ عَلَيْهَا.", "m3": "أَحْسَنْت! هِيَ كَلِمَةُ: يُؤْجَرُ. أَنَا هُنَا فِي وَسَطِ الكَلِمَة، وَأَجْلِسُ عَلَى وَاو. لِذَلِكَ اسْمِي: الهَمْزَةُ المُتَوَسِّطَةُ عَلَى الوَاو.", "r1": "عَادَ الصَّيَّاد! فِي كُلِّ جُمْلَةٍ كَلِمَةٌ وَاحِدَةٌ فِيهَا هَمْزَةٌ مُتَوَسِّطَةٌ عَلَى وَاو. اِضْغَطْ عَلَيْهَا.", "r2": "وَانْتَبِه! بَعْضُ الكَلِمَاتِ فِيهَا هَمْزَةٌ فِي الوَسَط، لَكِنَّهَا عَلَى كُرْسِيٍّ آخَر.", "r3": "رَائِع! وَجَدْتَ كُلَّ الكَلِمَات. أَنْتَ صَيَّادٌ مَاهِر.", "l1": "قَبْلَ أَنْ نَسْتَعْمِلَ المِيزَان، تَعَالَ نَتَذَكَّرْ قُوَّةَ الحَرَكَات.", "l2": "تَخَيَّلِ الحَرَكَاتِ فِي مُسَابَقَةِ قُوَّة. الأَقْوَى هِيَ الكَسْرَة، ثُمَّ الضَّمَّة، ثُمَّ الفَتْحَة. أَمَّا السُّكُونُ فَهُوَ الأَضْعَف.", "l3": "وَكُلُّ حَرَكَةٍ لَهَا كُرْسِيٌّ يُنَاسِبُهَا. الكَسْرَةُ كُرْسِيُّهَا اليَاء، وَالضَّمَّةُ كُرْسِيُّهَا الوَاو، وَالفَتْحَةُ كُرْسِيُّهَا الأَلِف.", "l4": "دَوْرُكَ الآن: رَتِّبِ الحَرَكَاتِ مِنَ الأَقْوَى إِلَى الأَضْعَف.", "l5": "مُمْتَاز! لَاحِظْ أَنَّ الضَّمَّةَ أَقْوَى مِنَ الفَتْحَة، وَأَقْوَى مِنَ السُّكُون. وَهَذَا هُوَ سِرُّ دَرْسِ اليَوْم.", "b1": "هَذَا مِيزَانُنَا. عَلَى اليَمِينِ حَرَكَةُ الهَمْزَة، وَعَلَى اليَسَارِ حَرَكَةُ الحَرْفِ الَّذِي قَبْلَهَا.", "b2": "الكِفَّةُ الأَقْوَى تَنْزِل، وَهِيَ الَّتِي تَخْتَارُ الكُرْسِيّ.", "b3": "مِثَال: كَلِمَةُ مُؤَدَّبَة. الهَمْزَةُ مَفْتُوحَة، وَالمِيمُ قَبْلَهَا مَضْمُومَة. الضَّمَّةُ أَقْوَى مِنَ الفَتْحَة، وَكُرْسِيُّ الضَّمَّةِ هُوَ الوَاو. إِذَنْ أَجْلِسُ عَلَى الوَاو!", "b4": "دَوْرُكَ الآن. اِخْتَرْ حَرَكَةَ الهَمْزَة، ثُمَّ حَرَكَةَ الحَرْفِ الَّذِي قَبْلَهَا، وَشَاهِدِ المِيزَان.", "b5": "أَنْتَ خَبِيرُ المِيزَان! هَلْ لَاحَظْت؟ فِي كُلِّ مَرَّةٍ كَانَتِ الضَّمَّةُ هِيَ الفَائِزَة.", "q1": "وَهَذِهِ هِيَ القَاعِدَة: أَجْلِسُ عَلَى الوَاوِ إِذَا كَانَتِ الضَّمَّةُ هِيَ الأَقْوَى. وَهَذَا يَحْدُثُ فِي خَمْسِ حَالَات.", "q2": "الأُولَى: أَنَا مَضْمُومَة، وَمَا قَبْلِي مَضْمُوم. مِثْل: رُؤُوس.", "q3": "الثَّانِيَة: أَنَا مَضْمُومَة، وَمَا قَبْلِي مَفْتُوح. مِثْل: يَؤُمُّ النَّاس.", "q4": "الثَّالِثَة: أَنَا مَضْمُومَة، وَمَا قَبْلِي سَاكِن. مِثْل: مَسْؤُول.", "q5": "ضَعْ كُلَّ كَلِمَةٍ فِي حَالَتِهَا الصَّحِيحَة.", "q6": "مَا شَاءَ الله! الآنَ أَنْتَ تَعْرِفُ القَاعِدَةَ وَتَعْرِفُ سَبَبَهَا.", "w1": "أَهْلًا بِكَ فِي وَرْشَةِ الكَلِمَات! اِقْرَأِ السُّؤَالَ جَيِّدًا، ثُمَّ اخْتَرِ الإِجَابَةَ الصَّحِيحَة.", "w2": "عَمَلٌ مُتْقَن! أَنْهَيْتَ تَمَارِينَ الوَرْشَة.", "g1": "لُعْبَةُ الكَرَاسِيّ مِنْ جَدِيد! اِسْمَعِ الكَلِمَة، وَاخْتَرْ لِي الكُرْسِيَّ المُنَاسِب. اِنْتَبِه: الكَرَاسِيُّ الثَّلَاثَةُ كُلُّهَا فِي اللُّعْبَة!", "g2": "شُكْرًا لَك! وَجَدْتَ لِيَ الكُرْسِيَّ المُنَاسِبَ فِي كُلِّ كَلِمَة.", "d1": "وَقْتُ الإِمْلَاء! اِسْمَعِ الكَلِمَةَ جَيِّدًا، ثُمَّ اكْتُبْهَا. لَا تَحْتَاجُ إِلَى كِتَابَةِ الحَرَكَات.", "d2": "إِمْلَاءٌ جَمِيل! أَنْتَ كَاتِبٌ مَاهِر.", "e1": "وَصَلْنَا إِلَى الاِخْتِبَارِ الأَخِير. ثَمَانِيَةُ أَسْئِلَة. فَكِّرْ بِهُدُوء، وَتَذَكَّرِ المِيزَان.", "e2": "مَبْرُوكٌ يَا بَطَل! نَجَحْتَ فِي الاِخْتِبَار، وَهَذِهِ شَهَادَتُك.", "e3": "مُحَاوَلَةٌ جَيِّدَة! رَاجِعِ المِيزَانَ قَلِيلًا، ثُمَّ أَعِدِ الاِخْتِبَار. أَعْرِفُ أَنَّكَ سَتَنْجَح.", "p1": "أَحْسَنْت!", "p2": "إِجَابَةٌ صَحِيحَة!", "p3": "رَائِعٌ يَا بَطَل!", "p4": "مُمْتَاز!", "n1": "لَيْسَتْ هَذِه. حَاوِلْ مَرَّةً أُخْرَى.", "n2": "قَرِيب! فَكِّرْ مَرَّةً ثَانِيَة.", "n3": "تَذَكَّرِ المِيزَان، وَحَاوِلْ مِنْ جَدِيد.", "q7": "الرَّابِعَة: أَنَا سَاكِنَة، وَمَا قَبْلِي مَضْمُوم. مِثْل: مُؤْمِن.", "q8": "الخَامِسَة: أَنَا مَفْتُوحَة، وَمَا قَبْلِي مَضْمُوم. مِثْل: فُؤَاد.", "s1": "نُورَةُ طَالِبَةٌ مُؤَدَّبَةٌ وَذَكِيَّة.", "s2": "الحِفَاظُ عَلَى البِيئَةِ مَسْؤُولِيَّةُ الجَمِيع.", "s3": "زِيَادَةُ الطَّعَامِ تُؤَدِّي إِلَى السِّمَن.", "s4": "دَائِمًا مَا تَبْدَأُ قِصَصُ النَّجَاحِ بِرُؤْيَة.", "s5": "يَفْحَصُ الطَّبِيبُ رُؤُوسَ المَوَالِيد.", "s6": "الرِّيَاضَةُ تُسْعِدُ النُّفُوسَ وَتَمْلَؤُهَا بَهْجَة.", "s7": "نَقْصُ الأَكْلِ يُؤَثِّرُ عَلَى الصِّحَّة."}, "words": ["مُؤَدَّبَة", "مَسْؤُولِيَّة", "تُؤَدِّي", "المُؤْمِن", "رُؤُوس", "تَمْلَؤُهَا", "مُؤْمِن", "سُؤَال", "رَأْس", "بِئْر", "مَسْؤُول", "شُؤُون", "فَجْأَة", "ذِئْب", "رُؤْيَة", "دَؤُوب", "فُؤَاد", "مُؤْتَمَر", "يُؤَدِّبُ", "يَؤُمُّ", "تَبَاطُؤُكَ", "سَمَاؤُهَا", "شِتَاؤُهُ", "شِفَاؤُهُ", "خَطَؤُهُ", "يَسُوؤُهُ", "ضَوْؤُهَا"]}, SND={"c1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/c1.mp3?v=4e7215ac", "c2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/c2.mp3?v=425630ab", "c3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/c3.mp3?v=acdefe12", "m1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/m1.mp3?v=e74d1f63", "m2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/m2.mp3?v=cf81c5b3", "m3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/m3.mp3?v=ced3e63c", "r1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/r1.mp3?v=050b4b8c", "r2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/r2.mp3?v=fff72fbe", "r3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/r3.mp3?v=3e34e502", "l1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/l1.mp3?v=a091ed40", "l2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/l2.mp3?v=cdb0f0ec", "l3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/l3.mp3?v=18fb5faf", "l4": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/l4.mp3?v=589fe5b9", "l5": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/l5.mp3?v=0e421dfb", "b1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/b1.mp3?v=5d9cea30", "b2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/b2.mp3?v=c4242b03", "b3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/b3.mp3?v=1fe27df2", "b4": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/b4.mp3?v=3083d6b5", "b5": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/b5.mp3?v=bd6d92c1", "q1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/q1.mp3?v=2cdfd737", "q2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/q2.mp3?v=d0d0585f", "q3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/q3.mp3?v=961cb6a2", "q4": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/q4.mp3?v=a8c11532", "q5": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/q5.mp3?v=eb0ea245", "q6": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/q6.mp3?v=6b0935eb", "w1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/w1.mp3?v=8458a078", "w2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/w2.mp3?v=b4ee0697", "g1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/g1.mp3?v=2cbb43bf", "g2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/g2.mp3?v=657ed113", "d1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/d1.mp3?v=cefbc553", "d2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/d2.mp3?v=bc6df9ed", "e1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/e1.mp3?v=6176f6a2", "e2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/e2.mp3?v=46d459e3", "e3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/e3.mp3?v=badda055", "p1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/p1.mp3?v=9f4eae49", "p2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/p2.mp3?v=b17d6f57", "p3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/p3.mp3?v=f149c180", "p4": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/p4.mp3?v=8502b7bd", "n1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/n1.mp3?v=cd30dfb0", "n2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/n2.mp3?v=8ff15c38", "n3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/n3.mp3?v=6e424976", "q7": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/q7.mp3?v=2b5a20fa", "q8": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/q8.mp3?v=485d8281", "s1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/s1.mp3?v=09a1bc21", "s2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/s2.mp3?v=77b98b38", "s3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/s3.mp3?v=6ce8b842", "s4": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/s4.mp3?v=7f402c76", "s5": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/s5.mp3?v=5ecc4b93", "s6": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/s6.mp3?v=cc23227e", "s7": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/s7.mp3?v=b9e2505f", "word0": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word0.mp3?v=f1075e50", "word1": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word1.mp3?v=20f2bbd4", "word2": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word2.mp3?v=d6f7b16f", "word3": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word3.mp3?v=50bf2165", "word4": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word4.mp3?v=88d2b2b6", "word5": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word5.mp3?v=e786ef81", "word6": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word6.mp3?v=eb9a283f", "word7": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word7.mp3?v=d4571fd7", "word8": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word8.mp3?v=bd3843a6", "word9": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word9.mp3?v=1467c1fd", "word10": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word10.mp3?v=5811c6be", "word11": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word11.mp3?v=ffa37e9f", "word12": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word12.mp3?v=d1edac25", "word13": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word13.mp3?v=96b843b4", "word14": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word14.mp3?v=af0ae690", "word15": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word15.mp3?v=ef238382", "word16": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word16.mp3?v=d377db80", "word17": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word17.mp3?v=2a26e892", "word18": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word18.mp3?v=e6d74ed7", "word19": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word19.mp3?v=07022414", "word20": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word20.mp3?v=2c114382", "word21": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word21.mp3?v=05360a38", "word22": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word22.mp3?v=b8f0621c", "word23": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word23.mp3?v=f2bebe80", "word24": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word24.mp3?v=8815fccf", "word25": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word25.mp3?v=d994a5fb", "word26": "/assets/audio/learn/arabic-grade-5/hamza-on-waw/word26.mp3?v=c1d6a3a1"};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const bare=s=>s.replace(/[\u064b-\u0652\u0670\u0640]/g,'').trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const any=a=>a[Math.random()*a.length|0];
+const HAM=`<svg class="ham" viewBox="0 0 120 140" role="img" aria-label="الهمزة"><path class="body" d="M84 28C62 10 27 24 31 52C34 76 62 80 88 70M24 112L98 88"/><circle cx="46" cy="38" r="9" fill="#fff"/><circle cx="69" cy="32" r="9" fill="#fff"/><circle cx="45" cy="40" r="4.5" fill="#123247"/><circle cx="68" cy="34" r="4.5" fill="#123247"/><path d="M42 57Q54 66 66 56" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
+$('.face').innerHTML=HAM;
+
+/* ---------- voice ---------- */
+const player=new Audio();let muted=false,turn=0,lastSay=[],stopWait=()=>{};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function clip(key,text){return new Promise(res=>{
+  let t;const L=on=>document.body.classList.toggle('load',on);const end=()=>{clearTimeout(t);L(false);player.onended=player.onerror=player.onplaying=player.onwaiting=null;stopWait=()=>{};res()};
+  stopWait=()=>{player.pause();end()};
+  const byTime=()=>{clearTimeout(t);L(false);t=setTimeout(end,900+text.length*45)};
+  if(muted||!SND[key])return byTime();
+  player.onended=end;player.onerror=byTime;player.onplaying=()=>L(false);player.onwaiting=()=>L(true);L(true);player.src=SND[key];
+  player.play().catch(()=>{if(player.onended)byTime()});
+})}
+const warm=k=>{if(k&&SND[k]&&!muted&&!SND[k].startsWith('data:'))fetch(SND[k]).catch(()=>{})}; // load the next clip early
+const wordKey=w=>'word'+DATA.words.indexOf(w);
+/* items: line ids, or [line id, action to run when it starts] */
+async function say(...items){
+  const me=++turn;stopWait();lastSay=items;document.body.classList.add('talk');
+  for(const [n,it] of items.entries()){const [k,act]=Array.isArray(it)?it:[it];const nx=items[n+1];warm(Array.isArray(nx)?nx[0]:nx);
+    if(me!==turn)return;act&&act();
+    const isW=k.startsWith('word');
+    if(!isW)$('#cap').textContent=DATA.lines[k];
+    await clip(k,isW?DATA.words[+k.slice(4)]:DATA.lines[k]);
+    if(me!==turn)return;await wait(180)}
+  if(me===turn)document.body.classList.remove('talk')}
+function hush(){turn++;stopWait();document.body.classList.remove('talk')}
+let ac;function chime(){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  [660,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+const good=(...after)=>{chime();say(any(['p1','p2','p3','p4']),...after)};
+const bad=()=>say(any(['n1','n2','n3']));
+$('#mute').onclick=e=>{muted=!muted;e.target.setAttribute('aria-pressed',muted);e.target.textContent=muted?'الصوت: مغلق':'الصوت: يعمل';if(muted)hush()};
+$('#again').onclick=()=>say(...lastSay.map(i=>Array.isArray(i)?i[0]:i));
+
+/* ---------- the rule ---------- */
+const H={k:{n:'الكسرة',s:'ـِ',p:4,adj:'مكسورة',adjm:'مكسور',seat:'ئ',sn:'الياء',c:'kasra'},
+ d:{n:'الضمة',s:'ـُ',p:3,adj:'مضمومة',adjm:'مضموم',seat:'ؤ',sn:'الواو',c:'damma'},
+ f:{n:'الفتحة',s:'ـَ',p:2,adj:'مفتوحة',adjm:'مفتوح',seat:'أ',sn:'الألف',c:'fatha'},
+ s:{n:'السكون',s:'ـْ',p:1,adj:'ساكنة',adjm:'ساكن',seat:'',sn:'',c:'sukun'}};
+const winner=(h,b)=>H[h].p>=H[b].p?h:b;
+const why=(h,b)=>{const w=winner(h,b);return `الهمزة ${H[h].adj}، والحرف الذي قبلها ${H[b].adjm}. ${h===b?`الحركتان متماثلتان (${H[h].n})`:`${H[w].n} أقوى من ${H[w===h?b:h].n}`}، وكرسي ${H[w].n} هو ${H[w].sn}.`};
+
+/* ---------- navigation ---------- */
+const store={get:()=>{try{return JSON.parse(localStorage.hamzaWaw||'{}')}catch(e){return{}}},set:o=>{try{localStorage.hamzaWaw=JSON.stringify(o)}catch(e){}}};
+let done=store.get(),cur=0;
+const names=['القصة','ألاحظ','أقرأ وأصطاد','قوة الحركات','الميزان','أستنتج','ورشة الكلمات','لعبة الكراسي','الإملاء','الاختبار'];
+$('nav').innerHTML=names.map((n,i)=>`<button aria-label="${ar(i+1)}: ${n}" title="${n}">${ar(i+1)}</button>`).join('');
+$$('nav button').forEach((b,i)=>b.onclick=()=>go(i));
+function paint(){$$('nav button').forEach((b,i)=>{b.classList.toggle('done',!!done[i]);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+  $('#next').hidden=cur===names.length-1;$('#next').classList.toggle('go',!!done[cur])}
+function finish(){done[cur]=1;store.set(done);paint()}
+function go(i){hush();cur=i;paint();const st=$('#stage');st.innerHTML='';scenes[i](st);scrollTo(0,0)}
+$('#next').onclick=()=>{if(cur===0)finish();go(cur+1)};
+const put=(st,h)=>{st.innerHTML=h};
+
+/* ---------- scenes ---------- */
+function cover(st){put(st,`<section class="cover"><div><h1>متى تجلس الهمزة على الواو؟</h1>
+ <p>درس «الهمزة المتوسطة على الواو»: قصة، وميزان، وألعاب، وإملاء، واختبار في النهاية.</p>
+ <button class="big" id="start">ابدأ</button>
+ <p class="src" style="margin-top:1.2rem">من كتاب «لغتي الجميلة»، الصف الخامس، الصفحات ٧٦ إلى ٨٢. درس مساند من Q Apps، وليس إصدارًا من وزارة التعليم.</p></div>
+ <div class="chairs" aria-hidden="true">${HAM}<i class="cA">ا</i><i class="cW">و</i><i class="cY">ى</i></div></section>`);
+ $('#start').onclick=()=>say('c1','c2',['c3',finish])}
+
+function tapSentence(box,words,targets,onHit,onMiss){box.innerHTML=words.map((w,i)=>`<button data-i="${i}">${w}</button>`).join('');
+ $$('button',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(targets.includes(i)){if(!b.classList.contains('ok')){b.classList.add('ok');onHit(i)}}
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),700);onMiss(words[i])}})}
+function missWhy(w){const x=bare(w).replace(/[.،]/g,'');
+ if(/[أإ]/.test(x.replace(/^[وف]/,'').replace(/^ال/,'')[0]||''))return `في <b>${w}</b> همزة، لكنها في أول الكلمة وليست في وسطها.`+(/^ال/.test(x)?' («ال» التعريف زائدة، فلا نحسبها.)':'');
+ if(/[ءأ]$/.test(x))return `في <b>${w}</b> همزة، لكنها في آخر الكلمة وليست في وسطها.`;
+ if(/ئ/.test(x))return `في <b>${w}</b> همزة متوسطة، لكن كرسيها الياء وليس الواو.`;
+ return `الكلمة <b>${w}</b> ليس فيها همزة متوسطة على واو.`}
+
+function meet(st){put(st,`<h2>هل تراني في هذه الجملة؟</h2><p>ابحث عن كلمة فيها همزة على واو في وسط الكلمة.</p><div class="sent"></div><div class="fb"></div>`);
+ const fb=$('.fb');
+ tapSentence($('.sent'),['يُؤْجَرُ','المُسْلِمُ','عَلَى','إِمَاطَةِ','الأَذَى','عَنِ','الطَّرِيقِ'],[0],()=>{fb.innerHTML='الهمزة في <b>وسط</b> الكلمة، ومرسومة على <b>واو</b>. اسمها: الهمزة المتوسطة على الواو.';chime();finish();say('m3')},
+  w=>{fb.innerHTML=missWhy(w);bad()});say('m1','m2')}
+
+const HUNT=[[["نُورَةُ", "طَالِبَةٌ", "مُؤَدَّبَةٌ", "وَذَكِيَّةٌ."], 2], [["الحِفَاظُ", "عَلَى", "البِيئَةِ", "مَسْؤُولِيَّةُ", "الجَمِيعِ."], 3], [["زِيَادَةُ", "الطَّعَامِ", "تُؤَدِّي", "إِلَى", "السِّمَنِ."], 2], [["دَائِمًا", "مَا", "تَبْدَأُ", "قِصَصُ", "النَّجَاحِ", "بِرُؤْيَةٍ."], 5], [["يَفْحَصُ", "الطَّبِيبُ", "رُؤُوسَ", "المَوَالِيدِ."], 2], [["الرِّيَاضَةُ", "تُسْعِدُ", "النُّفُوسَ", "وَتَمْلَؤُهَا", "بَهْجَةً."], 3], [["نَقْصُ", "الأَكْلِ", "يُؤَثِّرُ", "عَلَى", "الصِّحَّةِ."], 2]];
+function hunt(st){let i=0;put(st,`<h2>صيّاد الهمزات</h2><p class="count"></p><div class="sent"></div><div class="row"><button class="tool" id="hear">اسمع الجملة</button><button class="big" id="nx" hidden>الجملة التالية</button></div><div class="fb"></div>`);
+ const fb=$('.fb'),nx=$('#nx');const show=()=>{nx.hidden=true;fb.innerHTML='';$('.count').textContent=`الجملة ${ar(i+1)} من ${ar(HUNT.length)}`;const [w,t]=HUNT[i];
+  tapSentence($('.sent'),w,[t],()=>{fb.innerHTML=`<b>${w[t].replace('.','')}</b>: همزة في وسط الكلمة، وكرسيها الواو.`;$$('.sent button').forEach(b=>b.disabled=true);
+   if(i<HUNT.length-1){nx.hidden=false;good()}else{chime();finish();say('r3')}},x=>{fb.innerHTML=missWhy(x);bad()})};
+ $('#hear').onclick=()=>say('s'+(i+1));nx.onclick=()=>{i++;show();say('s'+(i+1))};show();say('r1','r2','s1')}
+
+function ladder(st){const o=['k','d','f','s'],ht=[16,13.5,11,8.5];
+ put(st,`<h2>من الأقوى؟</h2><p>أقوى الحركات تختار كرسي الهمزة.</p><div class="ladder">${o.map((x,i)=>`<div class="step ${H[x].c}" style="min-height:${ht[i]}rem"><span class="w">${H[x].s}</span><b>${H[x].n}</b><span class="seat">${H[x].sn?'كرسيها '+H[x].sn+' ('+H[x].seat+')':'ليس حركة، فلا كرسي له'}</span></div>`).join('')}</div>
+ <button class="big" id="play" style="align-self:flex-start">أخفِ السلّم وابدأ الترتيب</button><div id="g" hidden><p><strong>اضغط الحركات من الأقوى إلى الأضعف:</strong></p><div class="row" id="opts"></div></div><div class="fb"></div>`);
+ $('#play').onclick=()=>{let n=0;$('.ladder').hidden=true;$('#play').hidden=true;$('#g').hidden=false;$('.fb').textContent='';
+  $('#opts').innerHTML=shuffle(o).map(x=>`<button class="opt" data-x="${x}">${H[x].n} <span class="w">${H[x].s}</span></button>`).join('');
+  $$('#opts button').forEach(b=>b.onclick=()=>{if(b.dataset.x===o[n]){b.classList.add('ok');b.disabled=true;b.prepend(ar(++n)+'. ');chime();if(n===4){$('.ladder').hidden=false;$('#play').hidden=false;$('#play').textContent='العب مرة أخرى';finish();say('l5')}}
+   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),700);$('.fb').textContent=n?`${H[o[n-1]].n} رقم ${ar(n)}. فمن الأقوى بعدها؟`:'هذه ليست الأقوى. فكّر في الحركة التي كرسيها الياء.';bad()}});say('l4')};
+ say('l1','l2','l3')}
+
+const BAL=[["مُؤَدَّبَة", "f", "d"], ["مَسْؤُولِيَّة", "d", "s"], ["تُؤَدِّي", "f", "d"], ["المُؤْمِن", "s", "d"], ["رُؤُوس", "d", "d"], ["تَمْلَؤُهَا", "d", "f"]];
+const pan=(x,id,t)=>`<g id="${id}"><path d="M${x} 78L${x-62} 170M${x} 78L${x+62} 170" stroke="#123247" stroke-width="3" fill="none"/><path d="M${x-76} 170H${x+76}Q${x+60} 214 ${x} 214Q${x-60} 214 ${x-76} 170Z" fill="#123247"/><text x="${x}" y="198" fill="#fff" font-size="19" font-weight="700">${t}</text><g class="load"></g></g>`;
+const scaleSVG=`<svg class="scale" viewBox="0 0 520 330" role="img" aria-label="ميزان الهمزة"><path d="M260 60V290M190 300H330" stroke="#4b6a7b" stroke-width="16" stroke-linecap="round"/><g id="beam" style="transform-origin:260px 78px"><path d="M120 78H400" stroke="#123247" stroke-width="12" stroke-linecap="round"/></g><circle cx="260" cy="78" r="17" fill="#ffc83d" stroke="#123247" stroke-width="5"/>${pan(400,'panH','الهمزة')}${pan(120,'panB','الحرف قبلها')}</svg>`;
+function setScale(h,b){const col={k:'#ffd88a',d:'#cdb8f7',f:'#8fdcb3',s:'#c9d6dc'};
+ [['#panH',400,h],['#panB',120,b]].forEach(([id,x,v])=>{$(id+' .load').innerHTML=v?`<rect x="${x-46}" y="118" width="92" height="50" rx="12" fill="${col[v]}"/><text x="${x}" y="151" font-size="23" font-weight="700" fill="#123247">${H[v].n}</text>`:''});
+ const a=h&&b?Math.sign(H[h].p-H[b].p)*12:h?12:b?-12:0,dy=140*Math.sin(a*Math.PI/180),dx=140*(1-Math.cos(a*Math.PI/180));
+ $('#beam').style.transform=`rotate(${a}deg)`;$('#panH').style.transform=`translate(${-dx}px,${dy}px)`;$('#panB').style.transform=`translate(${dx}px,${-dy}px)`}
+function balance(st){let i=0,p={};put(st,`<h2>ميزان الهمزة</h2><div class="bench"><div>${scaleSVG}</div><div><p class="count"></p><p class="w show"></p>
+ <div id="ctl"><div class="pick"><span>١. ما حركة الهمزة؟</span><div class="row" data-k="h"></div></div><div class="pick"><span>٢. ما حركة الحرف الذي قبلها؟</span><div class="row" data-k="b"></div></div></div>
+ <div class="fb"></div><div class="row"><button class="big" id="nx" hidden></button></div></div></div>`);
+ const nx=$('#nx'),fb=$('.fb');
+ const demo=()=>{$('#ctl').hidden=true;$('.count').textContent='مثال محلول';$('.show').textContent=BAL[0][0];setScale();nx.hidden=false;nx.textContent='ابدأ دوري';nx.onclick=()=>round(1,true)};
+ function round(n,intro){i=n;p={};const [w,h,b]=BAL[i];setScale();nx.hidden=true;$('#ctl').hidden=false;fb.innerHTML='';$('.count').textContent=`الكلمة ${ar(i)} من ${ar(5)}`;$('.show').textContent=w;
+  $$('#ctl .row').forEach(r=>{const k=r.dataset.k,right=k==='h'?h:b;r.innerHTML=['f','d','k','s'].map(x=>`<button class="opt" data-x="${x}">${H[x].n}</button>`).join('');
+   $$('button',r).forEach(btn=>btn.onclick=()=>{if(btn.dataset.x===right){p[k]=right;btn.classList.add('ok');$$('button',r).forEach(q=>q.disabled=true);setScale(p.h,p.b);
+     if(p.h&&p.b){fb.innerHTML=why(h,b)+` إذن نكتب: <b>${w}</b>`;if(i<5){nx.hidden=false;nx.textContent='الكلمة التالية';nx.onclick=()=>round(i+1);good()}else{chime();finish();say('b5')}}else chime()}
+    else{btn.classList.add('no');setTimeout(()=>btn.classList.remove('no'),700);fb.textContent=k==='h'?'انظر إلى العلامة المرسومة فوق الهمزة نفسها.':'انظر إلى الحرف الذي يأتي قبل الهمزة مباشرة، ما العلامة التي عليه؟';bad()}})});
+  intro?say('b4',wordKey(w)):say(wordKey(w))}
+ demo();say('b1','b2',['b3',()=>{if($('.count').textContent==='مثال محلول'){setScale('f','d');fb.innerHTML=why('f','d')}}])}
+
+const CASES=[["مضمومة", "مضموم", "رُؤُوس"], ["مضمومة", "مفتوح", "يَؤُمُّ"], ["مضمومة", "ساكن", "مَسْؤُول"], ["ساكنة", "مضموم", "مُؤْمِن"], ["مفتوحة", "مضموم", "فُؤَاد"]];
+const SORT=[["شُؤُون", 0, "d", "d"], ["دَؤُوب", 1, "d", "f"], ["تَمْلَؤُهَا", 1, "d", "f"], ["ضَوْؤُهَا", 2, "d", "s"], ["رُؤْيَة", 3, "s", "d"], ["مُؤَدَّبَة", 4, "f", "d"], ["يُؤَثِّرُ", 4, "f", "d"]];
+function rule(st){const q=shuffle(SORT);let i=0;put(st,`<h2>القاعدة: الواو كرسي الضمة</h2><p>نكتب الهمزة المتوسطة على الواو إذا كانت الضمة هي الأقوى، في خمس حالات.</p>
+ <p><strong>في أي حالة نضع هذه الكلمة؟</strong> <span class="count"></span></p><p class="w" id="sw" style="font-size:2.8rem;margin:0;line-height:1.7"></p>
+ <div class="cases">${CASES.map((c,k)=>`<button class="case" data-k="${k}"><span>الهمزة <strong>${c[0]}</strong><br> وما قبلها <strong>${c[1]}</strong></span><span class="w">${c[2]}</span><ul></ul></button>`).join('')}</div><div class="fb"></div>`);
+ const cs=$$('.case'),hot=k=>()=>cs.forEach((c,j)=>c.classList.toggle('hot',j===k)),show=()=>{$('#sw').textContent=q[i][0];$('.count').textContent=`(${ar(i+1)} من ${ar(q.length)})`};
+ cs.forEach((c,k)=>c.onclick=()=>{if(i>=q.length)return;hot(-1)();const [w,t,h,b]=q[i];if(k===t){$('ul',c).insertAdjacentHTML('beforeend',`<li>${w}</li>`);$('.fb').innerHTML=`<b>${w}</b>: ${why(h,b)}`;if(++i<q.length){show();good()}else{$('#sw').textContent='اكتملت!';$('.count').textContent='';chime();finish();say('q6')}}
+  else{c.classList.add('no');setTimeout(()=>c.classList.remove('no'),700);$('.fb').innerHTML=`انظر إلى <b>${w}</b>: ما العلامة على الهمزة؟ وما العلامة على الحرف الذي قبلها؟`;bad()}});
+ show();say('q1',['q2',hot(0)],['q3',hot(1)],['q4',hot(2)],['q7',hot(3)],['q8',hot(4)],['q5',hot(-1)])}
+
+/* [question, answer, wrong, wrong, explanation] */
+const SHOP=[["صِل الحروف: مُ ءْ تَ مَ ر", "مُؤْتَمَر", "مُأْتَمَر", "مُئْتَمَر", "الهمزة ساكنة والميم قبلها مضمومة، والضمة أقوى."], ["صِل الحروف: يُ ءَ دِّ بُ", "يُؤَدِّبُ", "يُأَدِّبُ", "يُئَدِّبُ", "الهمزة مفتوحة والياء قبلها مضمومة، والضمة أقوى."], ["صِل الحروف: يَ ءُ مُّ", "يَؤُمُّ", "يَأُمُّ", "يَئُمُّ", "الهمزة مضمومة والياء قبلها مفتوحة، والضمة أقوى."], ["صِل الحروف: تَ بَ ا طُ ءُ كَ", "تَبَاطُؤُكَ", "تَبَاطُأُكَ", "تَبَاطُئُكَ", "الهمزة مضمومة والطاء قبلها مضمومة، فكرسيها الواو."], ["صِل الحروف: سَ مَ ا ءُ هَ ا", "سَمَاؤُهَا", "سَمَاأُهَا", "سَمَائُهَا", "الهمزة مضمومة والألف قبلها ساكنة، والضمة أقوى."], ["ما ضدّ كلمة «صَيْفُهُ»؟", "شِتَاؤُهُ", "شِفَاؤُهُ", "خَطَؤُهُ", "الصيف ضده الشتاء. والهمزة مضمومة، فكرسيها الواو."], ["ما ضدّ كلمة «مَرَضُهُ»؟", "شِفَاؤُهُ", "شِتَاؤُهُ", "خَطَؤُهُ", "المرض ضده الشفاء. والهمزة مضمومة، فكرسيها الواو."], ["ما ضدّ كلمة «صَوَابُهُ»؟", "خَطَؤُهُ", "شِفَاؤُهُ", "شِتَاؤُهُ", "الصواب ضده الخطأ. الهمزة مضمومة والطاء قبلها مفتوحة، والضمة أقوى."], ["ما ضدّ كلمة «يَسُرُّهُ»؟", "يَسُوؤُهُ", "يَؤُمُّهُ", "يُؤَدِّبُهُ", "يسرّه: يفرحه، وضدها يسوؤه: يحزنه."], ["لماذا كُتبت الهمزة على الواو في «المُؤْمِنُونَ إِخْوَةٌ»؟", "الضمة أقوى من السكون", "الضمة أقوى من الفتحة", "الحركتان متماثلتان: ضمة وضمة", "الهمزة ساكنة والميم قبلها مضمومة.", "مُؤْمِن"], ["لماذا كُتبت الهمزة على الواو في «الشَّمْسُ يُشِعُّ ضَوْؤُهَا»؟", "الضمة أقوى من السكون", "الضمة أقوى من الفتحة", "الحركتان متماثلتان: ضمة وضمة", "الهمزة مضمومة والواو قبلها ساكنة.", "ضَوْؤُهَا"], ["لماذا كُتبت الهمزة على الواو في «لِلَّهِ فِي خَلْقِهِ شُؤُونٌ»؟", "الحركتان متماثلتان: ضمة وضمة", "الضمة أقوى من الفتحة", "الضمة أقوى من السكون", "الهمزة مضمومة والشين قبلها مضمومة.", "شُؤُون"], ["لماذا كُتبت الهمزة على الواو في «أَخُوكَ دَؤُوبٌ فِي عَمَلِهِ»؟", "الضمة أقوى من الفتحة", "الضمة أقوى من السكون", "الحركتان متماثلتان: ضمة وضمة", "الهمزة مضمومة والدال قبلها مفتوحة. ودؤوب معناها: مجتهد لا يملّ.", "دَؤُوب"], ["أي كلمة تشبه «مَسْؤُول» في حركة الهمزة وحركة ما قبلها؟", "ضَوْؤُهَا", "مُؤْمِن", "فُؤَاد", "في الكلمتين: الهمزة مضمومة وما قبلها ساكن."], ["أي كلمة تشبه «مُؤْمِن» في حركة الهمزة وحركة ما قبلها؟", "رُؤْيَة", "سُؤَال", "مَسْؤُول", "في الكلمتين: الهمزة ساكنة وما قبلها مضموم."], ["أي كلمة تشبه «فُؤَاد» في حركة الهمزة وحركة ما قبلها؟", "سُؤَال", "رُؤْيَة", "شُؤُون", "في الكلمتين: الهمزة مفتوحة وما قبلها مضموم."]];
+function shop(st){let i=0;put(st,`<h2>ورشة الكلمات</h2><p class="count"></p><p id="q" class="w" style="font-size:1.7rem;max-width:none"></p><div class="row" id="opts"></div><div class="fb"></div><button class="big" id="nx" hidden style="align-self:flex-start">السؤال التالي</button>`);
+ const show=()=>{const [q,a,b,c,ex,spoken=a]=SHOP[i];$('#nx').hidden=true;$('.fb').textContent='';$('.count').textContent=`السؤال ${ar(i+1)} من ${ar(SHOP.length)}`;$('#q').textContent=q;
+  $('#opts').innerHTML=shuffle([a,b,c]).map(x=>`<button class="opt w">${x}</button>`).join('');
+  $$('#opts button').forEach(o=>o.onclick=()=>{if(o.textContent===a){o.classList.add('ok');$$('#opts button').forEach(z=>z.disabled=true);$('.fb').textContent=ex;
+    if(i<SHOP.length-1){$('#nx').hidden=false;good(wordKey(spoken))}else{chime();finish();say(wordKey(spoken),'w2')}}
+   else{o.classList.add('no');o.disabled=true;$('.fb').textContent=i>4&&i<9?'فكّر في معنى الكلمة: ما عكسها تمامًا؟':'اسأل الميزان: ما حركة الهمزة؟ وما حركة الحرف الذي قبلها؟';bad()}})};
+ $('#nx').onclick=()=>{i++;hush();show()};show();say('w1')}
+
+const GAME=[["مُؤْمِن", "مُ <em>ءْ</em> مِ ن", "s", "d"], ["سُؤَال", "سُ <em>ءَ</em> ا ل", "f", "d"], ["رَأْس", "رَ <em>ءْ</em> س", "s", "f"], ["بِئْر", "بِ <em>ءْ</em> ر", "s", "k"], ["مَسْؤُول", "مَ سْ <em>ءُ</em> و ل", "d", "s"], ["شُؤُون", "شُ <em>ءُ</em> و ن", "d", "d"], ["فَجْأَة", "فَ جْ <em>ءَ</em> ة", "f", "s"], ["ذِئْب", "ذِ <em>ءْ</em> ب", "s", "k"], ["رُؤْيَة", "رُ <em>ءْ</em> يَ ة", "s", "d"], ["دَؤُوب", "دَ <em>ءُ</em> و ب", "d", "f"]];
+function chairs(st){const q=shuffle(GAME);let i=0,first=0,clean=true;put(st,`<h2>لعبة الكراسي</h2><p class="count"></p><p class="letters"></p><div class="seats"><button class="cA" data-s="أ">أ<small>كرسي الألف</small></button><button class="cW" data-s="ؤ">ؤ<small>كرسي الواو</small></button><button class="cY" data-s="ئ">ئـ<small>كرسي الياء</small></button></div><div class="fb" style="margin-inline:auto"></div><div class="row" style="justify-content:center"><button class="tool" id="hear">اسمع الكلمة</button><button class="big" id="nx" hidden>الكلمة التالية</button></div>`);
+ const show=()=>{clean=true;$('#nx').hidden=true;$('.fb').textContent='';$('.count').textContent=`الكلمة ${ar(i+1)} من ${ar(10)}، ومن أول محاولة: ${ar(first)}`;$('.letters').innerHTML=q[i][1];$$('.seats button').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')})};
+ $$('.seats button').forEach(b=>b.onclick=()=>{const [w,,h,p]=q[i];if(b.dataset.s===H[winner(h,p)].seat){b.classList.add('ok');$$('.seats button').forEach(z=>z.disabled=true);$('.letters').textContent=w;$('.fb').textContent=why(h,p);if(clean)first++;
+   $('.count').textContent=`الكلمة ${ar(i+1)} من ${ar(10)}، ومن أول محاولة: ${ar(first)}`;if(i<9){$('#nx').hidden=false;good()}else{chime();finish();say('g2')}}
+  else{clean=false;b.classList.add('no');b.disabled=true;$('.fb').textContent=`الهمزة ${H[h].adj}، وما قبلها ${H[p].adjm}. أيهما أقوى؟`;bad()}});
+ $('#hear').onclick=()=>say(wordKey(q[i][0]));$('#nx').onclick=()=>{i++;show();say(wordKey(q[i][0]))};show();say('g1',wordKey(q[0][0]))}
+
+const DICT=[["مُؤْمِن", "s", "d"], ["سُؤَال", "f", "d"], ["رُؤْيَة", "s", "d"], ["مَسْؤُول", "d", "s"], ["فُؤَاد", "f", "d"], ["رُؤُوس", "d", "d"]];
+function dictation(st){let i=0,tries=0;put(st,`<h2>اسمع واكتب</h2><p class="count"></p><form class="row"><button type="button" class="big" id="hear">اسمع الكلمة</button><input class="type" aria-label="اكتب الكلمة" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="ar"><button class="big" id="chk">تحقّق</button></form><div class="fb"></div><button class="big" id="nx" hidden style="align-self:flex-start">الكلمة التالية</button>`);
+ const inp=$('.type'),fb=$('.fb');const show=()=>{tries=0;inp.value='';inp.disabled=false;$('#chk').disabled=false;inp.classList.remove('ok','no');fb.textContent='';$('#nx').hidden=true;$('.count').textContent=`الكلمة ${ar(i+1)} من ${ar(6)}`};
+ const end=()=>{inp.disabled=true;$('#chk').disabled=true;if(i<5)$('#nx').hidden=false};
+ $('#hear').onclick=()=>{say(wordKey(DICT[i][0]));inp.focus()};
+ $('form').onsubmit=e=>{e.preventDefault();const [w,h,b]=DICT[i],v=bare(inp.value),r=bare(w);if(!v){fb.textContent='اكتب الكلمة أولًا، ثم اضغط «تحقّق».';return}
+  if(v===r){inp.classList.remove('no');inp.classList.add('ok');inp.value=w;fb.textContent=why(h,b);end();if(i<5)good();else{chime();finish();say('d2')}return}
+  inp.classList.remove('no');void inp.offsetWidth;inp.classList.add('no');
+  if(++tries>=3){fb.innerHTML=`الكتابة الصحيحة: <b>${w}</b>. ${why(h,b)} اكتبها في دفترك.`;end();if(i===5)finish();say(wordKey(w));return}
+  const flat=s=>s.replace(/[أؤئء]/g,'و');
+  fb.textContent=v.replace(/ه$/,'ة')===r?'الهمزة صحيحة! لكن انتبه للحرف الأخير: تاء مربوطة، فضع النقطتين.':flat(v)===flat(r)?(/[أؤئء]/.test(v)?'الحروف صحيحة، لكن الهمزة على كرسي آخر. اسأل الميزان.':'الحروف صحيحة، لكن أين الهمزة؟'):'اسمع الكلمة مرة أخرى، وانتبه لكل حرف.';bad()};
+ $('#nx').onclick=()=>{i++;show();say(wordKey(DICT[i][0]))};show();say('d1',wordKey(DICT[0][0]))}
+
+const EXAM=[["متى نكتب الهمزة المتوسطة على الواو؟", "إذا كانت الضمة هي الأقوى", ["إذا كانت الفتحة هي الأقوى", "إذا كانت الكسرة هي الأقوى"], "الضمة كرسيها الواو."], ["أي حركة أقوى من الضمة؟", "الكسرة", ["الفتحة", "السكون"], "الترتيب: الكسرة، ثم الضمة، ثم الفتحة، ثم السكون."], ["أي كلمة فيها همزة متوسطة على واو؟", "مُؤْتَمَر", ["مَسْأَلَة", "بِيئَة", "أُسْرَة"], "مُؤْتَمَر: الهمزة في الوسط وعلى واو. أما مَسْأَلَة فعلى ألف، وبِيئَة على ياء، وأُسْرَة في أولها."], ["ما الكتابة الصحيحة؟", "فُؤَاد", ["فُأَاد", "فُئَاد"], "الهمزة مفتوحة وما قبلها مضموم، والضمة أقوى."], ["صِل الحروف: مُ ءَ لِّ ف", "مُؤَلِّف", ["مُأَلِّف", "مُئَلِّف"], "الهمزة مفتوحة والميم قبلها مضمومة، والضمة أقوى."], ["لماذا كُتبت الهمزة على الواو في «مُؤْمِن»؟", "لأنها ساكنة وما قبلها مضموم", ["لأنها مفتوحة وما قبلها مضموم", "لأنها مضمومة وما قبلها ساكن"], "على الهمزة سكون، وعلى الميم ضمة."], ["لماذا كُتبت الهمزة على الواو في «سُؤَال»؟", "لأنها مفتوحة وما قبلها مضموم", ["لأنها ساكنة وما قبلها مضموم", "لأنها مضمومة وما قبلها ساكن"], "على الهمزة فتحة، وعلى السين ضمة."], ["لماذا كُتبت الهمزة على الواو في «مَسْؤُول»؟", "لأنها مضمومة وما قبلها ساكن", ["لأنها ساكنة وما قبلها مضموم", "لأنها مفتوحة وما قبلها مضموم"], "على الهمزة ضمة، وعلى السين سكون."], ["الهمزة مضمومة وما قبلها مفتوح. أين تجلس؟", "على الواو", ["على الألف", "على الياء"], "الضمة أقوى من الفتحة، مثل: يَؤُمُّ."], ["الهمزة مكسورة وما قبلها مضموم. أين تجلس؟", "على الياء", ["على الواو", "على الألف"], "الكسرة أقوى من الضمة، وكرسيها الياء، مثل: سُئِلَ."], ["أي كلمة لا تُكتب همزتها على واو؟", "رَ ءْ س", ["سُ ءَ ا ل", "مُ ءْ مِ ن"], "رَأْس: الفتحة أقوى من السكون، وكرسيها الألف."], ["أكمل: سَأَلَ الطَّالِبُ سُ…َالًا.", "ؤ", ["أ", "ئـ"], "سُؤَالًا: الهمزة مفتوحة وما قبلها مضموم."]];
+function exam(st){const q=shuffle(EXAM).slice(0,8);let i=0,s=0;const intro=()=>{put(st,`<h2>اختبار البطل</h2><p>ثمانية أسئلة، ولكل سؤال محاولة واحدة. تنجح إذا أجبت عن ستة أو أكثر.</p><button class="big" id="b" style="align-self:flex-start">ابدأ الاختبار</button>`);$('#b').onclick=()=>{hush();show()}};
+ const show=()=>{const [t,a,w,ex]=q[i];put(st,`<p class="count">السؤال ${ar(i+1)} من ${ar(8)}</p><h2 class="w">${t}</h2><div class="row" id="opts">${shuffle([a,...w]).map(x=>`<button class="opt w">${x}</button>`).join('')}</div><div class="fb"></div><button class="big" id="nx" hidden style="align-self:flex-start">${i<7?'السؤال التالي':'أظهر النتيجة'}</button>`);
+  $$('#opts button').forEach(b=>b.onclick=()=>{const ok=b.textContent===a;$$('#opts button').forEach(z=>{z.disabled=true;if(z.textContent===a)z.classList.add('ok')});if(ok){s++;chime()}else b.classList.add('no');$('.fb').textContent=(ok?'صحيح. ':'ليس تمامًا. ')+ex;$('#nx').hidden=false;$('#nx').focus()});
+  $('#nx').onclick=()=>{i++;i<8?show():result()}};
+ const result=()=>{if(s>=6){finish();const stars=s===8?3:s===7?2:1;put(st,`<div class="cert"><div class="stars" aria-label="${ar(stars)} من ٣ نجوم">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><h2>شهادة خبير الهمزة</h2><p>يُشهد بأن البطل</p><input id="nm" aria-label="اسم الطالب" placeholder="اكتب اسمك هنا" autocomplete="off"><p>أتقن درس «الهمزة المتوسطة على الواو»<br>ونتيجته <strong>${ar(s)} من ٨</strong></p><div class="row noprint"><button class="big" id="pr">اطبع الشهادة</button><button class="tool" id="re">أعد الاختبار</button></div></div><p class="noprint" style="margin:1rem auto;text-align:center">بقي الواجب المنزلي في كتابك، صفحة ٨١ و٨٢. أنت جاهز له الآن.</p>`);{const nm=$('#nm');try{nm.value=localStorage.hamzaName||''}catch(e){}nm.value=nm.value||/*NAME*/'';nm.oninput=()=>{try{localStorage.hamzaName=nm.value}catch(e){}}}try{const K='qapps-learn-done',a=JSON.parse(localStorage.getItem(K)||'[]'),k='arabic-grade-5/hamza-on-waw';if(!a.includes(k)){a.push(k);localStorage.setItem(K,JSON.stringify(a))}}catch(e){}$('#pr').onclick=()=>print();say('e2')}
+  else{put(st,`<h2>أجبت عن ${ar(s)} من ٨</h2><p>تحتاج إلى ستة لتحصل على الشهادة. راجع الميزان، ثم عد إلى هنا.</p><div class="row"><button class="big" id="bk">إلى الميزان</button><button class="tool" id="re">أعد الاختبار</button></div>`);$('#bk').onclick=()=>go(4);say('e3')}
+  $('#re').onclick=()=>go(9)};
+ intro();say('e1')}
+
+const scenes=[cover,meet,hunt,ladder,balance,rule,shop,chairs,dictation,exam];
+go(0);
+</script>
+</body>
+</html>

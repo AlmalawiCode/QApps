@@ -186,6 +186,11 @@ LESSONS["hamza-on-alif"] = dict(
     title=("The medial hamza on alif", "الهمزة المتوسطة على الألف"),
     short=("The medial hamza on alif (interactive, in Arabic)", "الهمزة المتوسطة على الألف (درس تفاعلي بالصوت)"),
     level=("Grade 5", "الصف الخامس"))
+LESSONS["hamza-on-waw"] = dict(
+    track="arabic-grade-5", unit="u1", n=2, interactive=True, img="hamza-on-waw", minutes=25,
+    title=("The medial hamza on waw", "الهمزة المتوسطة على الواو"),
+    short=("The medial hamza on waw (interactive, in Arabic)", "الهمزة المتوسطة على الواو (درس تفاعلي بالصوت)"),
+    level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
     dict(slug="programming", icon="💻", name=("Programming", "البرمجة"),
@@ -202,7 +207,7 @@ TRACKS = [
     dict(slug="arabic-grade-5", icon="📖", name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
                 "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
-         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif"])],
+         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw"])],
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
     dict(slug="labs", icon="🧪", name=("Interactive labs", "المختبرات التفاعلية"),
          blurb=("Try it with your own hands: draw with commands and watch the program run.", "جرّب بيدك: ارسم بالأوامر وشاهد البرنامج يعمل."),
