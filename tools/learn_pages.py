@@ -1,7 +1,7 @@
 """learn_pages.py — the «تعلّم / Learn» section (owner's choices 1-A 2-A 3-A 4-A 5-A 6-A, 16 Dec 2026).
 
 /learn/                        the section: four tracks
-/learn/<track>/                a track: its units and lessons (or the labs)
+/learn/<track>/                a track: its units and lessons (Programming also holds the turtle lab)
 /learn/<track>/<lesson>/       a lesson: video, «you will learn», chapters, summary, quiz, done ✓
 
 Facts only from the owner's own material:
@@ -258,6 +258,7 @@ TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
          units=[dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3"])],
+         lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
     dict(slug="data-structures", group="uni", icon="🧱", name=("Data structures", "Data Structures (هياكل البيانات)"),
@@ -276,9 +277,6 @@ TRACKS = [
          notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI), based on the textbook “Lughati Al-Jamilah”. The idea began when my son Moaaz asked me for lessons to help him study, so I made these for him and shared them here in the hope that they help other children too. Arabic is not my field, so mistakes are possible: please keep the textbook and the teacher as the reference. If you find a mistake or have a comment, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI)، بالاستناد إلى كتاب «لغتي الجميلة». بدأت الفكرة حين طلب مني ابني معاذ دروسًا تساعده على المذاكرة، فأعددتها له، ونشرتها هنا لعلها تفيد أبناءكم أيضًا. واللغة العربية ليست مجال تخصصي، فقد يقع فيها خطأ؛ لذلك نرجو الانتباه، ويبقى الكتاب والمعلم هما المرجع. وإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>، ولكم الشكر."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
-    dict(slug="labs", group="misc", icon="🧪", name=("Interactive labs", "المختبرات التفاعلية"),
-         blurb=("Try it with your own hands: draw with commands and watch the program run.", "جرّب بيدك: ارسم بالأوامر وشاهد البرنامج يعمل."),
-         units=[], labs=True),
 ]
 TRACK = {t["slug"]: t for t in TRACKS}
 # the Learn page shows the tracks in three sections (every track needs one of these groups)
@@ -471,14 +469,18 @@ def build(render, crumbs, esc):
     urls = [page_hub(render, crumbs, esc)]
     for t in TRACKS:
         urls.append(page_track(t, render, crumbs, esc))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    os.makedirs(os.path.join(root, "learn", "labs"), exist_ok=True)
+    with open(os.path.join(root, "learn", "labs", "index.html"), "w", encoding="utf-8") as f:   # old address: forward it
+        f.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                '<meta http-equiv="refresh" content="0; url=/learn/programming/#lab"><link rel="canonical" href="' + SITE_URL + '/learn/programming/">'
+                '<title>Q Apps</title></head><body><a href="/learn/programming/#lab">مختبر السلحفاة</a></body></html>')
     for slug, L in LESSONS.items():
         urls.append(page_interactive(slug) if L.get("interactive") else page_lesson(slug, render, crumbs, esc))
     return urls
 
 
 def track_count(t):
-    if t.get("labs"):
-        return _t("1 lab", "مختبر واحد")
     n = len(track_lessons(t))
     if not n:
         return _t("Coming soon", "قريبًا")
@@ -488,7 +490,7 @@ def track_count(t):
 def page_hub(render, crumbs, esc):
     cards = {g[0]: [] for g in GROUPS}
     for t in TRACKS:
-        soon = not t.get("labs") and not track_lessons(t)
+        soon = not track_lessons(t)
         cards[t["group"]].append(f'''<a class="ln-track" href="/learn/{t["slug"]}/"><span class="ic" aria-hidden="true">{t["icon"]}</span>
   <b>{_t(*t["name"])}</b><small>{_t(*t["blurb"])}</small><span class="cnt{' soon' if soon else ''}">{track_count(t)}</span></a>''')
     sections = "".join(f'''<section class="ln-group" id="{key}" aria-labelledby="h-{key}"><h2 id="h-{key}"><span aria-hidden="true">{icon}</span> {_t(*name)}</h2><p>{_t(*sub)}</p>
@@ -515,20 +517,21 @@ def lesson_row(slug, esc):
   <span class="done" data-done-key="{lesson_key(slug)}" hidden>✓ {_t("Done", "أنهيته")}</span></a></li>'''
 
 
-def page_track(t, render, crumbs, esc):
-    name_en, name_ar = t["name"]
-    if t.get("labs"):
-        inner = f'''<div class="ln-box ln-lab">
+def lab_box():
+    return f'''<div class="ln-box ln-lab">
   <a href="/turtle/"><img src="/assets/img/learn/aBvdmqzGauU.jpg" alt="" width="960" height="540" loading="lazy"></a>
-  <div><h2>{_t("Turtle lab 🐢", "مختبر السلحفاة 🐢")}</h2>
+  <div><h3>{_t("Turtle lab 🐢", "مختبر السلحفاة 🐢")}</h3>
   <p>{_t("Give the turtle commands (draw a shape, forward, back, turn, repeat, if, colour) and watch your program draw. Step through it one command at a time, then see the same program in Python and Logo.",
          "أعطِ السلحفاة أوامر (ارسم شكلًا، تقدّم، ارجع، استدر، كرّر، إذا، لون) وشاهد برنامجك يرسم. نفّذه خطوة بخطوة، ثم شاهد البرنامج نفسه بلغة Python و Logo.")}</p>
   <div class="ln-acts"><a class="btn btn-accent" href="/turtle/">{_t("Open the lab", "افتح المختبر")}</a>
   <a class="btn ln-done" href="https://www.youtube.com/watch?v=aBvdmqzGauU" target="_blank" rel="noopener" data-ar>▶ شرح الاستخدام (دقيقتان)</a>
   <a class="btn ln-done" href="https://www.youtube.com/watch?v=jWy0y_XPMSc" target="_blank" rel="noopener" data-en>▶ How to use it (2 min)</a></div></div>
-</div>
-<p class="ln-soon" style="margin-top:16px">{_t("More labs are coming, such as an interactive hash table.", "مختبرات قادمة، مثل Hash Table تفاعلي.")}</p>'''
-    elif not track_lessons(t):
+</div>'''
+
+
+def page_track(t, render, crumbs, esc):
+    name_en, name_ar = t["name"]
+    if not track_lessons(t):
         inner = f'''<div class="ln-soon">{_t("The first lessons of this track are being prepared.", "الدروس الأولى في هذا المسار قيد الإعداد.")}
   {_t('Meanwhile, start with the <a href="/turtle/">turtle lab</a>: it teaches commands, loops and conditions by drawing.',
       'وإلى أن تجهز، ابدأ بـ<a href="/turtle/">مختبر السلحفاة</a>: يعلّمك الأوامر والحلقات والشروط بالرسم.')}</div>'''
@@ -542,6 +545,8 @@ def page_track(t, render, crumbs, esc):
         inner = (f'<p class="ln-progress" data-progress="{keys}" hidden>✓ <span class="n"></span> '
                  f'{_t("of", "من")} <span class="of"></span> {_t("lessons done on this device", "دروس أنهيتها في هذا الجهاز")}</p>'
                  + "".join(units) + more)
+    if t.get("lab"):
+        inner += f'<div class="ln-unit" id="lab" style="margin-top:28px"><h2>{_t("The lab: try it yourself", "المختبر: جرّب بنفسك")}</h2>{lab_box()}</div>'
     body = f'''{crumbs([("Home", "الرئيسية", "/"), ("Learn", "تعلّم", "/learn/"), (name_en, name_ar, None)])}
 <section class="section"><div class="container" style="max-width:900px">
   <h1 style="margin-bottom:.4em"><span aria-hidden="true">{t["icon"]}</span> {_t(name_en, name_ar)}</h1>
