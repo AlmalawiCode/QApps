@@ -256,6 +256,9 @@ LESSONS["anasir-qissa"] = dict(track="arabic-grade-5", unit="u1", n=6, interacti
 LESSONS["nass-ielani"] = dict(track="arabic-grade-5", unit="u1", n=7, interactive=True, img="nass-ielani", minutes=25,
     title=("The advertisement", "النص الإعلاني"),
     short=("The advertisement (interactive, in Arabic)", "النص الإعلاني (درس تفاعلي بالصوت)"), level=("Grade 5", "الصف الخامس"))
+LESSONS["murajaat-wahda1"] = dict(track="arabic-grade-5", unit="u1", n=8, interactive=True, img="murajaat-wahda1", minutes=30,
+    title=("Unit 1 review: Treasure Island", "مراجعة الوحدة الأولى: جزيرة الكنز"),
+    short=("Unit 1 review: Treasure Island (interactive, in Arabic)", "مراجعة الوحدة الأولى: جزيرة الكنز (درس تفاعلي بالصوت)"), level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
@@ -275,7 +278,7 @@ TRACKS = [
     dict(slug="arabic-grade-5", group="school", icon="📖", name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
                 "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
-         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf", "man-usadiq", "anasir-qissa", "nass-ielani"])],
+         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf", "man-usadiq", "anasir-qissa", "nass-ielani", "murajaat-wahda1"])],
          gift=("These lessons are a gift to my dear son, <b>Moaaz Abdulmohsen Almalawi</b>", "هذه الدروس هدية لابني الغالي <b>معاذ عبدالمحسن الملعوي</b>"),
          notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI), based on the textbook “Lughati Al-Jamilah”. The idea began when my son Moaaz asked me for lessons to help him study, so I made these for him and shared them here in the hope that they help other children too. Arabic is not my field, so mistakes are possible: please keep the textbook and the teacher as the reference. If you find a mistake or have a comment, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI)، بالاستناد إلى كتاب «لغتي الجميلة». بدأت الفكرة حين طلب مني ابني معاذ دروسًا تساعده على المذاكرة، فأعددتها له، ونشرتها هنا لعلها تفيد أبناءكم أيضًا. واللغة العربية ليست مجال تخصصي، فقد يقع فيها خطأ؛ لذلك نرجو الانتباه، ويبقى الكتاب والمعلم هما المرجع. وإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>، ولكم الشكر."""),
