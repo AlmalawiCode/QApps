@@ -81,7 +81,7 @@ The files are plain scripts, not modules. They share one global scope, as if the
 | block | data | Python | Logo |
 |---|---|---|---|
 | «🖨️ اطبع» | `{ t: "print", items: [item, …] }` (1–3 items) | `print("عمري", age, "سنوات")` | `(PRINT [عمري] :age [سنوات])` (`PRINT x` for one item) |
-| «✍️ اكتب على الورقة» | `{ t: "write", item, size, rot }` size 8–72 steps, `rot` `"head"` (along the heading, default) / `"flat"` | flat: `t.write(x, align="center", font=("Arial", size, "normal"))`; head: helper `write_turned()` (Tk `create_text(x, -y, angle=t.heading())`) | `LABEL x` + a comment (size/turning are page only) |
+| «✍️ اكتب على الورقة» | `{ t: "write", item, size, rot }` size 8–200 steps, `rot` `"head"` (along the heading, default) / `"flat"` | flat: `t.write(x, align="center", font=("Arial", size, "normal"))`; head: helper `write_turned()` (Tk `create_text(x, -y, angle=t.heading())`) | `LABEL x` + a comment (size/turning are page only) |
 
 - **An item** is a text `{ s: "عمري" }` or a value `{ n: 9 | "$v1" | "$@sec" }` (the value menu of «=» + «✎ نص»). An example's text may be `{ s: [ar, en] }` (`TX2`): `exProg()` (gallery.js) and the language switch (page.js) turn it into one language.
 - **Output** joins the items with one space, like Python's `print(a, b, c)`; numbers exactly as Python prints them (`nf`, see below).

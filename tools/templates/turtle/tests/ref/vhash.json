@@ -5,48 +5,48 @@
    "err": null,
    "n": 540,
    "ink": 540,
-   "h": "85bb9ce44bd9",
-   "ph": "da0c0e22a91e"
+   "h": "54d442afe521",
+   "ph": "a9c1c87feea2"
   },
   {
    "en": "Triangle & circle",
    "err": null,
    "n": 2400,
    "ink": 2400,
-   "h": "34acedebd38e",
-   "ph": "3c6ed5d74f49"
+   "h": "cee96c2a8e58",
+   "ph": "cc1dc439c6a7"
   },
   {
    "en": "Square flower",
    "err": null,
    "n": 144,
    "ink": 144,
-   "h": "b98a6aafe8c2",
-   "ph": "7e257b190080"
+   "h": "06703ff6c0cd",
+   "ph": "535b2467c947"
   },
   {
    "en": "Circle ring",
    "err": null,
    "n": 1296,
    "ink": 1296,
-   "h": "dd7ed03909d3",
-   "ph": "62edeaf84d65"
+   "h": "12d093a361c9",
+   "ph": "b1036ee18237"
   },
   {
    "en": "Spinning stars",
    "err": null,
    "n": 120,
    "ink": 120,
-   "h": "5e3ff0a59cb2",
-   "ph": "158c7db627fa"
+   "h": "a10e1b903dd9",
+   "ph": "1329d6f6d5fc"
   },
   {
    "en": "Hexagons",
    "err": null,
    "n": 108,
    "ink": 108,
-   "h": "569425a18159",
-   "ph": "a0e5741b091d"
+   "h": "a0bb937fbae7",
+   "ph": "ed5a11b49e0b"
   },
   {
    "en": "Pentagon web",
@@ -61,104 +61,104 @@
    "err": null,
    "n": 600,
    "ink": 600,
-   "h": "347f5f2d84cc",
-   "ph": "3cf1ecb0e0fd"
+   "h": "38c6164ddcad",
+   "ph": "4c4d7bfe9e1a"
   },
   {
    "en": "Two-colour flower (if)",
    "err": null,
    "n": 144,
    "ink": 144,
-   "h": "ffbaa238ac56",
-   "ph": "de281914ff08"
+   "h": "a02da8eef86e",
+   "ph": "1eb2e444fe05"
   },
   {
    "en": "Star every third (if)",
    "err": null,
    "n": 88,
    "ink": 88,
-   "h": "b53cd781c48b",
-   "ph": "5c5699f7ea3e"
+   "h": "d97e9eb21295",
+   "ph": "1d0831ec01f7"
   },
   {
    "en": "Ring that changes (if)",
    "err": null,
    "n": 600,
    "ink": 600,
-   "h": "b0463f0c5cc7",
-   "ph": "71e4806f79d8"
+   "h": "521a90c931a1",
+   "ph": "17c16f9950fa"
   },
   {
    "en": "Dashed square (with repeat)",
    "err": null,
    "n": 80,
    "ink": 40,
-   "h": "1dc6fdb1f07f",
-   "ph": "11caf0723c79"
+   "h": "ee12ee58e60d",
+   "ph": "c041a462bf14"
   },
   {
    "en": "Spiral (variable)",
    "err": null,
    "n": 60,
    "ink": 60,
-   "h": "1b1099a11b47",
-   "ph": "320c7e252635"
+   "h": "ec5032150490",
+   "ph": "3b7d6c70f6ae"
   },
   {
    "en": "Age changes the colour (else-if)",
    "err": null,
    "n": 144,
    "ink": 144,
-   "h": "b780fce96e08",
-   "ph": "5610f8912fa7"
+   "h": "54d54a95ac4b",
+   "ph": "faaf456aa54b"
   },
   {
    "en": "Three-colour flower (else-if)",
    "err": null,
    "n": 144,
    "ink": 144,
-   "h": "1ba1ef22e9ef",
-   "ph": "590b2fe12628"
+   "h": "3f6bef887c26",
+   "ph": "01ba16e5317f"
   },
   {
    "en": "Growing squares (variable)",
    "err": null,
    "n": 144,
    "ink": 144,
-   "h": "5ac7454fece9",
-   "ph": "b84a2dd99107"
+   "h": "2d2ca705d5fd",
+   "ph": "2e4e18eb8f97"
   },
   {
    "en": "Circles turning faster (variable)",
    "err": null,
    "n": 1440,
    "ink": 1440,
-   "h": "45ea6cbafd93",
-   "ph": "ac49bf1c9f25"
+   "h": "a8ba060ce3f1",
+   "ph": "b829a3143b0e"
   },
   {
    "en": "Square step by step",
    "err": null,
    "n": 4,
    "ink": 4,
-   "h": "ba686bf26ec6",
-   "ph": "ed0596793ccb"
+   "h": "b3566af9dbb6",
+   "ph": "3a797e025d13"
   },
   {
    "en": "House",
    "err": null,
    "n": 13,
    "ink": 11,
-   "h": "5e4c72a28bf6",
-   "ph": "64592f59dc90"
+   "h": "55ff7ec7c5a7",
+   "ph": "782b208b0d82"
   },
   {
    "en": "Sun of lines",
    "err": null,
    "n": 48,
    "ink": 48,
-   "h": "c5ca2921d558",
-   "ph": "9b2ddf46d68c"
+   "h": "435b1222fe72",
+   "ph": "6678a2f6bfba"
   },
   {
    "en": "Castle",
@@ -173,144 +173,144 @@
    "err": null,
    "n": 40,
    "ink": 40,
-   "h": "237f56ca32d3",
-   "ph": "234c37b4ae61"
+   "h": "50f93813de45",
+   "ph": "dd6a60347780"
   },
   {
    "en": "Hexagon flowers",
    "err": null,
    "n": 222,
    "ink": 222,
-   "h": "6834da02f598",
-   "ph": "f725a6dbbbb7"
+   "h": "6f0211eeb141",
+   "ph": "c744665e4b6f"
   },
   {
    "en": "One random colour",
    "err": null,
    "n": 144,
    "ink": 144,
-   "h": "f24eb59e1c07",
-   "ph": "9fb66193c68e"
+   "h": "fc2fe768bfa0",
+   "ph": "a0a2d55edc48"
   },
   {
    "en": "Sunset colours",
    "err": null,
    "n": 1296,
    "ink": 1296,
-   "h": "05f6ea6a150f",
-   "ph": "e49439f9b853"
+   "h": "b4155403581b",
+   "ph": "e425027145dc"
   },
   {
    "en": "Thick dashed star",
    "err": null,
    "n": 5,
    "ink": 5,
-   "h": "fd279a4024f2",
-   "ph": "dcac5226b620"
+   "h": "daa13ab116c9",
+   "ph": "2809d1e09f26"
   },
   {
    "en": "Dotted flower",
    "err": null,
    "n": 36,
    "ink": 36,
-   "h": "8805a069082b",
-   "ph": "d151b8ed1c1c"
+   "h": "60d508b974ac",
+   "ph": "b8a6475b078a"
   },
   {
    "en": "Eight separate circles",
    "err": null,
    "n": 304,
    "ink": 288,
-   "h": "431cd03488f9",
-   "ph": "df56ff4c55b5"
+   "h": "15810e5499f5",
+   "ph": "7198eb3120eb"
   },
   {
    "en": "Circles on odd laps (if)",
    "err": null,
    "n": 480,
    "ink": 480,
-   "h": "0765e9b9dd08",
-   "ph": "32c0eee4a275"
+   "h": "6e760c39cc05",
+   "ph": "e3e73acf1305"
   },
   {
    "en": "Half green (if)",
    "err": null,
    "n": 180,
    "ink": 180,
-   "h": "fe0cda86b084",
-   "ph": "9e0daaa66023"
+   "h": "8e086961dcba",
+   "ph": "848c8c735cfb"
   },
   {
    "en": "A star on lap 12 (if)",
    "err": null,
    "n": 74,
    "ink": 74,
-   "h": "46fe496e4dec",
-   "ph": "77db666bec98"
+   "h": "ce44192901fd",
+   "ph": "cc75db4d40b4"
   },
   {
    "en": "Clock (if without else)",
    "err": null,
    "n": 204,
    "ink": 84,
-   "h": "b9eb4450b6a6",
-   "ph": "06d597a2aa0e"
+   "h": "fbf9a324389e",
+   "ph": "28ee3784446e"
   },
   {
    "en": "Alternating squares (if)",
    "err": null,
    "n": 24,
    "ink": 24,
-   "h": "663838afd68c",
-   "ph": "3ab636a7be42"
+   "h": "eeec6dc53faa",
+   "ph": "c6ecdcf52ca3"
   },
   {
    "en": "Five-colour wheel (else-if)",
    "err": null,
    "n": 1440,
    "ink": 1440,
-   "h": "d8ca3559b26d",
-   "ph": "e817405f7770"
+   "h": "b51263d7ef91",
+   "ph": "70c4b6ea19ed"
   },
   {
    "en": "Inward spiral (variable)",
    "err": null,
    "n": 58,
    "ink": 58,
-   "h": "73beaed61316",
-   "ph": "b36c13bfa408"
+   "h": "94b2b8f42248",
+   "ph": "43c67f07ef5e"
   },
   {
    "en": "Staircase of squares (two variables)",
    "err": null,
    "n": 196,
    "ink": 180,
-   "h": "25175c22530b",
-   "ph": "f4b9a410a224"
+   "h": "87724bb5ddc4",
+   "ph": "5b3269c0f9c0"
   },
   {
    "en": "Lines getting thicker (variable)",
    "err": null,
    "n": 20,
    "ink": 20,
-   "h": "cc72755b86b1",
-   "ph": "3edb9582a00d"
+   "h": "38bcc047c057",
+   "ph": "dfed94be634b"
   },
   {
    "en": "Your age picks the shape (if)",
    "err": null,
    "n": 5,
    "ink": 5,
-   "h": "0458d333a583",
-   "ph": "4ec4ddf7b309"
+   "h": "0da5952c25d8",
+   "ph": "1ef0328dd9b9"
   },
   {
    "en": "Snail shell of squares (two variables)",
    "err": null,
    "n": 200,
    "ink": 160,
-   "h": "ac6e013e7e7b",
-   "ph": "a26a18cd23e9"
+   "h": "84d4552c7d94",
+   "ph": "f07b224f7ae8"
   },
   {
    "en": "Flower garden",
@@ -325,72 +325,72 @@
    "err": null,
    "n": 333,
    "ink": 324,
-   "h": "b257a0e6c6a6",
-   "ph": "16a88b2150d1"
+   "h": "b321c9c9cb3d",
+   "ph": "f11a98aa2d11"
   },
   {
    "en": "Any regular shape (÷)",
    "err": null,
    "n": 7,
    "ink": 7,
-   "h": "11e13fb4411a",
-   "ph": "8d2cf8896dc4"
+   "h": "684c34e85c2c",
+   "ph": "491a2826f253"
   },
   {
    "en": "Doubling squares (×)",
    "err": null,
    "n": 20,
    "ink": 20,
-   "h": "a08c9b8704db",
-   "ph": "b4c0e9ec0136"
+   "h": "317dca86a18b",
+   "ph": "fbf26f04aa27"
   },
   {
    "en": "Slow drawing (wait)",
    "err": null,
    "n": 48,
    "ink": 48,
-   "h": "b9ec02f07de1",
-   "ph": "e66576e3cb96"
+   "h": "0d06765c755b",
+   "ph": "08ea01b3a88a"
   },
   {
    "en": "Never-ending flower (forever)",
    "err": null,
    "n": 36,
    "ink": 36,
-   "h": "0985132f205d",
-   "ph": "b6fd5ae353a7"
+   "h": "3d0f6fc763a0",
+   "ph": "e50967b08dff"
   },
   {
    "en": "Spinning square (timer)",
    "err": null,
    "n": 8,
    "ink": 8,
-   "h": "c70005213a1a",
-   "ph": "088c043696e5"
+   "h": "ce2deb156b72",
+   "ph": "95b429d606ff"
   },
   {
    "en": "Stopwatch (variable)",
    "err": null,
    "n": 40,
    "ink": 16,
-   "h": "d3fc0851db3e",
-   "ph": "f9c12e5930a8"
+   "h": "7f5e6885d85c",
+   "ph": "2dfe3ae605be"
   },
   {
    "en": "A working clock",
    "err": null,
    "n": 244,
    "ink": 124,
-   "h": "a91bb4d2793b",
-   "ph": "dcb5814a9ab4"
+   "h": "4b0a37554cb0",
+   "ph": "0245f1efd73e"
   },
   {
    "en": "“While” spiral",
    "err": null,
    "n": 38,
    "ink": 38,
-   "h": "fa527c1849e9",
-   "ph": "8427ab6794b7"
+   "h": "e372462a1c6f",
+   "ph": "388d6071040e"
   },
   {
    "en": "“While” asks first",
@@ -405,16 +405,16 @@
    "err": null,
    "n": 1,
    "ink": 1,
-   "h": "61feded1019a",
-   "ph": "7ac90d4d30e2"
+   "h": "0688b890b477",
+   "ph": "89f20fdae488"
   },
   {
    "en": "Full clock",
    "err": null,
    "n": 248,
    "ink": 128,
-   "h": "5a3f6156b950",
-   "ph": "4469a55fd877"
+   "h": "0919091bbceb",
+   "ph": "33c224340b69"
   },
   {
    "en": "Hello, world",
@@ -448,33 +448,33 @@
    "err": null,
    "n": 16,
    "ink": 16,
-   "out": "الطول الآن 20\nالطول الآن 30\nالطول الآن 40\nالطول الآن 50\nالطول الآن 60\nالطول الآن 70\nالطول الآن 80\nالطول الآن 90\nالطول الآن 100\nالطول الآن 110\nالطول الآن 120\nالطول الآن 130\nالطول الآن 140\nالطول الآن 150\nالطول الآن 160\nالطول الآن 170",
-   "h": "270f57299369",
-   "ph": "2aceda84a161"
+   "out": "الطول الآن 80\nالطول الآن 120\nالطول الآن 160\nالطول الآن 200\nالطول الآن 240\nالطول الآن 280\nالطول الآن 320\nالطول الآن 360\nالطول الآن 400\nالطول الآن 440\nالطول الآن 480\nالطول الآن 520\nالطول الآن 560\nالطول الآن 600\nالطول الآن 640\nالطول الآن 680",
+   "h": "ada06dbe6dcf",
+   "ph": "491e7bebae8a"
   },
   {
    "en": "Clock with numbers",
    "err": null,
    "n": 39,
    "ink": 15,
-   "h": "56c654a6543c",
-   "ph": "93c36f838277"
+   "h": "ea0665f66ec6",
+   "ph": "cc867d2b6d5c"
   },
   {
    "en": "Turning words",
    "err": null,
    "n": 36,
    "ink": 12,
-   "h": "c09c55d3b353",
-   "ph": "7faf43146832"
+   "h": "a05448875258",
+   "ph": "e7cfbd73cff3"
   },
   {
    "en": "Hello in every language",
    "err": null,
    "n": 25,
    "ink": 9,
-   "h": "a7fa0ec9c033",
-   "ph": "dc20ed8fb9a6"
+   "h": "dc3e9f0c8115",
+   "ph": "c5ef5582f47d"
   },
   {
    "en": "Even or odd?",
@@ -500,7 +500,7 @@
    "n": 2,
    "ink": 1,
    "out": "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nانطلق! 🚀",
-   "h": "6598ea69cdcf",
+   "h": "9cef3bf67234",
    "ph": "7628ea149d08"
   },
   {
@@ -516,8 +516,8 @@
    "err": null,
    "n": 235,
    "ink": 192,
-   "h": "8f216000cad5",
-   "ph": "162b3e905d3f"
+   "h": "d27c81ffe026",
+   "ph": "a851d19a3173"
   },
   {
    "en": "Ruler",
@@ -532,24 +532,24 @@
    "err": null,
    "n": 32,
    "ink": 16,
-   "h": "8805e625f73e",
-   "ph": "370778669366"
+   "h": "d610b6650ab1",
+   "ph": "9ec564182e03"
   },
   {
    "en": "Your name in a star",
    "err": null,
    "n": 20,
    "ink": 10,
-   "h": "a6fba8943aed",
-   "ph": "d907e12f661d"
+   "h": "79bd04d9ef6e",
+   "ph": "6be5dc5ff33d"
   },
   {
    "en": "Clock with numbers and hands",
    "err": null,
    "n": 68,
    "ink": 32,
-   "h": "5db2a5ce95e2",
-   "ph": "2260fd2ad562"
+   "h": "48263a537243",
+   "ph": "8a210348a633"
   },
   {
    "en": "Stopwatch that writes the time",
@@ -557,16 +557,16 @@
    "n": 6,
    "ink": 4,
    "out": "الثواني: 1",
-   "h": "ac48b022ccdc",
-   "ph": "8f52dd037943"
+   "h": "4df366f5f832",
+   "ph": "2758c96fefe5"
   },
   {
    "en": "The whole times table",
    "err": null,
    "n": 60,
    "ink": 25,
-   "h": "8c0b70336198",
-   "ph": "e62403cf8bc1"
+   "h": "32154440fe44",
+   "ph": "524e389ad673"
   },
   {
    "en": "The computer decides and prints",
@@ -583,7 +583,7 @@
    "n": 2,
    "ink": 1,
    "out": "مرحبًا سارة",
-   "h": "0235a6077728",
+   "h": "5f1faca905fb",
    "ph": "f1b1268204f1"
   },
   {
@@ -592,7 +592,7 @@
    "n": 2,
    "ink": 1,
    "out": "هاهاها",
-   "h": "dcc2edee764d",
+   "h": "9b74250566a5",
    "ph": "f1b1268204f1"
   },
   {
@@ -601,8 +601,8 @@
    "n": 4,
    "ink": 2,
    "out": "14 20",
-   "h": "7f31564dc9b4",
-   "ph": "33f44bc69649"
+   "h": "157560b60b71",
+   "ph": "be11dbeca4d7"
   },
   {
    "en": "The average",
@@ -610,8 +610,8 @@
    "n": 1,
    "ink": 1,
    "out": "المتوسّط 5.5",
-   "h": "2ac76ccb3bef",
-   "ph": "acb0f0fa4150"
+   "h": "75a704b45315",
+   "ph": "81be1f4a6291"
   },
   {
    "en": "Are you Sara?",
@@ -619,25 +619,25 @@
    "n": 5,
    "ink": 5,
    "out": "أهلًا يا سارة",
-   "h": "139d2f1ca23d",
-   "ph": "49e7f53a02d3"
+   "h": "42c36d8ea786",
+   "ph": "c9ed12863f19"
   },
   {
    "en": "Break the loop: growing squares",
    "err": null,
    "n": 32,
    "ink": 32,
-   "out": "انتهيت، والطول الآن 180",
-   "h": "9629c5700b8b",
-   "ph": "d4eb68a8f2fd"
+   "out": "انتهيت، والطول الآن 450",
+   "h": "4555cc354fb0",
+   "ph": "f7727050bf84"
   },
   {
    "en": "The remainder: three colours in turn",
    "err": null,
    "n": 72,
    "ink": 72,
-   "h": "f16f6c1f2d22",
-   "ph": "b6690cff9591"
+   "h": "b822c1b89e0e",
+   "ph": "2dbe0684446d"
   },
   {
    "en": "The first number that 7 divides",
@@ -645,7 +645,7 @@
    "n": 1,
    "ink": 1,
    "out": "51 % 7 = 2\n52 % 7 = 3\n53 % 7 = 4\n54 % 7 = 5\n55 % 7 = 6\n56 % 7 = 0\nوجدته: 56",
-   "h": "91926de88384",
+   "h": "2e15eefc55f3",
    "ph": "39844b31bd98"
   },
   {
@@ -654,7 +654,7 @@
    "n": 1,
    "ink": 1,
    "out": "الساعة الآن 10",
-   "h": "17564960fd46",
+   "h": "597b5f6d855a",
    "ph": "58b3d59c95f5"
   },
   {
@@ -662,8 +662,8 @@
    "err": null,
    "n": 11,
    "ink": 11,
-   "h": "535504038375",
-   "ph": "d24aa19a2ba5"
+   "h": "8cc7269416b6",
+   "ph": "163540a83ed4"
   },
   {
    "en": "A ball rolls, then stops",
@@ -671,16 +671,16 @@
    "n": 2227,
    "ink": 2196,
    "out": "وقفت الكرة بعد خطوات: 30",
-   "h": "b31c175cdeb4",
-   "ph": "eda4ab83aaa5"
+   "h": "4ad7a834fa81",
+   "ph": "e83658a92b14"
   },
   {
    "en": "A stopwatch that stops at 10",
    "err": null,
    "n": 26,
    "ink": 23,
-   "h": "cce54e21af76",
-   "ph": "6bf31aefd706"
+   "h": "ea9aebaea460",
+   "ph": "3f187f0ccf5f"
   },
   {
    "en": "Even or odd with %",
@@ -697,7 +697,7 @@
    "n": 1,
    "ink": 1,
    "out": "وجدته: 12",
-   "h": "d4c01535a7db",
+   "h": "d32a2c24e9e9",
    "ph": "ba9dd6440193"
   },
   {
@@ -705,24 +705,24 @@
    "err": null,
    "n": 60,
    "ink": 60,
-   "h": "770f55963893",
-   "ph": "0df860267210"
+   "h": "baeddbe9111d",
+   "ph": "e89e2d66226a"
   },
   {
    "en": "Squares of random sizes",
    "err": null,
    "n": 80,
    "ink": 80,
-   "h": "eaf92164ca4d",
-   "ph": "59bc31a3a64c"
+   "h": "d7f6331db279",
+   "ph": "f7a05b4bfb2e"
   },
   {
    "en": "Stars in random places",
    "err": null,
    "n": 105,
    "ink": 75,
-   "h": "9247ddaa69dc",
-   "ph": "8a865718c39d"
+   "h": "b8495cd7071b",
+   "ph": "cb346bf6100a"
   },
   {
    "en": "Throw the dice",
@@ -730,7 +730,7 @@
    "n": 1,
    "ink": 1,
    "out": "النرد: 6\nستة! 🎉",
-   "h": "17817d09d58a",
+   "h": "d10194f81564",
    "ph": "e75361342c39"
   },
   {
@@ -739,7 +739,7 @@
    "n": 1,
    "ink": 1,
    "out": "كتابة ✍️",
-   "h": "c8269372c39a",
+   "h": "53204264d128",
    "ph": "39844b31bd98"
   },
   {
@@ -748,7 +748,7 @@
    "n": 1,
    "ink": 1,
    "out": "عدد الستات في 60 رمية: 12",
-   "h": "c2aaa6f4dd91",
+   "h": "94a69c1e6df3",
    "ph": "7628ea149d08"
   },
   {
@@ -756,16 +756,16 @@
    "err": null,
    "n": 41,
    "ink": 40,
-   "h": "3fc49d8572e2",
-   "ph": "ed274935690d"
+   "h": "41a053d1b584",
+   "ph": "cdd4e7563cfe"
   },
   {
    "en": "A sky of stars",
    "err": null,
    "n": 210,
    "ink": 150,
-   "h": "a0d49921ce12",
-   "ph": "4e7192625c65"
+   "h": "a9f33fb2448a",
+   "ph": "d4efa9574277"
   }
  ],
  "errs": []

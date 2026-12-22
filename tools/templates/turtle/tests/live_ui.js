@@ -63,7 +63,7 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     await p.evaluate(() => { const r = document.getElementById('canvases').getBoundingClientRect(), s = job.segs.filter(s => s[4]).pop(), f = job.fit;
       const x = r.left + (f.ox + f.k * (s[0] + s[2]) / 2) * r.width / 1000, y = r.top + (f.oy + f.k * (s[1] + s[3]) / 2) * r.height / 1000;
       document.getElementById('canvases').dispatchEvent(new MouseEvent('click', { clientX: x, clientY: y, bubbles: true })); });
-    ok('stop: tapping the hand names its command', /(تقدّم|ارجع) 120/.test(await info(p)), await info(p));
+    ok('stop: tapping the hand names its command', /(تقدّم|ارجع) 360/.test(await info(p)), await info(p));
     // Python of the clock
     await p.evaluate(() => { document.querySelector('#codebox').open = true; });
     const py = await code(p, 'py'); fs.writeFileSync(PY + 'live_clock.py', py);
@@ -101,7 +101,7 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     await p.screenshot({ path: OUT + 'live_examples_section.png' }); await p.click('#exClose'); await sleep(100);
     await pick(p, WHILE300); await ended(p);
     const w = await p.evaluate(() => [job.M.inked, document.getElementById('info').textContent]);
-    ok('while vs do-while: «طالما» with 300 draws 0 lines and says why', w[0] === 0 && w[1] === '«كرّر طالما» لم يدخل ولا مرة: سأل أولًا، والطول (300) ليس أصغر من 200.', JSON.stringify(w));
+    ok('while vs do-while: «طالما» with 300 draws 0 lines and says why', w[0] === 0 && w[1] === '«كرّر طالما» لم يدخل ولا مرة: سأل أولًا، والطول (450) ليس أصغر من 300.', JSON.stringify(w));
     const wb = await p.$('#prog .blk.loop.while'); await wb.screenshot({ path: OUT + 'live_while_block.png' });
     await pick(p, DO300); await ended(p);
     const d = await p.evaluate(() => [job.M.inked, document.getElementById('info').textContent, document.querySelector('#prog .blk.loop.do > .ft.ask') && document.querySelector('#prog .blk.loop.do > .ft.ask').innerText]);
@@ -109,11 +109,11 @@ const CLOCK = 47, SPIRAL = 48, WHILE300 = 49, DO300 = 50, FULL = 51, SLOW = 43;
     ok('do-while: the question is in the foot bar', /ثم كرّر طالما/.test(d[2] || '') && !!(await p.$('#prog .blk.loop.do > .ft.ask select[data-k="on"]')), d[2]);
     await (await p.$('#prog .blk.loop.do')).screenshot({ path: OUT + 'live_dowhile_block.png' });
     const py = await code(p, 'py');
-    ok('do-while Python: while True … if not (size < 200): break', /^while True:   # «نفّذ ثم كرّر طالما»/m.test(py) && /^    if not \(size < 200\): break$/m.test(py), py.split('\n').slice(-6).join(' / '));
+    ok('do-while Python: while True … if not (size < 200): break', /^while True:   # «نفّذ ثم كرّر طالما»/m.test(py) && /^    if not \(size < 300\): break$/m.test(py), py.split('\n').slice(-6).join(' / '));
     const lg = await code(p, 'logo');
-    ok('do-while Logo: DO.WHILE [ … ] [:size < 200]', /^DO\.WHILE \[/m.test(lg) && /^\] \[:size < 200\]$/m.test(lg), lg.replace(/\n/g, ' / '));
+    ok('do-while Logo: DO.WHILE [ … ] [:size < 200]', /^DO\.WHILE \[/m.test(lg) && /^\] \[:size < 300\]$/m.test(lg), lg.replace(/\n/g, ' / '));
     await pick(p, SPIRAL); await ended(p);
-    ok('while Logo: WHILE [:size < 200] [', /^WHILE \[:size < 200\] \[$/m.test(await code(p, 'logo')));
+    ok('while Logo: WHILE [:size < 200] [', /^WHILE \[:size < 800\] \[$/m.test(await code(p, 'logo')));
     ok('while/do: no page errors', !p.errs.length, p.errs.join(' | ')); await p.close(); }
 
   // guard: 10,000 laps with no wait

@@ -51,16 +51,16 @@ const R = []; const ok = (name, cond, info = '') => { R.push((cond ? 'PASS ' : '
 
   // 3. panel after a normal run: «مربعات تتضاعف» ends at 6·2^5 = 192
   await pickEx(42); await waitDone();
-  ok('panel after a run shows the final value (192)', /الطول = 192/.test(await vbox()), await vbox());
+  ok('panel after a run shows the final value (768)', /الطول = 768/.test(await vbox()), await vbox());
   await pg.screenshot({ path: D + 'asg_desktop_ar.png' });
   // 4. step mode: the calculation text + the panel
   await pickEx(12); await waitDone();
   await pg.click('#step'); await sleep(300);
   ok('step 1: panel shows «؟» before the first «=»', /الطول = ؟/.test(await vbox()), await vbox());
   let chip = '';
-  for (let i = 0; i < 40; i++) { chip = await pg.$eval('#stepChip', x => x.innerText); if (/^الطول = الطول \+ 5/.test(chip)) break; await pg.evaluate(() => document.getElementById('stepNext').click()); await sleep(5); }
-  ok('step text: «الطول = الطول + 5 ← 5 + 5 ← الطول الآن 10»', chip.replace(/\s+/g, ' ').trim() === 'الطول = الطول + 5 ← 5 + 5 ← الطول الآن 10', chip);
-  ok('panel during step shows 10 and marks it', /الطول = 10/.test(await vbox()) && await pg.$eval('#varsBox .vrow.now', x => !!x).catch(() => false), await vbox());
+  for (let i = 0; i < 40; i++) { chip = await pg.$eval('#stepChip', x => x.innerText); if (/^الطول = الطول \+ 15/.test(chip)) break; await pg.evaluate(() => document.getElementById('stepNext').click()); await sleep(5); }
+  ok('step text: «الطول = الطول + 15 ← 15 + 15 ← الطول الآن 30»', chip.replace(/\s+/g, ' ').trim() === 'الطول = الطول + 15 ← 15 + 15 ← الطول الآن 30', chip);
+  ok('panel during step shows 30 and marks it', /الطول = 30/.test(await vbox()) && await pg.$eval('#varsBox .vrow.now', x => !!x).catch(() => false), await vbox());
   await (await pg.$('.stagecard')).screenshot({ path: D + 'asg_step_panel_ar.png' });
   await pg.evaluate(() => document.getElementById('stepExit').click());
   await pickEx(41); await waitDone();
@@ -260,7 +260,7 @@ const R = []; const ok = (name, cond, info = '') => { R.push((cond ? 'PASS ' : '
   await pg.click('#run'); for (let i = 0; i < 60 && !(await info()); i++) await sleep(50);
   ok('English: the line is named, and the button «Add “age = 0” at the start»', /^The line “age = age \+ 10” needs the value of “age” now/.test(await info()) && (await pg.$eval('#info .fixbtn', b => b.textContent)) === 'Add “age = 0” at the start', await info());
   // 8. old links
-  await go('?lang=ar' + link({ p: [{ t: 'color', c: 'blue' }, { t: 'set', v: 'v1', n: 5 }, { t: 'repeat', n: 60, body: [{ t: 'fd', n: '$v1' }, { t: 'turn', dir: 'r', deg: 90 }, { t: 'chg', v: 'v1', n: 5 }] }], v: [{ id: 'v1', name: 'الطول', code: 'size' }] }));
+  await go('?lang=ar' + link({ p: [{ t: 'color', c: 'blue' }, { t: 'set', v: 'v1', n: 15 }, { t: 'repeat', n: 60, body: [{ t: 'fd', n: '$v1' }, { t: 'turn', dir: 'r', deg: 90 }, { t: 'chg', v: 'v1', n: 15 }] }], v: [{ id: 'v1', name: 'الطول', code: 'size' }] }));
   const oldPy = await code('py');
   ok('old link with set/chg loads as example 12', oldPy === fs.readFileSync(PY + 'ar_ex12.py', 'utf8'), oldPy.split('\n').slice(-7).join(' / '));
   await go('?lang=ar' + link({ p: [{ t: 'repeat', n: 5, body: [{ t: 'chg', v: 'v1', n: -3 }, { t: 'fd', n: '$v1' }, { t: 'turn', deg: 72, dir: 'r' }] }], v: [{ id: 'v1', name: 'العدد', code: 'count' }] }));
@@ -284,7 +284,7 @@ const R = []; const ok = (name, cond, info = '') => { R.push((cond ? 'PASS ' : '
   await go('?lang=en'); await pickEx(42); await waitDone();
   await pg.click('#step'); await sleep(300);
   for (let i = 0; i < 20; i++) { chip = await pg.$eval('#stepChip', x => x.innerText); if (/^size = size × 2/.test(chip)) break; await pg.evaluate(() => document.getElementById('stepNext').click()); await sleep(5); }
-  ok('English step text: «size = size × 2 → 6 × 2 → size is now 12»', chip.replace(/\s+/g, ' ').trim() === 'size = size × 2 → 6 × 2 → size is now 12', chip);
+  ok('English step text: «size = size × 2 → 24 × 2 → size is now 48»', chip.replace(/\s+/g, ' ').trim() === 'size = size × 2 → 24 × 2 → size is now 48', chip);
   await (await pg.$('.stagecard')).screenshot({ path: D + 'asg_step_en.png' });
   await (await pg.$('.panel')).screenshot({ path: D + 'asg_program_en.png' });
   // 11. phone

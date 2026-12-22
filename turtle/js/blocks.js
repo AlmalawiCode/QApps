@@ -246,7 +246,7 @@ const isEndless = list => someBlock(list, b => b.t === "loop" && (b.lp === "fore
 //   { n: 9 } / { n: "$v1" } / { n: "$@sec" }  a value: a number, a variable or a real-time value (the value menu of «=»)
 //   { t: "print", items: [item, …] }            «🖨️ اطبع» 1 to LIMITS.items items, joined by one space (Python print(a, b, c))
 //   { t: "write", item, size, rot }             «✍️ اكتب على الورقة» one item at the turtle, centred, in the pen colour;
-//                                                size 8 … 72 steps; rot "head" = along the turtle's heading, "flat" = always horizontal
+//                                                size 8 … 200 steps; rot "head" = along the turtle's heading, "flat" = always horizontal
 //   (an EXAMPLE's text may be a pair { s: [arabic, english] } (TX2): it is turned into the page's language when the example is
 //    loaded (gallery.js) and on the language switch (page.js); txtOf() reads either form)
 const TX = s => ({ s }), VL = n => ({ n }), TX2 = (ar, en) => ({ s: [ar, en] });

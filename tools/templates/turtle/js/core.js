@@ -23,7 +23,7 @@ const LIMITS = { repeat: 10000, size: 1000, fd: 1000, depth: 5, blocks: 60, segm
   laps: 10000,                  // «طالما» / «نفّذ ثم كرّر طالما»: laps with no wait before the page stops it
   ahead: 4000,                  // live runner: lines the machine may compute ahead of the drawing
   text: 60, items: 3,           // «اطبع»: up to 3 items; a text item (and «اكتب على الورقة») up to 60 characters
-  wsMin: 8, wsMax: 72,          // «اكتب على الورقة»: the size of the letters, in steps of the paper (like a line's length)
+  wsMin: 8, wsMax: 200,          // «اكتب على الورقة»: the size of the letters, in steps of the paper (like a line's length)
   outShow: 200, outKeep: 10000,  // «🖥️ الشاشة» shows the last 200 lines; the machine keeps at most 10,000 (older ones are counted)
   xvals: 12, xdepth: 4,         // a «=» line: at most 12 values, brackets at most 4 deep: ((2 + 3) × 4)
   srcMax: 120,                  // what is typed in the «=» box: at most 120 characters

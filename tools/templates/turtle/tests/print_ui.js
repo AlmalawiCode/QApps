@@ -56,10 +56,10 @@ function runPy(name, code) {
   // ---------- output: every new example, AR and EN; Python prints the same ----------
   const want = {
     ar: { [HELLO]: ['مرحبًا يا عالم'], [WORDVAR]: ['العمر', '9', 'عمري 9 سنوات'],
-      [TABLE]: Array.from({ length: 10 }, (_, i) => `${i + 1} مضروبًا في 7 يساوي ${7 * (i + 1)}`), [DEBUG]: Array.from({ length: 16 }, (_, i) => `الطول الآن ${20 + 10 * i}`),
+      [TABLE]: Array.from({ length: 10 }, (_, i) => `${i + 1} مضروبًا في 7 يساوي ${7 * (i + 1)}`), [DEBUG]: Array.from({ length: 16 }, (_, i) => `الطول الآن ${80 + 40 * i}`),
       [EVENODD]: Array.from({ length: 10 }, (_, i) => `${i + 1} ${(i + 1) % 2 ? 'فردي' : 'زوجي'}`), [SUM]: ['مجموع الأعداد من 1 إلى 10 هو 55'], [DECIDE]: ['عمرك 9', 'أنت طفل'] },
     en: { [HELLO]: ['Hello, world'], [WORDVAR]: ['age', '9', 'I am 9 years old'],
-      [TABLE]: Array.from({ length: 10 }, (_, i) => `${i + 1} times 7 is ${7 * (i + 1)}`), [DEBUG]: Array.from({ length: 16 }, (_, i) => `size now ${20 + 10 * i}`),
+      [TABLE]: Array.from({ length: 10 }, (_, i) => `${i + 1} times 7 is ${7 * (i + 1)}`), [DEBUG]: Array.from({ length: 16 }, (_, i) => `size now ${80 + 40 * i}`),
       [EVENODD]: Array.from({ length: 10 }, (_, i) => `${i + 1} ${(i + 1) % 2 ? 'is odd' : 'is even'}`), [SUM]: ['The sum of the numbers from 1 to 10 is 55'], [DECIDE]: ['Your age is 9', 'You are a child'] },
   };
   for (const lang of ['ar', 'en']) {
@@ -291,7 +291,7 @@ function runPy(name, code) {
     ok('links: overrides, isolates and control characters removed; joiners and marks kept', typeof s0 === 'string' && !/[\u202a-\u202e\u2066-\u2069\u0000-\u001f]/.test(s0) && s0.startsWith('Aevilxy zz\u200Fok'.replace('zz', 'z')) , JSON.stringify(s0));
     ok('links: a text keeps 60 characters at most', Array.from(s0).length === 60, Array.from(s0).length);
     ok('links: «اطبع» keeps 3 items at most', r[0].items.length === 3, JSON.stringify(r[0].items.map(i => i.s || i.n)));
-    ok('links: «اكتب» size clamped to 72, a bad direction becomes «مع الاتجاه»', r[1] && r[1].t === 'write' && r[1].size === 72 && r[1].rot === 'head', JSON.stringify(r[1]).slice(0, 120));
+    ok('links: «اكتب» size clamped to 200, a bad direction becomes «مع الاتجاه»', r[1] && r[1].t === 'write' && r[1].size === 200 && r[1].rot === 'head', JSON.stringify(r[1]).slice(0, 120));
     ok('links: bad «اطبع» / «اكتب» blocks are dropped', r.length === 2, r.length);
     ok('links: the screen line has no override character', !/[\u202a-\u202e\u2066-\u2069]/.test((await lines(p)).join('')));
     // old links still load: a plain list (before variables) and a link with variables
