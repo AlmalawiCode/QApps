@@ -179,6 +179,38 @@ LESSONS = {
     ),
 }
 
+# ---------------- programming: «تعلّم لغة الكمبيوتر مع السلحفاة» (owner, 22 Dec 2026) ----------------
+# Each episode has TWO videos, the same lesson voiced for boys and for girls: video={"boys": id, "girls": id}. The page shows
+# two buttons «للأولاد / للبنات»; the choice is kept on the device. Texts here are neutral (no «جرّب / جرّبي»).
+# Facts: the summary and challenge scenes of ~/QApps_Educational_Channel/series_programming/epNN/scenes.
+TURTLE_LEVEL = ("Children, beginners", "للأطفال، مبتدئ")
+LESSONS.update({
+    "turtle-ep1": dict(
+        track="programming", unit="turtle", n=1,
+        title=("Episode 1: how do we talk to the computer?", "الحلقة 1: كيف نتكلم مع الكمبيوتر؟"),
+        short=("How do we talk to the computer?", "كيف نتكلم مع الكمبيوتر؟"),
+        desc=("A drawing that no hand drew: the computer made it, because someone gave it commands in its language. This episode shows how we talk to the computer, and writes a first program for the turtle.",
+              "رسمة لم يرسمها إنسان بيده: رسمها الكمبيوتر، لأن أحدًا أعطاه أوامر بلغته. في هذه الحلقة نعرف كيف نتكلم مع الكمبيوتر، ونكتب أول برنامج للسلحفاة."),
+        video={"boys": "QLnO5meXmoc", "girls": "QY7JU7IpQOI"}, minutes=7, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("Behind every smart device there is a program that a person wrote", "وراء كل جهاز ذكي برنامج كتبه إنسان"),
+               ("The computer has languages, such as Java, Python and Logo, and we talk to it with them", "للكمبيوتر لغات، مثل Java و Python و Logo، وبها نكلّمه"),
+               ("Our commands must be clear, exact and in order, because it does exactly what we say", "أوامرنا يجب أن تكون واضحة ودقيقة وبالترتيب، لأنه ينفّذ ما نقوله بالضبط")],
+        challenge=("Different numbers with the “forward” command: what is the longest line that can be drawn?",
+                   "أرقام مختلفة مع أمر «تقدّم»: ما أطول خط يمكن رسمه؟")),
+    "turtle-ep2": dict(
+        track="programming", unit="turtle", n=2,
+        title=("Episode 2: the turtle's commands", "الحلقة 2: أوامر السلحفاة"),
+        short=("The turtle's commands", "أوامر السلحفاة"),
+        desc=("The turtle's first commands, one by one: forward, back, turn, and the pen.",
+              "أوامر السلحفاة الأولى، واحدًا واحدًا: تقدّم، وارجع، واستدر، والقلم."),
+        video={"boys": "Qs6-1Xwgb9M", "girls": "JeXT4_2JzlU"}, minutes=9, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("“Forward” and “back” move the turtle ahead and behind, and they draw", "«تقدّم» و«ارجع» يحرّكان السلحفاة إلى الأمام وإلى الخلف، ويرسمان"),
+               ("“Turn” spins it in its place, in degrees, and does not draw. A quarter turn is 90, a whole turn is 360", "«استدر» يديرها في مكانها بالدرجات، ولا يرسم. ربع اللفة 90، واللفة كلها 360"),
+               ("With the pen we choose: the turtle draws as it walks, or walks without drawing", "بالقلم نختار: هل ترسم السلحفاة وهي تمشي، أم تمشي بلا رسم")],
+        challenge=("A staircase of three steps, like the stairs at home. Hint: each step is forward, turn right, forward, turn left.",
+                   "سلّم من ثلاث درجات، مثل درج البيت. تلميح: كل درجة هي: تقدّم، ثم استدر يمينًا، ثم تقدّم، ثم استدر يسارًا.")),
+})
+
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
 # /mnt/Research/Moaaz/Lughati5_Interactive/src/build.py --site <this repo>; its voice is in assets/audio/learn/.
 LESSONS["hamza-on-alif"] = dict(
@@ -194,8 +226,10 @@ LESSONS["hamza-on-waw"] = dict(
 
 TRACKS = [
     dict(slug="programming", icon="💻", name=("Programming", "البرمجة"),
-         blurb=("From your first line of Python to conditions and loops.", "من أول سطر Python إلى الشروط والحلقات."),
-         units=[], soon=True),
+         blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
+         units=[dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2"])],
+         more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
+               "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
     dict(slug="data-structures", icon="🧱", name=("Data structures", "Data Structures (هياكل البيانات)"),
          blurb=("How data is stored so a program can reach it fast.", "كيف تُخزَّن البيانات ليصل إليها البرنامج بسرعة."),
          units=[dict(key="hash", name=("Hash tables", "Hash Tables"),
@@ -238,6 +272,9 @@ LEARN_CSS = """<style>
 .ln-soon{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:16px 18px;color:var(--muted)}
 .ln-lesson{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:900px){.ln-lesson{grid-template-columns:1fr}}
+.ln-aud{display:flex;gap:10px;margin-bottom:12px}
+.ln-aud button{flex:1;min-height:52px;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+.ln-aud button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .ln-video{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;background:#000;box-shadow:var(--shadow-md)}
 .ln-video img{width:100%;height:100%;object-fit:cover;display:block}
 .ln-video .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding-inline-start:6px}
@@ -298,6 +335,14 @@ document.querySelectorAll('.ln-q').forEach(function(q){var ans=+q.getAttribute('
     var ar=document.documentElement.getAttribute('data-lang')==='ar';
     fb.textContent=ok?(ar?'✓ صحيح!':'✓ Correct!'):(ar?'ليس هذا. جرّب مرة أخرى.':'Not this one. Try again.');
     fb.style.color=ok?'var(--mint)':'#a51d4f'})})});
+var AK='qa-learn-aud',setAud=function(a,save){
+  document.querySelectorAll('[data-aud]').forEach(function(x){var on=x.getAttribute('data-aud')===a;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
+  document.querySelectorAll('[data-aud-v]').forEach(function(d){var on=d.getAttribute('data-aud-v')===a;d.hidden=!on;
+    if(!on){var f=d.querySelector('iframe');if(f){f.remove();var sp=d.querySelector('.spin');if(sp)sp.remove();
+      d.querySelector('.ln-video').insertAdjacentHTML('beforeend','<span class="play" aria-hidden="true">▶</span>')}}});
+  if(save)try{localStorage.setItem(AK,a)}catch(e){}};
+document.querySelectorAll('[data-aud]').forEach(function(x){x.addEventListener('click',function(){setAud(x.getAttribute('data-aud'),true)})});
+if(document.querySelector('[data-aud]')){var a0=null;try{a0=localStorage.getItem(AK)}catch(e){}if(a0==='girls')setAud('girls',false)}
 document.querySelectorAll('.ln-video[data-embed]').forEach(function(v){v.addEventListener('click',function(e){
   e.preventDefault();if(v.querySelector('iframe'))return;
   v.insertAdjacentHTML('beforeend','<span class="spin"></span>');v.querySelector('.play').remove();
@@ -331,8 +376,19 @@ def video_block(vid, title, esc):
             f'<img src="/assets/img/learn/{vid}.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true">▶</span></a>')
 
 
+def thumb_of(L):
+    v = L.get("video") or {}
+    return L.get("img") or v.get("ar") or v.get("en") or v.get("boys")
+
+
 def videos_html(L, esc):
     v = L["video"]
+    if "boys" in v:                                   # the same lesson voiced for boys and for girls: two buttons, one video shown
+        return (f'<div class="ln-aud" role="group" aria-label="{_t("Choose the voice", "اختر الصوت")}">'
+                f'<button type="button" class="on" data-aud="boys" aria-pressed="true">{_t("For boys", "للأولاد")}</button>'
+                f'<button type="button" data-aud="girls" aria-pressed="false">{_t("For girls", "للبنات")}</button></div>'
+                f'<div data-aud-v="boys">{video_block(v["boys"], L["title"][1], esc)}</div>'
+                f'<div data-aud-v="girls" hidden>{video_block(v["girls"], L["title"][1], esc)}</div>')
     if "en" in v and "ar" in v:
         return (f'<div data-ar>{video_block(v["ar"], L["title"][1], esc)}</div>'
                 f'<div data-en>{video_block(v["en"], L["title"][0], esc)}</div>')
@@ -409,7 +465,7 @@ def page_hub(render, crumbs, esc):
 
 def lesson_row(slug, esc):
     L = LESSONS[slug]
-    vid = L.get("img") or L["video"].get("ar") or L["video"].get("en")
+    vid = thumb_of(L)
     num = f'{L["n"]}. ' if L.get("unit") else ""
     return f'''<li><a class="ln-item" href="{lesson_url(slug)}"><img src="/assets/img/learn/{vid}.jpg" alt="" width="960" height="540" loading="lazy">
   <span class="tx"><b>{num}{_t(esc(L["short"][0]), esc(L["short"][1]))}</b><small>⏱ {L["minutes"]} {_t("min", "دقيقة")} · {_t(*L["level"])}</small></span>
@@ -482,6 +538,10 @@ def page_lesson(slug, render, crumbs, esc):
         items = "".join(f"<li>{_t(esc(e), esc(a))}</li>" for e, a in L["summary"])
         summary = f'<div class="ln-box"><h2>{_t("Summary", "الملخص")}</h2><ul>{items}</ul></div>'
     note = f'<p class="ln-vnote">{_t(*L["note"])}</p>' if L.get("note") else ""
+    free = "" if "boys" in L["video"] else f'<span>{_t("Free", "مجاني")}</span>'   # the turtle series never says «مجانًا» (owner, 21 Dec 2026)
+    challenge = (f'<div class="ln-box"><h2>🏆 {_t("The challenge", "التحدّي")}</h2><p>{_t(esc(L["challenge"][0]), esc(L["challenge"][1]))}</p></div>'
+                 if L.get("challenge") else "")
+    chapters = f'<div class="ln-box"><h2>{_t("Chapters", "الفصول")}</h2>{chapters_html(L, esc)}</div>' if L.get("chapters") else ""
     vnote = (f'<p class="ln-vnote">▶ {_t("Opens on YouTube.", "يُفتح على YouTube.")}</p>' if not EMBED else "")
     try_it = ""
     if L.get("try_it"):
@@ -504,7 +564,7 @@ def page_lesson(slug, render, crumbs, esc):
     prev_l = f'<a href="{lesson_url(seq[i - 1])}">{_t("← Previous", "→ السابق")}: {_t(esc(LESSONS[seq[i - 1]]["short"][0]), esc(LESSONS[seq[i - 1]]["short"][1]))}</a>' if i > 0 else "<span></span>"
     next_l = f'<a href="{lesson_url(seq[i + 1])}">{_t("Next", "التالي")}: {_t(esc(LESSONS[seq[i + 1]]["short"][0]), esc(LESSONS[seq[i + 1]]["short"][1]))} {_t("→", "←")}</a>' if i + 1 < len(seq) else "<span></span>"
     ld = jsonld({"@context": "https://schema.org", "@type": "LearningResource", "name": tar, "alternateName": ten,
-                 "description": L["desc"][1], "url": SITE_URL + lesson_url(slug), "inLanguage": list(L["video"].keys()),
+                 "description": L["desc"][1], "url": SITE_URL + lesson_url(slug), "inLanguage": ["ar"] if "boys" in L["video"] else list(L["video"].keys()),
                  "educationalLevel": L["level"][0], "learningResourceType": "video lesson", "isAccessibleForFree": True,
                  "timeRequired": f"PT{L['minutes']}M",
                  "provider": {"@type": "Organization", "name": "Q Apps", "url": SITE_URL},
@@ -515,18 +575,19 @@ def page_lesson(slug, render, crumbs, esc):
     {videos_html(L, esc)}
     {note}{vnote}
     <h1 style="margin-top:18px;font-size:clamp(24px,3vw,34px)">{_t(esc(ten), esc(tar))}</h1>
-    <div class="ln-chips"><span>⏱ {L["minutes"]} {_t("min", "دقيقة")}</span><span>{_t("Level", "المستوى")}: {_t(*L["level"])}</span><span>{_t("Free", "مجاني")}</span></div>
+    <div class="ln-chips"><span>⏱ {L["minutes"]} {_t("min", "دقيقة")}</span><span>{_t("Level", "المستوى")}: {_t(*L["level"])}</span>{free}</div>
     <p class="lead">{_t(esc(L["desc"][0]), esc(L["desc"][1]))}</p>
     <div class="ln-box"><h2>{_t("You will learn", "ستتعلم")}</h2><ul>{learn}</ul></div>
     {summary}
+    {challenge}
     {quiz_html(L, esc)}
     <div class="ln-acts"><button type="button" class="btn ln-done" data-mark="{lesson_key(slug)}" aria-pressed="false">✓ {_t("I finished this lesson", "أنهيت هذا الدرس")}</button>{try_it}</div>
     {src}
     <nav class="ln-nav" aria-label="lessons">{prev_l}{next_l}</nav>
   </div>
-  <aside class="ln-side">{unit_box}<div class="ln-box"><h2>{_t("Chapters", "الفصول")}</h2>{chapters_html(L, esc)}</div></aside>
+  <aside class="ln-side">{unit_box}{chapters}</aside>
   </div>
 </div></section>{ld}{LEARN_JS}'''
     return render(lesson_url(slug), f"{ten} — Q Apps", f"{tar} — كيو آبز", L["desc"][0], L["desc"][1],
                   body, active="learn", head_extra=LEARN_CSS,
-                  og_image=f"/assets/img/learn/{L['video'].get('ar') or L['video'].get('en')}.jpg")
+                  og_image=f"/assets/img/learn/{thumb_of(L)}.jpg")

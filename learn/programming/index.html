@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var S=["en", "ar"],R=["ar", "ur"];var q=new URLSearchParams(location.search).get('lang');var X=["fr", "de", "es", "tr", "ja", "ko", "id", "ms", "zh", "pt", "it", "ru", "nl", "ur", "bn", "hi"],P=location.pathname;if(q){try{localStorage.setItem('qapps-lang',q)}catch(e){}}var l=q||localStorage.getItem('qapps-lang');if(!l){l=(navigator.language||navigator.userLanguage||'en').slice(0,2).toLowerCase();}if(X.indexOf(l)>=0&&!/^\/(privacy\/[a-z0-9-]+\/|vault|admin)/.test(P)){location.replace('/'+l+P+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash);return;}if(S.indexOf(l)<0){l='en';}var d=document.documentElement;d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('dir',R.indexOf(l)>=0?'rtl':'ltr');var m={en:d.getAttribute('data-title-en'),ar:d.getAttribute('data-title-ar')};if(m[l]){document.title=m[l];}}catch(e){}})();</script>
 <title>Programming — Learn — Q Apps</title>
-<meta name="description" content="Programming: free lessons from Q Apps. From your first line of Python to conditions and loops.">
+<meta name="description" content="Programming: free lessons from Q Apps. A video series for children: the computer's language, step by step, with the turtle.">
 <link rel="canonical" href="https://qeuapps.com/learn/programming/">
 <meta name="theme-color" content="#0F1B2D">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Q Apps">
 <meta property="og:title" content="Programming — Learn — Q Apps">
-<meta property="og:description" content="Programming: free lessons from Q Apps. From your first line of Python to conditions and loops.">
+<meta property="og:description" content="Programming: free lessons from Q Apps. A video series for children: the computer's language, step by step, with the turtle.">
 <meta property="og:url" content="https://qeuapps.com/learn/programming/">
 <meta property="og:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Programming — Learn — Q Apps">
-<meta name="twitter:description" content="Programming: free lessons from Q Apps. From your first line of Python to conditions and loops.">
+<meta name="twitter:description" content="Programming: free lessons from Q Apps. A video series for children: the computer's language, step by step, with the turtle.">
 <meta name="twitter:image" content="https://qeuapps.com/assets/img/brand/og-default.png">
 <style>
 .ln-hero{background:linear-gradient(135deg,var(--night),#23395b);color:var(--on-night);border-radius:var(--radius);padding:clamp(22px,4vw,40px)}
@@ -44,6 +44,9 @@
 .ln-soon{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:16px 18px;color:var(--muted)}
 .ln-lesson{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:900px){.ln-lesson{grid-template-columns:1fr}}
+.ln-aud{display:flex;gap:10px;margin-bottom:12px}
+.ln-aud button{flex:1;min-height:52px;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+.ln-aud button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .ln-video{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;background:#000;box-shadow:var(--shadow-md)}
 .ln-video img{width:100%;height:100%;object-fit:cover;display:block}
 .ln-video .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding-inline-start:6px}
@@ -165,9 +168,12 @@ html[dir="rtl"] .ln-video .play{padding-inline-start:0;padding-inline-end:6px;tr
 <div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/"><span data-en>Home</span><span data-ar>الرئيسية</span></a><span aria-hidden="true">/</span><a href="/learn/"><span data-en>Learn</span><span data-ar>تعلّم</span></a><span aria-hidden="true">/</span><span data-en>Programming</span><span data-ar>البرمجة</span></nav></div>
 <section class="section"><div class="container" style="max-width:900px">
   <h1><span aria-hidden="true">💻</span> <span data-en>Programming</span><span data-ar>البرمجة</span></h1>
-  <p class="lead"><span data-en>From your first line of Python to conditions and loops.</span><span data-ar>من أول سطر Python إلى الشروط والحلقات.</span></p>
-  <div class="ln-soon"><span data-en>The first lessons of this track are being prepared.</span><span data-ar>الدروس الأولى في هذا المسار قيد الإعداد.</span>
-  <span data-en>Meanwhile, start with the <a href="/turtle/">turtle lab</a>: it teaches commands, loops and conditions by drawing.</span><span data-ar>وإلى أن تجهز، ابدأ بـ<a href="/turtle/">مختبر السلحفاة</a>: يعلّمك الأوامر والحلقات والشروط بالرسم.</span></div>
+  <p class="lead"><span data-en>A video series for children: the computer's language, step by step, with the turtle.</span><span data-ar>سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة.</span></p>
+  <p class="ln-progress" data-progress="programming/turtle-ep1 programming/turtle-ep2" hidden>✓ <span class="n"></span> <span data-en>of</span><span data-ar>من</span> <span class="of"></span> <span data-en>lessons done on this device</span><span data-ar>دروس أنهيتها في هذا الجهاز</span></p><div class="ln-unit"><h2><span data-en>Unit</span><span data-ar>الوحدة</span>: <span data-en>The computer's language with the turtle</span><span data-ar>لغة الكمبيوتر مع السلحفاة</span></h2><ol class="ln-list"><li><a class="ln-item" href="/learn/programming/turtle-ep1/"><img src="/assets/img/learn/QLnO5meXmoc.jpg" alt="" width="960" height="540" loading="lazy">
+  <span class="tx"><b>1. <span data-en>How do we talk to the computer?</span><span data-ar>كيف نتكلم مع الكمبيوتر؟</span></b><small>⏱ 7 <span data-en>min</span><span data-ar>دقيقة</span> · <span data-en>Children, beginners</span><span data-ar>للأطفال، مبتدئ</span></small></span>
+  <span class="done" data-done-key="programming/turtle-ep1" hidden>✓ <span data-en>Done</span><span data-ar>أنهيته</span></span></a></li><li><a class="ln-item" href="/learn/programming/turtle-ep2/"><img src="/assets/img/learn/Qs6-1Xwgb9M.jpg" alt="" width="960" height="540" loading="lazy">
+  <span class="tx"><b>2. <span data-en>The turtle's commands</span><span data-ar>أوامر السلحفاة</span></b><small>⏱ 9 <span data-en>min</span><span data-ar>دقيقة</span> · <span data-en>Children, beginners</span><span data-ar>للأطفال، مبتدئ</span></small></span>
+  <span class="done" data-done-key="programming/turtle-ep2" hidden>✓ <span data-en>Done</span><span data-ar>أنهيته</span></span></a></li></ol></div><p class="ln-soon" style="margin-top:18px"><span data-en>New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.</span><span data-ar>تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.</span></p>
 </div></section><script>(function(){
 var K='qapps-learn-done';function get(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}
 function put(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
@@ -187,6 +193,14 @@ document.querySelectorAll('.ln-q').forEach(function(q){var ans=+q.getAttribute('
     var ar=document.documentElement.getAttribute('data-lang')==='ar';
     fb.textContent=ok?(ar?'✓ صحيح!':'✓ Correct!'):(ar?'ليس هذا. جرّب مرة أخرى.':'Not this one. Try again.');
     fb.style.color=ok?'var(--mint)':'#a51d4f'})})});
+var AK='qa-learn-aud',setAud=function(a,save){
+  document.querySelectorAll('[data-aud]').forEach(function(x){var on=x.getAttribute('data-aud')===a;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
+  document.querySelectorAll('[data-aud-v]').forEach(function(d){var on=d.getAttribute('data-aud-v')===a;d.hidden=!on;
+    if(!on){var f=d.querySelector('iframe');if(f){f.remove();var sp=d.querySelector('.spin');if(sp)sp.remove();
+      d.querySelector('.ln-video').insertAdjacentHTML('beforeend','<span class="play" aria-hidden="true">▶</span>')}}});
+  if(save)try{localStorage.setItem(AK,a)}catch(e){}};
+document.querySelectorAll('[data-aud]').forEach(function(x){x.addEventListener('click',function(){setAud(x.getAttribute('data-aud'),true)})});
+if(document.querySelector('[data-aud]')){var a0=null;try{a0=localStorage.getItem(AK)}catch(e){}if(a0==='girls')setAud('girls',false)}
 document.querySelectorAll('.ln-video[data-embed]').forEach(function(v){v.addEventListener('click',function(e){
   e.preventDefault();if(v.querySelector('iframe'))return;
   v.insertAdjacentHTML('beforeend','<span class="spin"></span>');v.querySelector('.play').remove();
