@@ -209,6 +209,18 @@ LESSONS.update({
                ("With the pen we choose: the turtle draws as it walks, or walks without drawing", "بالقلم نختار: هل ترسم السلحفاة وهي تمشي، أم تمشي بلا رسم")],
         challenge=("A staircase of three steps, like the stairs at home. Hint: each step is forward, turn right, forward, turn left.",
                    "سلّم من ثلاث درجات، مثل درج البيت. تلميح: كل درجة هي: تقدّم، ثم استدر يمينًا، ثم تقدّم، ثم استدر يسارًا.")),
+    "turtle-ep3": dict(
+        track="programming", unit="turtle", n=3,
+        title=("Episode 3: the square, step by step", "الحلقة 3: المربع خطوة بخطوة"),
+        short=("The square, step by step", "المربع خطوة بخطوة"),
+        desc=("A whole square from eight commands. This episode shows why the order of the commands matters, and how the step-by-step button finds a mistake.",
+              "مربع كامل من ثمانية أوامر. في هذه الحلقة نعرف لماذا ترتيب الأوامر مهم، وكيف نجد الخطأ بزر «خطوة بخطوة»."),
+        video={"boys": "KP1eBUyNp7Q", "girls": "IGCBNUEJPbs"}, minutes=9, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("Sequence: the computer carries out the commands in order, one after the other", "التسلسل: الكمبيوتر ينفّذ الأوامر بالترتيب، واحدًا بعد واحد"),
+               ("The order matters: the same commands in another order draw another shape", "الترتيب مهم: الأوامر نفسها، بترتيب آخر، ترسم شكلًا آخر"),
+               ("With the step-by-step button we find the mistake and fix it. This is called debugging", "بزر «خطوة بخطوة» نجد الخطأ ونصلحه، وهذا اسمه debugging")],
+        challenge=("A rectangle with two long sides and two short sides, like a door. Hint: forward 400, turn 90, forward 200, turn 90… then once more.",
+                   "مستطيل له ضلعان طويلان وضلعان قصيران، مثل الباب. تلميح: تقدّم 400، استدر 90، تقدّم 200، استدر 90… ثم مرة أخرى.")),
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
@@ -232,7 +244,7 @@ LESSONS["mubtada-khabar"] = dict(
 TRACKS = [
     dict(slug="programming", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
-         units=[dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2"])],
+         units=[dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3"])],
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
     dict(slug="data-structures", icon="🧱", name=("Data structures", "Data Structures (هياكل البيانات)"),
