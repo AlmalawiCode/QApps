@@ -256,6 +256,10 @@ footer button{font-size:calc(1.1*var(--u));padding:calc(.2*var(--u)) calc(1*var(
 @media(pointer:coarse) and (min-width:46.01rem) and (orientation:portrait){header{flex-wrap:wrap}header strong{flex:1}nav{order:3;flex-basis:100%;gap:calc(.8*var(--u))}}
 @media(max-width:46rem){nav{justify-content:space-between}nav button{flex:1;width:auto;min-width:0;height:42px;border-radius:14px}
  footer .face{width:calc(3.2*var(--u));margin-top:calc(-1.1*var(--u))}#cap{font-size:calc(1.08*var(--u));min-height:calc(3.4*var(--u));line-height:1.6}footer{gap:calc(.4*var(--u));padding-top:calc(.35*var(--u))}}
+#full{display:inline-flex;align-items:center;justify-content:center;gap:calc(.4*var(--u));white-space:nowrap;min-width:44px}#full svg{width:calc(1.35*var(--u));height:calc(1.35*var(--u));flex:none}
+@media(max-width:46rem),(max-width:72rem) and (orientation:landscape){#full span{display:none}header #full{padding-inline:0}}
+@media(max-width:46rem) and (orientation:portrait){header{gap:calc(.4*var(--u))}header .high,header .tool{font-size:calc(.95*var(--u));padding-inline:calc(.55*var(--u))}header strong{font-size:calc(1*var(--u))}#cap{flex:1 1 calc(100% - 4.4*var(--u))}footer button{padding-inline:.2rem;flex:1 1 0;white-space:nowrap}}
+@media(max-width:24rem){header{gap:calc(.25*var(--u))}header strong{font-size:calc(.88*var(--u))}header .high,header .tool{font-size:calc(.82*var(--u));padding-inline:calc(.4*var(--u))}}
 /* wide and low (a tablet held sideways): the start button sits beside the title, so the game fits under it */
 @media(orientation:landscape) and (max-height:47rem) and (min-width:40rem){.cover2{display:grid;grid-template-columns:1fr auto;column-gap:1.2rem;align-items:center}.cover2>*{grid-column:1/-1}.cover2>h1,.cover2>h1+p{grid-column:1}.cover2>#start{grid-column:2;grid-row:1/3}.cover2>h1+p{margin-bottom:.6rem}.cover2>.src{margin:.3rem 0 0;font-size:.85rem}}
 @media(orientation:landscape) and (max-height:47rem){.sky{height:min(15rem,33dvh)}}
@@ -455,6 +459,17 @@ const scenes=[cover,poem,senses,halves,magnet,clinic,pictures,scale,order,exam];
 /* ---------- the station fills the screen ----------
    All sizes are in rem, so one number (the root size) makes a station larger or smaller. It is chosen when a station opens
    and when the tablet is turned; the station is not drawn again, so the child keeps the place. During a game it never grows. */
+/* back button: the station before this one */
+$('#next').insertAdjacentHTML('beforebegin','<button id="prev">السابق</button>');
+$('#prev').onclick=()=>{if(cur>0)go(cur-1)};
+/* full screen: the same button opens and closes it. iPhone does not allow it for web pages, so there the button is not shown */
+{const el=document.documentElement,ask=el.requestFullscreen||el.webkitRequestFullscreen,leave=document.exitFullscreen||document.webkitExitFullscreen,on=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ if(ask&&leave&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){
+  $('#mute').insertAdjacentHTML('afterend','<button class="tool" id="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>');
+  const b=$('#full'),draw=()=>{const f=on();$('path',b).setAttribute('d',f?'M9 4V9H4M15 4V9H20M9 20V15H4M15 20V15H20':'M4 9V4H9M20 9V4H15M4 15V20H9M20 15V20H15');$('span',b).textContent=f?'تصغير الشاشة':'ملء الشاشة';b.setAttribute('aria-label',f?'الخروج من ملء الشاشة':'ملء الشاشة');b.title=b.getAttribute('aria-label')};
+  b.onclick=()=>{const p=on()?leave.call(document):ask.call(el);p&&p.catch&&p.catch(()=>{})};
+  for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{draw();for(const ms of [60,450])setTimeout(()=>dispatchEvent(new Event('refit')),ms)});draw()}}
+
 {const root=document.documentElement,touch=matchMedia('(pointer:coarse)').matches;let px=16,at=-1,w0=0,h0=0;
  const over=room=>{const s=$('#stage');s.style.paddingBottom=room?`calc(1.5rem + ${room}px)`:'';const r=root.scrollHeight>innerHeight+1||root.scrollWidth>root.clientWidth+1||$('header').scrollWidth>root.clientWidth+1;s.style.paddingBottom='';return r};
  const best=(lo,hi,room)=>{for(let p=hi;p>=lo;p-=.5){root.style.fontSize=p+'px';if(!over(room))return p}return 0};
@@ -462,9 +477,10 @@ const scenes=[cover,poem,senses,halves,magnet,clinic,pictures,scale,order,exam];
   let hi=sideways?14:touch?Math.max(16,Math.min(23,m/33)):16;if(again)hi=Math.min(hi,px);const y=scrollY;
   px=best(Math.min(16,hi),hi,again?0:80)||best(low,Math.min(16,hi),0)||(sideways?13:Math.min(hi,15));root.style.fontSize=px+'px';
   root.style.setProperty('--foot',$('footer').offsetHeight+'px');if(again)scrollTo(0,y);w0=innerWidth;h0=innerHeight};
- new MutationObserver(()=>{const same=at===cur;at=cur;fit(same)}).observe($('#stage'),{childList:true});
+ new MutationObserver(()=>{const same=at===cur;at=cur;$('#prev').hidden=cur===0;fit(same)}).observe($('#stage'),{childList:true});
  /* the keyboard and the browser's own bars also change the height: only a real turn or a new window size counts */
  addEventListener('resize',()=>{if(innerWidth===w0&&(Math.abs(innerHeight-h0)<130||document.activeElement?.tagName==='INPUT'))return;fit(false);if($('.teach'))$('.teach').scrollIntoView({block:'nearest'})});
+ addEventListener('refit',()=>{if(innerWidth!==w0||innerHeight!==h0)fit(false)});
  document.fonts&&document.fonts.ready.then(()=>fit(false))}
 go(0);
 </script>
