@@ -259,7 +259,7 @@ LESSONS.update({
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
-# /mnt/Research/Moaaz/Lughati5_Interactive/src/build.py --site <this repo>; its voice is in assets/audio/learn/.
+# Lughati5_Interactive/src/build.py --site <this repo>; its voice is in assets/audio/learn/.
 LESSONS["hamza-on-alif"] = dict(
     track="arabic-grade-5", unit="u1", n=1, interactive=True, img="hamza-on-alif", minutes=25,
     title=("The medial hamza on alif", "الهمزة المتوسطة على الألف"),
@@ -354,9 +354,9 @@ TRACKS = [
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
                 "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
          units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf", "man-usadiq", "anasir-qissa", "nass-ielani", "murajaat-wahda1", "tawasul-shafahi", "anwa-jumua", "nida-tafdil", "afaal-khamsa", "khamas-khutuwat", "akhlaq-muminin", "murajaat-sabiqa", "akhlaq-fadail", "adl-malik", "qasaid-wahda", "warshat-katib", "nusus-qiraa", "qissas-ikhtibar"])],
-         gift=("These lessons are a gift to my dear son, <b>Moaaz Abdulmohsen Almalawi</b>", "هذه الدروس هدية لابني الغالي <b>معاذ عبدالمحسن الملعوي</b>"),
-         notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI), based on the textbook “Lughati Al-Jamilah”. The idea began when my son Moaaz asked me for lessons to help him study, so I made these for him and shared them here in the hope that they help other children too. Arabic is not my field, so mistakes are possible: please keep the textbook and the teacher as the reference. If you find a mistake or have a comment, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
-                 """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI)، بالاستناد إلى كتاب «لغتي الجميلة». بدأت الفكرة حين طلب مني ابني معاذ دروسًا تساعده على المذاكرة، فأعددتها له، ونشرتها هنا لعلها تفيد أبناءكم أيضًا. واللغة العربية ليست مجال تخصصي، فقد يقع فيها خطأ؛ لذلك نرجو الانتباه، ويبقى الكتاب والمعلم هما المرجع. وإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>، ولكم الشكر."""),
+         gift=("These lessons are a gift to my dear son", "هذه الدروس هدية لابني الغالي"),
+         notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI), based on the textbook “Lughati Al-Jamilah”. The idea began when my son asked me for lessons to help him study, so I made these for him and shared them here in the hope that they help other children too. Arabic is not my field, so mistakes are possible: please keep the textbook and the teacher as the reference. If you find a mistake or have a comment, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
+                 """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI)، بالاستناد إلى كتاب «لغتي الجميلة». بدأت الفكرة حين طلب مني ابني دروسًا تساعده على المذاكرة، فأعددتها له، ونشرتها هنا لعلها تفيد أبناءكم أيضًا. واللغة العربية ليست مجال تخصصي، فقد يقع فيها خطأ؛ لذلك نرجو الانتباه، ويبقى الكتاب والمعلم هما المرجع. وإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>، ولكم الشكر."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
 ]
 TRACK = {t["slug"]: t for t in TRACKS}
