@@ -269,6 +269,7 @@ TRACKS = [
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
                 "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
          units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf", "man-usadiq"])],
+         gift=("These lessons are a gift to my dear son, <b>Moaaz Abdulmohsen Almalawi</b>", "هذه الدروس هدية لابني الغالي <b>معاذ عبدالمحسن الملعوي</b>"),
          notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI), based on the textbook “Lughati Al-Jamilah”. The idea began when my son Moaaz asked me for lessons to help him study, so I made these for him and shared them here in the hope that they help other children too. Arabic is not my field, so mistakes are possible: please keep the textbook and the teacher as the reference. If you find a mistake or have a comment, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI)، بالاستناد إلى كتاب «لغتي الجميلة». بدأت الفكرة حين طلب مني ابني معاذ دروسًا تساعده على المذاكرة، فأعددتها له، ونشرتها هنا لعلها تفيد أبناءكم أيضًا. واللغة العربية ليست مجال تخصصي، فقد يقع فيها خطأ؛ لذلك نرجو الانتباه، ويبقى الكتاب والمعلم هما المرجع. وإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>، ولكم الشكر."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
@@ -298,6 +299,7 @@ LEARN_CSS = """<style>
 .ln-item .done[hidden]{display:none}
 @media (max-width:560px){.ln-item img{width:104px}.ln-item .tx b{font-size:16px}}
 .ln-progress{font-weight:800;color:var(--mint);margin:6px 0 0}
+.ln-gift{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--night),#23395b);color:#fff;border-radius:var(--radius-sm);padding:16px 20px;margin:16px 0 0;font-size:clamp(18px,2.4vw,23px);line-height:1.7}.ln-gift>span:first-child{font-size:1.7em;line-height:1}.ln-gift b{color:#ffc83d}
 .ln-note{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:var(--radius-sm);padding:14px 18px;margin:14px 0 6px;line-height:1.8}.ln-note a{font-weight:800;text-decoration:underline}
 .ln-soon{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:16px 18px;color:var(--muted)}
 .ln-lesson{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -533,6 +535,7 @@ def page_track(t, render, crumbs, esc):
 <section class="section"><div class="container" style="max-width:900px">
   <h1 style="margin-bottom:.4em"><span aria-hidden="true">{t["icon"]}</span> {_t(name_en, name_ar)}</h1>
   <p class="lead">{_t(*t["blurb"])}</p>
+  {f'<p class="ln-gift"><span aria-hidden="true">🎁</span> <span>{_t(*t["gift"])}</span></p>' if t.get("gift") else ""}
   {f'<aside class="ln-note">{_t(*t["notice"])}</aside>' if t.get("notice") else ""}
   {inner}
 </div></section>{LEARN_JS}'''
