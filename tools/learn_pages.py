@@ -232,7 +232,18 @@ LESSONS.update({
                ("The “repeat” command, the loop, repeats what is inside it as many times as we write", "الأمر «كرّر»، أي الحلقة، يكرّر ما في داخله بالعدد الذي نكتبه"),
                ("The same idea lives in other languages: REPEAT in Logo, and for in Python", "الفكرة نفسها في لغات أخرى: REPEAT في لوغو، و for في بايثون")],
         challenge=("A pentagon, a shape with five sides, with the repeat command. Hint: repeat five times. And how many degrees to turn? Divide 360 by 5.",
-                   "شكل خماسي له خمسة أضلاع، بالأمر «كرّر». تلميح: كرّر خمس مرات. وكم درجة تستدير؟ اقسم 360 على 5.")),
+                   "شكل خماسي له خمسة أضلاع، بالأمر «كرّر». تلميح: كرّر خمس مرات. وكم درجة تستدير؟ اقسم 360 على 5.")),    "turtle-ep5": dict(
+        track="programming", unit="turtle", n=5,
+        title=("Episode 5: the power of repeating", "الحلقة 5: قوة التكرار"),
+        short=("The power of repeating", "قوة التكرار"),
+        desc=("Why 90 for the square? This episode gives one rule for the triangle, the square and the hexagon, then draws a circle and a flower from a few commands.",
+              "لماذا 90 بالذات في المربع؟ في هذه الحلقة قاعدة واحدة للمثلث والمربع والسداسي، ثم نرسم دائرة ووردة بأوامر قليلة."),
+        video={"boys": "iEUc9tVQdsg", "girls": "uj0ksOUl9Hc"}, minutes=9, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("When the turtle walks around a square, a triangle or a hexagon and comes back, the turns add up to 360", "حين تمشي السلحفاة حول مربع أو مثلث أو سداسي وتعود إلى مكانها، يكون مجموع الاستدارات 360"),
+               ("The same program draws many shapes: we change the numbers only", "بالبرنامج نفسه نرسم أشكالًا كثيرة، ونغيّر الأرقام فقط"),
+               ("A shape repeated with a small turn makes a flower, and the computer repeats without getting tired", "إذا كرّرنا شكلًا مع استدارة صغيرة صنعنا وردة، والكمبيوتر يكرّر بلا تعب ولا ملل")],
+        challenge=("A flower of stars. Choose the star in “draw a shape”, repeat it, and turn a little after every star. How many times do you repeat to finish the whole turn?",
+                   "وردة من النجوم. اختر النجمة في «ارسم شكلًا»، وكرّرها، واستدر قليلًا بعد كل نجمة. واحسب: كم مرة تكرّر لتكمل اللفة؟")),
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
@@ -287,7 +298,7 @@ LESSONS["afaal-khamsa"] = dict(track="arabic-grade-5", unit="u1", n=12, interact
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
-         units=[dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4"])],
+         units=[dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
