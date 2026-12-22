@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <meta name="description" content="درس تفاعلي بالصوت للصف الخامس الابتدائي: قصة، وميزان الحركات، وألعاب، وإملاء، واختبار مع شهادة.">
 <link rel="canonical" href="https://qeuapps.com/learn/arabic-grade-5/hamza-on-waw/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="الهمزة المتوسطة على الواو: درس تفاعلي للصف الخامس"><meta property="og:description" content="درس تفاعلي بالصوت للصف الخامس الابتدائي: قصة، وميزان الحركات، وألعاب، وإملاء، واختبار مع شهادة."><meta property="og:url" content="https://qeuapps.com/learn/arabic-grade-5/hamza-on-waw/"><meta property="og:image" content="https://qeuapps.com/assets/img/learn/hamza-on-waw.jpg">
@@ -120,6 +120,41 @@ footer #next.go{background:var(--sun);color:var(--ink);border-color:var(--sun)}
  .pick{margin-bottom:.4rem}.pick .row{gap:.4rem;flex-wrap:nowrap}.pick .opt{padding:.1rem .3rem;font-size:1.05rem;flex:1;min-width:0}
  .case{display:grid;grid-template-columns:1fr auto;align-items:center;padding:.4rem .9rem;line-height:1.5}.case br{display:none}.case{padding:0 .9rem}.cases{gap:.35rem;margin:.3rem 0}#sw{font-size:2.1rem!important;line-height:1.5!important}.case .w{grid-column:2;grid-row:1;font-size:1.5rem;line-height:1.7}.case ul{line-height:1.5;font-size:1.3rem}.case ul{grid-column:1/-1;display:flex;gap:1rem}
 }
+/* ---------- tablet and phone (added to every lesson by build.py, together with fit.js) ---------- */
+/* the two bars keep one size (--u) in all stations; only the station itself is made larger or smaller by fit.js */
+:root{--u:16px}
+@media(pointer:coarse) and (min-width:46.01rem) and (orientation:portrait){:root{--u:18px}}
+@media(max-width:46rem){:root{--u:15px}}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none;scroll-padding:.5rem 0 calc(var(--foot,6rem) + .8rem)}
+header,footer{font-size:calc(1.15*var(--u))}
+header{gap:calc(.6*var(--u));padding:max(calc(.5*var(--u)),env(safe-area-inset-top)) max(calc(.9*var(--u)),env(safe-area-inset-right)) calc(.4*var(--u)) max(calc(.9*var(--u)),env(safe-area-inset-left))}
+header strong{font-size:calc(1.1*var(--u))}
+.high,#mute,header strong{white-space:nowrap}
+header .high,header .tool{font-size:calc(1.05*var(--u));padding:calc(.15*var(--u)) calc(.8*var(--u));border-radius:calc(1*var(--u))}
+header .tool,footer button{min-height:44px}
+nav{gap:calc(.35*var(--u))}nav button{width:calc(2.4*var(--u));height:calc(2.4*var(--u));font-size:calc(1.1*var(--u))}
+footer{gap:calc(.9*var(--u));padding:calc(.5*var(--u)) max(calc(1*var(--u)),env(safe-area-inset-right)) max(calc(.5*var(--u)),env(safe-area-inset-bottom)) max(calc(1*var(--u)),env(safe-area-inset-left))}
+footer .face{width:calc(4.4*var(--u));margin-top:calc(-2*var(--u))}
+footer button{font-size:calc(1.1*var(--u));padding:calc(.2*var(--u)) calc(1*var(--u));border-radius:calc(1*var(--u))}
+#cap{font-size:calc(1.3*var(--u));min-height:calc(3.4*var(--u));line-height:1.65}
+@media(pointer:coarse){
+ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input{-webkit-user-select:text;user-select:text}
+ nav button{width:max(44px,calc(2.4*var(--u)));height:max(44px,calc(2.4*var(--u)))}
+ #stage .chip,#stage .opt,#stage .pickk,#stage .tool{min-height:44px}
+}
+@media(pointer:coarse) and (min-width:46.01rem){header{flex-wrap:nowrap}#cap{min-height:calc(4.3*var(--u))}}
+@media(pointer:coarse) and (min-width:46.01rem) and (orientation:portrait){header{flex-wrap:wrap}header strong{flex:1}nav{order:3;flex-basis:100%;gap:calc(.8*var(--u))}}
+@media(max-width:46rem){nav{justify-content:space-between}nav button{flex:1;width:auto;min-width:0;height:42px;border-radius:14px}
+ footer .face{width:calc(3.2*var(--u));margin-top:calc(-1.1*var(--u))}#cap{font-size:calc(1.08*var(--u));min-height:calc(3.4*var(--u));line-height:1.6}footer{gap:calc(.4*var(--u));padding-top:calc(.35*var(--u))}}
+/* wide and low (a tablet held sideways): the start button sits beside the title, so the game fits under it */
+@media(orientation:landscape) and (max-height:47rem) and (min-width:40rem){.cover2{display:grid;grid-template-columns:1fr auto;column-gap:1.2rem;align-items:center}.cover2>*{grid-column:1/-1}.cover2>h1,.cover2>h1+p{grid-column:1}.cover2>#start{grid-column:2;grid-row:1/3}.cover2>h1+p{margin-bottom:.6rem}.cover2>.src{margin:.3rem 0 0;font-size:.85rem}}
+@media(orientation:landscape) and (max-height:47rem){.sky{height:min(15rem,33dvh)}}
+@media(max-width:46rem) and (orientation:portrait){.cover2 #start{font-size:1.15rem;padding:.35rem 1.3rem}.cover2>h1{font-size:2.3rem}.cover2>h1+p{margin-bottom:.5rem;line-height:1.55}.stage{height:min(12rem,24dvh)}.sky,.flight{max-height:28dvh}
+ .grid{grid-template-columns:repeat(9,1.85rem);grid-template-rows:repeat(9,1.85rem)}#clue{margin:.2rem 0 .4rem}.side .tray{margin-top:.4rem}}
+/* a phone held sideways: thin bars, so the game keeps the screen */
+@media(max-height:30rem) and (orientation:landscape){:root{--u:13px}header{flex-wrap:nowrap}nav{order:0;flex-basis:auto;gap:3px}nav button{width:34px;flex:none;height:36px}header .tool,footer button{min-height:36px}
+ footer{flex-wrap:nowrap}footer .face{width:calc(2.6*var(--u));margin-top:0}footer button{flex:none}#cap{min-height:calc(3*var(--u));font-size:calc(1.15*var(--u));line-height:1.3}main{padding-block:.2rem .6rem}h1{font-size:2rem}h2{font-size:1.4rem}}
+@media print{html{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{header,footer,.noprint{display:none!important}body{background:#fff}}
 </style>
@@ -324,6 +359,20 @@ function exam(st){const q=shuffle(EXAM).slice(0,8);let i=0,s=0;const intro=()=>{
  intro();say('e1')}
 
 const scenes=[cover,meet,hunt,ladder,balance,rule,shop,chairs,dictation,exam];
+/* ---------- the station fills the screen ----------
+   All sizes are in rem, so one number (the root size) makes a station larger or smaller. It is chosen when a station opens
+   and when the tablet is turned; the station is not drawn again, so the child keeps the place. During a game it never grows. */
+{const root=document.documentElement,touch=matchMedia('(pointer:coarse)').matches;let px=16,at=-1,w0=0,h0=0;
+ const over=room=>{const s=$('#stage');s.style.paddingBottom=room?`calc(1.5rem + ${room}px)`:'';const r=root.scrollHeight>innerHeight+1||root.scrollWidth>root.clientWidth+1||$('header').scrollWidth>root.clientWidth+1;s.style.paddingBottom='';return r};
+ const best=(lo,hi,room)=>{for(let p=hi;p>=lo;p-=.5){root.style.fontSize=p+'px';if(!over(room))return p}return 0};
+ const fit=again=>{const m=Math.min(innerWidth,innerHeight),sideways=innerWidth>innerHeight&&innerHeight<480,low=sideways?12:innerWidth<600?14:13.5;
+  let hi=sideways?14:touch?Math.max(16,Math.min(23,m/33)):16;if(again)hi=Math.min(hi,px);const y=scrollY;
+  px=best(Math.min(16,hi),hi,again?0:80)||best(low,Math.min(16,hi),0)||(sideways?13:Math.min(hi,15));root.style.fontSize=px+'px';
+  root.style.setProperty('--foot',$('footer').offsetHeight+'px');if(again)scrollTo(0,y);w0=innerWidth;h0=innerHeight};
+ new MutationObserver(()=>{const same=at===cur;at=cur;fit(same)}).observe($('#stage'),{childList:true});
+ /* the keyboard and the browser's own bars also change the height: only a real turn or a new window size counts */
+ addEventListener('resize',()=>{if(innerWidth===w0&&(Math.abs(innerHeight-h0)<130||document.activeElement?.tagName==='INPUT'))return;fit(false);if($('.teach'))$('.teach').scrollIntoView({block:'nearest'})});
+ document.fonts&&document.fonts.ready.then(()=>fit(false))}
 go(0);
 </script>
 </body>
