@@ -383,7 +383,7 @@ LEARN_CSS = """<style>
 .ln-feature small{font-size:14px;font-weight:800;color:#7fe0c8}
 .ln-feature b{font-size:clamp(24px,4.2vw,36px);font-weight:900;line-height:1.3}
 .ln-feature .ds{font-size:16px;color:#d6dbe6}
-.ln-feature .go{font-weight:800;background:var(--accent);color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center}
+.ln-feature .go{font-weight:800;background:var(--accent);color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .ln-feature .done{font-size:13px;font-weight:800;color:#0F1B2D;background:#7fe0c8;border-radius:999px;padding:2px 10px}.ln-feature .done[hidden]{display:none}
 @media (max-width:640px){.ln-feature{grid-template-columns:1fr}}
 .ln-unit{margin-top:26px}.ln-unit h2{font-size:22px;margin:0 0 10px}
