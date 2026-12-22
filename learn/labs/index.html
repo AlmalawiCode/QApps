@@ -41,6 +41,7 @@
 .ln-item .done[hidden]{display:none}
 @media (max-width:560px){.ln-item img{width:104px}.ln-item .tx b{font-size:16px}}
 .ln-progress{font-weight:800;color:var(--mint);margin:6px 0 0}
+.ln-note{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:var(--radius-sm);padding:14px 18px;margin:14px 0 6px;line-height:1.8}.ln-note a{font-weight:800;text-decoration:underline}
 .ln-soon{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:16px 18px;color:var(--muted)}
 .ln-lesson{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:900px){.ln-lesson{grid-template-columns:1fr}}
@@ -167,8 +168,9 @@ html[dir="rtl"] .ln-video .play{padding-inline-start:0;padding-inline-end:6px;tr
 <main id="main">
 <div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/"><span data-en>Home</span><span data-ar>الرئيسية</span></a><span aria-hidden="true">/</span><a href="/learn/"><span data-en>Learn</span><span data-ar>تعلّم</span></a><span aria-hidden="true">/</span><span data-en>Interactive labs</span><span data-ar>المختبرات التفاعلية</span></nav></div>
 <section class="section"><div class="container" style="max-width:900px">
-  <h1><span aria-hidden="true">🧪</span> <span data-en>Interactive labs</span><span data-ar>المختبرات التفاعلية</span></h1>
+  <h1 style="margin-bottom:.4em"><span aria-hidden="true">🧪</span> <span data-en>Interactive labs</span><span data-ar>المختبرات التفاعلية</span></h1>
   <p class="lead"><span data-en>Try it with your own hands: draw with commands and watch the program run.</span><span data-ar>جرّب بيدك: ارسم بالأوامر وشاهد البرنامج يعمل.</span></p>
+  
   <div class="ln-box ln-lab">
   <a href="/turtle/"><img src="/assets/img/learn/aBvdmqzGauU.jpg" alt="" width="960" height="540" loading="lazy"></a>
   <div><h2><span data-en>Turtle lab 🐢</span><span data-ar>مختبر السلحفاة 🐢</span></h2>

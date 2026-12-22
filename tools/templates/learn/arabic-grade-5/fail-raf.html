@@ -272,6 +272,8 @@ function webPlayer(){let cx,node=null,tok=0,t0=0,dur=0;const buf=new Map();
 const APPLE=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const player=APPLE||!(window.AudioContext||window.webkitAudioContext)?new Audio():webPlayer();let muted=false,turn=0,lastSay=[],stopWait=()=>{};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* the screen moves on only after the voice has finished, so what is heard is always what is written */
+const quiet=async(min=1500)=>{const t=Date.now();await wait(min);while(document.body.classList.contains('talk')&&Date.now()-t<30000)await wait(120);await wait(450)};
 function clip(key,text){return new Promise(res=>{
   let t;const L=on=>document.body.classList.toggle('load',on);const end=()=>{clearTimeout(t);L(false);player.onended=player.onerror=player.onplaying=player.onwaiting=null;stopWait=()=>{};res()};
   stopWait=()=>{player.pause();end()};
@@ -288,7 +290,7 @@ async function say(...items){
   for(const [n,it] of items.entries()){const [k,act]=Array.isArray(it)?it:[it];const nx=items[n+1];warm(Array.isArray(nx)?nx[0]:nx);
     if(me!==turn)return;act&&act();
     const isW=k.startsWith('word');
-    if(!isW)$('#cap').textContent=DATA.lines[k];
+    if(!isW)$('#cap').textContent=DATA.lines[k];else if(window.showWords)$('#cap').textContent='الكَلِمَةُ هِيَ: '+DATA.words[+k.slice(4)]+'.';
     await clip(k,isW?DATA.words[+k.slice(4)]:DATA.lines[k]);
     if(me!==turn)return;await wait(180)}
   if(me===turn)document.body.classList.remove('talk')}
@@ -380,17 +382,18 @@ function machine(st){let step=0,i=0;put(st,`<h2>آلة الممثلين</h2><div
  const rg=$('input',st),col=['#1c66ad','#13804f','#6c42c4','#b36b00'],crowd=v=>$('.who').innerHTML=col.slice(0,[1,2,4][v]).map(c=>man(c)).join('');
  const draw=()=>{const v=+rg.value;crowd(v);const o=$('.out');o.innerHTML=`يَتَدَرَّبُ ${FORMS[v]} بِنَشَاطٍ`;o.classList.remove('roll');void o.offsetWidth;o.classList.add('roll')};
  const letters=right=>{$('#ask').textContent='ما الحرف الذي ظهر قبل النون؟';$('#opts').innerHTML=['A','W'].map(s=>crown(s)).join('');$$('#opts button').forEach(b=>b.onclick=()=>{if(b.dataset.v===right){$('#opts').innerHTML='';$('.fb').textContent='';climb();chime();if(right==='A'){step=2;$('#ask').textContent='الألف علامة رفع المثنى. الآن حرّك الذراع إلى «جمع».';say('t2')}else{step=4;say('t3');same()}}else{shake(b);explain('ml')}})};
- const same=()=>{$('#ask').textContent='حرّك الذراع كما تشاء، وراقب الفعل: هل تغيّر «يَتَدَرَّبُ»؟';$('#opts').innerHTML='<button class="opt" data-n="1">نعم، تغيّر</button><button class="opt" data-n="0">لا، بقي كما هو</button>';$$('#opts button').forEach(b=>b.onclick=()=>{if(b.dataset.n==='0'){$('.fb').textContent='';climb();chime();say('t5');match()}else{shake(b);explain('mv')}})};
+ const same=()=>{$('#ask').textContent='حرّك الذراع كما تشاء، وراقب الفعل: هل تغيّر «يَتَدَرَّبُ»؟';$('#opts').innerHTML='<button class="opt" data-n="1">نعم، تغيّر</button><button class="opt" data-n="0">لا، بقي كما هو</button>';$$('#opts button').forEach(b=>b.onclick=()=>{if(b.dataset.n==='0'){$('.fb').textContent='';climb();chime();$('#opts').innerHTML='';say('t5');quiet().then(()=>{if(cur===2&&st.contains(rg))match()})}else{shake(b);explain('mv')}})};
  rg.oninput=()=>{draw();if(step===0&&rg.value==='1'){$('.fb').textContent='';step=1;letters('A');say('v1')}else if(step===2&&rg.value==='2'){$('.fb').textContent='';step=3;letters('W');say('v2')}else say('v'+rg.value)};
  const match=()=>{const [m,o,k]=MATCH[i];rg.disabled=true;rg.value=k;crowd(k);$('.out').textContent='… '+m;$('.fb').textContent='';$('#ask').textContent=`اختر الفعل الصحيح (${ar(i+1)} من ${ar(MATCH.length)})`;$('#opts').innerHTML=shuffle(o).map(x=>`<button class="opt w">${x}</button>`).join('');
-  $$('#opts button').forEach(b=>b.onclick=()=>{if(b.textContent===o[0]){$('.out').textContent=o[0]+' '+m;b.classList.add('ok');$$('#opts button').forEach(z=>z.disabled=true);$('.fb').textContent='';if(++i<MATCH.length){yes('g'+(i-1));setTimeout(()=>{if(cur===2&&st.contains(b))match()},3600)}else win('g2','t4')}else{shake(b);explain('g5')}})};
+  $$('#opts button').forEach(b=>b.onclick=()=>{if(b.textContent===o[0]){$('.out').textContent=o[0]+' '+m;b.classList.add('ok');$$('#opts button').forEach(z=>z.disabled=true);$('.fb').textContent='';if(++i<MATCH.length){yes('g'+(i-1));quiet().then(()=>{if(cur===2&&st.contains(b))match()})}else win('g2','t4')}else{shake(b);explain('g5')}})};
  draw();say('t1')}
 
 /* 4 */
+window.showWords=true;
 const LIFT=[['المُبِيدَاتُ','S','جمع مؤنث سالم'],['المُعَلِّمُونَ','W','جمع مذكر سالم'],['الجَمْعِيَّتَانِ','A','مثنى'],['الحُكُومَاتُ','S','جمع مؤنث سالم'],['أَبُوكَ','W','اسم من الأسماء الخمسة'],['مَرْيَمُ','S','مفرد'],['الجَرَاثِيمُ','S','جمع تكسير'],['الكُلْيَتَانِ','A','مثنى'],['الزَّائِرُونَ','W','جمع مذكر سالم'],['الإِسْلَامُ','S','مفرد']];
 function crowns(st){const q=shuffle(LIFT);let i=0,busy=false,miss=0;put(st,`<h2>غرفة التيجان</h2><p class="count"></p><div class="booth"></div><div class="tray">${crown('S')}${crown('A')}${crown('W')}</div><div class="fb" style="margin:.8rem auto 0"></div>`);
  const show=()=>{busy=false;miss=0;$('.count').textContent=`الفاعل ${ar(i+1)} من ${ar(10)}`;$('.booth').innerHTML=`<button class="head slot">${q[i][0]}</button>`;$('.fb').textContent='أي تاج يناسب هذا الفاعل؟'};
- dnd(st,(c,s)=>{if(busy)return;const [w,g,why]=q[i];if(c.dataset.v===g){busy=true;s.classList.add('up',g);s.disabled=true;s.insertAdjacentHTML('beforeend',crown(g,'span').replace('chip ',''));$('.fb').textContent=`${why}، وعلامة رفعه ${SG[g][0]}.`;if(++i<10){yes(wordKey(w));setTimeout(()=>{if(s.isConnected)show()},3700)}else win(wordKey(w),'u2')}
+ dnd(st,(c,s)=>{if(busy)return;const [w,g,why]=q[i];if(c.dataset.v===g){busy=true;s.classList.add('up',g);s.disabled=true;s.insertAdjacentHTML('beforeend',crown(g,'span').replace('chip ',''));$('.fb').textContent=`${why}، وعلامة رفعه ${SG[g][0]}.`;if(++i<10){yes(wordKey(w));quiet().then(()=>{if(s.isConnected)show()})}else win(wordKey(w),'u2')}
   else{drop(s);explain(miss++?'k_'+LIFT.indexOf(q[i]):'u'+c.dataset.v)}});show();say('u1')}
 
 /* 5: the crossword of page 96, with the same places and directions as the book. [answer, first cell, step, clue, place of its number] */
@@ -401,7 +404,7 @@ function cross(st){const cellsOf=w=>[...w[0]].map((ch,k)=>[w[1][0]+w[2][0]*k,w[1
  const left=w=>cellsOf(w).filter(([r,c])=>!have[r+','+c]),full=w=>!left(w).length;
  const paintW=()=>{$$('.cell').forEach(e=>{e.className='cell';e.textContent=have[e.dataset.c]||''});CW.forEach((w,i)=>{if(full(w)){cellsOf(w).forEach(([r,c])=>$(`[data-c="${r},${c}"]`).classList.add('full'));$(`.no2[data-i="${i}"]`).classList.add('full')}$(`.no2[data-i="${i}"]`).classList.toggle('on',i===now)});if(!full(CW[now])){cellsOf(CW[now]).forEach(([r,c])=>$(`[data-c="${r},${c}"]`).classList.add('on'));const n=left(CW[now])[0];$(`[data-c="${n[0]},${n[1]}"]`).classList.add('now')}};
  const pick=(i,voice=true)=>{now=i;const w=CW[i];$('#clue').textContent=`${ar(i+1)}. ${w[3]}`;$('.fb').textContent='';paintW();const need=left(w).map(x=>x[2]);$('#keys').innerHTML=need.length?shuffle([...need,...shuffle([...'نبسقده'].filter(x=>!w[0].includes(x))).slice(0,2)]).map(x=>`<button class="key">${x}</button>`).join(''):'';
-  $$('.key').forEach(b=>b.onclick=()=>{const n=left(w)[0];if(b.textContent===n[2]){have[n[0]+','+n[1]]=n[2];b.remove();$('.fb').textContent='';paintW();if(full(w)){$('#keys').innerHTML='';const nx=CW.findIndex(x=>!full(x));if(nx<0)win('b2');else{yes();setTimeout(()=>{if(st.contains(b)||(cur===4&&$('.cw')&&now===i))pick(nx)},1700)}}else chime()}else{shake(b);explain('m_'+i)}});if(voice)say('n_'+i)};
+  $$('.key').forEach(b=>b.onclick=()=>{const n=left(w)[0];if(b.textContent===n[2]){have[n[0]+','+n[1]]=n[2];b.remove();$('.fb').textContent='';paintW();if(full(w)){$('#keys').innerHTML='';const nx=CW.findIndex(x=>!full(x));if(nx<0)win('b2');else{yes();quiet(1200).then(()=>{if(cur===4&&$('.cw')&&now===i)pick(nx)})}}else chime()}else{shake(b);explain('m_'+i)}});if(voice)say('n_'+i)};
  $$('.no2').forEach(b=>b.onclick=()=>pick(+b.dataset.i));$('#hear').onclick=()=>say('n_'+now);pick(0,false);say('b1','n_0')}
 
 /* 7 */

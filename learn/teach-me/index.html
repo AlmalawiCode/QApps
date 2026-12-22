@@ -41,6 +41,7 @@
 .ln-item .done[hidden]{display:none}
 @media (max-width:560px){.ln-item img{width:104px}.ln-item .tx b{font-size:16px}}
 .ln-progress{font-weight:800;color:var(--mint);margin:6px 0 0}
+.ln-note{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:var(--radius-sm);padding:14px 18px;margin:14px 0 6px;line-height:1.8}.ln-note a{font-weight:800;text-decoration:underline}
 .ln-soon{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:16px 18px;color:var(--muted)}
 .ln-lesson{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:900px){.ln-lesson{grid-template-columns:1fr}}
@@ -167,8 +168,9 @@ html[dir="rtl"] .ln-video .play{padding-inline-start:0;padding-inline-end:6px;tr
 <main id="main">
 <div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/"><span data-en>Home</span><span data-ar>الرئيسية</span></a><span aria-hidden="true">/</span><a href="/learn/"><span data-en>Learn</span><span data-ar>تعلّم</span></a><span aria-hidden="true">/</span><span data-en>Teach me</span><span data-ar>ثقّفني</span></nav></div>
 <section class="section"><div class="container" style="max-width:900px">
-  <h1><span aria-hidden="true">💡</span> <span data-en>Teach me</span><span data-ar>ثقّفني</span></h1>
+  <h1 style="margin-bottom:.4em"><span aria-hidden="true">💡</span> <span data-en>Teach me</span><span data-ar>ثقّفني</span></h1>
   <p class="lead"><span data-en>Big ideas in short stories: artificial intelligence and more.</span><span data-ar>أفكار كبيرة بحكايات قصيرة: الذكاء الاصطناعي وغيره.</span></p>
+  
   <p class="ln-progress" data-progress="teach-me/turtle-black-box teach-me/claude-usage-limits" hidden>✓ <span class="n"></span> <span data-en>of</span><span data-ar>من</span> <span class="of"></span> <span data-en>lessons done on this device</span><span data-ar>دروس أنهيتها في هذا الجهاز</span></p><div class="ln-unit"><ol class="ln-list"><li><a class="ln-item" href="/learn/teach-me/turtle-black-box/"><img src="/assets/img/learn/IbEtC7qDHV0.jpg" alt="" width="960" height="540" loading="lazy">
   <span class="tx"><b><span data-en>The black box of AI</span><span data-ar>الصندوق الأسود في الذكاء الاصطناعي</span></b><small>⏱ 7 <span data-en>min</span><span data-ar>دقيقة</span> · <span data-en>Everyone</span><span data-ar>للجميع</span></small></span>
   <span class="done" data-done-key="teach-me/turtle-black-box" hidden>✓ <span data-en>Done</span><span data-ar>أنهيته</span></span></a></li><li><a class="ln-item" href="/learn/teach-me/claude-usage-limits/"><img src="/assets/img/learn/WMNYRcl4Oo0.jpg" alt="" width="960" height="540" loading="lazy">

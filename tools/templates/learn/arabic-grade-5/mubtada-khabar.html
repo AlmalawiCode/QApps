@@ -245,6 +245,8 @@ function webPlayer(){let cx,node=null,tok=0,t0=0,dur=0;const buf=new Map();
 const APPLE=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const player=APPLE||!(window.AudioContext||window.webkitAudioContext)?new Audio():webPlayer();let muted=false,turn=0,lastSay=[],stopWait=()=>{};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* the screen moves on only after the voice has finished, so what is heard is always what is written */
+const quiet=async(min=1500)=>{const t=Date.now();await wait(min);while(document.body.classList.contains('talk')&&Date.now()-t<30000)await wait(120);await wait(450)};
 function clip(key,text){return new Promise(res=>{
   let t;const L=on=>document.body.classList.toggle('load',on);const end=()=>{clearTimeout(t);L(false);player.onended=player.onerror=player.onplaying=player.onwaiting=null;stopWait=()=>{};res()};
   stopWait=()=>{player.pause();end()};
@@ -261,7 +263,7 @@ async function say(...items){
   for(const [n,it] of items.entries()){const [k,act]=Array.isArray(it)?it:[it];const nx=items[n+1];warm(Array.isArray(nx)?nx[0]:nx);
     if(me!==turn)return;act&&act();
     const isW=k.startsWith('word');
-    if(!isW)$('#cap').textContent=DATA.lines[k];
+    if(!isW)$('#cap').textContent=DATA.lines[k];else if(window.showWords)$('#cap').textContent='الكَلِمَةُ هِيَ: '+DATA.words[+k.slice(4)]+'.';
     await clip(k,isW?DATA.words[+k.slice(4)]:DATA.lines[k]);
     if(me!==turn)return;await wait(180)}
   if(me===turn)document.body.classList.remove('talk')}
@@ -351,17 +353,18 @@ const MATCH=[['المُسْلِمَانِ',['صَادِقٌ','صَادِقَان
 function machine(st){let step=0,i=0;put(st,`<h2>آلة التحويل</h2><div class="mach"><div class="who"></div><div class="out" aria-live="polite"></div><input type="range" min="0" max="2" step="1" value="0" aria-label="ذراع التحويل"><div class="lab"><span>واحد</span><span>اثنان</span><span>جمع</span></div></div><p class="count" id="ask" style="margin-top:1rem;color:var(--ink)">حرّك الذراع إلى «اثنان».</p><div class="row" id="opts"></div><div class="fb"></div>`);
  const rg=$('input',st),col=['#1c66ad','#13804f','#6c42c4','#b36b00'];
  const draw=()=>{const v=+rg.value,f=FORMS[v];$('.who').innerHTML=col.slice(0,[1,2,4][v]).map(man).join('');const o=$('.out');o.innerHTML=`${f[0]} عَلَى البَلَاءِ ${f[1]} عِنْدَ ${f[2]}`;o.classList.remove('roll');void o.offsetWidth;o.classList.add('roll')};
- const letters=right=>{$('#ask').textContent='ما الحرف الذي ظهر قبل النون؟';$('#opts').innerHTML=['A','W'].map(s=>bal(s)).join('');$$('#opts button').forEach(b=>b.onclick=()=>{if(b.dataset.v===right){$('#opts').innerHTML='';climb();chime();if(right==='A'){step=2;$('#ask').textContent='الألف علامة رفع المثنى. الآن حرّك الذراع إلى «جمع».';say('t2')}else{step=4;$('#ask').textContent='الواو علامة رفع جمع المذكر السالم.';say('t3');match()}}else{shake(b);explain('ml')}})};
+ const letters=right=>{$('#ask').textContent='ما الحرف الذي ظهر قبل النون؟';$('#opts').innerHTML=['A','W'].map(s=>bal(s)).join('');$$('#opts button').forEach(b=>b.onclick=()=>{if(b.dataset.v===right){$('#opts').innerHTML='';climb();chime();if(right==='A'){step=2;$('#ask').textContent='الألف علامة رفع المثنى. الآن حرّك الذراع إلى «جمع».';say('t2')}else{step=4;$('#ask').textContent='الواو علامة رفع جمع المذكر السالم.';say('t3');quiet().then(()=>{if(cur===2&&st.contains(rg))match()})}}else{shake(b);explain('ml')}})};
  rg.oninput=()=>{draw();$('.fb').textContent='';if(step===0&&rg.value==='1'){step=1;letters('A');say('v1')}else if(step===2&&rg.value==='2'){step=3;letters('W');say('v2')}else say('v'+rg.value)};
  const match=()=>{const [m,o,r]=MATCH[i];rg.disabled=true;const k=/انِ$/.test(m)?1:/ونَ$/.test(m)?2:0;rg.value=k;$('.who').innerHTML=col.slice(0,[1,2,4][k]).map(man).join('');$('.out').innerHTML=m+' …';$('#ask').textContent=`اختر الخبر المناسب (${ar(i+1)} من ${ar(MATCH.length)})`;$('#opts').innerHTML=shuffle(o).map(x=>`<button class="opt w">${x}</button>`).join('');
-  $$('#opts button').forEach(b=>b.onclick=()=>{if(b.textContent===o[r]){$('.out').textContent=m+' '+o[r];b.classList.add('ok');$$('#opts button').forEach(z=>z.disabled=true);$('.fb').textContent='';if(++i<MATCH.length){yes('g'+i);setTimeout(()=>{if(cur===2&&st.contains(b))match()},3200)}else win('g4','t4')}else{shake(b);explain('mq'+i,'mc'+o.indexOf(b.textContent))}})};
+  $$('#opts button').forEach(b=>b.onclick=()=>{if(b.textContent===o[r]){$('.out').textContent=m+' '+o[r];b.classList.add('ok');$$('#opts button').forEach(z=>z.disabled=true);$('.fb').textContent='';if(++i<MATCH.length){yes('g'+i);quiet().then(()=>{if(cur===2&&st.contains(b))match()})}else win('g4','t4')}else{shake(b);explain('mq'+i,'mc'+o.indexOf(b.textContent))}})};
  draw();say('t1')}
 
 /* 4 */
+window.showWords=true;
 const LIFT=[['الطَّيِّبُونَ','W','جمع مذكر سالم'],['الإِحْسَانُ','S','مفرد'],['الشَّاكِرَانِ','A','مثنى'],['فَيْصَلٌ','S','مفرد'],['أَخُوكَ','W','اسم من الأسماء الخمسة'],['القُلُوبُ','S','جمع تكسير'],['المُصَلُّونَ','W','جمع مذكر سالم'],['القَانِتَاتُ','S','جمع مؤنث سالم'],['الشَّاهِقَةُ','S','مفرد'],['المَوْهُوبَانِ','A','مثنى']];
 function workshop(st){const q=shuffle(LIFT);let i=0,busy=false,miss=0;put(st,`<h2>ورشة الرفع</h2><p class="count"></p><div class="sky"></div><div class="fb" style="margin:.5rem auto 0;text-align:center;min-height:2.2rem"></div><div class="tray">${bal('S')}${bal('A')}${bal('W')}</div>`);
  const show=()=>{busy=false;miss=0;$('.count').textContent=`الكلمة ${ar(i+1)} من ${ar(10)}`;$('.sky').innerHTML=`<button class="load slot">${q[i][0]}</button>`;$('.fb').textContent='أي منطاد يرفعها؟'};
- dnd(st,(c,s)=>{if(busy)return;const [w,g,why]=q[i];if(c.dataset.v===g){busy=true;lift(s,g);$('.fb').textContent=`${why}، وعلامة رفعه ${SG[g][0]}.`;if(++i<10){yes(wordKey(w));setTimeout(()=>s.isConnected&&s.classList.add('gone'),3000);setTimeout(()=>{if(s.isConnected)show()},3900)}else win(wordKey(w),'u2')}
+ dnd(st,(c,s)=>{if(busy)return;const [w,g,why]=q[i];if(c.dataset.v===g){busy=true;lift(s,g);$('.fb').textContent=`${why}، وعلامة رفعه ${SG[g][0]}.`;if(++i<10){yes(wordKey(w));quiet().then(async()=>{s.classList.add('gone');await wait(800);if(s.isConnected)show()})}else win(wordKey(w),'u2')}
   else{drop(s);explain(miss++?'k_'+LIFT.indexOf(q[i]):'u'+c.dataset.v)}});show();say('u1')}
 
 /* 5 */

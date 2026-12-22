@@ -245,6 +245,11 @@ LESSONS["fail-raf"] = dict(
     title=("The doer of the verb: the secondary signs", "رفع الفاعل بالعلامات الفرعية"),
     short=("The doer of the verb: the secondary signs (interactive, in Arabic)", "رفع الفاعل بالعلامات الفرعية (درس تفاعلي بالصوت)"),
     level=("Grade 5", "الصف الخامس"))
+LESSONS["man-usadiq"] = dict(
+    track="arabic-grade-5", unit="u1", n=5, interactive=True, img="man-usadiq", minutes=25,
+    title=("The poem: Whom shall I befriend?", "قصيدة: من أصادق؟"),
+    short=("The poem: Whom shall I befriend? (interactive, in Arabic)", "قصيدة: من أصادق؟ (درس تفاعلي بالصوت)"),
+    level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
     dict(slug="programming", icon="💻", name=("Programming", "البرمجة"),
@@ -263,7 +268,9 @@ TRACKS = [
     dict(slug="arabic-grade-5", icon="📖", name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
                 "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
-         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf"])],
+         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf", "man-usadiq"])],
+         notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI), based on the textbook “Lughati Al-Jamilah”. The idea began when my son asked me for lessons to help him study, so I made these for him and shared them here in the hope that they help other children too. Arabic is not my field, so mistakes are possible: please keep the textbook and the teacher as the reference. If you find a mistake or have a comment, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
+                 """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI)، بالاستناد إلى كتاب «لغتي الجميلة». بدأت الفكرة حين طلب مني ابني دروسًا تساعده على المذاكرة، فأعددتها له، ونشرتها هنا لعلها تفيد أبناءكم أيضًا. واللغة العربية ليست مجال تخصصي، فقد يقع فيها خطأ؛ لذلك نرجو الانتباه، ويبقى الكتاب والمعلم هما المرجع. وإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>، ولكم الشكر."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
     dict(slug="labs", icon="🧪", name=("Interactive labs", "المختبرات التفاعلية"),
          blurb=("Try it with your own hands: draw with commands and watch the program run.", "جرّب بيدك: ارسم بالأوامر وشاهد البرنامج يعمل."),
@@ -291,6 +298,7 @@ LEARN_CSS = """<style>
 .ln-item .done[hidden]{display:none}
 @media (max-width:560px){.ln-item img{width:104px}.ln-item .tx b{font-size:16px}}
 .ln-progress{font-weight:800;color:var(--mint);margin:6px 0 0}
+.ln-note{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:var(--radius-sm);padding:14px 18px;margin:14px 0 6px;line-height:1.8}.ln-note a{font-weight:800;text-decoration:underline}
 .ln-soon{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:16px 18px;color:var(--muted)}
 .ln-lesson{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:900px){.ln-lesson{grid-template-columns:1fr}}
@@ -523,8 +531,9 @@ def page_track(t, render, crumbs, esc):
                  + "".join(units) + more)
     body = f'''{crumbs([("Home", "الرئيسية", "/"), ("Learn", "تعلّم", "/learn/"), (name_en, name_ar, None)])}
 <section class="section"><div class="container" style="max-width:900px">
-  <h1><span aria-hidden="true">{t["icon"]}</span> {_t(name_en, name_ar)}</h1>
+  <h1 style="margin-bottom:.4em"><span aria-hidden="true">{t["icon"]}</span> {_t(name_en, name_ar)}</h1>
   <p class="lead">{_t(*t["blurb"])}</p>
+  {f'<aside class="ln-note">{_t(*t["notice"])}</aside>' if t.get("notice") else ""}
   {inner}
 </div></section>{LEARN_JS}'''
     return render(f"/learn/{t['slug']}/", f"{name_en} — Learn — Q Apps", f"{name_ar} — تعلّم — كيو آبز",
