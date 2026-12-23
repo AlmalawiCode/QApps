@@ -383,6 +383,36 @@ LESSONS["around-the-world"] = dict(track="english-grade-5", unit="u1", n=9, inte
 LESSONS["the-big-review"] = dict(track="english-grade-5", unit="u1", n=10, interactive=True, img="en5-the-big-review", minutes=10,
     title=("The Big Review: Unit 1", "المراجعة الكبيرة: الوحدة الأولى"),
     short=("The Big Review: a board game with all the words of Unit 1", "The Big Review: لعبة لوح لمراجعة كل كلمات الوحدة الأولى"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-new-house"] = dict(track="english-grade-5", unit="u2", n=1, interactive=True, img="en5-the-new-house", minutes=10,
+    title=("The New House: seven words for a house", "البيت الجديد: سبع كلمات"),
+    short=("The New House: gate, key, entrance and a funny tour", "The New House: البوابة والمفتاح والمدخل، وجولة مضحكة"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-architect"] = dict(track="english-grade-5", unit="u2", n=2, interactive=True, img="en5-the-architect", minutes=10,
+    title=("The Architect: plan a house", "المهندس المعماري: خطط بيتًا"),
+    short=("The Architect: read a plan, measurements and a house song", "The Architect: قراءة المخطط والقياسات، وأنشودة البيت"), level=("Grade 5", "الصف الخامس"))
+LESSONS["i-will-i-wont"] = dict(track="english-grade-5", unit="u2", n=3, interactive=True, img="en5-i-will-i-wont", minutes=10,
+    title=("I Will! I Won't! The future", "I Will وI Won't: المستقبل"),
+    short=("I Will! I Won't! Solve problems and play a silly game", "I Will! I Won't! حل المشكلات ولعبة طريفة"), level=("Grade 5", "الصف الخامس"))
+LESSONS["noises-in-the-basement"] = dict(track="english-grade-5", unit="u2", n=4, interactive=True, img="en5-noises-in-the-basement", minutes=10,
+    title=("Noises in the Basement: a story", "أصوات في القبو: قصة"),
+    short=("Noises in the Basement: a funny story and a role play", "Noises in the Basement: قصة مضحكة وتمثيل حوار"), level=("Grade 5", "الصف الخامس"))
+LESSONS["homes-on-mars"] = dict(track="english-grade-5", unit="u2", n=5, interactive=True, img="en5-homes-on-mars", minutes=10,
+    title=("Homes on Mars: design a home", "بيوت على المريخ: صمم بيتًا"),
+    short=("Homes on Mars: listen, answer, then design a home for an animal", "Homes on Mars: استمع وأجب، ثم صمم بيتًا لحيوان"), level=("Grade 5", "الصف الخامس"))
+LESSONS["pizza-instead"] = dict(track="english-grade-5", unit="u2", n=6, interactive=True, img="en5-pizza-instead", minutes=10,
+    title=("Pizza Instead! Phone messages", "بيتزا بدلًا منه: رسائل الهاتف"),
+    short=("Pizza Instead! Later, instead, else and your own messages", "Pizza Instead! كلمات later وinstead وelse، ورسائلك أنت"), level=("Grade 5", "الصف الخامس"))
+LESSONS["a-plan-or-an-idea"] = dict(track="english-grade-5", unit="u2", n=7, interactive=True, img="en5-a-plan-or-an-idea", minutes=10,
+    title=("A Plan or an Idea? Going to and will", "خطة أم فكرة؟ going to وwill"),
+    short=("A Plan or an Idea? Glitch's funny calendar", "A Plan or an Idea? تقويم غليتش المضحك"), level=("Grade 5", "الصف الخامس"))
+LESSONS["my-dream-bedroom"] = dict(track="english-grade-5", unit="u2", n=8, interactive=True, img="en5-my-dream-bedroom", minutes=10,
+    title=("My Dream Bedroom: a letter and an email", "غرفة أحلامي: رسالة"),
+    short=("My Dream Bedroom: nouns and verbs, and your own email", "My Dream Bedroom: الاسم والفعل، ورسالتك أنت"), level=("Grade 5", "الصف الخامس"))
+LESSONS["buildings-of-the-future"] = dict(track="english-grade-5", unit="u2", n=9, interactive=True, img="en5-buildings-of-the-future", minutes=10,
+    title=("Buildings of the Future: Jeddah Tower", "مباني المستقبل: برج جدة"),
+    short=("Buildings of the Future: stadiums, Jeddah Tower and farm homes", "Buildings of the Future: الملاعب وبرج جدة وبيوت المزارع"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-big-house-race"] = dict(track="english-grade-5", unit="u2", n=10, interactive=True, img="en5-the-big-house-race", minutes=10,
+    title=("The Big House Race: Unit 2 review", "سباق البيوت الكبير: مراجعة الوحدة الثانية"),
+    short=("The Big House Race: a board game with all the words of Unit 2", "The Big House Race: لعبة لوح لمراجعة الوحدة الثانية"), level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
@@ -404,7 +434,8 @@ TRACKS = [
          blurb=("Short voiced lessons in clear British English: a funny story, games, speaking and a small test.",
                 "دروس قصيرة بصوت بريطاني واضح: قصة مضحكة وألعاب ونطق واختبار صغير، مع زر يعرض المعنى بالعربية."),
          units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["back-to-school", "the-broken-clock", "the-time-machine", "the-clock-guard", "the-lost-yesterday", "kite-day"]),
-                dict(key="u1", name=("Unit 1: Personal Interests", "الوحدة الأولى: Personal Interests (الهوايات)"), lessons=["the-youth-center", "poster-day", "the-club-song", "the-new-friend", "the-interview", "the-fun-fair", "do-it-or-feel-it", "my-special-interest", "around-the-world", "the-big-review"])],
+                dict(key="u1", name=("Unit 1: Personal Interests", "الوحدة الأولى: Personal Interests (الهوايات)"), lessons=["the-youth-center", "poster-day", "the-club-song", "the-new-friend", "the-interview", "the-fun-fair", "do-it-or-feel-it", "my-special-interest", "around-the-world", "the-big-review"]),
+                dict(key="u2", name=("Unit 2: House Designs", "الوحدة الثانية: House Designs (تصميم البيوت)"), lessons=["the-new-house", "the-architect", "i-will-i-wont", "noises-in-the-basement", "homes-on-mars", "pizza-instead", "a-plan-or-an-idea", "my-dream-bedroom", "buildings-of-the-future", "the-big-house-race"])],
          notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI). The stories, sentences, games and scenes are our own, and the 3D pictures are Microsoft Fluent Emoji (free licence); the words and grammar follow the Grade 5 course (Top Goal 2). They support the school book and do not replace it, and they are not made by the Ministry of Education or McGraw Hill. The voices are British, and the spelling and number words follow the school book. Mistakes are possible: if you find one, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI). القصص والجمل والألعاب والمشاهد من إعدادنا، والصور ثلاثية الأبعاد من Microsoft Fluent Emoji (رخصة مجانية)، والكلمات والقواعد على ترتيب مقرر الصف الخامس (Top Goal 2). وهي دروس مساندة لا تغني عن الكتاب، وليست إصدارًا من وزارة التعليم ولا من McGraw Hill. الأصوات بريطانية، والتهجئة وطريقة قراءة الأعداد كما في الكتاب. وقد يقع فيها خطأ؛ فإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>. وشكرًا لكم."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
