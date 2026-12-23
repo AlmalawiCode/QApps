@@ -338,6 +338,18 @@ LESSONS["qissas-ikhtibar"] = dict(track="arabic-grade-5", unit="u1", n=21, inter
 LESSONS["the-broken-clock"] = dict(track="english-grade-5", unit="u0", n=1, interactive=True, img="en5-the-broken-clock", minutes=10,
     title=("The Broken Clock: the twelve months", "الساعة المكسورة: أشهر السنة"),
     short=("The Broken Clock: the twelve months, before and after", "The Broken Clock: أشهر السنة، وقبل وبعد"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-time-machine"] = dict(track="english-grade-5", unit="u0", n=2, interactive=True, img="en5-the-time-machine", minutes=10,
+    title=("The Time Machine: numbers to 1,000", "آلة الزمن: الأعداد إلى 1,000"),
+    short=("The Time Machine: numbers to 1,000, ago and from now", "The Time Machine: الأعداد إلى 1,000، وago وfrom now"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-clock-guard"] = dict(track="english-grade-5", unit="u0", n=3, interactive=True, img="en5-the-clock-guard", minutes=10,
+    title=("The Clock Guard: how many, how long", "حارس الساعة: كم العدد وكم المدة"),
+    short=("The Clock Guard: how many, how long, early and late", "The Clock Guard: السؤال عن العدد والمدة، ومبكر ومتأخر"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-lost-yesterday"] = dict(track="english-grade-5", unit="u0", n=4, interactive=True, img="en5-the-lost-yesterday", minutes=10,
+    title=("The Lost Yesterday: talking about the past", "الأمس الضائع: الحديث عن الماضي"),
+    short=("The Lost Yesterday: went, ate, saw and what did you do", "The Lost Yesterday: الفعل الماضي والسؤال عنه"), level=("Grade 5", "الصف الخامس"))
+LESSONS["kite-day"] = dict(track="english-grade-5", unit="u0", n=5, interactive=True, img="en5-kite-day", minutes=10,
+    title=("Kite Day: the tallest, the biggest, and a review", "يوم الطائرات الورقية: الأطول والأكبر ومراجعة"),
+    short=("Kite Day: the tallest, the biggest, fast English and a review", "Kite Day: الأطول والأكبر، والكلام السريع، ومراجعة"), level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
@@ -358,7 +370,7 @@ TRACKS = [
     dict(slug="english-grade-5", group="school", icon="🤖", name=("English, Grade 5", "اللغة الإنجليزية، الصف الخامس الابتدائي"),
          blurb=("Short voiced lessons in clear British English: a funny story, games, speaking and a small test.",
                 "دروس قصيرة بصوت بريطاني واضح: قصة مضحكة وألعاب ونطق واختبار صغير، مع زر يعرض المعنى بالعربية."),
-         units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["the-broken-clock"])],
+         units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["the-broken-clock", "the-time-machine", "the-clock-guard", "the-lost-yesterday", "kite-day"])],
          notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI). The stories, sentences, games and pictures are our own; the words and grammar follow the Grade 5 course (Top Goal 2). They support the school book and do not replace it, and they are not made by the Ministry of Education or McGraw Hill. The voices are British, and the spelling and number words follow the school book. Mistakes are possible: if you find one, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI). القصص والجمل والألعاب والرسوم من إعدادنا، والكلمات والقواعد على ترتيب مقرر الصف الخامس (Top Goal 2). وهي دروس مساندة لا تغني عن الكتاب، وليست إصدارًا من وزارة التعليم ولا من McGraw Hill. الأصوات بريطانية، والتهجئة وطريقة قراءة الأعداد كما في الكتاب. وقد يقع فيها خطأ؛ فإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>. وشكرًا لكم."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
