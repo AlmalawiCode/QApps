@@ -228,7 +228,7 @@ LESSONS.update({
         short=("Why do we teach our children programming?", "لماذا نعلّم أبناءنا البرمجة؟"),
         desc=("A short talk for parents and teachers: the aim is not that children write code, but that they learn how to think.",
               "مقطع قصير للآباء والأمهات والمعلمين: الهدف ليس أن يكتب أبناؤنا الأكواد، بل أن يتعلّموا كيف يفكّرون."),
-        video={"ar": "zBMvNSpR3pI"}, minutes=6, level=("Parents and teachers", "للآباء والأمهات والمعلمين"), note=AR_ONLY,
+        video={"ar": "g9qneyon274"}, minutes=6, level=("Parents and teachers", "للآباء والأمهات والمعلمين"), note=AR_ONLY,
         learn=[("Programming trains analysis, abstraction, logical thinking and problem solving", "البرمجة تدرّب على التحليل والتجريد والتفكير المنطقي وحل المشكلات"),
                ("The idea is old: Seymour Papert and the Logo language (1980), then Jeannette Wing and “computational thinking” (2006)", "الفكرة قديمة: سيمور بابرت ولغة LOGO (1980)، ثم جانيت وينغ و«التفكير الحاسوبي» (2006)"),
                ("Teaching programming is more than memorising commands and rules", "تعليم البرمجة أكبر من حفظ الأوامر والقواعد"),
@@ -337,7 +337,7 @@ LESSONS["qissas-ikhtibar"] = dict(track="arabic-grade-5", unit="u1", n=21, inter
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
-         units=[# dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner: HIDDEN 23 Dec 2026 (owner: video private until its content is updated); put this line back to show it
+         units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026); to hide it, comment this line out
                 dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
