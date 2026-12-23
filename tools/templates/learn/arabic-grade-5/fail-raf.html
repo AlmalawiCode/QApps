@@ -313,6 +313,7 @@ body.talk footer .face::before{content:"اسمع";background:#fff;color:var(--in
 body.turn:not(.talk) footer .face::before{content:"دورك";background:var(--sun);color:var(--ink)}
 body.turn:not(.talk) #cap{color:var(--sun);font-weight:700}
 #stage.pre .tray,#stage.pre .slot,#stage.pre .pairs{opacity:.35;pointer-events:none}
+#stage .two2 #op:not(:disabled){background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #b98400}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{header,footer,.noprint{display:none!important}body{background:#fff}}
 </style>
@@ -574,7 +575,7 @@ const scenes=[cover,find,machine,crowns,cross,map,actors,detective,irab,exam];
   const b=document.createElement('button');b.className='goon';b.innerHTML='<span>هيا إلى '+names[cur+1]+'</span>'+ARROW;b.onclick=()=>go(cur+1);$('#stage').append(b);setTimeout(()=>b.isConnected&&b.scrollIntoView({block:'nearest',behavior:'smooth'}),80)};
  const vis=e=>!e.disabled&&e.offsetParent&&getComputedStyle(e).visibility!=='hidden',all=s=>$$('#stage '+s).filter(vis);
  const SHARED={place:'T_place',opt:'T_pick',pick:'T_pick',let:'T_pick',grp:'T_pick',sent:'T_pick',drag:'T_card',tap:'T_tap',mem:'T_mem',order:'T_order',ring:'T_ring',type:'T_type'},SEL={tap:'[data-i]:not(.in):not(.slot):not(.chip)',pick:'#ops button',mem:'.mc:not(.in):not(.up)',order:'.evs .opt'};
- const task=k=>(typeof TASK==='function'&&TASK(k))||(k==='go'?($('#start')&&!$('#start').hidden?'اضغط الزر الأصفر «ابدأ بالصوت».':'T_go'):$('#stage').dataset.ask||SHARED[k]);
+ const task=k=>(typeof TASK==='function'&&TASK(k))||(k==='go'?($('#start')&&!$('#start').hidden?'اضغط الزر الأصفر «ابدأ بالصوت».':'T_go'):k==='place'?'T_place':$('#stage').dataset.ask||SHARED[k]);
  /* a new station: forget the old task; the first screen waits for its start button */
  const go0=go;go=i=>{const st=$('#stage');delete st.dataset.ask;delete st.dataset.kind;st.classList.remove('pre');go0(i);const b=$('#start');if(b){st.classList.add('pre');b.addEventListener('click',()=>{b.hidden=true;st.classList.remove('pre')})}};
  /* what can the child do now? kind, the things to press, and the places to put them */
