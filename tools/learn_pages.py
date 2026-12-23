@@ -335,6 +335,9 @@ LESSONS["qissas-ikhtibar"] = dict(track="arabic-grade-5", unit="u1", n=21, inter
     short=("The two test stories: The story theatre (interactive, in Arabic)", "قصتا الاختبارين: مسرح القصتين (درس تفاعلي بالصوت)"), level=("Grade 5", "الصف الخامس"))
 
 # English, Grade 5 («Glitch Town»): the pages are tools/templates/learn/english-grade-5/<slug>.html
+LESSONS["back-to-school"] = dict(track="english-grade-5", unit="u0", n=0, interactive=True, img="en5-back-to-school", minutes=10,
+    title=("Back to School: look and find", "العودة إلى المدرسة: انظر وابحث"),
+    short=("Back to School: look and find in the classroom, and a school chant", "Back to School: البحث عن الأشياء في الصف، ونشيد المدرسة"), level=("Grade 5", "الصف الخامس"))
 LESSONS["the-broken-clock"] = dict(track="english-grade-5", unit="u0", n=1, interactive=True, img="en5-the-broken-clock", minutes=10,
     title=("The Broken Clock: the twelve months", "الساعة المكسورة: أشهر السنة"),
     short=("The Broken Clock: the twelve months, before and after", "The Broken Clock: أشهر السنة، وقبل وبعد"), level=("Grade 5", "الصف الخامس"))
@@ -370,9 +373,9 @@ TRACKS = [
     dict(slug="english-grade-5", group="school", icon="🤖", name=("English, Grade 5", "اللغة الإنجليزية، الصف الخامس الابتدائي"),
          blurb=("Short voiced lessons in clear British English: a funny story, games, speaking and a small test.",
                 "دروس قصيرة بصوت بريطاني واضح: قصة مضحكة وألعاب ونطق واختبار صغير، مع زر يعرض المعنى بالعربية."),
-         units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["the-broken-clock", "the-time-machine", "the-clock-guard", "the-lost-yesterday", "kite-day"])],
-         notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI). The stories, sentences, games and pictures are our own; the words and grammar follow the Grade 5 course (Top Goal 2). They support the school book and do not replace it, and they are not made by the Ministry of Education or McGraw Hill. The voices are British, and the spelling and number words follow the school book. Mistakes are possible: if you find one, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
-                 """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI). القصص والجمل والألعاب والرسوم من إعدادنا، والكلمات والقواعد على ترتيب مقرر الصف الخامس (Top Goal 2). وهي دروس مساندة لا تغني عن الكتاب، وليست إصدارًا من وزارة التعليم ولا من McGraw Hill. الأصوات بريطانية، والتهجئة وطريقة قراءة الأعداد كما في الكتاب. وقد يقع فيها خطأ؛ فإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>. وشكرًا لكم."""),
+         units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["back-to-school", "the-broken-clock", "the-time-machine", "the-clock-guard", "the-lost-yesterday", "kite-day"])],
+         notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI). The stories, sentences, games and scenes are our own, and the 3D pictures are Microsoft Fluent Emoji (free licence); the words and grammar follow the Grade 5 course (Top Goal 2). They support the school book and do not replace it, and they are not made by the Ministry of Education or McGraw Hill. The voices are British, and the spelling and number words follow the school book. Mistakes are possible: if you find one, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
+                 """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI). القصص والجمل والألعاب والمشاهد من إعدادنا، والصور ثلاثية الأبعاد من Microsoft Fluent Emoji (رخصة مجانية)، والكلمات والقواعد على ترتيب مقرر الصف الخامس (Top Goal 2). وهي دروس مساندة لا تغني عن الكتاب، وليست إصدارًا من وزارة التعليم ولا من McGraw Hill. الأصوات بريطانية، والتهجئة وطريقة قراءة الأعداد كما في الكتاب. وقد يقع فيها خطأ؛ فإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>. وشكرًا لكم."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
     dict(slug="arabic-grade-5", group="school", icon="📖", arabic_only=True, name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
@@ -627,7 +630,7 @@ def page_hub(render, crumbs, esc):
 def lesson_row(slug, esc):
     L = LESSONS[slug]
     vid = thumb_of(L)
-    num = f'{L["n"]}. ' if L.get("unit") else ""
+    num = f'{L["n"]}. ' if L.get("unit") and L["n"] else ""
     return f'''<li><a class="ln-item" href="{lesson_url(slug)}"><img src="/assets/img/learn/{vid}.jpg" alt="" width="960" height="540" loading="lazy">
   <span class="tx"><b>{num}{_t(esc(L["short"][0]), esc(L["short"][1]))}</b><small>⏱ {L["minutes"]} {_t("min", "دقيقة")} · {_t(*L["level"])}</small></span>
   <span class="done" data-done-key="{lesson_key(slug)}" hidden>✓ {_t("Done", "أنهيته")}</span></a></li>'''
