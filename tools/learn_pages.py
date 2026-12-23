@@ -362,6 +362,27 @@ LESSONS["poster-day"] = dict(track="english-grade-5", unit="u1", n=2, interactiv
 LESSONS["the-club-song"] = dict(track="english-grade-5", unit="u1", n=3, interactive=True, img="en5-the-club-song", minutes=10,
     title=("The Club Song: every week and last week", "أنشودة النادي: الحاضر والماضي"),
     short=("The Club Song: every week, last week, and a funny song", "The Club Song: المضارع والماضي، وأنشودة مضحكة"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-new-friend"] = dict(track="english-grade-5", unit="u1", n=4, interactive=True, img="en5-the-new-friend", minutes=10,
+    title=("The New Friend: a story", "الصديق الجديد: قصة"),
+    short=("The New Friend: a story, putting it in order, and kind words", "The New Friend: قصة وترتيب أحداثها وكلام لطيف"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-interview"] = dict(track="english-grade-5", unit="u1", n=5, interactive=True, img="en5-the-interview", minutes=10,
+    title=("The Interview: what, when and why", "المقابلة: السؤال بـ What وWhen وWhy"),
+    short=("The Interview: a funny talk, true or false, and your own interview", "The Interview: مقابلة مضحكة، وصح وخطأ، ومقابلتك أنت"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-fun-fair"] = dict(track="english-grade-5", unit="u1", n=6, interactive=True, img="en5-the-fun-fair", minutes=10,
+    title=("The Fun Fair: words with un", "مدينة الألعاب: كلمات تبدأ بـ un"),
+    short=("The Fun Fair: a day at the fair, words with un, find the differences", "The Fun Fair: يوم في مدينة الألعاب، وكلمات un، والاختلافات"), level=("Grade 5", "الصف الخامس"))
+LESSONS["do-it-or-feel-it"] = dict(track="english-grade-5", unit="u1", n=7, interactive=True, img="en5-do-it-or-feel-it", minutes=10,
+    title=("Do It or Feel It? Two kinds of verbs", "حركة أم شعور؟ نوعا الأفعال"),
+    short=("Do It or Feel It? Action verbs, state verbs and a silly story", "Do It or Feel It? أفعال الحركة وأفعال الحالة، وقصة طريفة"), level=("Grade 5", "الصف الخامس"))
+LESSONS["my-special-interest"] = dict(track="english-grade-5", unit="u1", n=8, interactive=True, img="en5-my-special-interest", minutes=10,
+    title=("My Special Interest: an email", "هوايتي المميزة: رسالة"),
+    short=("My Special Interest: read an email and write your own", "My Special Interest: اقرأ رسالة إلكترونية واكتب رسالتك"), level=("Grade 5", "الصف الخامس"))
+LESSONS["around-the-world"] = dict(track="english-grade-5", unit="u1", n=9, interactive=True, img="en5-around-the-world", minutes=10,
+    title=("Around the World: unusual interests", "حول العالم: هوايات غير معتادة"),
+    short=("Around the World: unusual interests and Al Sadu", "Around the World: هوايات غير معتادة، والسدو"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-big-review"] = dict(track="english-grade-5", unit="u1", n=10, interactive=True, img="en5-the-big-review", minutes=10,
+    title=("The Big Review: Unit 1", "المراجعة الكبيرة: الوحدة الأولى"),
+    short=("The Big Review: a board game with all the words of Unit 1", "The Big Review: لعبة لوح لمراجعة كل كلمات الوحدة الأولى"), level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
@@ -383,7 +404,7 @@ TRACKS = [
          blurb=("Short voiced lessons in clear British English: a funny story, games, speaking and a small test.",
                 "دروس قصيرة بصوت بريطاني واضح: قصة مضحكة وألعاب ونطق واختبار صغير، مع زر يعرض المعنى بالعربية."),
          units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["back-to-school", "the-broken-clock", "the-time-machine", "the-clock-guard", "the-lost-yesterday", "kite-day"]),
-                dict(key="u1", name=("Unit 1: Personal Interests", "الوحدة الأولى: Personal Interests (الهوايات)"), lessons=["the-youth-center", "poster-day", "the-club-song"])],
+                dict(key="u1", name=("Unit 1: Personal Interests", "الوحدة الأولى: Personal Interests (الهوايات)"), lessons=["the-youth-center", "poster-day", "the-club-song", "the-new-friend", "the-interview", "the-fun-fair", "do-it-or-feel-it", "my-special-interest", "around-the-world", "the-big-review"])],
          notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI). The stories, sentences, games and scenes are our own, and the 3D pictures are Microsoft Fluent Emoji (free licence); the words and grammar follow the Grade 5 course (Top Goal 2). They support the school book and do not replace it, and they are not made by the Ministry of Education or McGraw Hill. The voices are British, and the spelling and number words follow the school book. Mistakes are possible: if you find one, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI). القصص والجمل والألعاب والمشاهد من إعدادنا، والصور ثلاثية الأبعاد من Microsoft Fluent Emoji (رخصة مجانية)، والكلمات والقواعد على ترتيب مقرر الصف الخامس (Top Goal 2). وهي دروس مساندة لا تغني عن الكتاب، وليست إصدارًا من وزارة التعليم ولا من McGraw Hill. الأصوات بريطانية، والتهجئة وطريقة قراءة الأعداد كما في الكتاب. وقد يقع فيها خطأ؛ فإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>. وشكرًا لكم."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
