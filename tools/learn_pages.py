@@ -353,6 +353,15 @@ LESSONS["the-lost-yesterday"] = dict(track="english-grade-5", unit="u0", n=4, in
 LESSONS["kite-day"] = dict(track="english-grade-5", unit="u0", n=5, interactive=True, img="en5-kite-day", minutes=10,
     title=("Kite Day: the tallest, the biggest, and a review", "يوم الطائرات الورقية: الأطول والأكبر ومراجعة"),
     short=("Kite Day: the tallest, the biggest, fast English and a review", "Kite Day: الأطول والأكبر، والكلام السريع، ومراجعة"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-youth-center"] = dict(track="english-grade-5", unit="u1", n=1, interactive=True, img="en5-the-youth-center", minutes=10,
+    title=("The Youth Center: enormous, noisy, friendly", "مركز الشباب: كلمات الوصف"),
+    short=("The Youth Center: seven new words, who is talking, read and complete", "The Youth Center: سبع كلمات جديدة، ومن يتكلم، وأكمل الجملة"), level=("Grade 5", "الصف الخامس"))
+LESSONS["poster-day"] = dict(track="english-grade-5", unit="u1", n=2, interactive=True, img="en5-poster-day", minutes=10,
+    title=("Poster Day: my favorite interest", "يوم الملصقات: هوايتي المفضلة"),
+    short=("Poster Day: make your poster, similar and different interests", "Poster Day: اصنع ملصقك، والهوايات المتشابهة والمختلفة"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-club-song"] = dict(track="english-grade-5", unit="u1", n=3, interactive=True, img="en5-the-club-song", minutes=10,
+    title=("The Club Song: every week and last week", "أنشودة النادي: الحاضر والماضي"),
+    short=("The Club Song: every week, last week, and a funny song", "The Club Song: المضارع والماضي، وأنشودة مضحكة"), level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
@@ -373,7 +382,8 @@ TRACKS = [
     dict(slug="english-grade-5", group="school", icon="🤖", name=("English, Grade 5", "اللغة الإنجليزية، الصف الخامس الابتدائي"),
          blurb=("Short voiced lessons in clear British English: a funny story, games, speaking and a small test.",
                 "دروس قصيرة بصوت بريطاني واضح: قصة مضحكة وألعاب ونطق واختبار صغير، مع زر يعرض المعنى بالعربية."),
-         units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["back-to-school", "the-broken-clock", "the-time-machine", "the-clock-guard", "the-lost-yesterday", "kite-day"])],
+         units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["back-to-school", "the-broken-clock", "the-time-machine", "the-clock-guard", "the-lost-yesterday", "kite-day"]),
+                dict(key="u1", name=("Unit 1: Personal Interests", "الوحدة الأولى: Personal Interests (الهوايات)"), lessons=["the-youth-center", "poster-day", "the-club-song"])],
          notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI). The stories, sentences, games and scenes are our own, and the 3D pictures are Microsoft Fluent Emoji (free licence); the words and grammar follow the Grade 5 course (Top Goal 2). They support the school book and do not replace it, and they are not made by the Ministry of Education or McGraw Hill. The voices are British, and the spelling and number words follow the school book. Mistakes are possible: if you find one, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI). القصص والجمل والألعاب والمشاهد من إعدادنا، والصور ثلاثية الأبعاد من Microsoft Fluent Emoji (رخصة مجانية)، والكلمات والقواعد على ترتيب مقرر الصف الخامس (Top Goal 2). وهي دروس مساندة لا تغني عن الكتاب، وليست إصدارًا من وزارة التعليم ولا من McGraw Hill. الأصوات بريطانية، والتهجئة وطريقة قراءة الأعداد كما في الكتاب. وقد يقع فيها خطأ؛ فإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>. وشكرًا لكم."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
