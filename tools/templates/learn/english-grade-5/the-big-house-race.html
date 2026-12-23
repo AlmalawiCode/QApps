@@ -125,7 +125,7 @@ const hush=()=>{turn++;stop();document.body.classList.remove('talk')};
 const H=id=>({id,hide:true});
 const numIds=n=>{if(n===1000)return['n1','n1000'];const a=[],h=n/100|0,r=n%100;if(h)a.push('n'+h,'n100');if(r>0&&r<20)a.push('n'+r);else if(r){a.push('n'+(r-r%10));r%10&&a.push('n'+r%10)}return a.length?a:['n0']},numTxt=n=>numIds(n).map(i=>L[i][1]).join(' ');
 /* ---------- frame ---------- */
-const NEXT="",add=n=>{if(n&&(rp||hh&&pg<hh.max))n=0;stars+=n;$('#star').textContent='★ '+stars},bad=t=>{miss[t]=(miss[t]||0)+1};
+const NEXT="/learn/english-grade-5/the-job-fair/",add=n=>{if(n&&(rp||hh&&pg<hh.max))n=0;stars+=n;$('#star').textContent='★ '+stars},bad=t=>{miss[t]=(miss[t]||0)+1};
 /* ---------- Back and Next, always on the screen ----------
    Every page of a part has a number (pg). Back plays the part again very fast and silently, with the same order of answers (seed), up to the page before.
    Next on a question that is not answered shows the page after it, with no star. */

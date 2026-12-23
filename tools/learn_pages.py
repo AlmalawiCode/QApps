@@ -413,6 +413,39 @@ LESSONS["buildings-of-the-future"] = dict(track="english-grade-5", unit="u2", n=
 LESSONS["the-big-house-race"] = dict(track="english-grade-5", unit="u2", n=10, interactive=True, img="en5-the-big-house-race", minutes=10,
     title=("The Big House Race: Unit 2 review", "سباق البيوت الكبير: مراجعة الوحدة الثانية"),
     short=("The Big House Race: a board game with all the words of Unit 2", "The Big House Race: لعبة لوح لمراجعة الوحدة الثانية"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-job-fair"] = dict(track="english-grade-5", unit="u3", n=1, interactive=True, img="en5-the-job-fair", minutes=10,
+    title=("The Job Fair: seven jobs", "معرض المهن: سبع مهن"),
+    short=("The Job Fair: mechanic, pilot, engineer and their tools", "The Job Fair: الميكانيكي والطيار والمهندس وأدواتهم"), level=("Grade 5", "الصف الخامس"))
+LESSONS["who-am-i"] = dict(track="english-grade-5", unit="u3", n=2, interactive=True, img="en5-who-am-i", minutes=10,
+    title=("Who Am I? A town chant", "من أنا؟ نشيد البلدة"),
+    short=("Who Am I? Seven more jobs and a guessing game", "Who Am I? سبع مهن أخرى ولعبة تخمين"), level=("Grade 5", "الصف الخامس"))
+LESSONS["maybe-maybe-not"] = dict(track="english-grade-5", unit="u3", n=3, interactive=True, img="en5-maybe-maybe-not", minutes=10,
+    title=("Maybe, Maybe Not: going to, may, might", "ربما: going to وmay وmight"),
+    short=("Maybe, Maybe Not: how sure are you about the future?", "Maybe, Maybe Not: كم أنت متأكد من المستقبل؟"), level=("Grade 5", "الصف الخامس"))
+LESSONS["khalids-big-choice"] = dict(track="english-grade-5", unit="u3", n=4, interactive=True, img="en5-khalids-big-choice", minutes=10,
+    title=("Khalid's Big Choice: a story", "قرار خالد الكبير: قصة"),
+    short=("Khalid's Big Choice: a story about talent and good advice", "Khalid's Big Choice: قصة عن الموهبة والنصيحة"), level=("Grade 5", "الصف الخامس"))
+LESSONS["ali-is-moving"] = dict(track="english-grade-5", unit="u3", n=5, interactive=True, img="en5-ali-is-moving", minutes=10,
+    title=("Ali Is Moving! A phone call", "علي سينتقل! مكالمة هاتف"),
+    short=("Ali Is Moving! Listen, then play the moving game", "Ali Is Moving! استمع، ثم مثّل دور المنتقل"), level=("Grade 5", "الصف الخامس"))
+LESSONS["where-do-they-work"] = dict(track="english-grade-5", unit="u3", n=6, interactive=True, img="en5-where-do-they-work", minutes=10,
+    title=("Where Do They Work? Places", "أين يعملون؟ أماكن العمل"),
+    short=("Where Do They Work? Glitch looks for a job", "Where Do They Work? غليتش يبحث عن وظيفة"), level=("Grade 5", "الصف الخامس"))
+LESSONS["its-a-robot-isnt-it"] = dict(track="english-grade-5", unit="u3", n=7, interactive=True, img="en5-its-a-robot-isnt-it", minutes=10,
+    title=("It's a Robot, Isn't It? Little questions", "السؤال الصغير: isn't it"),
+    short=("It's a Robot, Isn't It? Question tags and a drawing game", "It's a Robot, Isn't It? السؤال الذيلي ولعبة الرسم"), level=("Grade 5", "الصف الخامس"))
+LESSONS["jobs-in-2040"] = dict(track="english-grade-5", unit="u3", n=8, interactive=True, img="en5-jobs-in-2040", minutes=10,
+    title=("Jobs in 2040: a web page", "مهن عام 2040"),
+    short=("Jobs in 2040: food engineers and robot therapists", "Jobs in 2040: مهندس الأغذية ومعالج الروبوتات"), level=("Grade 5", "الصف الخامس"))
+LESSONS["me-in-15-years"] = dict(track="english-grade-5", unit="u3", n=9, interactive=True, img="en5-me-in-15-years", minutes=10,
+    title=("Me in 15 Years: the word machine", "أنا بعد 15 سنة: آلة الكلمات"),
+    short=("Me in 15 Years: words with -ist, and your own page", "Me in 15 Years: كلمات تنتهي بـ ist وصفحة عن مستقبلك"), level=("Grade 5", "الصف الخامس"))
+LESSONS["work-in-saudi-arabia"] = dict(track="english-grade-5", unit="u3", n=10, interactive=True, img="en5-work-in-saudi-arabia", minutes=10,
+    title=("Work in Saudi Arabia: big numbers", "العمل في السعودية: أرقام"),
+    short=("Work in Saudi Arabia: numbers, skills and your own talk", "Work in Saudi Arabia: أرقام ومهارات وعرض تقدمه أنت"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-big-job-race"] = dict(track="english-grade-5", unit="u3", n=11, interactive=True, img="en5-the-big-job-race", minutes=10,
+    title=("The Big Job Race: Unit 3 review", "سباق المهن الكبير: مراجعة الوحدة الثالثة"),
+    short=("The Big Job Race: a board game with all the words of Unit 3", "The Big Job Race: لعبة لوح لمراجعة الوحدة الثالثة"), level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
@@ -435,7 +468,8 @@ TRACKS = [
                 "دروس قصيرة بصوت بريطاني واضح: قصة مضحكة وألعاب ونطق واختبار صغير، مع زر يعرض المعنى بالعربية."),
          units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["back-to-school", "the-broken-clock", "the-time-machine", "the-clock-guard", "the-lost-yesterday", "kite-day"]),
                 dict(key="u1", name=("Unit 1: Personal Interests", "الوحدة الأولى: Personal Interests (الهوايات)"), lessons=["the-youth-center", "poster-day", "the-club-song", "the-new-friend", "the-interview", "the-fun-fair", "do-it-or-feel-it", "my-special-interest", "around-the-world", "the-big-review"]),
-                dict(key="u2", name=("Unit 2: House Designs", "الوحدة الثانية: House Designs (تصميم البيوت)"), lessons=["the-new-house", "the-architect", "i-will-i-wont", "noises-in-the-basement", "homes-on-mars", "pizza-instead", "a-plan-or-an-idea", "my-dream-bedroom", "buildings-of-the-future", "the-big-house-race"])],
+                dict(key="u2", name=("Unit 2: House Designs", "الوحدة الثانية: House Designs (تصميم البيوت)"), lessons=["the-new-house", "the-architect", "i-will-i-wont", "noises-in-the-basement", "homes-on-mars", "pizza-instead", "a-plan-or-an-idea", "my-dream-bedroom", "buildings-of-the-future", "the-big-house-race"]),
+                dict(key="u3", name=("Unit 3: Job Paths", "الوحدة الثالثة: Job Paths (مسارات المهن)"), lessons=["the-job-fair", "who-am-i", "maybe-maybe-not", "khalids-big-choice", "ali-is-moving", "where-do-they-work", "its-a-robot-isnt-it", "jobs-in-2040", "me-in-15-years", "work-in-saudi-arabia", "the-big-job-race"])],
          notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI). The stories, sentences, games and scenes are our own, and the 3D pictures are Microsoft Fluent Emoji (free licence); the words and grammar follow the Grade 5 course (Top Goal 2). They support the school book and do not replace it, and they are not made by the Ministry of Education or McGraw Hill. The voices are British, and the spelling and number words follow the school book. Mistakes are possible: if you find one, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI). القصص والجمل والألعاب والمشاهد من إعدادنا، والصور ثلاثية الأبعاد من Microsoft Fluent Emoji (رخصة مجانية)، والكلمات والقواعد على ترتيب مقرر الصف الخامس (Top Goal 2). وهي دروس مساندة لا تغني عن الكتاب، وليست إصدارًا من وزارة التعليم ولا من McGraw Hill. الأصوات بريطانية، والتهجئة وطريقة قراءة الأعداد كما في الكتاب. وقد يقع فيها خطأ؛ فإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>. وشكرًا لكم."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
