@@ -162,7 +162,9 @@ const hit=(x,y,s)=>{const e=x<0?null:document.elementFromPoint(x,y);return e&&e.
 /* marks */
 const clean=s=>(s||'').normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640\s.،:]/g,'');
 const done=(q,a)=>a!=null&&(q.k==='type'?clean(a)!=='':q.k==='order'?a.length===q.o.length:q.k==='sort'?q.o.every((_,i)=>a[i]!=null):true);
-function mark(q,a){if(a==null)return 0;if(q.k==='mc'||q.k==='tap')return a===q.a?1:0;if(q.k==='type')return q.ok.some(x=>clean(x)===clean(a))?1:0;
+/* a hamza word: the hamza is right and only another letter is wrong = half a mark */
+const half=(q,a)=>{const d=diag(a,q.ok[0]);return[...d.b].some(c=>HZ.includes(c))&&!d.rule&&!d.keys.some(k=>['far','latin','hplus'].includes(k))&&!(d.keys.includes('swap')&&d.B.some(i=>HZ.includes(d.b[i])))};
+function mark(q,a){if(a==null)return 0;if(q.k==='mc'||q.k==='tap')return a===q.a?1:0;if(q.k==='type')return q.ok.some(x=>clean(x)===clean(a))?1:clean(a)&&half(q,a)?.5:0;
  if(q.k==='order')return q.ok.some(o=>o.join('|')===a.map(i=>q.o[i]).join('|'))?1:0;return q.o.filter((_,i)=>a[i]===q.a[i]).length}
 const total=()=>Q.reduce((s,q)=>s+mark(q,S.a[q.id]),0);
 function load(n){E=EXAMS.find(e=>e.n===n);Q=[];E.sections.forEach((s,i)=>s.q.forEach(q=>Q.push({...q,sec:i})));Q.forEach((q,i)=>q.id=i)}
@@ -218,7 +220,7 @@ const word=(t,ix,c)=>{const w=el('span','wd');[...t].forEach((x,i)=>w.append(ix.
 const list=(q,a,ok)=>{const l=el('ol','ol'+(q.tall?'':' wrds'));let good=true;a.forEach((t,n)=>{good=good&&t===ok[n];l.append(el('li',good?'t':'x',t))});return l};
 /* the order: the longest right beginning among the accepted orders, and the first mistake after it */
 function path(q,a){const w=(a||[]).map(i=>q.o[i]);let best=[0,0];q.ok.forEach((o,v)=>{let n=0;while(n<w.length&&w[n]===o[n])n++;if(n>best[1])best=[v,n]});return{v:best[0],n:best[1],w,ok:q.ok[best[0]],part:w.length&&best[1]===w.length}}
-function item(q){const a=S.a[q.id],m=mark(q,a),k='e'+E.n+'_'+q.id,c=el('div','panel rep'+(m===q.m?' ok':m?' half':'')),tp=el('div','top'),bd=el('div','bd');c.dataset.s=q.sec;tp.append(el('span','','السؤال '+(q.id+1)),el('span','',m===q.m?'✔ صحيح':m?m+' من '+q.m:'✘ خطأ'));c.append(tp,bd);bd.append(rich(el('div','q'),q.say?'اكتب الكلمة التي تسمعها.':q.q));const keys=[];
+function item(q){const a=S.a[q.id],m=mark(q,a),k='e'+E.n+'_'+q.id,c=el('div','panel rep'+(m===q.m?' ok':m?' half':'')),tp=el('div','top'),bd=el('div','bd');c.dataset.s=q.sec;tp.append(el('span','','السؤال '+(q.id+1)),el('span','',m===q.m?'✔ صحيح':m===.5?'نصف درجة: الهمزة صحيحة':m?m+' من '+q.m:'✘ خطأ'));c.append(tp,bd);bd.append(rich(el('div','q'),q.say?'اكتب الكلمة التي تسمعها.':q.q));const keys=[];
  const why=(h,ps)=>{const w=el('div','why');w.append(el('b','',h));ps.forEach(([t,key])=>{w.append(rich(el('p'),t));keys.push(key)});bd.append(w)},ln=(t,h,x)=>{const l=el('div','ln '+t);l.append(el('b','',h),x);bd.append(l)},R=[q.r,k+'_r'],none=!done(q,a)&&q.k!=='order'&&q.k!=='sort'||q.k==='order'&&!(a||[]).length;
  if(q.k==='tap')bd.append(el('div','qn','الجملة: '+q.o.join(' ')));
  if(q.k==='sort')q.o.forEach((w,i)=>{const y=(a||{})[i]===q.a[i],l=el('div','ln '+(y?'y':'n'));l.append(el('b','',(y?'✔ ':'✘ ')+w+': '),y?q.boxes[q.a[i]]:((a||{})[i]==null?'لم تجب. ':'وضعتها في «'+q.boxes[a[i]]+'». ')+q.each[i]);bd.append(l);if(!y)keys.push(k+'_i'+i)});
