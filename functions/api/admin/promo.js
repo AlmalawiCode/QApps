@@ -95,11 +95,11 @@ export async function onRequestGet({ request, env }) {
     // An available code past its store expiry counts as "expired" (not left).
     db.prepare("SELECT app_id, platform, CASE WHEN status = 'available' AND expires_at IS NOT NULL AND expires_at <= ? THEN 'expired' ELSE status END AS status, COUNT(*) AS n FROM promo_codes GROUP BY 1, 2, 3").bind(nowIso()),
     db.prepare("SELECT app_id, SUM(issued_at >= ?) AS d1, SUM(issued_at >= ?) AS d7 FROM promo_codes WHERE status = 'issued' GROUP BY app_id").bind(day1, day7),
-    db.prepare(`SELECT ${DAY} AS day, app_id, platform, kind, COUNT(*) AS n FROM store_clicks WHERE created_at >= ? AND created_at < ? GROUP BY day, app_id, platform, kind ORDER BY day`).bind(since, until),
-    db.prepare(`SELECT ${DAY} AS day, app_id, source, kind, COUNT(*) AS n FROM store_clicks WHERE created_at >= ? AND created_at < ? GROUP BY day, app_id, source, kind`).bind(since, until),
-    db.prepare(`SELECT ${DAY} AS day, app_id, device, kind, COUNT(*) AS n FROM store_clicks WHERE created_at >= ? AND created_at < ? GROUP BY day, app_id, device, kind`).bind(since, until),
-    db.prepare(`SELECT ${DAY} AS day, app_id, page, kind, COUNT(*) AS n FROM store_clicks WHERE created_at >= ? AND created_at < ? GROUP BY day, app_id, page, kind`).bind(since, until),
-    db.prepare("SELECT app_id, platform, kind, SUM(created_at >= ?) AS d1, SUM(created_at >= ?) AS d7, COUNT(*) AS all_time FROM store_clicks GROUP BY app_id, platform, kind").bind(day1, day7),
+    db.prepare(`SELECT ${DAY} AS day, app_id, platform, kind, COUNT(*) AS n FROM store_clicks WHERE kind <> 'sect' AND created_at >= ? AND created_at < ? GROUP BY day, app_id, platform, kind ORDER BY day`).bind(since, until),
+    db.prepare(`SELECT ${DAY} AS day, app_id, source, kind, COUNT(*) AS n FROM store_clicks WHERE kind <> 'sect' AND created_at >= ? AND created_at < ? GROUP BY day, app_id, source, kind`).bind(since, until),
+    db.prepare(`SELECT ${DAY} AS day, app_id, device, kind, COUNT(*) AS n FROM store_clicks WHERE kind <> 'sect' AND created_at >= ? AND created_at < ? GROUP BY day, app_id, device, kind`).bind(since, until),
+    db.prepare(`SELECT ${DAY} AS day, app_id, page, kind, COUNT(*) AS n FROM store_clicks WHERE kind <> 'sect' AND created_at >= ? AND created_at < ? GROUP BY day, app_id, page, kind`).bind(since, until),
+    db.prepare("SELECT app_id, platform, kind, SUM(created_at >= ?) AS d1, SUM(created_at >= ?) AS d7, COUNT(*) AS all_time FROM store_clicks WHERE kind <> 'sect' GROUP BY app_id, platform, kind").bind(day1, day7),
   ]);
   return jsonOut({
     ok: true,

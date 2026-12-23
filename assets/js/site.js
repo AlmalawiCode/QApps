@@ -98,8 +98,14 @@
   // "view"s; a flag in sessionStorage tells them apart — no cookie, no address.
   // The source is the campaign tag or, failing that, the site that sent the
   // visitor (its host name only). Reloads and back/forward are not counted.
+  function sendCount(body) {
+    try { if (navigator.sendBeacon && navigator.sendBeacon("/api/promo/e", body)) return; } catch (e) {}
+    try { fetch("/api/promo/e", { method: "POST", body: body, keepalive: true, headers: { "content-type": "text/plain" } }); } catch (e) {}
+  }
   function countPageLoad() {
     if (/^\/(admin|api)\//.test(location.pathname)) return;
+    // The owner's own devices are left out when he ticks the box on /admin/visits/.
+    try { if (localStorage.getItem("qapps_nocount") === "1") return; } catch (e) {}
     try {
       var nav = performance.getEntriesByType && performance.getEntriesByType("navigation");
       if (nav && nav.length && (nav[0].type === "reload" || nav[0].type === "back_forward")) return;
@@ -116,9 +122,15 @@
         if (ref && ref.host !== location.host) src = ref.hostname.replace(/^www\./, "");
       } catch (e) {}
     }
-    var body = JSON.stringify({ app: pageApp(), kind: first ? "visit" : "view", page: location.pathname, src: first ? src : (src || "internal"), lang: current() });
-    try { if (navigator.sendBeacon && navigator.sendBeacon("/api/promo/e", body)) return; } catch (e) {}
-    try { fetch("/api/promo/e", { method: "POST", body: body, keepalive: true, headers: { "content-type": "text/plain" } }); } catch (e) {}
+    sendCount(JSON.stringify({ app: pageApp(), kind: first ? "visit" : "view", page: location.pathname, src: first ? src : (src || "internal"), lang: current() }));
+    // Learning sections (/admin/visits/): one "sect" row the first time a browser
+    // session opens any page of a section, so lessons 5 and 6 of one section count once.
+    var sm = location.pathname.match(/^\/learn\/(arabic-grade-5|english-grade-5|programming)\//);
+    if (sm) {
+      var fresh = true;
+      try { fresh = !sessionStorage.getItem("qapps_sect_" + sm[1]); sessionStorage.setItem("qapps_sect_" + sm[1], "1"); } catch (e) {}
+      if (fresh) sendCount(JSON.stringify({ kind: "sect", page: "/learn/" + sm[1] + "/", src: src || "", lang: current() }));
+    }
   }
   countPageLoad();
 

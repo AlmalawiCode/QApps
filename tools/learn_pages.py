@@ -827,6 +827,11 @@ def page_interactive(slug):
     track = LESSONS[slug]["track"]
     with open(os.path.join(root, "tools", "templates", "learn", track, slug + ".html"), encoding="utf-8") as f:
         html = f.read()
+    # The site's own visit counter (assets/js/count.js; /admin/visits/): these pages do not load site.js.
+    tag = '<script src="/assets/js/count.js" defer></script>'
+    if tag not in html:
+        i = html.rfind("</body>")
+        html = html[:i] + tag + html[i:] if i >= 0 else html + tag
     out = os.path.join(root, "learn", track, slug)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:

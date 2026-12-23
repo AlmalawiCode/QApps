@@ -34,7 +34,7 @@ export async function onRequestPost({ request, env }) {
   if (!kind) return done();
 
   const ua = request.headers.get("User-Agent") || "";
-  const pageLoad = kind === "visit" || kind === "view";
+  const pageLoad = kind === "visit" || kind === "view" || kind === "sect";
   if (pageLoad && isBot(ua)) return done();
 
   const db = env.DB;
