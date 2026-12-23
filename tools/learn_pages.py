@@ -256,6 +256,18 @@ LESSONS.update({
                ("A shape repeated with a small turn makes a flower, and the computer repeats without getting tired", "إذا كرّرنا شكلًا مع استدارة صغيرة صنعنا وردة، والكمبيوتر يكرّر بلا تعب ولا ملل")],
         challenge=("A flower of stars. Choose the star in “draw a shape”, repeat it, and turn a little after every star. How many times do you repeat to finish the whole turn?",
                    "وردة من النجوم. اختر النجمة في «ارسم شكلًا»، وكرّرها، واستدر قليلًا بعد كل نجمة. واحسب: كم مرة تكرّر لتكمل اللفة؟")),
+    "turtle-ep6": dict(
+        track="programming", unit="turtle", n=6,
+        title=("Episode 6: a loop inside a loop", "الحلقة 6: التكرار داخل التكرار"),
+        short=("A loop inside a loop", "التكرار داخل التكرار"),
+        desc=("We put one repeat inside another, like the seconds inside the minutes, and see how the numbers multiply and why the place of a command matters.",
+              "نضع تكرارًا داخل تكرار، مثل الثواني داخل الدقائق، ونرى كيف يُضرب عدد المرات، ولماذا مكان الأمر مهم."),
+        video={"boys": "Xeg6pVK4K_U", "girls": "1cPuHEmG-Dk"}, minutes=8, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("We can put a repeat inside a repeat, like the seconds inside the minutes", "نستطيع أن نضع تكرارًا داخل تكرار، مثل الثواني داخل الدقائق"),
+               ("The numbers of times multiply: 10 times 10 is 100, and 10 times 10 times 10 is 1000", "عدد المرات يُضرب: 10 في 10 = 100، و10 في 10 في 10 = 1000"),
+               ("The place of a command matters: in the inner loop, or in the outer loop", "مكان الأمر مهم: في الحلقة الداخلية، أم في الحلقة الخارجية")],
+        challenge=("A loop of 5 times inside a loop of 4 times. How many times does the command inside run? Work it out first, then check with “step by step”. Hint: multiply the outer number by the inner number.",
+                   "حلقة من 5 مرات، داخل حلقة من 4 مرات. كم مرة يُنفَّذ الأمر الذي في الداخل؟ احسبها أولًا، ثم تأكّد بـ«خطوة بخطوة». تلميح: اضرب عدد مرات الحلقة الخارجية في عدد مرات الحلقة الداخلية.")),
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
@@ -456,7 +468,7 @@ TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
          units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026); to hide it, comment this line out
-                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5"])],
+                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
