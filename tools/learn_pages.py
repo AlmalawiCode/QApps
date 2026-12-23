@@ -334,6 +334,11 @@ LESSONS["qissas-ikhtibar"] = dict(track="arabic-grade-5", unit="u1", n=21, inter
     title=("The two test stories: The story theatre", "قصتا الاختبارين: مسرح القصتين"),
     short=("The two test stories: The story theatre (interactive, in Arabic)", "قصتا الاختبارين: مسرح القصتين (درس تفاعلي بالصوت)"), level=("Grade 5", "الصف الخامس"))
 
+# the exams page (all Lughati exams in one page; made by the exams builder)
+LESSONS["ikhtibarat"] = dict(track="arabic-grade-5", unit="exams", n=0, exam=True, interactive=True, img="ikhtibarat", minutes=60,
+    title=("Lughati exams", "اختبارات لغتي"),
+    short=("Lughati exams: like the school exam (interactive, in Arabic)", "اختبارات لغتي: مثل اختبار المدرسة، مع شرح كل خطأ بالصوت"), level=("Grade 5", "الصف الخامس"))
+
 # English, Grade 5 («Glitch Town»): the pages are tools/templates/learn/english-grade-5/<slug>.html
 LESSONS["back-to-school"] = dict(track="english-grade-5", unit="u0", n=0, interactive=True, img="en5-back-to-school", minutes=10,
     title=("Back to School: look and find", "العودة إلى المدرسة: انظر وابحث"),
@@ -476,7 +481,8 @@ TRACKS = [
     dict(slug="arabic-grade-5", group="school", icon="📖", arabic_only=True, name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
                 "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
-         units=[dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf", "man-usadiq", "anasir-qissa", "nass-ielani", "murajaat-wahda1", "tawasul-shafahi", "anwa-jumua", "nida-tafdil", "afaal-khamsa", "khamas-khutuwat", "akhlaq-muminin", "murajaat-sabiqa", "akhlaq-fadail", "adl-malik", "qasaid-wahda", "warshat-katib", "nusus-qiraa", "qissas-ikhtibar"])],
+         units=[dict(key="exams", plain=True, name=("Test yourself", "اختبر نفسك"), lessons=["ikhtibarat"]),
+                dict(key="u1", name=("Morals and virtues", "أخلاق وفضائل"), lessons=["hamza-on-alif", "hamza-on-waw", "mubtada-khabar", "fail-raf", "man-usadiq", "anasir-qissa", "nass-ielani", "murajaat-wahda1", "tawasul-shafahi", "anwa-jumua", "nida-tafdil", "afaal-khamsa", "khamas-khutuwat", "akhlaq-muminin", "murajaat-sabiqa", "akhlaq-fadail", "adl-malik", "qasaid-wahda", "warshat-katib", "nusus-qiraa", "qissas-ikhtibar"])],
          notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI), based on the textbook “Lughati Al-Jamilah”. The idea began when my son asked me for lessons to help him study, so I made these for him and shared them here in the hope that they help other children too. Arabic is not my field, so mistakes are possible: please keep the textbook and the teacher as the reference. If you find a mistake or have a comment, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI)، بالاستناد إلى كتاب «لغتي الجميلة». بدأت الفكرة حين طلب مني ابني دروسًا تساعده على المذاكرة، فأعددتها له، ونشرتها هنا لعلها تفيد أبناءكم أيضًا. واللغة العربية ليست مجال تخصصي، فقد يقع فيها خطأ؛ لذلك نرجو الانتباه، ويبقى الكتاب والمعلم هما المرجع. وإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>، ولكم الشكر."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
@@ -696,7 +702,7 @@ def build(render, crumbs, esc):
 
 
 def track_count(t):
-    n = len(track_lessons(t))
+    n = sum(not LESSONS[s].get("exam") for s in track_lessons(t))
     if not n:
         return _t("Coming soon", "قريبًا")
     return _t(f"{n} lesson{'s' if n > 1 else ''}", {1: "درس واحد", 2: "درسان"}.get(n, f"{n} دروس" if n < 11 else f"{n} درسًا"))
@@ -759,12 +765,12 @@ def page_track(t, render, crumbs, esc):
   {_t('Meanwhile, start with the <a href="/turtle/">turtle lab</a>: it teaches commands, loops and conditions by drawing.',
       'وإلى أن تجهز، ابدأ بـ<a href="/turtle/">مختبر السلحفاة</a>: يعلّمك الأوامر والحلقات والشروط بالرسم.')}</div>'''
     else:
-        keys = " ".join(lesson_key(s) for s in track_lessons(t))
+        keys = " ".join(lesson_key(s) for s in track_lessons(t) if not LESSONS[s].get("exam"))
         units = []
         for u in t["units"]:
             if u.get("feature"):
                 units.append("".join(feature_box(x, esc) for x in u["lessons"])); continue
-            head = f'<h2>{_t("Unit", "الوحدة")}: {_t(*u["name"])}</h2>' if u["name"] else ""
+            head = f'<h2>{"" if u.get("plain") else _t("Unit", "الوحدة") + ": "}{_t(*u["name"])}</h2>' if u["name"] else ""
             units.append(f'<div class="ln-unit">{head}<ol class="ln-list">{"".join(lesson_row(s, esc) for s in u["lessons"])}</ol></div>')
         more = f'<p class="ln-soon" style="margin-top:18px">{_t(*t["more"])}</p>' if t.get("more") else ""
         inner = (f'<p class="ln-progress" data-progress="{keys}" hidden>✓ <span class="n"></span> '
