@@ -334,6 +334,11 @@ LESSONS["qissas-ikhtibar"] = dict(track="arabic-grade-5", unit="u1", n=21, inter
     title=("The two test stories: The story theatre", "قصتا الاختبارين: مسرح القصتين"),
     short=("The two test stories: The story theatre (interactive, in Arabic)", "قصتا الاختبارين: مسرح القصتين (درس تفاعلي بالصوت)"), level=("Grade 5", "الصف الخامس"))
 
+# English, Grade 5 («Glitch Town»): the pages are tools/templates/learn/english-grade-5/<slug>.html
+LESSONS["the-broken-clock"] = dict(track="english-grade-5", unit="u0", n=1, interactive=True, img="en5-the-broken-clock", minutes=10,
+    title=("The Broken Clock: the twelve months", "الساعة المكسورة: أشهر السنة"),
+    short=("The Broken Clock: the twelve months, before and after", "The Broken Clock: أشهر السنة، وقبل وبعد"), level=("Grade 5", "الصف الخامس"))
+
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
@@ -350,6 +355,13 @@ TRACKS = [
     dict(slug="teach-me", group="misc", icon="💡", name=("Teach me", "ثقّفني"),
          blurb=("Big ideas in short stories: artificial intelligence and more.", "أفكار كبيرة بحكايات قصيرة: الذكاء الاصطناعي وغيره."),
          units=[dict(key="tm", name=None, lessons=["turtle-black-box", "claude-usage-limits"])]),
+    dict(slug="english-grade-5", group="school", icon="🤖", name=("English, Grade 5", "اللغة الإنجليزية، الصف الخامس الابتدائي"),
+         blurb=("Short voiced lessons in clear British English: a funny story, games, speaking and a small test.",
+                "دروس قصيرة بصوت بريطاني واضح: قصة مضحكة وألعاب ونطق واختبار صغير، مع زر يعرض المعنى بالعربية."),
+         units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["the-broken-clock"])],
+         notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI). The stories, sentences, games and pictures are our own; the words and grammar follow the Grade 5 course (Top Goal 2). They support the school book and do not replace it, and they are not made by the Ministry of Education or McGraw Hill. The voices are British, and the spelling and number words follow the school book. Mistakes are possible: if you find one, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
+                 """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI). القصص والجمل والألعاب والرسوم من إعدادنا، والكلمات والقواعد على ترتيب مقرر الصف الخامس (Top Goal 2). وهي دروس مساندة لا تغني عن الكتاب، وليست إصدارًا من وزارة التعليم ولا من McGraw Hill. الأصوات بريطانية، والتهجئة وطريقة قراءة الأعداد كما في الكتاب. وقد يقع فيها خطأ؛ فإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>. وشكرًا لكم."""),
+         more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
     dict(slug="arabic-grade-5", group="school", icon="📖", arabic_only=True, name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
                 "دروس تفاعلية بالصوت، مع ألعاب وإملاء واختبار، على ترتيب كتاب «لغتي الجميلة»."),
@@ -596,8 +608,8 @@ def page_hub(render, crumbs, esc):
   {sections}
 </div></section>{LEARN_JS}'''
     return render("/learn/", "Learn — Q Apps", "تعلّم — كيو آبز",
-                  "Free lessons from Q Apps: programming, data structures, Grade 5 Arabic, short explainers and interactive labs. In Arabic and English, no sign-up.",
-                  "دروس مجانية من كيو آبز: البرمجة، وهياكل البيانات، ولغتي للصف الخامس، وشروحات تثقيفية، ومختبرات تفاعلية. بالعربي والإنجليزي، بلا تسجيل.",
+                  "Free lessons from Q Apps: programming, data structures, Grade 5 Arabic and English, short explainers and interactive labs. In Arabic and English, no sign-up.",
+                  "دروس مجانية من كيو آبز: البرمجة، وهياكل البيانات، ولغتي والإنجليزية للصف الخامس، وشروحات تثقيفية، ومختبرات تفاعلية. بالعربي والإنجليزي، بلا تسجيل.",
                   body, active="learn", head_extra=LEARN_CSS)
 
 
