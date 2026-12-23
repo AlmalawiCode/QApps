@@ -749,7 +749,6 @@ def lab_box():
   <p>{_t("Give the turtle commands (draw a shape, forward, back, turn, repeat, if, colour) and watch your program draw. Step through it one command at a time, then see the same program in Python and Logo.",
          "أعطِ السلحفاة أوامر (ارسم شكلًا، تقدّم، ارجع، استدر، كرّر، إذا، لون) وشاهد برنامجك يرسم. نفّذه خطوة بخطوة، ثم شاهد البرنامج نفسه بلغة Python و Logo.")}</p>
   <div class="ln-acts"><a class="btn btn-accent" href="/turtle/">{_t("Open the lab", "افتح المختبر")}</a>
-  <a class="btn ln-done" href="https://www.youtube.com/watch?v=aBvdmqzGauU" target="_blank" rel="noopener" data-ar>▶ شرح الاستخدام (دقيقتان)</a>
   <a class="btn ln-done" href="https://www.youtube.com/watch?v=jWy0y_XPMSc" target="_blank" rel="noopener" data-en>▶ How to use it (2 min)</a></div></div>
 </div>'''
 
