@@ -268,6 +268,18 @@ LESSONS.update({
                ("The place of a command matters: in the inner loop, or in the outer loop", "مكان الأمر مهم: في الحلقة الداخلية، أم في الحلقة الخارجية")],
         challenge=("A loop of 5 times inside a loop of 4 times. How many times does the command inside run? Work it out first, then check with “step by step”. Hint: multiply the outer number by the inner number.",
                    "حلقة من 5 مرات، داخل حلقة من 4 مرات. كم مرة يُنفَّذ الأمر الذي في الداخل؟ احسبها أولًا، ثم تأكّد بـ«خطوة بخطوة». تلميح: اضرب عدد مرات الحلقة الخارجية في عدد مرات الحلقة الداخلية.")),
+    "turtle-ep7": dict(
+        track="programming", unit="turtle", n=7,
+        title=("Episode 7: colours and the order of commands", "الحلقة 7: الألوان وترتيب الأوامر"),
+        short=("Colours and the order of commands", "الألوان وترتيب الأوامر"),
+        desc=("Colour is a command too. We see why its place matters: before the drawing or after it, inside the loop or outside it.",
+              "اللون أمر أيضًا. نرى لماذا مكانه مهم: قبل الرسم أم بعده، داخل الحلقة أم خارجها."),
+        video={"boys": "Muzcv_2FTiM", "girls": "Q7jVJ3TjRgs"}, minutes=10, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("Colour is a command, like the other commands", "اللون أمر، مثل بقية الأوامر"),
+               ("It changes the pen for what is drawn after it, not for what was drawn before it, so we put it before the drawing", "يغيّر القلم لما يُرسم بعده، لا لما رُسم قبله، فنضعه قبل الرسم"),
+               ("With two loops, one after the other, and a colour before each loop, we make a drawing in two colours", "بحلقتين متتاليتين، ولون قبل كل حلقة، نصنع رسمة بلونين")],
+        challenge=("Draw a flag in two colours: for example a red square and a green square beside it. Think: where do you put each colour? Hint: draw the first square, move the turtle beside it, and put a new colour command before the second square.",
+                   "ارسم علمًا بلونين. مثلًا: مربع أحمر، وبجانبه مربع أخضر. وفكّر: أين تضع كل لون؟ تلميح: ارسم المربع الأول، ثم حرّك السلحفاة إلى جانبه، وقبل المربع الثاني ضع أمر لون جديد.")),
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
@@ -468,7 +480,7 @@ TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
          units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026); to hide it, comment this line out
-                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6"])],
+                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
