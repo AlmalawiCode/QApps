@@ -1472,43 +1472,22 @@ def _about_moved():
 
 
 def page_about():
+    # Short on purpose (owner, 23 Dec 2026): what Q Apps is, in two sentences.
     body = f'''{crumbs([("Home","الرئيسية","/"),("About","من نحن",None)])}
 <section class="section"><div class="container prose">
-  {h(1, "About Q Apps", "عن كيو آبز")}
-  {p("Q Apps makes valuable apps at tiny prices. You pay once, and the app is yours for life — no monthly or yearly subscription.",
-     "تصنع كيو آبز تطبيقات قيّمة بأسعار زهيدة. تدفع مرّة واحدة، ويبقى التطبيق لك مدى الحياة — بلا اشتراك شهري أو سنوي.", "lead")}
-  {h(2, "How the idea started", "كيف بدأت الفكرة")}
-  {p("We were often surprised to find that things sold at high prices can be offered to people for very little — and still be good. Apps are no different: many useful apps ask for a subscription that, over the years, adds up to many times their real value.",
-     "كثيرًا ما تفاجأنا بأن أشياء تُباع بأسعار مرتفعة يمكن أن تُقدَّم للناس بأسعار زهيدة جدًّا وتبقى جيّدة. والتطبيقات ليست استثناءً: تطبيقات مفيدة كثيرة تطلب اشتراكًا يتراكم مع السنين حتى يبلغ أضعاف قيمتها الحقيقية.")}
-  {p("So we started Q Apps: apps at a small one-time price, with lifetime access and plenty of real benefit. You may find similar apps that charge many times more through a monthly or yearly subscription — ours you buy once.",
-     "فأطلقنا كيو آبز: تطبيقات بسعر زهيد تدفعه مرّة واحدة، مع وصول مدى الحياة وفوائد حقيقية كثيرة. قد تجد أحيانًا تطبيقات مشابهة تدفع فيها أضعاف ذلك باشتراك شهري أو سنوي — أمّا تطبيقاتنا فتشتريها مرّة واحدة.")}
-  {h(2, "Built with your ideas", "نبنيها بأفكارك")}
-  {p('We welcome your opinions, suggestions and the features you wish our apps had. When we find a good opportunity to build a suggestion, we add it for everyone at no extra cost. <a href="/suggest/">Suggest a feature</a>.',
-     'نرحّب بآرائك واقتراحاتك والميزات التي تتمنّاها في تطبيقاتنا. وإذا وجدنا فرصة مناسبة لتنفيذ اقتراح، أضفناه للجميع دون أي تكلفة إضافية. <a href="/suggest/">اقترح ميزة</a>.')}
-  <p class="fineprint" data-en>“Lifetime” means you pay once and keep using the app you bought, with no renewal fees, for as long as the app is offered on the App Store or Google Play. Suggestions are welcome, but we cannot promise to build every one or to build it by a certain date.</p>
-  <p class="fineprint" data-ar>«مدى الحياة» تعني أنك تدفع مرّة واحدة وتستمرّ في استخدام التطبيق الذي اشتريته دون رسوم تجديد، طالما كان التطبيق متاحًا على App Store أو Google Play. نرحّب بكل الاقتراحات، لكننا لا نتعهّد بتنفيذ كل اقتراح ولا بموعد محدّد لتنفيذه.</p>
-  {h(2, "What we believe", "بماذا نؤمن")}
-  <div class="features" style="margin-top:20px">
-    {feature("💸","Fair prices","سعر عادل","A small price you pay once. No subscriptions and no surprise charges.","سعر زهيد تدفعه مرّة واحدة. بلا اشتراكات ولا رسوم مفاجئة.")}
-    {feature("🔒","Privacy by default","الخصوصية افتراضيًا","Your data belongs to you and stays on your device. No ads, no analytics, no tracking.","بياناتك مِلكك وتبقى على جهازك. بلا إعلانات ولا تحليلات ولا تتبّع.")}
-    {feature("💬","Your voice counts","صوتك مسموع","We read every suggestion, and the good ones become features for everyone.","نقرأ كل اقتراح، والجيّد منها يصبح ميزة للجميع.")}
-    {feature("✨","Simplicity","البساطة","We remove everything that gets in the way, so each app does its job quickly.","نزيل كل ما يعترض الطريق، ليؤدّي كل تطبيق مهمّته بسرعة.")}
-    {feature("🌍","18 languages","18 لغة","Our apps and this website speak 18 languages, with first-class Arabic and a proper right-to-left layout.","تطبيقاتنا وهذا الموقع بـ18 لغة، مع عربية من الطراز الأول وتخطيط سليم من اليمين إلى اليسار.")}
-    {feature("🛠️","Craftsmanship","الإتقان","Careful engineering and attention to the details that make apps reliable.","هندسة دقيقة واهتمام بالتفاصيل التي تجعل التطبيقات موثوقة.")}
-  </div>
-  {h(2, "Our apps", "تطبيقاتنا")}
-  {p("Vault — Warranty Manager and Countdown Keeper are available now, and more apps are on the way.",
-     "خزنة الضمانات و«كم مضى وكم بقي» متاحان الآن، والمزيد من التطبيقات قريبًا.")}
-  <p><a class="btn btn-primary" href="/apps/"><span data-en>See our apps</span><span data-ar>شاهد تطبيقاتنا</span></a></p>
-  {h(2, "Get in touch", "تواصل معنا")}
-  {contact_line() if not SHOW_EMAIL else p(f'For anything at all, email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.',
-     f'لأي أمر، راسلنا على <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.')}
-</div></section>{_about_moved()}'''
+  {h(1, "About Q Apps", "من نحن")}
+  {p("Q Apps builds useful apps and services and offers them to people at very low prices. Some of them are completely free.",
+     "كيو آبز تطوّر تطبيقات وخدمات نافعة، وتقدّمها للناس بأسعار زهيدة جدًّا، وبعضها مجاني تمامًا.", "lead")}
+  {p("We also have a commitment to the community: free lessons and useful educational content for everyone.",
+     "ولنا التزام تجاه المجتمع: نقدّم دروسًا ومحتوى تعليميًّا مفيدًا للجميع، مجانًا.", "lead")}
+  <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn btn-primary" href="/apps/"><span data-en>Our apps</span><span data-ar>تطبيقاتنا</span></a>
+  <a class="btn btn-secondary" href="/learn/"><span data-en>Learn</span><span data-ar>تعلّم</span></a></p>
+</div></section>'''
     return render("/about/",
                   "About — Q Apps",
                   "من نحن — كيو آبز",
-                  "Q Apps makes valuable apps at tiny prices: pay once, yours for life — no subscriptions. In 18 languages.",
-                  "كيو آبز تصنع تطبيقات قيّمة بأسعار زهيدة: ادفع مرّة ولك مدى الحياة — بلا اشتراكات. بـ18 لغة.",
+                  "Q Apps builds useful apps and services at very low prices, some completely free, and offers free lessons for the community.",
+                  "كيو آبز تطوّر تطبيقات وخدمات نافعة بأسعار زهيدة جدًّا، وبعضها مجاني، وتقدّم دروسًا مجانية للمجتمع.",
                   body, active="about")
 
 
