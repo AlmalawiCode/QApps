@@ -292,6 +292,18 @@ LESSONS.update({
                ("On our page, “if” asks about the number of the lap: even or odd", "في صفحتنا، «إذا» تسأل عن رقم اللفة: زوجية أو فردية")],
         challenge=("Open the example “a flower in two colours” and make the odd laps green. What will you change in the program? Hint: do not change the question; change the colour in one of the two ways.",
                    "افتح المثال «زهرة بلونين»، واجعل اللفات الفردية خضراء. ماذا ستغيّر في البرنامج؟ تلميح: لا تغيّر السؤال، بل غيّر اللون في أحد الطريقين.")),
+    "turtle-ep9": dict(
+        track="programming", unit="turtle", n=9,
+        title=("Episode 9: smarter decisions", "الحلقة 9: قرارات أذكى"),
+        short=("Smarter decisions", "قرارات أذكى"),
+        desc=("Three new questions for “if”: is the lap a multiple of a number, greater than a number, or smaller than a number? And with two loops, we choose which loop the question is about.",
+              "ثلاثة أسئلة جديدة لكلمة «إذا»: هل اللفة من مضاعفات عدد؟ وهل هي أكبر من عدد؟ وهل هي أصغر من عدد؟ ومع حلقتين، نختار عن أي حلقة نسأل."),
+        video={"boys": "TUAWwGzdTI0", "girls": "FAstyzvTHiI"}, minutes=9, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("“Multiples of 3” means every third lap", "«مضاعفات 3» تعني: كل ثالث لفة"),
+               ("“Greater than” and “smaller than” split the laps at a number we choose", "«أكبر من» و«أصغر من» تقسمان اللفات عند رقم نختاره"),
+               ("With two loops, we choose: ask about the outer loop or the inner loop", "مع حلقتين، نختار: هل نسأل عن الحلقة الخارجية أم الداخلية")],
+        challenge=("Draw a flower whose two colours take turns, with a star in every third lap. Hint: put “if” twice: one for the colour and one for the shape.",
+                   "ارسم زهرة بلونين بالتناوب، ونجمة في كل لفة ثالثة. تلميح: ضع «إذا» مرتين: واحدة للون، وأخرى للشكل.")),
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
@@ -492,7 +504,7 @@ TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
          units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026); to hide it, comment this line out
-                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7", "turtle-ep8"])],
+                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7", "turtle-ep8", "turtle-ep9"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
