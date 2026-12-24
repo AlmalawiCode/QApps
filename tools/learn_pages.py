@@ -513,7 +513,7 @@ LESSONS["maybe-maybe-not"] = dict(track="english-grade-5", unit="u3", n=3, inter
     short=("Maybe, Maybe Not: how sure are you about the future?", "Maybe, Maybe Not: كم أنت متأكد من المستقبل؟"), level=("Grade 5", "الصف الخامس"))
 LESSONS["khalids-big-choice"] = dict(track="english-grade-5", unit="u3", n=4, interactive=True, img="en5-khalids-big-choice", minutes=10,
     title=("Khalid's Big Choice: a story", "قرار خالد الكبير: قصة"),
-    short=("Khalid's Big Choice: a story about talent and good advice", "Khalid's Big Choice: قصة عن الموهبة والنصيحة"), level=("Grade 5", "الصف الخامس"))
+    short=("Khalid's Big Choice: a story about a choice and good advice", "Khalid's Big Choice: قصة عن الاختيار والنصيحة"), level=("Grade 5", "الصف الخامس"))
 LESSONS["ali-is-moving"] = dict(track="english-grade-5", unit="u3", n=5, interactive=True, img="en5-ali-is-moving", minutes=10,
     title=("Ali Is Moving! A phone call", "علي سينتقل! مكالمة هاتف"),
     short=("Ali Is Moving! Listen, then play the moving game", "Ali Is Moving! استمع، ثم مثّل دور المنتقل"), level=("Grade 5", "الصف الخامس"))
