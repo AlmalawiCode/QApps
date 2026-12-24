@@ -524,6 +524,11 @@ LESSONS["the-big-job-race"] = dict(track="english-grade-5", unit="u3", n=11, int
     title=("The Big Job Race: Unit 3 review", "سباق المهن الكبير: مراجعة الوحدة الثالثة"),
     short=("The Big Job Race: a board game with all the words of Unit 3", "The Big Job Race: لعبة لوح لمراجعة الوحدة الثالثة"), level=("Grade 5", "الصف الخامس"))
 
+# the English exams page (made by the exams builder)
+LESSONS["final-exam"] = dict(track="english-grade-5", unit="exams", n=0, exam=True, interactive=True, img="en5-final-exam", minutes=60,
+    title=("English Final Exam", "الاختبار النهائي في اللغة الإنجليزية"),
+    short=("English Final Exam: like the school exam, with a certificate", "الاختبار النهائي: مثل اختبار المدرسة، مع شرح كل خطأ وشهادة"), level=("Grade 5", "الصف الخامس"))
+
 TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
@@ -543,7 +548,8 @@ TRACKS = [
     dict(slug="english-grade-5", group="school", icon="🤖", name=("English, Grade 5", "اللغة الإنجليزية، الصف الخامس الابتدائي"),
          blurb=("Short voiced lessons in clear British English: a funny story, games, speaking and a small test.",
                 "دروس قصيرة بصوت بريطاني واضح: قصة مضحكة وألعاب ونطق واختبار صغير، مع زر يعرض المعنى بالعربية."),
-         units=[dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["back-to-school", "the-broken-clock", "the-time-machine", "the-clock-guard", "the-lost-yesterday", "kite-day"]),
+         units=[dict(key="exams", plain=True, name=("Test yourself", "اختبر نفسك"), lessons=["final-exam"]),
+                dict(key="u0", name=("Welcome to Glitch Town", "أهلًا بكم في Glitch Town"), lessons=["back-to-school", "the-broken-clock", "the-time-machine", "the-clock-guard", "the-lost-yesterday", "kite-day"]),
                 dict(key="u1", name=("Unit 1: Personal Interests", "الوحدة الأولى: Personal Interests (الهوايات)"), lessons=["the-youth-center", "poster-day", "the-club-song", "the-new-friend", "the-interview", "the-fun-fair", "do-it-or-feel-it", "my-special-interest", "around-the-world", "the-big-review"]),
                 dict(key="u2", name=("Unit 2: House Designs", "الوحدة الثانية: House Designs (تصميم البيوت)"), lessons=["the-new-house", "the-architect", "i-will-i-wont", "noises-in-the-basement", "homes-on-mars", "pizza-instead", "a-plan-or-an-idea", "my-dream-bedroom", "buildings-of-the-future", "the-big-house-race"]),
                 dict(key="u3", name=("Unit 3: Job Paths", "الوحدة الثالثة: Job Paths (مسارات المهن)"), lessons=["the-job-fair", "who-am-i", "maybe-maybe-not", "khalids-big-choice", "ali-is-moving", "where-do-they-work", "its-a-robot-isnt-it", "jobs-in-2040", "me-in-15-years", "work-in-saudi-arabia", "the-big-job-race"])],
