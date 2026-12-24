@@ -328,6 +328,18 @@ LESSONS.update({
                ("The pen setting stays for everything drawn after it, until a new pen command changes it", "إعداد القلم يبقى لكل ما يُرسم بعده، حتى نغيّره بأمر قلم جديد")],
         challenge=("Draw a square of length 400 with a pen of thickness 8, dotted, in a colour of your choice. Hint: put the pen command and the colour command before the square, and do not forget to set the pen “down”.",
                    "ارسم مربعًا طوله 400، بقلم سُمكه 8، ونوعه منقّط، وبلون من اختيارك. تلميح: ضع أمر القلم وأمر اللون قبل المربع، ولا تنسَ أن تجعل القلم «منزلًا».")),
+    "turtle-ep12": dict(
+        track="programming", unit="turtle", n=12,
+        title=("Episode 12: “else if”, more than two ways", "الحلقة 12: وإلا إذا: أكثر من طريقين"),
+        short=("“Else if”: more than two ways", "وإلا إذا: أكثر من طريقين"),
+        desc=("“If … else” gives two ways only. With “else if” we add a third way, a fourth, and more. The computer asks the questions from top to bottom, and the first “yes” is the one that runs.",
+              "«إذا … وإلا» لها طريقان فقط. وبـ«وإلا إذا» نضيف طريقًا ثالثًا، ورابعًا، وأكثر. والكمبيوتر يسأل الأسئلة من أعلى إلى أسفل، وأول «نعم» هو الذي يُنفَّذ."),
+        video={"boys": "TakiCd4p9dg", "girls": "sYp_xpYD9Cs"}, minutes=10, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("“Else if” adds a third way, a fourth, and more", "«وإلا إذا» تضيف طريقًا ثالثًا، ورابعًا، وأكثر"),
+               ("The computer asks from top to bottom, and the first “yes” runs, so the order of the questions matters", "الكمبيوتر يسأل من أعلى إلى أسفل، وأول «نعم» هو الذي يُنفَّذ، فترتيب الأسئلة مهم"),
+               ("“If” also works without “else”, when we want something in some laps only", "«إذا» تعمل أيضًا بلا «وإلا»، حين نريد شيئًا في بعض اللفات فقط")],
+        challenge=("Repeat 12 times, and in every lap draw a line of length 300, then go back 300 and turn 30. Laps 1 to 4 are red, laps 5 to 8 are green, and the rest are blue. Hint: the first question is “smaller than 5”, then “else if smaller than 9”, then “else”.",
+                   "كرّر 12 مرة، وارسم في كل لفة خطًّا طوله 300، ثم ارجع 300 واستدر 30. اللفات من 1 إلى 4 حمراء، ومن 5 إلى 8 خضراء، والباقي أزرق. تلميح: السؤال الأول «أصغر من 5»، ثم «وإلا إذا أصغر من 9»، ثم «وإلا».")),
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
@@ -533,7 +545,7 @@ TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
          units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026); to hide it, comment this line out
-                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7", "turtle-ep8", "turtle-ep9", "turtle-ep10", "turtle-ep11"])],
+                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7", "turtle-ep8", "turtle-ep9", "turtle-ep10", "turtle-ep11", "turtle-ep12"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
