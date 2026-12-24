@@ -342,6 +342,15 @@ LESSONS.update({
                    "كرّر 12 مرة، وارسم في كل لفة خطًّا طوله 300، ثم ارجع 300 واستدر 30. اللفات من 1 إلى 4 حمراء، ومن 5 إلى 8 خضراء، والباقي أزرق. تلميح: السؤال الأول «أصغر من 5»، ثم «وإلا إذا أصغر من 9»، ثم «وإلا».")),
 })
 
+# Kindergarten («روضتي», girls first): the pages are made by /mnt/Research/Rawda/Kinder/build.py + site.py
+LESSONS["rawdati"] = dict(track="kindergarten", unit="kg", n=0, interactive=True, img="kg-rawdati", minutes=15,
+    title=("My kindergarten: cartoon stories", "روضتي: قصص كرتونية"),
+    short=("My kindergarten: seven cartoon stories to play in (Arabic)", "روضتي: سبع قصص كرتونية تلعب فيها الطفلة"),
+    level=("Kindergarten", "الروضة"))
+LESSONS["huruf"] = dict(track="kindergarten", unit="kg", n=0, interactive=True, img="kg-huruf", minutes=15,
+    title=("The Arabic letters", "حديقة الحروف"),
+    short=("The Arabic letters: listen, trace and play (Arabic)", "حديقة الحروف: استماع وكتابة ولعب"),
+    level=("Kindergarten", "الروضة"))
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
 # Lughati5_Interactive/src/build.py --site <this repo>; its voice is in assets/audio/learn/.
 LESSONS["hamza-on-alif"] = dict(
@@ -542,6 +551,13 @@ LESSONS["final-exam"] = dict(track="english-grade-5", unit="exams", n=0, exam=Tr
     short=("English Final Exam: like the school exam, with a certificate", "الاختبار النهائي: مثل اختبار المدرسة، مع شرح كل خطأ وشهادة"), level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
+    dict(slug="kindergarten", group="school", icon="🌷", arabic_only=True, name=("Kindergarten", "الروضة (للبنات)"),
+         blurb=("Living cartoon stories the child takes part in, with voice (in Arabic).",
+                "قصص كرتونية بالصوت تشارك فيها الطفلة: تغسل اليدين، وترتّب الألعاب، وتعدّ النجوم، وتتعلم الحروف."),
+         units=[dict(key="kg", name=None, lessons=["rawdati", "huruf"])],
+         notice=("""<b>Please note.</b> These pages were made with artificial intelligence (AI), and so were their voices.""",
+                 """<b>تنويه.</b> أُعدّت هذه الصفحات وأصواتها بمساعدة الذكاء الاصطناعي (AI)، والصور ثلاثية الأبعاد من Microsoft Fluent Emoji (رخصة مجانية). والأجمل أن يشارك أحد الوالدين طفلته اللعب."""),
+         more=("More stories are coming.", "قصص أخرى قادمة إن شاء الله.")),
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة حلقات للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
          units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026); to hide it, comment this line out
