@@ -136,7 +136,9 @@ function clip(id,rate=1){if(rate<1&&SND[id+'~']){id+='~';rate=1}const len=L[id]?
  au.src=SND[id];au.playbackRate=window.FAST?16:rate;play()})}
 /* English words inside an Arabic sentence keep their own direction */
 const enIn=t=>String(t||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/[A-Za-z][A-Za-z0-9']*(?:[ ,-]+[A-Za-z][A-Za-z0-9']*)*/g,x=>`<bdi class="enw${x.length<22?' nw':''}" dir="ltr" lang="en">${x}</bdi>`);
-function caption(w,t,a,hide){const c0=$('#cap');if(c0.dataset.t&&c0.dataset.t!==t&&!c0.classList.contains('hide'))$('#prev').textContent=c0.dataset.t;$('#av').innerHTML=FACE[w]();$('#cap').textContent=hide?'Listen...':t;$('#cap').className=hide?'hide':'';$('#cap').dataset.t=t;$('#show').hidden=!hide;$('#ar').innerHTML=enIn(arOn&&!hide?a:'');$('#ar').dataset.a=a||''}
+/* the small line above is the line before, but only of the same item: after a press it starts again */
+let fresh=false;document.addEventListener('click',()=>{fresh=true},true);
+function caption(w,t,a,hide){const c0=$('#cap');if(fresh){fresh=false;$('#prev').textContent=''}else if(c0.dataset.t&&c0.dataset.t!==t&&!c0.classList.contains('hide'))$('#prev').textContent=c0.dataset.t;$('#av').innerHTML=FACE[w]();$('#cap').textContent=hide?'Listen...':t;$('#cap').className=hide?'hide':'';$('#cap').dataset.t=t;$('#show').hidden=!hide;$('#ar').innerHTML=enIn(arOn&&!hide?a:'');$('#ar').dataset.a=a||''}
 /* Again and Slow while someone is speaking repeat that sentence and the scene goes on; they never cancel it */
 let redo=0;
 async function say(...it){const me=++turn;skip=false;stop();redo=0;last=it;let base=1;if(it[0]==='~'){base=.72;last=it=it.slice(1)}document.body.classList.add('talk');
