@@ -662,8 +662,6 @@ def page_home():
     intro = f'''<section class="qa-intro"><div class="container">
   <h1 data-en>Useful apps, and free lessons. <em>In one place.</em></h1>
   <h1 data-ar>تطبيقات مفيدة، ودروس تعليمية مجانية. <em>في مكان واحد.</em></h1>
-  {p("The apps: a tiny price, paid once, with no monthly or yearly subscription. In 18 languages, and your data stays on your phone.",
-     "التطبيقات بسعر زهيد، تدفع مرّة وتبقى لك، بلا اشتراك شهري ولا سنوي. بـ18 لغة، وبياناتك تبقى على جوالك.", "lead")}
 </div></section>'''
     grid = f'''<section class="qa-apps" id="apps"><div class="container">
   {site_layout.icon_grid(APPS)}
