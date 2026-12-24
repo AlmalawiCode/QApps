@@ -280,6 +280,18 @@ LESSONS.update({
                ("With two loops, one after the other, and a colour before each loop, we make a drawing in two colours", "بحلقتين متتاليتين، ولون قبل كل حلقة، نصنع رسمة بلونين")],
         challenge=("Draw a flag in two colours: for example a red square and a green square beside it. Think: where do you put each colour? Hint: draw the first square, move the turtle beside it, and put a new colour command before the second square.",
                    "ارسم علمًا بلونين. مثلًا: مربع أحمر، وبجانبه مربع أخضر. وفكّر: أين تضع كل لون؟ تلميح: ارسم المربع الأول، ثم حرّك السلحفاة إلى جانبه، وقبل المربع الثاني ضع أمر لون جديد.")),
+    "turtle-ep8": dict(
+        track="programming", unit="turtle", n=8,
+        title=("Episode 8: the computer decides with “if”", "الحلقة 8: الكمبيوتر يقرّر: إذا"),
+        short=("The computer decides: if", "الكمبيوتر يقرّر: إذا"),
+        desc=("How does the computer take a decision? With the word “if”: a question with two ways, one for yes and one for no. We use it to draw a flower in two colours.",
+              "كيف يتخذ الكمبيوتر قرارًا؟ بكلمة «إذا»: سؤال له طريقان، طريق لـ«نعم» وطريق لـ«لا». ونرسم بها زهرة بلونين."),
+        video={"boys": "I0G28VyrjEw", "girls": "aVfkHyXGzuA"}, minutes=9, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("The word “if” lets the computer decide", "كلمة «إذا» تجعل الكمبيوتر يقرّر"),
+               ("A decision is a question with two ways: “do” when the answer is yes, and “else” when it is no", "القرار سؤال له طريقان: «نفّذ» إذا كان الجواب نعم، و«وإلا» إذا كان لا"),
+               ("On our page, “if” asks about the number of the lap: even or odd", "في صفحتنا، «إذا» تسأل عن رقم اللفة: زوجية أو فردية")],
+        challenge=("Open the example “a flower in two colours” and make the odd laps green. What will you change in the program? Hint: do not change the question; change the colour in one of the two ways.",
+                   "افتح المثال «زهرة بلونين»، واجعل اللفات الفردية خضراء. ماذا ستغيّر في البرنامج؟ تلميح: لا تغيّر السؤال، بل غيّر اللون في أحد الطريقين.")),
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
@@ -480,7 +492,7 @@ TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
          units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026); to hide it, comment this line out
-                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7"])],
+                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7", "turtle-ep8"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
