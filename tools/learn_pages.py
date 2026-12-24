@@ -316,6 +316,18 @@ LESSONS.update({
                ("Look for the mistake and fix it, then share your work", "نبحث عن الخطأ ونصلحه، ثم نشارك عملنا")],
         challenge=("Design your own drawing. Draw it on paper first, then build it step by step. Use a loop, a colour and “if”. Then share it with your friends and make it a contest.",
                    "صمّم رسمتك الخاصة. ارسمها على الورق أولًا، ثم ابنِها خطوة بخطوة. استخدم تكرارًا، ولونًا، و«إذا». ثم شاركها مع أصدقائك، واجعلوها مسابقة.")),
+    "turtle-ep11": dict(
+        track="programming", unit="turtle", n=11,
+        title=("Episode 11: the professional pen", "الحلقة 11: القلم الاحترافي"),
+        short=("The professional pen", "القلم الاحترافي"),
+        desc=("New tools for the turtle's pen: the thickness of the line, its kind (solid, dashed or dotted), and a colour you choose yourself.",
+              "أدوات جديدة لقلم السلحفاة: سُمك الخط، ونوعه (متصل أو متقطّع أو منقّط)، ولون خاص تختاره بنفسك."),
+        video={"boys": "tFRxC29cjbw", "girls": "mMheDV6SPUI"}, minutes=8, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("The pen command has a thickness for the line, from 1 to 10", "في أمر «القلم» سُمك للخط، من 1 إلى 10"),
+               ("It also has the kind of line: solid, dashed or dotted; and the last colour square opens any colour", "وفيه نوع الخط: متصل، أو متقطّع، أو منقّط. وآخر مربع في الألوان يفتح أي لون"),
+               ("The pen setting stays for everything drawn after it, until a new pen command changes it", "إعداد القلم يبقى لكل ما يُرسم بعده، حتى نغيّره بأمر قلم جديد")],
+        challenge=("Draw a square of length 400 with a pen of thickness 8, dotted, in a colour of your choice. Hint: put the pen command and the colour command before the square, and do not forget to set the pen “down”.",
+                   "ارسم مربعًا طوله 400، بقلم سُمكه 8، ونوعه منقّط، وبلون من اختيارك. تلميح: ضع أمر القلم وأمر اللون قبل المربع، ولا تنسَ أن تجعل القلم «منزلًا».")),
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
@@ -516,7 +528,7 @@ TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
          units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026); to hide it, comment this line out
-                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7", "turtle-ep8", "turtle-ep9", "turtle-ep10"])],
+                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7", "turtle-ep8", "turtle-ep9", "turtle-ep10", "turtle-ep11"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
