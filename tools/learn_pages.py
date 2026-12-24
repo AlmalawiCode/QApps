@@ -304,6 +304,18 @@ LESSONS.update({
                ("With two loops, we choose: ask about the outer loop or the inner loop", "مع حلقتين، نختار: هل نسأل عن الحلقة الخارجية أم الداخلية")],
         challenge=("Draw a flower whose two colours take turns, with a star in every third lap. Hint: put “if” twice: one for the colour and one for the shape.",
                    "ارسم زهرة بلونين بالتناوب، ونجمة في كل لفة ثالثة. تلميح: ضع «إذا» مرتين: واحدة للون، وأخرى للشكل.")),
+    "turtle-ep10": dict(
+        track="programming", unit="turtle", n=10,
+        title=("Episode 10: your first project", "الحلقة 10: مشروعك الأول"),
+        short=("Your first project", "مشروعك الأول"),
+        desc=("We build a whole drawing from zero, the way programmers work: an idea, a plan on paper, building step by step, testing, fixing the mistake, then sharing. The project is a garden of three flowers.",
+              "نبني رسمة كاملة من الصفر بطريقة المبرمجين: فكرة، ثم خطة على الورق، ثم بناء خطوة بخطوة، ثم تجربة وإصلاح للخطأ، ثم مشاركة. والمشروع: حديقة من ثلاث زهرات."),
+        video={"boys": "glMHKm8ufi4", "girls": "vq1AT4KIDZU"}, minutes=10, level=TURTLE_LEVEL, note=AR_ONLY, try_it=True,
+        learn=[("The programmer's way: an idea, then a plan on paper", "طريقة المبرمج: فكرة، ثم خطة على الورق"),
+               ("Build step by step, and test after every part", "بناء خطوة بخطوة، مع تجربة بعد كل جزء"),
+               ("Look for the mistake and fix it, then share your work", "نبحث عن الخطأ ونصلحه، ثم نشارك عملنا")],
+        challenge=("Design your own drawing. Draw it on paper first, then build it step by step. Use a loop, a colour and “if”. Then share it with your friends and make it a contest.",
+                   "صمّم رسمتك الخاصة. ارسمها على الورق أولًا، ثم ابنِها خطوة بخطوة. استخدم تكرارًا، ولونًا، و«إذا». ثم شاركها مع أصدقائك، واجعلوها مسابقة.")),
 })
 
 # interactive lessons (no video): the whole page is tools/templates/learn/<track>/<slug>.html, made by
@@ -504,7 +516,7 @@ TRACKS = [
     dict(slug="programming", group="school", icon="💻", name=("Programming", "البرمجة"),
          blurb=("A video series for children: the computer's language, step by step, with the turtle.", "سلسلة فيديو للأطفال: لغة الكمبيوتر خطوة بخطوة مع السلحفاة."),
          units=[dict(key="why", name=None, feature=True, lessons=["why-teach-programming"]),   # the wide «start here» banner (owner, 23 Dec 2026); to hide it, comment this line out
-                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7", "turtle-ep8", "turtle-ep9"])],
+                dict(key="turtle", name=("The computer's language with the turtle", "لغة الكمبيوتر مع السلحفاة"), lessons=["turtle-ep1", "turtle-ep2", "turtle-ep3", "turtle-ep4", "turtle-ep5", "turtle-ep6", "turtle-ep7", "turtle-ep8", "turtle-ep9", "turtle-ep10"])],
          lab=True,   # the turtle lab lives inside Programming (owner, 22 Dec 2026): there is no separate «labs» track
          more=("New episodes are added as they are finished. Each episode comes in two voices: for boys and for girls.",
                "تُضاف الحلقات الجديدة عند اكتمالها. ولكل حلقة نسختان: للأولاد وللبنات.")),
