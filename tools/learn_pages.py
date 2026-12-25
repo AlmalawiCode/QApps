@@ -432,11 +432,6 @@ LESSONS["ikhtibarat"] = dict(track="arabic-grade-5", unit="exams", n=0, exam=Tru
     title=("Lughati exams", "اختبارات لغتي"),
     short=("Lughati exams: like the school exam (interactive, in Arabic)", "اختبارات لغتي: مثل اختبار المدرسة، مع شرح كل خطأ بالصوت"), level=("Grade 5", "الصف الخامس"))
 
-# Maths, Grade 5: the page is made by /mnt/Research/Moaaz/MATH/Interactive/src/build.py --site <this repo>
-LESSONS["place-value"] = dict(track="math-grade-5", unit="c1", n=1, interactive=True, img="math5-place-value", minutes=90,
-    title=("Place value: The city of places", "القيمة المنزلية: مدينة المنازل"),
-    short=("Place value: The city of places (interactive, in Arabic)", "القيمة المنزلية: مدينة المنازل (درس تفاعلي بالصوت)"), level=("Grade 5", "الصف الخامس"))
-
 # English, Grade 5 («Glitch Town»): the pages are tools/templates/learn/english-grade-5/<slug>.html
 LESSONS["back-to-school"] = dict(track="english-grade-5", unit="u0", n=0, interactive=True, img="en5-back-to-school", minutes=25,
     title=("Back to School: look and find", "العودة إلى المدرسة: انظر وابحث"),
@@ -589,13 +584,6 @@ TRACKS = [
                 dict(key="u3", name=("Unit 3: Job Paths", "الوحدة الثالثة: Job Paths (مسارات المهن)"), lessons=["the-job-fair", "who-am-i", "maybe-maybe-not", "khalids-big-choice", "ali-is-moving", "where-do-they-work", "its-a-robot-isnt-it", "jobs-in-2040", "me-in-15-years", "work-in-saudi-arabia", "the-big-job-race"])],
          notice=("""<b>Please note.</b> I prepared these lessons for my son, who is in Grade 5, and I wanted to share them with others so that they benefit too. They were made with artificial intelligence (AI). The stories, sentences, games and scenes are our own, and the 3D pictures are Microsoft Fluent Emoji (free licence); the words and grammar follow the Grade 5 course (Top Goal 2). They support the school book and do not replace it, and they are not made by the Ministry of Education or McGraw Hill. The voices are British, and the spelling and number words follow the school book. Mistakes are possible: if you find one, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
                  """<b>تنويه.</b> أعددتُ هذه الدروس لابني في الصف الخامس، وأحببت أن أشاركها مع الآخرين ليستفيدوا منها. وقد أُعدّت بمساعدة الذكاء الاصطناعي (AI). القصص والجمل والألعاب والمشاهد من إعدادنا، والصور ثلاثية الأبعاد من Microsoft Fluent Emoji (رخصة مجانية)، والكلمات والقواعد على ترتيب مقرر الصف الخامس (Top Goal 2). وهي دروس مساندة لا تغني عن الكتاب، وليست إصدارًا من وزارة التعليم ولا من McGraw Hill. الأصوات بريطانية، والتهجئة وطريقة قراءة الأعداد كما في الكتاب. وقد يقع فيها خطأ؛ فإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>. وشكرًا لكم."""),
-         more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
-    dict(slug="math-grade-5", group="school", icon="🔢", arabic_only=True, name=("Maths, Grade 5", "الرياضيات، الصف الخامس الابتدائي"),
-         blurb=("Interactive maths lessons with voice, drag and drop, games and a test (in Arabic).",
-                "دروس تفاعلية بالصوت، مع السحب والألعاب واختبار، على ترتيب مهارات كتاب الرياضيات."),
-         units=[dict(key="c1", plain=True, name=("Chapter 1: Place value", "الفصل الأول: القيمة المنزلية"), lessons=["place-value"])],
-         notice=("""<b>Please note.</b> These lessons were made with artificial intelligence (AI). The skills follow the maths textbook; the numbers, stories and games are ours. They are not published by the Ministry of Education. The textbook and the teacher remain the reference. If you find a mistake, please <a href="/suggest/?app=general">send it through the Suggestions page</a>. Thank you.""",
-                 """<b>تنويه.</b> أُعدّت هذه الدروس بمساعدة الذكاء الاصطناعي (AI). المهارات على ترتيب كتاب الرياضيات، والأعداد والقصص والألعاب من إعدادنا، وهي ليست إصدارًا من وزارة التعليم. ويبقى الكتاب والمعلم هما المرجع. وإن وجدتم خطأ أو كانت لديكم ملاحظة، <a href="/suggest/?app=general">فأرسلوها إلينا من صفحة الاقتراحات</a>، ولكم الشكر."""),
          more=("More lessons are coming.", "دروس أخرى قادمة إن شاء الله.")),
     dict(slug="arabic-grade-5", group="school", icon="📖", arabic_only=True, name=("Arabic, Grade 5", "اللغة العربية، الصف الخامس الابتدائي"),
          blurb=("Interactive lessons with voice, games, dictation and a test, following the Lughati textbook (in Arabic).",
