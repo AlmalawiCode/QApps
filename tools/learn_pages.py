@@ -463,9 +463,9 @@ LESSONS["the-club-song"] = dict(track="english-grade-5", unit="u1", n=3, interac
 LESSONS["the-new-friend"] = dict(track="english-grade-5", unit="u1", n=4, interactive=True, img="en5-the-new-friend", minutes=25,
     title=("The New Friend: a story", "الصديق الجديد: قصة"),
     short=("The New Friend: seven new words, a race car story and kind words", "The New Friend: سبع كلمات جديدة، وقصة سيارة السباق، وكلام لطيف"), level=("Grade 5", "الصف الخامس"))
-LESSONS["the-interview"] = dict(track="english-grade-5", unit="u1", n=5, interactive=True, img="en5-the-interview", minutes=10,
+LESSONS["the-interview"] = dict(track="english-grade-5", unit="u1", n=5, interactive=True, img="en5-the-interview", minutes=25,
     title=("The Interview: what, when and why", "المقابلة: السؤال بـ What وWhen وWhy"),
-    short=("The Interview: a funny talk, true or false, and your own interview", "The Interview: مقابلة مضحكة، وصح وخطأ، ومقابلتك أنت"), level=("Grade 5", "الصف الخامس"))
+    short=("The Interview: six new words, what, when and why, and your own interview", "The Interview: ست كلمات جديدة، والسؤال بـ what وwhen وwhy، ومقابلتك أنت"), level=("Grade 5", "الصف الخامس"))
 LESSONS["the-fun-fair"] = dict(track="english-grade-5", unit="u1", n=6, interactive=True, img="en5-the-fun-fair", minutes=10,
     title=("The Fun Fair: words with un", "مدينة الألعاب: كلمات تبدأ بـ un"),
     short=("The Fun Fair: a day at the fair, words with un, find the differences", "The Fun Fair: يوم في مدينة الألعاب، وكلمات un، والاختلافات"), level=("Grade 5", "الصف الخامس"))
