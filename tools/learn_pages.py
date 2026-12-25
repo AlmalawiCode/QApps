@@ -551,7 +551,8 @@ LESSONS["final-exam"] = dict(track="english-grade-5", unit="exams", n=0, exam=Tr
     short=("English Final Exam: like the school exam, with a certificate", "الاختبار النهائي: مثل اختبار المدرسة، مع شرح كل خطأ وشهادة"), level=("Grade 5", "الصف الخامس"))
 
 TRACKS = [
-    dict(slug="kindergarten", group="school", icon="🌷", arabic_only=True, name=("Kindergarten", "الروضة (للبنات)"),
+    dict(slug="kindergarten", unlisted=True, group="school",   # unlisted: pages stay live, no card on /learn/ and not in the sitemap, until the owner picks a place (25 Dec 2026)
+         icon="🌷", arabic_only=True, name=("Kindergarten", "الروضة (للبنات)"),
          blurb=("Living cartoon stories the child takes part in, with voice (in Arabic).",
                 "قصص كرتونية بالصوت تشارك فيها الطفلة: تغسل اليدين، وترتّب الألعاب، وتعدّ النجوم، وتتعلم الحروف."),
          units=[dict(key="kg", name=None, lessons=["rawdati", "huruf"])],
@@ -804,7 +805,8 @@ def build(render, crumbs, esc):
     for slug, L in LESSONS.items():
         if slug not in listed: continue              # a lesson no track lists is hidden: no page (e.g. «why-teach-programming» while its video is private)
         urls.append(page_interactive(slug) if L.get("interactive") else page_lesson(slug, render, crumbs, esc))
-    return urls
+    hidden = tuple(f"{SITE_URL}/learn/{t['slug']}/" for t in TRACKS if t.get("unlisted"))
+    return [u for u in urls if not (hidden and str(u if isinstance(u, str) else u[0]).startswith(hidden))]
 
 
 def track_count(t):
@@ -817,6 +819,8 @@ def track_count(t):
 def page_hub(render, crumbs, esc):
     cards = {g[0]: [] for g in GROUPS}
     for t in TRACKS:
+        if t.get("unlisted"):
+            continue
         soon = not track_lessons(t)
         cards[t["group"]].append(f'''<a class="ln-track" href="/learn/{t["slug"]}/"><span class="ic" aria-hidden="true">{t["icon"]}</span>
   {f'<b lang="ar" dir="rtl" translate="no">{t["name"][1]}</b><small lang="ar" dir="rtl" translate="no">{t["blurb"][1]}</small>' if t.get("arabic_only") else f'<b>{_t(*t["name"])}</b><small>{_t(*t["blurb"])}</small>'}<span class="cnt{' soon' if soon else ''}">{track_count(t)}</span></a>''')
