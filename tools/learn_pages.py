@@ -474,9 +474,9 @@ LESSONS["the-interview"] = dict(track="english-grade-5", unit="u1", n=5, interac
 LESSONS["the-fun-fair"] = dict(track="english-grade-5", unit="u1", n=6, interactive=True, img="en5-the-fun-fair", minutes=25,
     title=("The Fun Fair: words with un", "مدينة الألعاب: كلمات تبدأ بـ un"),
     short=("The Fun Fair: six new words, the dark house, words with un, five differences", "The Fun Fair: ست كلمات جديدة، والبيت المظلم، وكلمات un، وخمسة اختلافات"), level=("Grade 5", "الصف الخامس"))
-LESSONS["do-it-or-feel-it"] = dict(track="english-grade-5", unit="u1", n=7, interactive=True, img="en5-do-it-or-feel-it", minutes=10,
+LESSONS["do-it-or-feel-it"] = dict(track="english-grade-5", unit="u1", n=7, interactive=True, img="en5-do-it-or-feel-it", minutes=25,
     title=("Do It or Feel It? Two kinds of verbs", "حركة أم شعور؟ نوعا الأفعال"),
-    short=("Do It or Feel It? Action verbs, state verbs and a silly story", "Do It or Feel It? أفعال الحركة وأفعال الحالة، وقصة طريفة"), level=("Grade 5", "الصف الخامس"))
+    short=("Do It or Feel It? Seven new verbs, action and state, and a silly story", "Do It or Feel It? سبعة أفعال جديدة، والحركة والحالة، وقصة طريفة"), level=("Grade 5", "الصف الخامس"))
 LESSONS["my-special-interest"] = dict(track="english-grade-5", unit="u1", n=8, interactive=True, img="en5-my-special-interest", minutes=10,
     title=("My Special Interest: an email", "هوايتي المميزة: رسالة"),
     short=("My Special Interest: read an email and write your own", "My Special Interest: اقرأ رسالة إلكترونية واكتب رسالتك"), level=("Grade 5", "الصف الخامس"))
