@@ -457,9 +457,9 @@ LESSONS["the-youth-center"] = dict(track="english-grade-5", unit="u1", n=1, inte
 LESSONS["poster-day"] = dict(track="english-grade-5", unit="u1", n=2, interactive=True, img="en5-poster-day", minutes=25,
     title=("Poster Day: my favorite interest", "يوم الملصقات: هوايتي المفضلة"),
     short=("Poster Day: six words for great things, and your own poster", "Poster Day: ست كلمات للأشياء الرائعة، وملصقك أنت"), level=("Grade 5", "الصف الخامس"))
-LESSONS["the-club-song"] = dict(track="english-grade-5", unit="u1", n=3, interactive=True, img="en5-the-club-song", minutes=10,
+LESSONS["the-club-song"] = dict(track="english-grade-5", unit="u1", n=3, interactive=True, img="en5-the-club-song", minutes=25,
     title=("The Club Song: every week and last week", "أنشودة النادي: الحاضر والماضي"),
-    short=("The Club Song: every week, last week, and a funny song", "The Club Song: المضارع والماضي، وأنشودة مضحكة"), level=("Grade 5", "الصف الخامس"))
+    short=("The Club Song: six new verbs, every week, last week, and a funny song", "The Club Song: ستة أفعال جديدة، والمضارع والماضي، وأنشودة مضحكة"), level=("Grade 5", "الصف الخامس"))
 LESSONS["the-new-friend"] = dict(track="english-grade-5", unit="u1", n=4, interactive=True, img="en5-the-new-friend", minutes=10,
     title=("The New Friend: a story", "الصديق الجديد: قصة"),
     short=("The New Friend: a story, putting it in order, and kind words", "The New Friend: قصة وترتيب أحداثها وكلام لطيف"), level=("Grade 5", "الصف الخامس"))
