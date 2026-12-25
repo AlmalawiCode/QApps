@@ -454,9 +454,9 @@ LESSONS["kite-day"] = dict(track="english-grade-5", unit="u0", n=5, interactive=
 LESSONS["the-youth-center"] = dict(track="english-grade-5", unit="u1", n=1, interactive=True, img="en5-the-youth-center", minutes=25,
     title=("The Youth Center: enormous, noisy, friendly", "مركز الشباب: كلمات الوصف"),
     short=("The Youth Center: seven new words and three funny stories in a big, noisy place", "The Youth Center: سبع كلمات جديدة، وقصص مضحكة في مركز كبير وصاخب"), level=("Grade 5", "الصف الخامس"))
-LESSONS["poster-day"] = dict(track="english-grade-5", unit="u1", n=2, interactive=True, img="en5-poster-day", minutes=10,
+LESSONS["poster-day"] = dict(track="english-grade-5", unit="u1", n=2, interactive=True, img="en5-poster-day", minutes=25,
     title=("Poster Day: my favorite interest", "يوم الملصقات: هوايتي المفضلة"),
-    short=("Poster Day: make your poster, similar and different interests", "Poster Day: اصنع ملصقك، والهوايات المتشابهة والمختلفة"), level=("Grade 5", "الصف الخامس"))
+    short=("Poster Day: six words for great things, and your own poster", "Poster Day: ست كلمات للأشياء الرائعة، وملصقك أنت"), level=("Grade 5", "الصف الخامس"))
 LESSONS["the-club-song"] = dict(track="english-grade-5", unit="u1", n=3, interactive=True, img="en5-the-club-song", minutes=10,
     title=("The Club Song: every week and last week", "أنشودة النادي: الحاضر والماضي"),
     short=("The Club Song: every week, last week, and a funny song", "The Club Song: المضارع والماضي، وأنشودة مضحكة"), level=("Grade 5", "الصف الخامس"))
