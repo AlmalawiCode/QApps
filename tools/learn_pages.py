@@ -471,9 +471,9 @@ LESSONS["the-new-friend"] = dict(track="english-grade-5", unit="u1", n=4, intera
 LESSONS["the-interview"] = dict(track="english-grade-5", unit="u1", n=5, interactive=True, img="en5-the-interview", minutes=25,
     title=("The Interview: what, when and why", "المقابلة: السؤال بـ What وWhen وWhy"),
     short=("The Interview: six new words, what, when and why, and your own interview", "The Interview: ست كلمات جديدة، والسؤال بـ what وwhen وwhy، ومقابلتك أنت"), level=("Grade 5", "الصف الخامس"))
-LESSONS["the-fun-fair"] = dict(track="english-grade-5", unit="u1", n=6, interactive=True, img="en5-the-fun-fair", minutes=10,
+LESSONS["the-fun-fair"] = dict(track="english-grade-5", unit="u1", n=6, interactive=True, img="en5-the-fun-fair", minutes=25,
     title=("The Fun Fair: words with un", "مدينة الألعاب: كلمات تبدأ بـ un"),
-    short=("The Fun Fair: a day at the fair, words with un, find the differences", "The Fun Fair: يوم في مدينة الألعاب، وكلمات un، والاختلافات"), level=("Grade 5", "الصف الخامس"))
+    short=("The Fun Fair: six new words, the dark house, words with un, five differences", "The Fun Fair: ست كلمات جديدة، والبيت المظلم، وكلمات un، وخمسة اختلافات"), level=("Grade 5", "الصف الخامس"))
 LESSONS["do-it-or-feel-it"] = dict(track="english-grade-5", unit="u1", n=7, interactive=True, img="en5-do-it-or-feel-it", minutes=10,
     title=("Do It or Feel It? Two kinds of verbs", "حركة أم شعور؟ نوعا الأفعال"),
     short=("Do It or Feel It? Action verbs, state verbs and a silly story", "Do It or Feel It? أفعال الحركة وأفعال الحالة، وقصة طريفة"), level=("Grade 5", "الصف الخامس"))
