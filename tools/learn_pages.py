@@ -436,9 +436,9 @@ LESSONS["ikhtibarat"] = dict(track="arabic-grade-5", unit="exams", n=0, exam=Tru
 LESSONS["back-to-school"] = dict(track="english-grade-5", unit="u0", n=0, interactive=True, img="en5-back-to-school", minutes=10,
     title=("Back to School: look and find", "العودة إلى المدرسة: انظر وابحث"),
     short=("Back to School: look and find in the classroom, and a school chant", "Back to School: البحث عن الأشياء في الصف، ونشيد المدرسة"), level=("Grade 5", "الصف الخامس"))
-LESSONS["the-broken-clock"] = dict(track="english-grade-5", unit="u0", n=1, interactive=True, img="en5-the-broken-clock", minutes=10,
+LESSONS["the-broken-clock"] = dict(track="english-grade-5", unit="u0", n=1, interactive=True, img="en5-the-broken-clock", minutes=25,
     title=("The Broken Clock: the twelve months", "الساعة المكسورة: أشهر السنة"),
-    short=("The Broken Clock: the twelve months, before and after", "The Broken Clock: أشهر السنة، وقبل وبعد"), level=("Grade 5", "الصف الخامس"))
+    short=("The Broken Clock: five new words, the twelve months and three stories", "The Broken Clock: خمس كلمات جديدة، وأشهر السنة، وثلاث قصص"), level=("Grade 5", "الصف الخامس"))
 LESSONS["the-time-machine"] = dict(track="english-grade-5", unit="u0", n=2, interactive=True, img="en5-the-time-machine", minutes=10,
     title=("The Time Machine: numbers to 1,000", "آلة الزمن: الأعداد إلى 1,000"),
     short=("The Time Machine: numbers to 1,000, ago and from now", "The Time Machine: الأعداد إلى 1,000، وago وfrom now"), level=("Grade 5", "الصف الخامس"))
