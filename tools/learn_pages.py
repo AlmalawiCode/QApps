@@ -477,9 +477,9 @@ LESSONS["the-fun-fair"] = dict(track="english-grade-5", unit="u1", n=6, interact
 LESSONS["do-it-or-feel-it"] = dict(track="english-grade-5", unit="u1", n=7, interactive=True, img="en5-do-it-or-feel-it", minutes=25,
     title=("Do It or Feel It? Two kinds of verbs", "حركة أم شعور؟ نوعا الأفعال"),
     short=("Do It or Feel It? Seven new verbs, action and state, and a silly story", "Do It or Feel It? سبعة أفعال جديدة، والحركة والحالة، وقصة طريفة"), level=("Grade 5", "الصف الخامس"))
-LESSONS["my-special-interest"] = dict(track="english-grade-5", unit="u1", n=8, interactive=True, img="en5-my-special-interest", minutes=10,
+LESSONS["my-special-interest"] = dict(track="english-grade-5", unit="u1", n=8, interactive=True, img="en5-my-special-interest", minutes=25,
     title=("My Special Interest: an email", "هوايتي المميزة: رسالة"),
-    short=("My Special Interest: read an email and write your own", "My Special Interest: اقرأ رسالة إلكترونية واكتب رسالتك"), level=("Grade 5", "الصف الخامس"))
+    short=("My Special Interest: six new words, an email about the stars, and your own email", "My Special Interest: ست كلمات جديدة، ورسالة عن النجوم، ورسالتك أنت"), level=("Grade 5", "الصف الخامس"))
 LESSONS["around-the-world"] = dict(track="english-grade-5", unit="u1", n=9, interactive=True, img="en5-around-the-world", minutes=10,
     title=("Around the World: unusual interests", "حول العالم: هوايات غير معتادة"),
     short=("Around the World: unusual interests and Al Sadu", "Around the World: هوايات غير معتادة، والسدو"), level=("Grade 5", "الصف الخامس"))
