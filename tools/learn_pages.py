@@ -442,15 +442,15 @@ LESSONS["the-broken-clock"] = dict(track="english-grade-5", unit="u0", n=1, inte
 LESSONS["the-time-machine"] = dict(track="english-grade-5", unit="u0", n=2, interactive=True, img="en5-the-time-machine", minutes=25,
     title=("The Time Machine: numbers to 1,000", "آلة الزمن: الأعداد إلى 1,000"),
     short=("The Time Machine: five new words, numbers to 1,000, ago and from now", "The Time Machine: خمس كلمات جديدة، والأعداد إلى 1,000، وago وfrom now"), level=("Grade 5", "الصف الخامس"))
-LESSONS["the-clock-guard"] = dict(track="english-grade-5", unit="u0", n=3, interactive=True, img="en5-the-clock-guard", minutes=10,
+LESSONS["the-clock-guard"] = dict(track="english-grade-5", unit="u0", n=3, interactive=True, img="en5-the-clock-guard", minutes=25,
     title=("The Clock Guard: how many, how long", "حارس الساعة: كم العدد وكم المدة"),
-    short=("The Clock Guard: how many, how long, early and late", "The Clock Guard: السؤال عن العدد والمدة، ومبكر ومتأخر"), level=("Grade 5", "الصف الخامس"))
-LESSONS["the-lost-yesterday"] = dict(track="english-grade-5", unit="u0", n=4, interactive=True, img="en5-the-lost-yesterday", minutes=10,
+    short=("The Clock Guard: five new words, how many, how long, early and late", "The Clock Guard: خمس كلمات جديدة، والسؤال عن العدد والمدة، ومبكر ومتأخر"), level=("Grade 5", "الصف الخامس"))
+LESSONS["the-lost-yesterday"] = dict(track="english-grade-5", unit="u0", n=4, interactive=True, img="en5-the-lost-yesterday", minutes=25,
     title=("The Lost Yesterday: talking about the past", "الأمس الضائع: الحديث عن الماضي"),
-    short=("The Lost Yesterday: went, ate, saw and what did you do", "The Lost Yesterday: الفعل الماضي والسؤال عنه"), level=("Grade 5", "الصف الخامس"))
-LESSONS["kite-day"] = dict(track="english-grade-5", unit="u0", n=5, interactive=True, img="en5-kite-day", minutes=10,
+    short=("The Lost Yesterday: went, ate, saw, and what did you do", "The Lost Yesterday: الفعل الماضي والسؤال عنه، وثلاث قصص"), level=("Grade 5", "الصف الخامس"))
+LESSONS["kite-day"] = dict(track="english-grade-5", unit="u0", n=5, interactive=True, img="en5-kite-day", minutes=25,
     title=("Kite Day: the tallest, the biggest, and a review", "يوم الطائرات الورقية: الأطول والأكبر ومراجعة"),
-    short=("Kite Day: the tallest, the biggest, fast English and a review", "Kite Day: الأطول والأكبر، والكلام السريع، ومراجعة"), level=("Grade 5", "الصف الخامس"))
+    short=("Kite Day: the tallest, the biggest, fast English and a big race", "Kite Day: الأطول والأكبر، والكلام السريع، والسباق الكبير"), level=("Grade 5", "الصف الخامس"))
 LESSONS["the-youth-center"] = dict(track="english-grade-5", unit="u1", n=1, interactive=True, img="en5-the-youth-center", minutes=10,
     title=("The Youth Center: enormous, noisy, friendly", "مركز الشباب: كلمات الوصف"),
     short=("The Youth Center: seven new words, who is talking, read and complete", "The Youth Center: سبع كلمات جديدة، ومن يتكلم، وأكمل الجملة"), level=("Grade 5", "الصف الخامس"))
