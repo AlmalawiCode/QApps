@@ -483,9 +483,9 @@ LESSONS["my-special-interest"] = dict(track="english-grade-5", unit="u1", n=8, i
 LESSONS["around-the-world"] = dict(track="english-grade-5", unit="u1", n=9, interactive=True, img="en5-around-the-world", minutes=25,
     title=("Around the World: unusual interests", "حول العالم: هوايات غير معتادة"),
     short=("Around the World: seven new words, four countries, and your own carpet", "Around the World: سبع كلمات جديدة، وأربعة بلدان، وسجادة تصممها"), level=("Grade 5", "الصف الخامس"))
-LESSONS["the-big-review"] = dict(track="english-grade-5", unit="u1", n=10, interactive=True, img="en5-the-big-review", minutes=10,
+LESSONS["the-big-review"] = dict(track="english-grade-5", unit="u1", n=10, interactive=True, img="en5-the-big-review", minutes=25,
     title=("The Big Review: Unit 1", "المراجعة الكبيرة: الوحدة الأولى"),
-    short=("The Big Review: a board game with all the words of Unit 1", "The Big Review: لعبة لوح لمراجعة كل كلمات الوحدة الأولى"), level=("Grade 5", "الصف الخامس"))
+    short=("The Big Review: words with un, a race against Glitch, and a family poster", "The Big Review: كلمات un، وسباق مع غليتش، وملصق العائلة"), level=("Grade 5", "الصف الخامس"))
 LESSONS["the-new-house"] = dict(track="english-grade-5", unit="u2", n=1, interactive=True, img="en5-the-new-house", minutes=10,
     title=("The New House: seven words for a house", "البيت الجديد: سبع كلمات"),
     short=("The New House: gate, key, entrance and a funny tour", "The New House: البوابة والمفتاح والمدخل، وجولة مضحكة"), level=("Grade 5", "الصف الخامس"))
