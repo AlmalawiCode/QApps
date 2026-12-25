@@ -433,7 +433,7 @@ LESSONS["ikhtibarat"] = dict(track="arabic-grade-5", unit="exams", n=0, exam=Tru
     short=("Lughati exams: like the school exam (interactive, in Arabic)", "اختبارات لغتي: مثل اختبار المدرسة، مع شرح كل خطأ بالصوت"), level=("Grade 5", "الصف الخامس"))
 
 # Maths, Grade 5: the page is made by /mnt/Research/Moaaz/MATH/Interactive/src/build.py --site <this repo>
-LESSONS["place-value"] = dict(track="math-grade-5", unit="c1", n=1, interactive=True, img="math5-place-value", minutes=90,
+LESSONS["place-value"] = dict(track="math-grade-5", unit="c1", n=1, interactive=True, img="math5-place-value", minutes=120,
     title=("Place value: The city of places", "القيمة المنزلية: مدينة المنازل"),
     short=("Place value: The city of places (interactive, in Arabic)", "القيمة المنزلية: مدينة المنازل (درس تفاعلي بالصوت)"), level=("Grade 5", "الصف الخامس"))
 
