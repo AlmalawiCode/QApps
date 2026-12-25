@@ -480,9 +480,9 @@ LESSONS["do-it-or-feel-it"] = dict(track="english-grade-5", unit="u1", n=7, inte
 LESSONS["my-special-interest"] = dict(track="english-grade-5", unit="u1", n=8, interactive=True, img="en5-my-special-interest", minutes=25,
     title=("My Special Interest: an email", "هوايتي المميزة: رسالة"),
     short=("My Special Interest: six new words, an email about the stars, and your own email", "My Special Interest: ست كلمات جديدة، ورسالة عن النجوم، ورسالتك أنت"), level=("Grade 5", "الصف الخامس"))
-LESSONS["around-the-world"] = dict(track="english-grade-5", unit="u1", n=9, interactive=True, img="en5-around-the-world", minutes=10,
+LESSONS["around-the-world"] = dict(track="english-grade-5", unit="u1", n=9, interactive=True, img="en5-around-the-world", minutes=25,
     title=("Around the World: unusual interests", "حول العالم: هوايات غير معتادة"),
-    short=("Around the World: unusual interests and Al Sadu", "Around the World: هوايات غير معتادة، والسدو"), level=("Grade 5", "الصف الخامس"))
+    short=("Around the World: seven new words, four countries, and your own carpet", "Around the World: سبع كلمات جديدة، وأربعة بلدان، وسجادة تصممها"), level=("Grade 5", "الصف الخامس"))
 LESSONS["the-big-review"] = dict(track="english-grade-5", unit="u1", n=10, interactive=True, img="en5-the-big-review", minutes=10,
     title=("The Big Review: Unit 1", "المراجعة الكبيرة: الوحدة الأولى"),
     short=("The Big Review: a board game with all the words of Unit 1", "The Big Review: لعبة لوح لمراجعة كل كلمات الوحدة الأولى"), level=("Grade 5", "الصف الخامس"))
